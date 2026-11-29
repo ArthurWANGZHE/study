@@ -6,7 +6,7 @@
 
 已配置 [自动部署工作流](.github/workflows/pages.yml)，完整步骤见 [GitHub Pages部署指南](docs/GITHUB_PAGES.md)。上传源码后，在仓库 **Settings → Pages → Source** 选择 **GitHub Actions**，向默认分支提交即可构建发布。工作流自动适配仓库子路径、用户站点和自定义域名，无须改仓库名常量。
 
-`npm run build:pages` 生成 `dist-pages/`，线上阅读/练习不需要Python；`npm run build` 仍生成 `dist/`，供本地FastAPI使用。学习记录保存在当前网站的浏览器中，首次迁移请导出并导入完整备份。
+`npm run build:pages` 生成 `dist-pages/`，线上阅读/练习不需要Python；`npm run build` 仍生成 `dist/`，供本地FastAPI使用。学习记录优先保存在当前浏览器，可在“数据与设置”连接独立 GitHub 私有数据仓库，合并并自动跨设备同步；也保留完整备份导入。配置与首次同步见 [个人学习同步指南](docs/GITHUB_SYNC.md)。
 
 ## 现在如何在本地使用
 
@@ -15,7 +15,7 @@
 已创建 Anaconda 环境 `auto-electronics`（Python 3.12）。以后启动：
 
 ```powershell
-cd C:\Users\30980\Desktop\学习
+# 在当前项目根目录运行
 conda activate auto-electronics
 python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
 ```
@@ -88,4 +88,4 @@ python scripts/audit_bank.py
 
 题库难度仍偏基础，实时分布与待审核题量见 QUESTION_BANK_STATUS.md。完整题库目标仍未完成：原文说3300，章节目标表合计3500。第06–14章现已提供独立教材，其他章节教材和独立专家审查仍待完善。
 
-实验是明确边界的教学模型，不是实际车载协议栈或实车设备接入工具。浏览器清理站点数据可能丢失本地记录，请使用已有JSON备份功能。
+实验是明确边界的教学模型，不是实际车载协议栈或实车设备接入工具。浏览器清理站点数据可能丢失尚未同步的本地记录，请定期保存 JSON 备份。GitHub 同步的令牌仅在网页内存中使用，不写入备份或部署配置。

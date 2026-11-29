@@ -21,8 +21,8 @@ export const questionSchema = z.object({
  if(!q.options.length&&!['fill','calculation'].includes(q.type)&&!q.scoringRubric?.length)ctx.addIssue({code:'custom',message:'简答题需评分点'});
 });
 export type Question=z.infer<typeof questionSchema>;
-export type Attempt={id:string;questionId:string;answers:string[];correct:boolean;at:number;seconds:number;mode:'practice'|'exam'|'self';reason:string};
-export type Review={questionId:string;firstWrong:number;lastWrong:number;errors:number;streak:number;due:number;mastered:boolean};
-export type Note={questionId:string;favorite:boolean;text:string;flag:string};
-export type Exam={id:string;title:string;questionIds:string[];answers:Record<string,string[]>;selfScores:Record<string,boolean>;started:number;deadline:number;finished?:number;committed?:boolean;snapshot?:Question[]};
+export type Attempt={id:string;questionId:string;answers:string[];correct:boolean;at:number;seconds:number;mode:'practice'|'exam'|'self';reason:string;updatedAt?:number};
+export type Review={questionId:string;firstWrong:number;lastWrong:number;errors:number;streak:number;due:number;mastered:boolean;manual?:{value:boolean;updatedAt:number;basedOn:string}};
+export type Note={questionId:string;favorite:boolean;text:string;flag:string;fieldTimes?:Partial<Record<'favorite'|'text'|'flag',number>>};
+export type Exam={id:string;title:string;questionIds:string[];answers:Record<string,string[]>;selfScores:Record<string,boolean>;started:number;deadline:number;finished?:number;committed?:boolean;snapshot?:Question[];updatedAt?:number;answerTimes?:Record<string,number>;scoreTimes?:Record<string,number>};
 export type Study={id:string;at:number;seconds:number;chapterId:string};
