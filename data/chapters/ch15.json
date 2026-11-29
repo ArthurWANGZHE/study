@@ -1,0 +1,3146 @@
+[
+  {
+    "id": "ch15-001",
+    "chapterId": "ch15",
+    "subchapterId": "ch15-s1",
+    "knowledgePointIds": [
+      "Fault / Error / Failure"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Fault / Error / Failure",
+    "question": "下列哪条因果链最适合说明 Fault、Error、Failure 的区别？",
+    "options": [
+      {
+        "id": "A",
+        "text": "存储位翻转→内部计算值错误→输出服务偏离要求"
+      },
+      {
+        "id": "B",
+        "text": "报警灯亮→故障码字符串→编译器版本"
+      },
+      {
+        "id": "C",
+        "text": "三者完全同义"
+      },
+      {
+        "id": "D",
+        "text": "只有用户投诉后才存在 Fault"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "同一故障不一定立即传播为失效；屏蔽、容错和诊断可阻断传播。调试时需把根因、错误状态和最终症状分别记录。",
+    "optionExplanations": {
+      "A": "Fault 是原因，Error 是内部错误状态，Failure 是外部可观察的服务失效。",
+      "B": "这些现象没有建立原因、内部状态、外部行为的对应关系。",
+      "C": "把原因与外部结果混为一谈，会导致排查停在症状层。",
+      "D": "潜伏故障可先于可观察失效或投诉存在。"
+    },
+    "engineeringContext": "ADCU 内存错误可能被 ECC 纠正，也可能使输出轨迹异常；不能仅凭复位次数命名根因。",
+    "commonMistakes": [
+      "把 DTC 名称直接当作物理根因。"
+    ],
+    "terminology": [
+      {
+        "term": "Fault / Error / Failure",
+        "fullName": "Fault, Error and Failure",
+        "definition": "同一故障不一定立即传播为失效；屏蔽、容错和诊断可阻断传播。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Infineon AN1001 FuSa in a Nutshell",
+        "url": "https://documentation.infineon.com/aurixtc3xx/docs/vln1745575913166"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch15-002"
+    ],
+    "tags": [
+      "Fault / Error / Failure",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch15-002",
+    "chapterId": "ch15",
+    "subchapterId": "ch15-s1",
+    "knowledgePointIds": [
+      "Diagnostic Event"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Diagnostic Event",
+    "question": "AUTOSAR Dem 中 Diagnostic Event 与 DTC 的关系，哪个描述更合理？",
+    "options": [
+      {
+        "id": "A",
+        "text": "Event 就是 CAN 帧 ID"
+      },
+      {
+        "id": "B",
+        "text": "每次 PREFAILED 都必须立即永久存储一个 DTC"
+      },
+      {
+        "id": "C",
+        "text": "DTC 必须采用供应商统一业务含义"
+      },
+      {
+        "id": "D",
+        "text": "Event 是监控结果的处理对象，DTC 是对外诊断表示；映射取决于配置"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "监控器把事件状态报告给 Dem；Dem 结合配置维护状态和事件存储，DCM 再提供诊断访问。需区分事件标识、DTC 标识与存储策略。",
+    "optionExplanations": {
+      "A": "CAN 标识符描述总线帧优先级/身份，与 Dem 事件不是同一层。",
+      "B": "预失败还可能经过去抖、确认和存储条件判断。",
+      "C": "具体故障业务含义需结合项目诊断定义。",
+      "D": "监控事件与外部 DTC 并不要求永远一一对应。"
+    },
+    "engineeringContext": "定位温度传感器故障时，先检查监控器报告，再看 Dem 事件配置和 DTC 映射。",
+    "commonMistakes": [
+      "看到没有 DTC 就断定监控函数未执行。"
+    ],
+    "terminology": [
+      {
+        "term": "Diagnostic Event",
+        "fullName": "Diagnostic Event",
+        "definition": "监控器把事件状态报告给 Dem；Dem 结合配置维护状态和事件存储，DCM 再提供诊断访问。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR CP R22-11 Diagnostic Event Manager",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_DiagnosticEventManager.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch15-003"
+    ],
+    "tags": [
+      "Diagnostic Event",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch15-003",
+    "chapterId": "ch15",
+    "subchapterId": "ch15-s1",
+    "knowledgePointIds": [
+      "Debounce Counter"
+    ],
+    "type": "single",
+    "difficulty": 3,
+    "title": "Debounce Counter",
+    "question": "教学模型：计数初值 0，每次失败 +1、通过 -1，夹在 0…3，到 3 才确认。序列 F,F,P,F,F 后计数和状态为？",
+    "options": [
+      {
+        "id": "A",
+        "text": "2，尚未确认"
+      },
+      {
+        "id": "B",
+        "text": "0，通过一次后永不失败"
+      },
+      {
+        "id": "C",
+        "text": "3，达到失败确认阈值"
+      },
+      {
+        "id": "D",
+        "text": "5，五次采样都算失败"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "按给定规则逐步计算得到 3。此处是明确的教学去抖模型；实际 Dem 的步长、跳转、冻结和重置行为由配置决定。",
+    "optionExplanations": {
+      "A": "漏算了最后一个失败采样。",
+      "B": "通过一次并不永久屏蔽以后失败。",
+      "C": "序列计数为 1、2、1、2、3，最后才到阈值。",
+      "D": "忽略了通过采样和计数上限。"
+    },
+    "engineeringContext": "输入抖动导致瞬态故障时，核对计数轨迹比只看最终故障位更有帮助。",
+    "commonMistakes": [
+      "把本题阈值 3 当成 AUTOSAR 强制值。"
+    ],
+    "terminology": [
+      {
+        "term": "Debounce Counter",
+        "fullName": "Counter-based Debouncing",
+        "definition": "按给定规则逐步计算得到 3。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR CP R22-11 Diagnostic Event Manager",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_DiagnosticEventManager.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch15-004"
+    ],
+    "tags": [
+      "Debounce Counter",
+      "ADCU",
+      "教学假设"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch15-004",
+    "chapterId": "ch15",
+    "subchapterId": "ch15-s1",
+    "knowledgePointIds": [
+      "Freeze Frame"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Freeze Frame",
+    "question": "冻结帧最主要保存什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "可替代所有复现测试的结论"
+      },
+      {
+        "id": "B",
+        "text": "事件触发附近的环境/运行快照"
+      },
+      {
+        "id": "C",
+        "text": "下一版软件的全部源代码"
+      },
+      {
+        "id": "D",
+        "text": "车辆所有历史报文无限归档"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "冻结帧帮助回答故障发生时转速、电压、温度或状态如何。它与长期统计类扩展数据不同，内容、更新策略和触发点需读项目配置。",
+    "optionExplanations": {
+      "A": "快照提供证据，但不能自行证明因果关系。",
+      "B": "用于保留发生故障时的工况证据，具体采集触发由配置定义。",
+      "C": "这不属于诊断冻结帧的用途。",
+      "D": "冻结帧是有限诊断数据集，并非无限追踪仓库。"
+    },
+    "engineeringContext": "排查低压复位需结合故障时供电快照与示波器，而非只看当前电压。",
+    "commonMistakes": [
+      "把维修时读到的实时值当成故障发生时的值。"
+    ],
+    "terminology": [
+      {
+        "term": "Freeze Frame",
+        "fullName": "Freeze Frame",
+        "definition": "冻结帧帮助回答故障发生时转速、电压、温度或状态如何。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR CP R22-11 Diagnostic Event Manager",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_DiagnosticEventManager.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch15-005"
+    ],
+    "tags": [
+      "Freeze Frame",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch15-005",
+    "chapterId": "ch15",
+    "subchapterId": "ch15-s1",
+    "knowledgePointIds": [
+      "Pending DTC"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Pending DTC",
+    "question": "关于 Pending DTC 与 Confirmed DTC，正确的是？",
+    "options": [
+      {
+        "id": "A",
+        "text": "它们是不同状态信息；确认条件由诊断配置和适用要求决定"
+      },
+      {
+        "id": "B",
+        "text": "Pending 表示诊断 TCP 连接正在建立"
+      },
+      {
+        "id": "C",
+        "text": "Confirmed 必须在第 2 次点火后设置，所有项目相同"
+      },
+      {
+        "id": "D",
+        "text": "Confirmed 证明零件一定物理损坏"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Pending 与 Confirmed 分别表达事件历史中的不同条件，不能简单解释为轻度/重度故障，也不能由状态位直接确定责任零件。",
+    "optionExplanations": {
+      "A": "一次失败可能使 Pending 置位，却不必立刻满足确认存储条件。",
+      "B": "这是诊断故障状态，不是传输连接状态。",
+      "C": "不能将某个项目或 OBD 条件推广为所有 UDS 事件的固定规则。",
+      "D": "诊断确认仍需要根因分析，供电和通信依赖也会触发。"
+    },
+    "engineeringContext": "ADCU 通信 DTC 确认后仍需排查对端掉电、交换机配置和接线。",
+    "commonMistakes": [
+      "把 Confirmed 的字面含义理解为根因已验证。"
+    ],
+    "terminology": [
+      {
+        "term": "Pending DTC",
+        "fullName": "Pending Diagnostic Trouble Code",
+        "definition": "Pending 与 Confirmed 分别表达事件历史中的不同条件，不能简单解释为轻度/重度故障，也不能由状态位直接确定责任零件。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR CP R22-11 Diagnostic Event Manager",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_DiagnosticEventManager.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch15-006"
+    ],
+    "tags": [
+      "Pending DTC",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch15-006",
+    "chapterId": "ch15",
+    "subchapterId": "ch15-s1",
+    "knowledgePointIds": [
+      "Operation Cycle"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Operation Cycle",
+    "question": "Dem 的 Operation Cycle 应如何理解？",
+    "options": [
+      {
+        "id": "A",
+        "text": "每收到一个 CAN 帧就必然开始一次"
+      },
+      {
+        "id": "B",
+        "text": "固定等于 24 小时"
+      },
+      {
+        "id": "C",
+        "text": "一定与每个 CPU 调度 tick 相同"
+      },
+      {
+        "id": "D",
+        "text": "诊断状态计算使用的、由系统定义并通知的运行周期"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "运行周期影响测试是否完成、故障历史和老化等状态。点火周期、行驶周期或其他周期要按事件配置确认，不能靠变量名推断。",
+    "optionExplanations": {
+      "A": "报文接收通常不是所有诊断事件共同的运行周期边界。",
+      "B": "运行周期不等于日历日。",
+      "C": "调度时基与诊断周期属于不同概念。",
+      "D": "周期边界要按配置及集成定义处理。"
+    },
+    "engineeringContext": "关机丢失周期结束通知会让故障状态演变与测试预期不一致。",
+    "commonMistakes": [
+      "没有查看 Operation Cycle 配置就用“重新上电一次”代替所有周期条件。"
+    ],
+    "terminology": [
+      {
+        "term": "Operation Cycle",
+        "fullName": "Operation Cycle",
+        "definition": "运行周期影响测试是否完成、故障历史和老化等状态。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR CP R22-11 Diagnostic Event Manager",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_DiagnosticEventManager.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch15-007"
+    ],
+    "tags": [
+      "Operation Cycle",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch15-007",
+    "chapterId": "ch15",
+    "subchapterId": "ch15-s1",
+    "knowledgePointIds": [
+      "Healing / Aging"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Healing / Aging",
+    "question": "关于 Healing 与 Aging，哪个结论最稳妥？",
+    "options": [
+      {
+        "id": "A",
+        "text": "Aging 就是软件版本变旧"
+      },
+      {
+        "id": "B",
+        "text": "Healing 允许忽略未通过的监控结果"
+      },
+      {
+        "id": "C",
+        "text": "恢复行为、指示状态和故障存储清除可能具有不同条件"
+      },
+      {
+        "id": "D",
+        "text": "温度恢复一采样就必须清除全部 DTC"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "故障反应可先恢复，而存储的历史故障稍后才满足老化条件。维修诊断必须区分当前故障、历史记录、警告和功能可用性。",
+    "optionExplanations": {
+      "A": "这是诊断故障老化概念，不是版本年龄。",
+      "B": "状态处理仍需遵循已定义监控和恢复条件。",
+      "C": "功能恢复、警告熄灭和 DTC 老化不是同一个瞬间。",
+      "D": "诊断历史可能需保留多个合格周期。"
+    },
+    "engineeringContext": "热降额解除后，维修工具仍读到历史过温 DTC 并不自动表明热管理仍在限频。",
+    "commonMistakes": [
+      "把当前故障消失等同于诊断存储必须立即删除。"
+    ],
+    "terminology": [
+      {
+        "term": "Healing / Aging",
+        "fullName": "Healing and Aging",
+        "definition": "故障反应可先恢复，而存储的历史故障稍后才满足老化条件。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR CP R22-11 Diagnostic Event Manager",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_DiagnosticEventManager.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch15-008"
+    ],
+    "tags": [
+      "Healing / Aging",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch15-008",
+    "chapterId": "ch15",
+    "subchapterId": "ch15-s1",
+    "knowledgePointIds": [
+      "Thermal Zone"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Thermal Zone",
+    "question": "Linux thermal zone 与 cooling device 的职责对应是？",
+    "options": [
+      {
+        "id": "A",
+        "text": "注册热区就保证任意负载下永不过热"
+      },
+      {
+        "id": "B",
+        "text": "Zone 提供温度和 trip 信息，cooling device 提供冷却控制状态"
+      },
+      {
+        "id": "C",
+        "text": "Zone 必须是车内空调分区"
+      },
+      {
+        "id": "D",
+        "text": "Cooling device 只能是物理风扇"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Linux 热框架允许温度源与冷却执行器分离。trip、轮询、控制绑定和平台参数共同决定响应，接口存在不等于策略正确。",
+    "optionExplanations": {
+      "A": "实际控制策略、驱动、散热能力与配置仍需验证。",
+      "B": "热框架将监测与可施加的控制分开，并可绑定两者。",
+      "C": "内核热区可以表示 SoC 或其他温度传感区域。",
+      "D": "处理器限频等也可作为冷却设备。"
+    },
+    "engineeringContext": "SoC 温度正常上报但风扇不转时，应沿 thermal zone → governor/binding → cooling device → 驱动检查。",
+    "commonMistakes": [
+      "看到 temp 文件可读就认定整个热闭环已工作。"
+    ],
+    "terminology": [
+      {
+        "term": "Thermal Zone",
+        "fullName": "Thermal Zone",
+        "definition": "Linux 热框架允许温度源与冷却执行器分离。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux thermal sysfs API",
+        "url": "https://www.kernel.org/doc/html/latest/driver-api/thermal/sysfs-api.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch15-009"
+    ],
+    "tags": [
+      "Thermal Zone",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch15-009",
+    "chapterId": "ch15",
+    "subchapterId": "ch15-s1",
+    "knowledgePointIds": [
+      "Hysteresis"
+    ],
+    "type": "single",
+    "difficulty": 3,
+    "title": "Hysteresis",
+    "question": "教学控制：T≥95°C 进入降额，T≤85°C 退出降额。当前已降额且 T=90°C，下一状态是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "保持降额"
+      },
+      {
+        "id": "B",
+        "text": "立即退出降额"
+      },
+      {
+        "id": "C",
+        "text": "必须重启 ECU"
+      },
+      {
+        "id": "D",
+        "text": "每次采样交替切换"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "滞回使用不同进入/退出阈值，区间内保留上次状态。温度值是教学假设，不是所有 ADCU 的通用阈值。",
+    "optionExplanations": {
+      "A": "90°C 处于滞回带内，状态取决于历史，应保持。",
+      "B": "尚未达到退出阈值 85°C。",
+      "C": "本题规则没有重启条件。",
+      "D": "滞回正用于避免阈值附近反复切换。"
+    },
+    "engineeringContext": "若热降额在噪声附近频繁跳变，检查滞回实现是否丢失历史状态。",
+    "commonMistakes": [
+      "对进入和退出使用同一个比较式。"
+    ],
+    "terminology": [
+      {
+        "term": "Hysteresis",
+        "fullName": "Temperature Hysteresis",
+        "definition": "滞回使用不同进入/退出阈值，区间内保留上次状态。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux thermal sysfs API",
+        "url": "https://www.kernel.org/doc/html/latest/driver-api/thermal/sysfs-api.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch15-010"
+    ],
+    "tags": [
+      "Hysteresis",
+      "ADCU",
+      "教学假设"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch15-010",
+    "chapterId": "ch15",
+    "subchapterId": "ch15-s2",
+    "knowledgePointIds": [
+      "DVFS"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "DVFS",
+    "question": "DVFS 对热管理的作用，哪个描述正确？",
+    "options": [
+      {
+        "id": "A",
+        "text": "只改软件显示温度，不改变硬件运行"
+      },
+      {
+        "id": "B",
+        "text": "降频后所有任务响应时间都必然更短"
+      },
+      {
+        "id": "C",
+        "text": "任何电压和频率组合都可随意设置"
+      },
+      {
+        "id": "D",
+        "text": "按平台支持的工作点调整电压与频率，可降低功耗但影响性能"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "动态功耗常用近似 P∝CV²f 理解，但整机功耗并非仅动态功耗。热策略需同时验证控制效果和实时任务预算。",
+    "optionExplanations": {
+      "A": "DVFS 涉及真实运行工作点。",
+      "B": "降频可能延长计算时间与影响截止期。",
+      "C": "可用组合受器件与平台工作点约束。",
+      "D": "实际还受负载、泄漏功耗和调压时序限制。"
+    },
+    "engineeringContext": "ADCU 限频后要复测感知时延和看门狗窗口，不能只比较温度峰值。",
+    "commonMistakes": [
+      "将 CPU 降频直接等同于整机功耗按相同比例下降。"
+    ],
+    "terminology": [
+      {
+        "term": "DVFS",
+        "fullName": "Dynamic Voltage and Frequency Scaling",
+        "definition": "动态功耗常用近似 P∝CV²f 理解，但整机功耗并非仅动态功耗。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux thermal sysfs API",
+        "url": "https://www.kernel.org/doc/html/latest/driver-api/thermal/sysfs-api.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch15-011"
+    ],
+    "tags": [
+      "DVFS",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch15-011",
+    "chapterId": "ch15",
+    "subchapterId": "ch15-s2",
+    "knowledgePointIds": [
+      "Watchdog"
+    ],
+    "type": "single",
+    "difficulty": 3,
+    "title": "Watchdog",
+    "question": "看门狗被喂狗后仍应检查什么，才能避免“系统卡住但一直喂狗”？",
+    "options": [
+      {
+        "id": "A",
+        "text": "只检查日志文件是否足够大"
+      },
+      {
+        "id": "B",
+        "text": "永久禁用硬件看门狗"
+      },
+      {
+        "id": "C",
+        "text": "关键任务健康证据是否参与喂狗决策"
+      },
+      {
+        "id": "D",
+        "text": "只要喂狗频率足够高就无需检查业务"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "看门狗检测的是未满足服务条件的超时，不会自动理解业务进度。需用任务心跳、执行序列或监督机制构造正确健康判据。",
+    "optionExplanations": {
+      "A": "日志大小不是可靠健康证明。",
+      "B": "这移除了恢复机制而没有解决故障。",
+      "C": "独立存活的喂狗线程可能掩盖业务死锁。",
+      "D": "高频喂狗不能证明关键任务正常。"
+    },
+    "engineeringContext": "AP 主循环死锁但低优先级喂狗进程仍在运行时，必须检查健康汇聚设计。",
+    "commonMistakes": [
+      "以“没有复位”作为无死锁的充分证据。"
+    ],
+    "terminology": [
+      {
+        "term": "Watchdog",
+        "fullName": "Watchdog Timer",
+        "definition": "看门狗检测的是未满足服务条件的超时，不会自动理解业务进度。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux Watchdog driver API",
+        "url": "https://www.kernel.org/doc/html/latest/watchdog/watchdog-api.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch15-012"
+    ],
+    "tags": [
+      "Watchdog",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch15-012",
+    "chapterId": "ch15",
+    "subchapterId": "ch15-s2",
+    "knowledgePointIds": [
+      "Reset Reason"
+    ],
+    "type": "multiple",
+    "difficulty": 4,
+    "title": "Reset Reason",
+    "question": "偶发重启首轮证据采集，哪些项目有直接价值？（多选）",
+    "options": [
+      {
+        "id": "A",
+        "text": "只依据最后一条用户态日志确定根因"
+      },
+      {
+        "id": "B",
+        "text": "尽早保留复位原因寄存器及其清除条件"
+      },
+      {
+        "id": "C",
+        "text": "对齐供电轨、看门狗日志和温度时间线"
+      },
+      {
+        "id": "D",
+        "text": "未留证据先反复重刷软件"
+      }
+    ],
+    "correctAnswers": [
+      "B",
+      "C"
+    ],
+    "explanation": "复位原因只是线索，必须结合平台寄存器语义和独立观测交叉验证；多个标志共存也可能需要解读复位传播。",
+    "optionExplanations": {
+      "A": "缓冲和掉电会使最后日志与真正触发点不同。",
+      "B": "某些状态可能读清或被后续初始化覆盖。",
+      "C": "可区分供电、监督、热保护等候选路径。",
+      "D": "重刷可能消除现场且无法解释原因为何发生。"
+    },
+    "engineeringContext": "ADCU 在高负载与低温启动时重启，需要同步供电测量和保留持久化 crash 信息。",
+    "commonMistakes": [
+      "复位后初始化代码把原因清空，再尝试从普通启动日志追溯。"
+    ],
+    "terminology": [
+      {
+        "term": "Reset Reason",
+        "fullName": "Reset Reason",
+        "definition": "复位原因只是线索，必须结合平台寄存器语义和独立观测交叉验证；多个标志共存也可能需要解读复位传播。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux Watchdog driver API",
+        "url": "https://www.kernel.org/doc/html/latest/watchdog/watchdog-api.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch15-013"
+    ],
+    "tags": [
+      "Reset Reason",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch15-013",
+    "chapterId": "ch15",
+    "subchapterId": "ch15-s2",
+    "knowledgePointIds": [
+      "Thermal Fault Tree"
+    ],
+    "type": "multiple",
+    "difficulty": 4,
+    "title": "Thermal Fault Tree",
+    "question": "风扇命令为 80% 但芯片持续升温，合理的检查分支有哪些？（多选）",
+    "options": [
+      {
+        "id": "A",
+        "text": "命令是否到达 PWM 驱动且极性/频率符合本项目"
+      },
+      {
+        "id": "B",
+        "text": "转速反馈及散热器接触/风道情况"
+      },
+      {
+        "id": "C",
+        "text": "立即认定温度传感器必定坏"
+      },
+      {
+        "id": "D",
+        "text": "仅把阈值调到更高并关闭保护"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "B"
+    ],
+    "explanation": "闭环至少包含测温、控制、执行器和热路径。应先用独立温度测量、PWM 波形、RPM 和机械检查区分分支。",
+    "optionExplanations": {
+      "A": "软件请求与引脚实际输出可能不一致。",
+      "B": "风扇旋转不等于热量能有效导出。",
+      "C": "尚未排除执行器和热路径。",
+      "D": "这掩盖症状且不提供热路径证据。"
+    },
+    "engineeringContext": "集成风扇更换后热问题常由接口极性、TACH 配置或导热垫装配引起。",
+    "commonMistakes": [
+      "只读取期望 PWM 百分比便认定风扇有效。"
+    ],
+    "terminology": [
+      {
+        "term": "Thermal Fault Tree",
+        "fullName": "Thermal Fault Tree",
+        "definition": "闭环至少包含测温、控制、执行器和热路径。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux thermal sysfs API",
+        "url": "https://www.kernel.org/doc/html/latest/driver-api/thermal/sysfs-api.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch15-014"
+    ],
+    "tags": [
+      "Thermal Fault Tree",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch15-014",
+    "chapterId": "ch15",
+    "subchapterId": "ch15-s2",
+    "knowledgePointIds": [
+      "Fan RPM"
+    ],
+    "type": "calculation",
+    "difficulty": 3,
+    "title": "Fan RPM",
+    "question": "教学风扇每转输出 2 个 TACH 脉冲，1 秒测到 80 个有效脉冲，转速是多少 rpm？只输入 rpm 数值。",
+    "options": [],
+    "correctAnswers": [
+      "2400"
+    ],
+    "explanation": "80 pulse ÷ 2 pulse/rev ÷ 1 s × 60 s/min = 2400 rpm。要确认采集的是脉冲周期而不是同时统计了两个边沿，否则会重复计数。",
+    "optionExplanations": {},
+    "engineeringContext": "监测风扇堵转时必须先确认每转脉冲数、采样窗口和计数沿配置。",
+    "commonMistakes": [
+      "把 80 Hz 直接当成 80 rpm。"
+    ],
+    "terminology": [
+      {
+        "term": "Fan RPM",
+        "fullName": "Revolutions Per Minute",
+        "definition": "80 pulse ÷ 2 pulse/rev ÷ 1 s × 60 s/min = 2400 rpm。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux thermal sysfs API",
+        "url": "https://www.kernel.org/doc/html/latest/driver-api/thermal/sysfs-api.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch15-015"
+    ],
+    "tags": [
+      "Fan RPM",
+      "ADCU",
+      "教学假设"
+    ],
+    "estimatedTime": 180,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "numericAnswer": 2400,
+    "tolerance": 0.001,
+    "calculationFormula": "RPM = pulse_count / pulses_per_rev / sample_seconds × 60"
+  },
+  {
+    "id": "ch15-015",
+    "chapterId": "ch15",
+    "subchapterId": "ch15-s2",
+    "knowledgePointIds": [
+      "Thermal Resistance"
+    ],
+    "type": "calculation",
+    "difficulty": 3,
+    "title": "Thermal Resistance",
+    "question": "教学稳态模型：环境 40°C，耗散功率 12 W，等效结到环境热阻 3°C/W。忽略热容与其他热源，结温是多少 °C？",
+    "options": [],
+    "correctAnswers": [
+      "76"
+    ],
+    "explanation": "Tj=40°C+12 W×3°C/W=76°C。这里只是单节点稳态估算；实际 ADCU 需考虑热耦合、工况、风量和瞬态热阻。",
+    "optionExplanations": {},
+    "engineeringContext": "可用于散热方案早期数量级检查，不能代替车规热验证。",
+    "commonMistakes": [
+      "把 °C/W 当成 W/°C，或将此估算当成瞬态峰值保证。"
+    ],
+    "terminology": [
+      {
+        "term": "Thermal Resistance",
+        "fullName": "Junction-to-Ambient Thermal Resistance",
+        "definition": "Tj=40°C+12 W×3°C/W=76°C。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux thermal sysfs API",
+        "url": "https://www.kernel.org/doc/html/latest/driver-api/thermal/sysfs-api.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch15-016"
+    ],
+    "tags": [
+      "Thermal Resistance",
+      "ADCU",
+      "教学假设"
+    ],
+    "estimatedTime": 180,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "numericAnswer": 76,
+    "tolerance": 0.001,
+    "calculationFormula": "T_j = T_a + P × R_theta"
+  },
+  {
+    "id": "ch15-016",
+    "chapterId": "ch15",
+    "subchapterId": "ch15-s2",
+    "knowledgePointIds": [
+      "DTC Status 0x2D"
+    ],
+    "type": "short",
+    "difficulty": 3,
+    "title": "DTC Status 0x2D",
+    "question": "将 UDS DTC 状态字节 0x2D 按 bit0…7 分解，说明置位的标准状态名。",
+    "options": [],
+    "correctAnswers": [
+      "0x2D=0010 1101b，置位 bit0 testFailed、bit2 pendingDTC、bit3 confirmedDTC、bit5 testFailedSinceLastClear。bit1/4/6/7 为 0。是否支持所有状态位与 DTC 业务含义要查项目配置，不能从此值直接判定根因。"
+    ],
+    "explanation": "0x2D=0010 1101b，置位 bit0 testFailed、bit2 pendingDTC、bit3 confirmedDTC、bit5 testFailedSinceLastClear。bit1/4/6/7 为 0。是否支持所有状态位与 DTC 业务含义要查项目配置，不能从此值直接判定根因。",
+    "optionExplanations": {},
+    "engineeringContext": "诊断工具过滤状态掩码时，需要逐位检查，不能把整个字节当枚举。",
+    "commonMistakes": [
+      "将 0x2D 错当成只设置最高有效位。"
+    ],
+    "terminology": [
+      {
+        "term": "DTC Status 0x2D",
+        "fullName": "Diagnostic Trouble Code Status Byte",
+        "definition": "0x2D=0010 1101b，置位 bit0 testFailed、bit2 pendingDTC、bit3 confirmedDTC、bit5 testFailedSinceLastClear。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR CP R22-11 Diagnostic Event Manager",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_DiagnosticEventManager.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch15-017"
+    ],
+    "tags": [
+      "DTC Status 0x2D",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 180,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "正确列出 bit0/2/3/5",
+      "给出四个标准状态名",
+      "区分状态与根因"
+    ]
+  },
+  {
+    "id": "ch15-017",
+    "chapterId": "ch15",
+    "subchapterId": "ch15-s2",
+    "knowledgePointIds": [
+      "Debounce vs Hysteresis"
+    ],
+    "type": "short",
+    "difficulty": 3,
+    "title": "Debounce vs Hysteresis",
+    "question": "一个温度监控同时要求超过 100°C 持续 200 ms 才触发、降到 90°C 才退出。分别解释两个机制解决什么问题。",
+    "options": [],
+    "correctAnswers": [
+      "持续 200 ms 是时间去抖，用于拒绝短时尖峰；100/90°C 不同门限形成滞回，用于减少边界往返切换。需定义采样丢失、无效温度、计时重置与退出是否也去抖。这些数值仅是本教学需求。"
+    ],
+    "explanation": "持续 200 ms 是时间去抖，用于拒绝短时尖峰；100/90°C 不同门限形成滞回，用于减少边界往返切换。需定义采样丢失、无效温度、计时重置与退出是否也去抖。这些数值仅是本教学需求。",
+    "optionExplanations": {},
+    "engineeringContext": "热保护需求评审需同时覆盖噪声、响应时间和最坏升温速率。",
+    "commonMistakes": [
+      "将滤波时间随意加长却不复核安全响应预算。"
+    ],
+    "terminology": [
+      {
+        "term": "Debounce vs Hysteresis",
+        "fullName": "Debounce and Hysteresis",
+        "definition": "持续 200 ms 是时间去抖，用于拒绝短时尖峰；100/90°C 不同门限形成滞回，用于减少边界往返切换。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux thermal sysfs API",
+        "url": "https://www.kernel.org/doc/html/latest/driver-api/thermal/sysfs-api.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch15-018"
+    ],
+    "tags": [
+      "Debounce vs Hysteresis",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 180,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "区分时间滤波和双门限",
+      "指出状态/计时记忆",
+      "识别无效采样处理"
+    ]
+  },
+  {
+    "id": "ch15-018",
+    "chapterId": "ch15",
+    "subchapterId": "ch15-s3",
+    "knowledgePointIds": [
+      "Thermal Sensor Plausibility"
+    ],
+    "type": "troubleshooting",
+    "difficulty": 4,
+    "title": "Thermal Sensor Plausibility",
+    "question": "冷启动后一个温度通道立即显示 255°C，其他通道接近环境温度。给出排查顺序，避免直接认定过热。",
+    "options": [],
+    "correctAnswers": [
+      "先保留原始读数、有效位和驱动返回码；查数据表/驱动是否把错误码或无效值解释成温度；核对缩放、符号和字节序；再用独立测量检查传感器供电/总线。若真实温度仍不可可信，应执行项目定义的传感器失效保护，而非绕过保护。"
+    ],
+    "explanation": "先保留原始读数、有效位和驱动返回码；查数据表/驱动是否把错误码或无效值解释成温度；核对缩放、符号和字节序；再用独立测量检查传感器供电/总线。若真实温度仍不可可信，应执行项目定义的传感器失效保护，而非绕过保护。",
+    "optionExplanations": {},
+    "engineeringContext": "芯片热传感通道读失败可能被上层误解为极高温导致启动即关机。",
+    "commonMistakes": [
+      "在未确认无效编码前直接上调过温阈值。"
+    ],
+    "terminology": [
+      {
+        "term": "Thermal Sensor Plausibility",
+        "fullName": "Thermal Sensor Plausibility",
+        "definition": "先保留原始读数、有效位和驱动返回码；查数据表/驱动是否把错误码或无效值解释成温度；核对缩放、符号和字节序；再用独立测量检查传感器供电/总线。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux thermal sysfs API",
+        "url": "https://www.kernel.org/doc/html/latest/driver-api/thermal/sysfs-api.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch15-019"
+    ],
+    "tags": [
+      "Thermal Sensor Plausibility",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 180,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "保留 raw/valid/error 证据",
+      "检查单位和无效编码",
+      "独立实测并定义保守反应"
+    ]
+  },
+  {
+    "id": "ch15-019",
+    "chapterId": "ch15",
+    "subchapterId": "ch15-s3",
+    "knowledgePointIds": [
+      "Fault Confirmation and Reaction"
+    ],
+    "type": "requirement",
+    "difficulty": 4,
+    "title": "Fault Confirmation and Reaction",
+    "question": "评审需求：“只有 DTC Confirmed 后才能执行任何过温保护。”为什么可能不合理？",
+    "options": [],
+    "correctAnswers": [
+      "诊断确认侧重抑制误存储和维护故障历史，保护反应则受热安全和硬件损伤时间约束。应分别定义快速保护触发、诊断确认、恢复和记录条件，并根据噪声及风险论证延迟；不能用慢速确认计数无条件阻塞紧急保护。"
+    ],
+    "explanation": "诊断确认侧重抑制误存储和维护故障历史，保护反应则受热安全和硬件损伤时间约束。应分别定义快速保护触发、诊断确认、恢复和记录条件，并根据噪声及风险论证延迟；不能用慢速确认计数无条件阻塞紧急保护。",
+    "optionExplanations": {},
+    "engineeringContext": "快速结温上升时，等多个运行周期确认再保护可能过晚。",
+    "commonMistakes": [
+      "把维修诊断状态机作为所有实时故障反应的唯一门控。"
+    ],
+    "terminology": [
+      {
+        "term": "Fault Confirmation and Reaction",
+        "fullName": "Fault Confirmation and Reaction",
+        "definition": "诊断确认侧重抑制误存储和维护故障历史，保护反应则受热安全和硬件损伤时间约束。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux thermal sysfs API",
+        "url": "https://www.kernel.org/doc/html/latest/driver-api/thermal/sysfs-api.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch15-020"
+    ],
+    "tags": [
+      "Fault Confirmation and Reaction",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 180,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "区分存储与反应目的",
+      "识别延迟危害",
+      "提出独立条件与验证"
+    ]
+  },
+  {
+    "id": "ch15-020",
+    "chapterId": "ch15",
+    "subchapterId": "ch15-s3",
+    "knowledgePointIds": [
+      "Heartbeat Supervision"
+    ],
+    "type": "code",
+    "difficulty": 4,
+    "title": "Heartbeat Supervision",
+    "question": "以下教学代码为什么可能无法发现业务挂死？提出一个改进方向。",
+    "options": [],
+    "correctAnswers": [
+      "喂狗线程只证明自身被调度，business_deadlock 不会改变喂狗条件。改为关键任务完成工作后更新有序心跳/进度，监督者按截止期和序列评估全部关键证据后才服务看门狗；需处理时钟、窗口和监督者自身失效。"
+    ],
+    "explanation": "喂狗线程只证明自身被调度，business_deadlock 不会改变喂狗条件。改为关键任务完成工作后更新有序心跳/进度，监督者按截止期和序列评估全部关键证据后才服务看门狗；需处理时钟、窗口和监督者自身失效。",
+    "optionExplanations": {},
+    "engineeringContext": "ADCU 多进程系统需要健康聚合，不能把进程存在当成业务前进。",
+    "commonMistakes": [
+      "只在业务线程入口置一个永不清除的 alive 标志。"
+    ],
+    "terminology": [
+      {
+        "term": "Heartbeat Supervision",
+        "fullName": "Heartbeat Supervision",
+        "definition": "喂狗线程只证明自身被调度，business_deadlock 不会改变喂狗条件。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux Watchdog driver API",
+        "url": "https://www.kernel.org/doc/html/latest/watchdog/watchdog-api.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch15-021"
+    ],
+    "tags": [
+      "Heartbeat Supervision",
+      "ADCU",
+      "教学假设"
+    ],
+    "estimatedTime": 180,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "指出独立喂狗掩盖业务死锁",
+      "建立业务进度判据",
+      "考虑窗口与监督者失效"
+    ],
+    "codeBlock": "void watchdog_task(void) {\n  for (;;) { feed_hw_watchdog(); sleep_ms(10); }\n}\nvoid business_task(void) { business_deadlock(); }",
+    "language": "c"
+  },
+  {
+    "id": "ch15-021",
+    "chapterId": "ch15",
+    "subchapterId": "ch15-s3",
+    "knowledgePointIds": [
+      "Thermal Throttling Test"
+    ],
+    "type": "scenario",
+    "difficulty": 4,
+    "title": "Thermal Throttling Test",
+    "question": "如何验证 ADCU 热降额既能降温，又不会使关键任务长期超时？",
+    "options": [],
+    "correctAnswers": [
+      "在规定环境、负载和散热边界内同步记录温度、工作点、任务响应时间及丢帧；通过受控升温/仿真覆盖进入、滞回保持、退出和传感器无效；对照项目热限制与实时性验收准则评估。超出性能能力时需定义功能降级，不能仅宣称“降频成功”。"
+    ],
+    "explanation": "在规定环境、负载和散热边界内同步记录温度、工作点、任务响应时间及丢帧；通过受控升温/仿真覆盖进入、滞回保持、退出和传感器无效；对照项目热限制与实时性验收准则评估。超出性能能力时需定义功能降级，不能仅宣称“降频成功”。",
+    "optionExplanations": {},
+    "engineeringContext": "热策略会影响感知与规划预算，应纳入系统集成回归。",
+    "commonMistakes": [
+      "只跑空载升温测试便认定最坏负载也满足时限。"
+    ],
+    "terminology": [
+      {
+        "term": "Thermal Throttling Test",
+        "fullName": "Thermal Throttling Verification",
+        "definition": "在规定环境、负载和散热边界内同步记录温度、工作点、任务响应时间及丢帧；通过受控升温/仿真覆盖进入、滞回保持、退出和传感器无效；对照项目热限制与实时性验收准则评估。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux thermal sysfs API",
+        "url": "https://www.kernel.org/doc/html/latest/driver-api/thermal/sysfs-api.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch15-022"
+    ],
+    "tags": [
+      "Thermal Throttling Test",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 180,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "同步热与性能证据",
+      "覆盖状态边界和异常",
+      "明确可测验收条件"
+    ]
+  },
+  {
+    "id": "ch15-022",
+    "chapterId": "ch15",
+    "subchapterId": "ch15-s3",
+    "knowledgePointIds": [
+      "Fault Recovery"
+    ],
+    "type": "scenario",
+    "difficulty": 4,
+    "title": "Fault Recovery",
+    "question": "教学系统通信故障消失后，应立即恢复全部自动驾驶功能吗？请给出恢复判据。",
+    "options": [],
+    "correctAnswers": [
+      "不宜仅凭收到一帧恢复。需依据项目安全/功能要求验证数据有效性、连续稳定窗口、序列和新鲜度、依赖服务可用及执行器许可；再执行受控状态转换。历史 DTC 可以继续保留，功能恢复与诊断老化分开。"
+    ],
+    "explanation": "不宜仅凭收到一帧恢复。需依据项目安全/功能要求验证数据有效性、连续稳定窗口、序列和新鲜度、依赖服务可用及执行器许可；再执行受控状态转换。历史 DTC 可以继续保留，功能恢复与诊断老化分开。",
+    "optionExplanations": {},
+    "engineeringContext": "掉线重连后缓存中的旧数据可能先到达，过早解除降级会再次产生异常。",
+    "commonMistakes": [
+      "把链路 Link Up 等同于应用数据已可用。"
+    ],
+    "terminology": [
+      {
+        "term": "Fault Recovery",
+        "fullName": "Fault Recovery Strategy",
+        "definition": "不宜仅凭收到一帧恢复。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR CP R22-11 Diagnostic Event Manager",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_DiagnosticEventManager.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch15-023"
+    ],
+    "tags": [
+      "Fault Recovery",
+      "ADCU",
+      "教学假设"
+    ],
+    "estimatedTime": 180,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "不以单帧替代稳定证据",
+      "检查依赖与数据有效性",
+      "区分功能恢复和 DTC 清除"
+    ]
+  },
+  {
+    "id": "ch15-023",
+    "chapterId": "ch15",
+    "subchapterId": "ch15-s3",
+    "knowledgePointIds": [
+      "Fault Tree"
+    ],
+    "type": "troubleshooting",
+    "difficulty": 4,
+    "title": "Fault Tree",
+    "question": "ADCU 报“传感器数据超时”。列出至少四个不同层级的候选原因和验证证据。",
+    "options": [],
+    "correctAnswers": [
+      "传感器未产生数据：查源端时间戳/状态；物理或链路断开：查 PHY 状态与误码；交换机/VLAN/路由问题：做双端镜像对比；接收协议栈或应用阻塞：查抓包与队列/调度；时间基准错误：对齐单调时钟。依次找数据第一次消失的位置，而非只换传感器。"
+    ],
+    "explanation": "传感器未产生数据：查源端时间戳/状态；物理或链路断开：查 PHY 状态与误码；交换机/VLAN/路由问题：做双端镜像对比；接收协议栈或应用阻塞：查抓包与队列/调度；时间基准错误：对齐单调时钟。依次找数据第一次消失的位置，而非只换传感器。",
+    "optionExplanations": {},
+    "engineeringContext": "多跳以太网下应用超时不一定意味着源端硬件损坏。",
+    "commonMistakes": [
+      "对所有超时统一增加 timeout，掩盖真正的数据路径问题。"
+    ],
+    "terminology": [
+      {
+        "term": "Fault Tree",
+        "fullName": "Fault Tree Analysis",
+        "definition": "传感器未产生数据：查源端时间戳/状态；物理或链路断开：查 PHY 状态与误码；交换机/VLAN/路由问题：做双端镜像对比；接收协议栈或应用阻塞：查抓包与队列/调度；时间基准错误：对齐单调时钟。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR CP R22-11 Diagnostic Event Manager",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_DiagnosticEventManager.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch15-024"
+    ],
+    "tags": [
+      "Fault Tree",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 180,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "覆盖源端/网络/接收/时钟",
+      "每个假设有证据",
+      "区分症状和根因"
+    ]
+  },
+  {
+    "id": "ch15-024",
+    "chapterId": "ch15",
+    "subchapterId": "ch15-s3",
+    "knowledgePointIds": [
+      "Thermal Threshold Requirement"
+    ],
+    "type": "requirement",
+    "difficulty": 3,
+    "title": "Thermal Threshold Requirement",
+    "question": "为教学风扇控制需求补全：“温度很高时风扇应尽快高速转动。”不要求提供行业通用数值。",
+    "options": [],
+    "correctAnswers": [
+      "应明确测温通道和有效性、进入阈值及单位、连续满足时间、目标 PWM/RPM 与容差、响应时间起止点、退出阈值/滞回、堵转检测和异常反应。阈值由本项目热设计和部件限制推导，再用边界和异常测试验证。"
+    ],
+    "explanation": "应明确测温通道和有效性、进入阈值及单位、连续满足时间、目标 PWM/RPM 与容差、响应时间起止点、退出阈值/滞回、堵转检测和异常反应。阈值由本项目热设计和部件限制推导，再用边界和异常测试验证。",
+    "optionExplanations": {},
+    "engineeringContext": "需求应足够明确，让不同测试团队得到一致结果。",
+    "commonMistakes": [
+      "直接从另一车型复制阈值并声称标准强制。"
+    ],
+    "terminology": [
+      {
+        "term": "Thermal Threshold Requirement",
+        "fullName": "Thermal Threshold Requirement",
+        "definition": "应明确测温通道和有效性、进入阈值及单位、连续满足时间、目标 PWM/RPM 与容差、响应时间起止点、退出阈值/滞回、堵转检测和异常反应。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux thermal sysfs API",
+        "url": "https://www.kernel.org/doc/html/latest/driver-api/thermal/sysfs-api.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch15-025"
+    ],
+    "tags": [
+      "Thermal Threshold Requirement",
+      "ADCU",
+      "教学假设"
+    ],
+    "estimatedTime": 180,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "消除“很高/尽快”",
+      "写明触发/行为/时序",
+      "定义退出与异常"
+    ]
+  },
+  {
+    "id": "ch15-025",
+    "chapterId": "ch15",
+    "subchapterId": "ch15-s3",
+    "knowledgePointIds": [
+      "Freeze Frame Evidence"
+    ],
+    "type": "short",
+    "difficulty": 4,
+    "title": "Freeze Frame Evidence",
+    "question": "低电压 DTC 的冻结帧记录 8 V，工程师据此认定电池故障。指出证据不足之处。",
+    "options": [],
+    "correctAnswers": [
+      "8 V 的量测点、标定、采样时刻和滤波需确认；线束压降、地偏移、启动瞬态、PMIC 监测或 ADC 标定也可能造成该值。应同步电池端与 ECU 端供电、地和负载波形，并检查记录触发条件；DTC 快照只能支持某工况存在，不能直接证明电池是根因。"
+    ],
+    "explanation": "8 V 的量测点、标定、采样时刻和滤波需确认；线束压降、地偏移、启动瞬态、PMIC 监测或 ADC 标定也可能造成该值。应同步电池端与 ECU 端供电、地和负载波形，并检查记录触发条件；DTC 快照只能支持某工况存在，不能直接证明电池是根因。",
+    "optionExplanations": {},
+    "engineeringContext": "台架电源与实车电池环境不同，复现应保留线束和负载条件。",
+    "commonMistakes": [
+      "把单个故障快照当成排他性的因果证明。"
+    ],
+    "terminology": [
+      {
+        "term": "Freeze Frame Evidence",
+        "fullName": "Freeze Frame Evidence",
+        "definition": "8 V 的量测点、标定、采样时刻和滤波需确认；线束压降、地偏移、启动瞬态、PMIC 监测或 ADC 标定也可能造成该值。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR CP R22-11 Diagnostic Event Manager",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_DiagnosticEventManager.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch15-001"
+    ],
+    "tags": [
+      "Freeze Frame Evidence",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 180,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "指出测量与时间语义",
+      "提出替代假设",
+      "给出独立量测"
+    ]
+  },
+  {
+    "id": "ch15-026",
+    "chapterId": "ch15",
+    "subchapterId": "ch15-s1",
+    "knowledgePointIds": [
+      "DTC Abbreviation"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "DTC Abbreviation",
+    "question": "维修诊断数据中的 DTC 全称及基本用途是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "Data Transfer Counter，每帧数据传输次数"
+      },
+      {
+        "id": "B",
+        "text": "Diagnostic Timing Clock，诊断响应时钟"
+      },
+      {
+        "id": "C",
+        "text": "Device Temperature Control，温控器件"
+      },
+      {
+        "id": "D",
+        "text": "Diagnostic Trouble Code，用于标识诊断故障信息"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "DTC 是 Diagnostic Trouble Code。编码用于对外表达故障诊断信息，具体编码值及业务含义需结合项目诊断数据库。",
+    "optionExplanations": {
+      "A": "数据计数器不能替代诊断故障标识。",
+      "B": "诊断时限与故障编码不是同一个概念。",
+      "C": "温控故障可以形成 DTC，但 DTC 不只用于温控。",
+      "D": "DTC 是 Diagnostic Trouble Code。编码用于对外表达故障诊断信息，具体编码值及业务含义需结合项目诊断数据库。"
+    },
+    "engineeringContext": "供应商日志写 eventId，而测试报告写 DTC 时，应先核对映射，不能按两个数字是否相等判断关联。",
+    "commonMistakes": [
+      "误把“Data Transfer Counter，每帧数据传输次数”用于本概念：数据计数器不能替代诊断故障标识。"
+    ],
+    "terminology": [
+      {
+        "term": "DTC Abbreviation",
+        "fullName": "Diagnostic Trouble Code",
+        "definition": "DTC 是 Diagnostic Trouble Code。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR CP R22-11 Diagnostic Event Manager",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_DiagnosticEventManager.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch15-027"
+    ],
+    "tags": [
+      "DTC Abbreviation",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch15-027",
+    "chapterId": "ch15",
+    "subchapterId": "ch15-s1",
+    "knowledgePointIds": [
+      "Extended Data Record"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Extended Data Record",
+    "question": "Dem 的 Extended Data Record 更适合表达哪类数据？",
+    "options": [
+      {
+        "id": "A",
+        "text": "完整保存芯片所有 RAM"
+      },
+      {
+        "id": "B",
+        "text": "必然只包含标准统一的电池电压"
+      },
+      {
+        "id": "C",
+        "text": "配置定义的故障扩展信息，例如发生次数或老化相关计数"
+      },
+      {
+        "id": "D",
+        "text": "固定等同于故障瞬间的一组传感器快照"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "扩展数据记录补充故障相关状态和统计信息，其采集触发、更新规则与存储配置应分别核对。",
+    "optionExplanations": {
+      "A": "诊断扩展记录是配置的数据项，不是完整内存转储。",
+      "B": "记录内容和编号需读项目配置，不能假定唯一固定字段。",
+      "C": "扩展数据记录补充故障相关状态和统计信息，其采集触发、更新规则与存储配置应分别核对。",
+      "D": "快照通常归入 freeze frame；扩展记录可承载计数和其他信息。"
+    },
+    "engineeringContext": "分析偶发低压事件时，扩展计数可帮助判断重复发生频度，不能用当前实时电压替代历史计数。",
+    "commonMistakes": [
+      "误把“固定等同于故障瞬间的一组传感器快照”用于本概念：快照通常归入 freeze frame；扩展记录可承载计数和其他信息。"
+    ],
+    "terminology": [
+      {
+        "term": "Extended Data Record",
+        "fullName": "Extended Data Record",
+        "definition": "扩展数据记录补充故障相关状态和统计信息，其采集触发、更新规则与存储配置应分别核对。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR CP R22-11 Diagnostic Event Manager",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_DiagnosticEventManager.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch15-028"
+    ],
+    "tags": [
+      "Extended Data Record",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch15-028",
+    "chapterId": "ch15",
+    "subchapterId": "ch15-s1",
+    "knowledgePointIds": [
+      "Time-based Debouncing"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Time-based Debouncing",
+    "question": "Time-based Debouncing 主要依靠什么区分瞬态与持续故障？",
+    "options": [
+      {
+        "id": "A",
+        "text": "无条件忽略第一次以后的故障"
+      },
+      {
+        "id": "B",
+        "text": "按配置条件累计或评估故障持续时间"
+      },
+      {
+        "id": "C",
+        "text": "只比较 CAN ID 数值大小"
+      },
+      {
+        "id": "D",
+        "text": "只统计 DTC 字符串长度"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "时间型去抖用持续时间条件判断监控状态；启动、停止、冻结和复位规则取决于配置。它与计数型去抖不是同一算法。",
+    "optionExplanations": {
+      "A": "时间去抖仍需持续评估，并非永久屏蔽。",
+      "B": "时间型去抖用持续时间条件判断监控状态；启动、停止、冻结和复位规则取决于配置。它与计数型去抖不是同一算法。",
+      "C": "CAN 仲裁 ID 不是去抖时间。",
+      "D": "字符串长度不反映信号持续情况。"
+    },
+    "engineeringContext": "电压瞬降监控评审应检查采样周期、时间阈值与计时冻结条件，而非仅看一个电压门限。",
+    "commonMistakes": [
+      "误把“只比较 CAN ID 数值大小”用于本概念：CAN 仲裁 ID 不是去抖时间。"
+    ],
+    "terminology": [
+      {
+        "term": "Time-based Debouncing",
+        "fullName": "Time-based Debouncing",
+        "definition": "时间型去抖用持续时间条件判断监控状态；启动、停止、冻结和复位规则取决于配置。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR CP R22-11 Diagnostic Event Manager",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_DiagnosticEventManager.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch15-029"
+    ],
+    "tags": [
+      "Time-based Debouncing",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch15-029",
+    "chapterId": "ch15",
+    "subchapterId": "ch15-s1",
+    "knowledgePointIds": [
+      "Junction Temperature"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Junction Temperature",
+    "question": "芯片规格中的 Junction Temperature 最直接指什么温度？",
+    "options": [
+      {
+        "id": "A",
+        "text": "半导体结或芯片内部相关结区的温度"
+      },
+      {
+        "id": "B",
+        "text": "试验箱内任意位置的空气温度"
+      },
+      {
+        "id": "C",
+        "text": "外壳标签表面的颜色温度"
+      },
+      {
+        "id": "D",
+        "text": "风扇控制 PWM 的频率"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "结温与环境温度、壳温和板温处于不同热测点；功耗和热阻会导致它们存在差异。",
+    "optionExplanations": {
+      "A": "结温与环境温度、壳温和板温处于不同热测点；功耗和热阻会导致它们存在差异。",
+      "B": "Ambient Temperature 是环境温度，不等于芯片结温。",
+      "C": "颜色温度不是半导体热指标。",
+      "D": "频率不是温度物理量。"
+    },
+    "engineeringContext": "ADCU 热验证必须注明温度来自片上传感器、外壳热电偶还是环境箱，避免把测点混用。",
+    "commonMistakes": [
+      "误把“试验箱内任意位置的空气温度”用于本概念：Ambient Temperature 是环境温度，不等于芯片结温。"
+    ],
+    "terminology": [
+      {
+        "term": "Junction Temperature",
+        "fullName": "Junction Temperature",
+        "definition": "结温与环境温度、壳温和板温处于不同热测点；功耗和热阻会导致它们存在差异。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux thermal sysfs API",
+        "url": "https://www.kernel.org/doc/html/latest/driver-api/thermal/sysfs-api.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch15-030"
+    ],
+    "tags": [
+      "Junction Temperature",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch15-030",
+    "chapterId": "ch15",
+    "subchapterId": "ch15-s1",
+    "knowledgePointIds": [
+      "TACH Feedback"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "TACH Feedback",
+    "question": "四线风扇接口上的 TACH 信号通常用于提供什么反馈？",
+    "options": [
+      {
+        "id": "A",
+        "text": "直接命令目标温度"
+      },
+      {
+        "id": "B",
+        "text": "提供风扇主功率电源"
+      },
+      {
+        "id": "C",
+        "text": "表示 SoC 的指令吞吐率"
+      },
+      {
+        "id": "D",
+        "text": "反映旋转速度的脉冲反馈"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "TACH 是 tachometer 反馈，用脉冲反映转动。每转脉冲数和电气接口必须按风扇与控制器手册确定。",
+    "optionExplanations": {
+      "A": "目标温度属于控制策略，TACH 通常是转速反馈。",
+      "B": "主电源线承担供电；TACH 不用于输出主功率。",
+      "C": "风扇转速与处理器 TOPS 指标无关。",
+      "D": "TACH 是 tachometer 反馈，用脉冲反映转动。每转脉冲数和电气接口必须按风扇与控制器手册确定。"
+    },
+    "engineeringContext": "风扇已收到 PWM 但散热异常时，TACH 可用于区分命令输出与实际旋转。",
+    "commonMistakes": [
+      "误把“直接命令目标温度”用于本概念：目标温度属于控制策略，TACH 通常是转速反馈。"
+    ],
+    "terminology": [
+      {
+        "term": "TACH Feedback",
+        "fullName": "Tachometer Feedback",
+        "definition": "TACH 是 tachometer 反馈，用脉冲反映转动。"
+      }
+    ],
+    "references": [
+      {
+        "title": "TI FAN31790: PWM and closed-loop RPM fan control",
+        "url": "https://www.ti.com/product/FAN31790"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch15-031"
+    ],
+    "tags": [
+      "TACH Feedback",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch15-031",
+    "chapterId": "ch15",
+    "subchapterId": "ch15-s1",
+    "knowledgePointIds": [
+      "RPM Unit"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "RPM Unit",
+    "question": "RPM 在风扇监控中的英文全称与量纲是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "Radians Per Meter，每米弧度"
+      },
+      {
+        "id": "B",
+        "text": "Reset Pulses Maximum，最大复位脉冲"
+      },
+      {
+        "id": "C",
+        "text": "Revolutions Per Minute，每分钟转数"
+      },
+      {
+        "id": "D",
+        "text": "Requests Per Millisecond，每毫秒请求数"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "RPM 表示每分钟转数；从 TACH 频率换算时，要同时知道每转脉冲数及采样时间单位。",
+    "optionExplanations": {
+      "A": "该单位不表示单位时间内的旋转次数。",
+      "B": "复位脉冲与风扇转速无关。",
+      "C": "RPM 表示每分钟转数；从 TACH 频率换算时，要同时知道每转脉冲数及采样时间单位。",
+      "D": "这不是风扇 RPM 的常用含义。"
+    },
+    "engineeringContext": "跨供应商集成时，应检查上报字段是 RPM、Hz 还是缩放后的 raw value，避免单位误读。",
+    "commonMistakes": [
+      "误把“Requests Per Millisecond，每毫秒请求数”用于本概念：这不是风扇 RPM 的常用含义。"
+    ],
+    "terminology": [
+      {
+        "term": "RPM Unit",
+        "fullName": "Revolutions Per Minute",
+        "definition": "RPM 表示每分钟转数；从 TACH 频率换算时，要同时知道每转脉冲数及采样时间单位。"
+      }
+    ],
+    "references": [
+      {
+        "title": "TI FAN31790: PWM and closed-loop RPM fan control",
+        "url": "https://www.ti.com/product/FAN31790"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch15-032"
+    ],
+    "tags": [
+      "RPM Unit",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch15-032",
+    "chapterId": "ch15",
+    "subchapterId": "ch15-s1",
+    "knowledgePointIds": [
+      "Thermal Trip Point"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Thermal Trip Point",
+    "question": "Linux thermal 接口中的 trip point 最接近哪一种概念？",
+    "options": [
+      {
+        "id": "A",
+        "text": "所有芯片共用的唯一过温常数"
+      },
+      {
+        "id": "B",
+        "text": "触发相应热管理行为的温度条件点"
+      },
+      {
+        "id": "C",
+        "text": "风扇永远固定的转速值"
+      },
+      {
+        "id": "D",
+        "text": "一次 UDS 诊断会话的超时时间"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Trip point 是热策略使用的温度触发点，不同类型的 trip 可对应不同处理。阈值取值须由平台与系统设计确定。",
+    "optionExplanations": {
+      "A": "阈值与芯片、板卡和系统策略有关，不能跨项目套用。",
+      "B": "Trip point 是热策略使用的温度触发点，不同类型的 trip 可对应不同处理。阈值取值须由平台与系统设计确定。",
+      "C": "trip 的核心是温度条件，冷却设备动作另由绑定与策略决定。",
+      "D": "它属于热管理，而非诊断会话定时器。"
+    },
+    "engineeringContext": "检查过温降频为何未触发时，可先核对传感器温度、trip 配置及其冷却设备绑定。",
+    "commonMistakes": [
+      "误把“风扇永远固定的转速值”用于本概念：trip 的核心是温度条件，冷却设备动作另由绑定与策略决定。"
+    ],
+    "terminology": [
+      {
+        "term": "Thermal Trip Point",
+        "fullName": "Thermal Trip Point",
+        "definition": "Trip point 是热策略使用的温度触发点，不同类型的 trip 可对应不同处理。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux thermal sysfs API",
+        "url": "https://www.kernel.org/doc/html/latest/driver-api/thermal/sysfs-api.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch15-033"
+    ],
+    "tags": [
+      "Thermal Trip Point",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch15-033",
+    "chapterId": "ch15",
+    "subchapterId": "ch15-s1",
+    "knowledgePointIds": [
+      "Cooling Device"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Cooling Device",
+    "question": "Linux thermal 框架中的 cooling device 一定是物理风扇吗？",
+    "options": [
+      {
+        "id": "A",
+        "text": "不是，也可以是通过限制处理器等资源来降温的设备抽象"
+      },
+      {
+        "id": "B",
+        "text": "是，只能代表带叶片的风扇"
+      },
+      {
+        "id": "C",
+        "text": "是，每个对象都必须输出 TACH"
+      },
+      {
+        "id": "D",
+        "text": "不是，它只代表温度传感器"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Cooling device 是可调节冷却状态的抽象，可能对应风扇或处理器节流等；thermal zone 提供热状态，二者按策略关联。",
+    "optionExplanations": {
+      "A": "Cooling device 是可调节冷却状态的抽象，可能对应风扇或处理器节流等；thermal zone 提供热状态，二者按策略关联。",
+      "B": "框架允许多类冷却手段，不局限于风扇。",
+      "C": "处理器降频不会产生风扇 TACH。",
+      "D": "thermal zone 与 cooling device 的角色不同。"
+    },
+    "engineeringContext": "ADCU 没有可控风扇时，仍可能通过 CPU/GPU 降额设备参与 Linux 热管理。",
+    "commonMistakes": [
+      "误把“是，只能代表带叶片的风扇”用于本概念：框架允许多类冷却手段，不局限于风扇。"
+    ],
+    "terminology": [
+      {
+        "term": "Cooling Device",
+        "fullName": "Thermal Cooling Device",
+        "definition": "Cooling device 是可调节冷却状态的抽象，可能对应风扇或处理器节流等；thermal zone 提供热状态，二者按策略关联。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux thermal sysfs API",
+        "url": "https://www.kernel.org/doc/html/latest/driver-api/thermal/sysfs-api.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch15-034"
+    ],
+    "tags": [
+      "Cooling Device",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch15-034",
+    "chapterId": "ch15",
+    "subchapterId": "ch15-s1",
+    "knowledgePointIds": [
+      "Thermal Shutdown Meaning"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Thermal Shutdown Meaning",
+    "question": "Thermal Shutdown 与一般 Thermal Throttling 的核心区别是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "两者都只表示读取温度"
+      },
+      {
+        "id": "B",
+        "text": "Shutdown 必须提高主频"
+      },
+      {
+        "id": "C",
+        "text": "Throttling 一定等于切断所有电源"
+      },
+      {
+        "id": "D",
+        "text": "Shutdown 执行关闭或停止运行策略，Throttling 通常限制性能以降低热负载"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "过温保护的动作层级不同：性能限制可保留部分功能，热关闭则使相应功能停止。具体触发条件与关闭范围必须项目化定义。",
+    "optionExplanations": {
+      "A": "读传感器只是检测输入，不是保护动作。",
+      "B": "提高主频通常不属于降低热负载的关闭策略。",
+      "C": "节流可在系统仍运行时实施。",
+      "D": "过温保护的动作层级不同：性能限制可保留部分功能，热关闭则使相应功能停止。具体触发条件与关闭范围必须项目化定义。"
+    },
+    "engineeringContext": "客户要求过温保护时，应明确“降额”和“关闭”的功能边界及可观测状态，不能只写 protect。",
+    "commonMistakes": [
+      "误把“两者都只表示读取温度”用于本概念：读传感器只是检测输入，不是保护动作。"
+    ],
+    "terminology": [
+      {
+        "term": "Thermal Shutdown Meaning",
+        "fullName": "Thermal Shutdown",
+        "definition": "过温保护的动作层级不同：性能限制可保留部分功能，热关闭则使相应功能停止。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux thermal sysfs API",
+        "url": "https://www.kernel.org/doc/html/latest/driver-api/thermal/sysfs-api.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch15-035"
+    ],
+    "tags": [
+      "Thermal Shutdown Meaning",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch15-035",
+    "chapterId": "ch15",
+    "subchapterId": "ch15-s1",
+    "knowledgePointIds": [
+      "Fault Reaction Definition"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Fault Reaction Definition",
+    "question": "Fault Reaction 在故障管理链条中主要指什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "故障码在总线上的字节顺序"
+      },
+      {
+        "id": "B",
+        "text": "自动证明故障已经物理修复"
+      },
+      {
+        "id": "C",
+        "text": "检测或确认故障后按策略执行的响应行为"
+      },
+      {
+        "id": "D",
+        "text": "传感器原始电压的单位"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Fault Reaction 是系统对故障的响应，可包括限制功能、切换路径或停止输出。检测、确认、记录与响应应分别定义。",
+    "optionExplanations": {
+      "A": "编码格式不等于系统动作。",
+      "B": "采取响应并不能证明根因消失。",
+      "C": "Fault Reaction 是系统对故障的响应，可包括限制功能、切换路径或停止输出。检测、确认、记录与响应应分别定义。",
+      "D": "响应行为不是测量单位。"
+    },
+    "engineeringContext": "温度传感器失效后采用限功率策略属于反应；传感器更换与恢复验收属于另外环节。",
+    "commonMistakes": [
+      "误把“传感器原始电压的单位”用于本概念：响应行为不是测量单位。"
+    ],
+    "terminology": [
+      {
+        "term": "Fault Reaction Definition",
+        "fullName": "Fault Reaction",
+        "definition": "Fault Reaction 是系统对故障的响应，可包括限制功能、切换路径或停止输出。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR CP R22-11 Diagnostic Event Manager",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_DiagnosticEventManager.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch15-036"
+    ],
+    "tags": [
+      "Fault Reaction Definition",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch15-036",
+    "chapterId": "ch15",
+    "subchapterId": "ch15-s1",
+    "knowledgePointIds": [
+      "Degradation Meaning"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Degradation Meaning",
+    "question": "工程文档中的 Degradation 通常意味着什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "增加测试日志文件的压缩率"
+      },
+      {
+        "id": "B",
+        "text": "按明确策略降低可用功能或性能以维持允许的运行能力"
+      },
+      {
+        "id": "C",
+        "text": "把 DTC 从存储器删除"
+      },
+      {
+        "id": "D",
+        "text": "保证原性能完全不变"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "功能降级关注系统对外提供的能力变化，需定义进入条件、剩余能力、退出条件及用户提示。",
+    "optionExplanations": {
+      "A": "日志压缩本身不定义系统能力降低。",
+      "B": "功能降级关注系统对外提供的能力变化，需定义进入条件、剩余能力、退出条件及用户提示。",
+      "C": "删除记录不等于功能降级。",
+      "D": "降级通常改变功能或性能边界。"
+    },
+    "engineeringContext": "ADCU 暂停高负载感知分支但保留监控功能时，接口文档应描述降级后的实际输出能力。",
+    "commonMistakes": [
+      "误把“把 DTC 从存储器删除”用于本概念：删除记录不等于功能降级。"
+    ],
+    "terminology": [
+      {
+        "term": "Degradation Meaning",
+        "fullName": "Functional Degradation",
+        "definition": "功能降级关注系统对外提供的能力变化，需定义进入条件、剩余能力、退出条件及用户提示。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR CP R22-11 Diagnostic Event Manager",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_DiagnosticEventManager.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch15-037"
+    ],
+    "tags": [
+      "Degradation Meaning",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch15-037",
+    "chapterId": "ch15",
+    "subchapterId": "ch15-s1",
+    "knowledgePointIds": [
+      "Fallback Path"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Fallback Path",
+    "question": "Fallback 在控制策略中主要表示什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "主路径不可用时转入已定义的替代处理路径"
+      },
+      {
+        "id": "B",
+        "text": "任意故障都无条件继续原控制"
+      },
+      {
+        "id": "C",
+        "text": "自动消除所有共同原因失效"
+      },
+      {
+        "id": "D",
+        "text": "把诊断访问权限永久放开"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Fallback 描述替代行为或路径，是否安全、可用以及持续多久都需由系统分析支持。它不天然等于完整功能保持。",
+    "optionExplanations": {
+      "A": "Fallback 描述替代行为或路径，是否安全、可用以及持续多久都需由系统分析支持。它不天然等于完整功能保持。",
+      "B": "替代路径的选择必须满足故障与安全约束。",
+      "C": "替代路径仍可能共享故障源。",
+      "D": "诊断权限不是 fallback 的一般定义。"
+    },
+    "engineeringContext": "主温度估计不可用时采用保守固定限值，是一种可评审的替代策略，而非证明传感器已恢复。",
+    "commonMistakes": [
+      "误把“任意故障都无条件继续原控制”用于本概念：替代路径的选择必须满足故障与安全约束。"
+    ],
+    "terminology": [
+      {
+        "term": "Fallback Path",
+        "fullName": "Fallback Path",
+        "definition": "Fallback 描述替代行为或路径，是否安全、可用以及持续多久都需由系统分析支持。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR CP R22-11 Diagnostic Event Manager",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_DiagnosticEventManager.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch15-038"
+    ],
+    "tags": [
+      "Fallback Path",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch15-038",
+    "chapterId": "ch15",
+    "subchapterId": "ch15-s1",
+    "knowledgePointIds": [
+      "Fault Confirmation Meaning"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Fault Confirmation Meaning",
+    "question": "故障确认与首次检测到异常样本之间的关系，哪项描述最准确？",
+    "options": [
+      {
+        "id": "A",
+        "text": "确认一定发生于编译阶段"
+      },
+      {
+        "id": "B",
+        "text": "首次异常样本必然意味着永久故障"
+      },
+      {
+        "id": "C",
+        "text": "确认只由 DTC 编号大小决定"
+      },
+      {
+        "id": "D",
+        "text": "确认可在满足配置的证据或持续条件后发生，未必等于首次异常采样"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "检测是取得异常证据，确认是按定义规则作出的状态判定。项目可以选择不同的计数、时间或工况条件。",
+    "optionExplanations": {
+      "A": "编译不能确认运行时监控故障。",
+      "B": "瞬态、噪声和去抖条件需区分。",
+      "C": "编号不决定确认逻辑。",
+      "D": "检测是取得异常证据，确认是按定义规则作出的状态判定。项目可以选择不同的计数、时间或工况条件。"
+    },
+    "engineeringContext": "调试偶发 TACH 丢脉冲时，应同时记录异常采样和确认状态，避免把一次漏采直接称为风扇永久损坏。",
+    "commonMistakes": [
+      "误把“确认一定发生于编译阶段”用于本概念：编译不能确认运行时监控故障。"
+    ],
+    "terminology": [
+      {
+        "term": "Fault Confirmation Meaning",
+        "fullName": "Fault Confirmation",
+        "definition": "检测是取得异常证据，确认是按定义规则作出的状态判定。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR CP R22-11 Diagnostic Event Manager",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_DiagnosticEventManager.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch15-039"
+    ],
+    "tags": [
+      "Fault Confirmation Meaning",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch15-039",
+    "chapterId": "ch15",
+    "subchapterId": "ch15-s1",
+    "knowledgePointIds": [
+      "Temperature Unit Scaling"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Temperature Unit Scaling",
+    "question": "读取 Linux thermal zone 的 temp 数值为 85000，文档规定单位为毫摄氏度时，应解释为多少？",
+    "options": [
+      {
+        "id": "A",
+        "text": "8.5 °C"
+      },
+      {
+        "id": "B",
+        "text": "85 K"
+      },
+      {
+        "id": "C",
+        "text": "85 °C"
+      },
+      {
+        "id": "D",
+        "text": "85000 °C"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "thermal sysfs 的温度属性以毫摄氏度表示，因此需除以 1000 后解释为摄氏度；用户界面仍应显示测点名称。",
+    "optionExplanations": {
+      "A": "错误地按万分之一缩放。",
+      "B": "温标和缩放是不同概念，此接口规定的是摄氏温度。",
+      "C": "thermal sysfs 的温度属性以毫摄氏度表示，因此需除以 1000 后解释为摄氏度；用户界面仍应显示测点名称。",
+      "D": "遗漏了 milli 的千分之一缩放。"
+    },
+    "engineeringContext": "把 sysfs 数据写入客户试验报告前，必须核对接口单位，避免报告出现不合理的五位数温度。",
+    "commonMistakes": [
+      "误把“85000 °C”用于本概念：遗漏了 milli 的千分之一缩放。"
+    ],
+    "terminology": [
+      {
+        "term": "Temperature Unit Scaling",
+        "fullName": "Temperature Scaling in Thermal Sysfs",
+        "definition": "thermal sysfs 的温度属性以毫摄氏度表示，因此需除以 1000 后解释为摄氏度；用户界面仍应显示测点名称。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux thermal sysfs API",
+        "url": "https://www.kernel.org/doc/html/latest/driver-api/thermal/sysfs-api.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch15-040"
+    ],
+    "tags": [
+      "Temperature Unit Scaling",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch15-040",
+    "chapterId": "ch15",
+    "subchapterId": "ch15-s2",
+    "knowledgePointIds": [
+      "Fan Open-loop vs Closed-loop"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Fan Open-loop vs Closed-loop",
+    "question": "已输出固定 40% PWM 占空比，却没有读取 TACH。能否据此声称转速闭环已实现？",
+    "options": [
+      {
+        "id": "A",
+        "text": "不能，因为闭环只能控制温度不能控制转速"
+      },
+      {
+        "id": "B",
+        "text": "不能，闭环需要使用实际转速反馈与目标形成调节"
+      },
+      {
+        "id": "C",
+        "text": "能，占空比天然等于实际转速百分比"
+      },
+      {
+        "id": "D",
+        "text": "能，只要 PWM 频率高于采样率"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "固定 PWM 是命令，不是转速保证。RPM 闭环需要测量反馈、目标误差及相应控制调整，实际算法按控制器实现。",
+    "optionExplanations": {
+      "A": "RPM 反馈也可以形成速度闭环。",
+      "B": "固定 PWM 是命令，不是转速保证。RPM 闭环需要测量反馈、目标误差及相应控制调整，实际算法按控制器实现。",
+      "C": "负载、电源和风扇特性会影响实际 RPM。",
+      "D": "频率关系不能替代反馈控制。"
+    },
+    "engineeringContext": "验证风扇调速功能时，应区分“占空比设置成功”和“目标 RPM 已稳定跟踪”。",
+    "commonMistakes": [
+      "误把“能，占空比天然等于实际转速百分比”用于本概念：负载、电源和风扇特性会影响实际 RPM。"
+    ],
+    "terminology": [
+      {
+        "term": "Fan Open-loop vs Closed-loop",
+        "fullName": "Open-loop and Closed-loop Fan Control",
+        "definition": "固定 PWM 是命令，不是转速保证。"
+      }
+    ],
+    "references": [
+      {
+        "title": "TI FAN31790: PWM and closed-loop RPM fan control",
+        "url": "https://www.ti.com/product/FAN31790"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch15-041"
+    ],
+    "tags": [
+      "Fan Open-loop vs Closed-loop",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 90,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch15-041",
+    "chapterId": "ch15",
+    "subchapterId": "ch15-s2",
+    "knowledgePointIds": [
+      "Thermal Polling Delay"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Thermal Polling Delay",
+    "question": "Linux thermal polling_delay 设为 0，在文档的接口语境下通常表示什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "由中断驱动的检测安排，而非要求无限快轮询"
+      },
+      {
+        "id": "B",
+        "text": "零间隔忙循环读取每一个温度样本"
+      },
+      {
+        "id": "C",
+        "text": "永远禁止所有过温保护"
+      },
+      {
+        "id": "D",
+        "text": "温度单位变成 K"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "轮询与中断是不同的更新触发方式；设为 0 时，需要确保对应传感器和驱动能可靠产生并处理温度事件。",
+    "optionExplanations": {
+      "A": "轮询与中断是不同的更新触发方式；设为 0 时，需要确保对应传感器和驱动能可靠产生并处理温度事件。",
+      "B": "文档用 0 表达 interrupt-driven，不是强制 busy loop。",
+      "C": "是否有中断/硬件保护需另查，不能仅由 0 得出。",
+      "D": "轮询配置不改变温标。"
+    },
+    "engineeringContext": "移植热驱动时从定时轮询改为中断，需要同时验证中断源、阈值配置和丢事件恢复。",
+    "commonMistakes": [
+      "误把“零间隔忙循环读取每一个温度样本”用于本概念：文档用 0 表达 interrupt-driven，不是强制 busy loop。"
+    ],
+    "terminology": [
+      {
+        "term": "Thermal Polling Delay",
+        "fullName": "Thermal Polling Delay",
+        "definition": "轮询与中断是不同的更新触发方式；设为 0 时，需要确保对应传感器和驱动能可靠产生并处理温度事件。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux thermal sysfs API",
+        "url": "https://www.kernel.org/doc/html/latest/driver-api/thermal/sysfs-api.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch15-042"
+    ],
+    "tags": [
+      "Thermal Polling Delay",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 90,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch15-042",
+    "chapterId": "ch15",
+    "subchapterId": "ch15-s2",
+    "knowledgePointIds": [
+      "Thermal Sensor Invalid Value"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Thermal Sensor Invalid Value",
+    "question": "传感器读数因通信超时返回无效标记。将该标记直接当作低温参加控制有何问题？",
+    "options": [
+      {
+        "id": "A",
+        "text": "只影响界面颜色，不影响控制"
+      },
+      {
+        "id": "B",
+        "text": "无效标记按定义一定代表极端高温"
+      },
+      {
+        "id": "C",
+        "text": "所有无效数据都应无条件替换为 0 °C"
+      },
+      {
+        "id": "D",
+        "text": "会把测量不可用误判为温度安全，可能错误降低冷却能力"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "有效性与物理量需要分开传播。失去温度证据时，应根据项目策略进入替代估计、降额或故障反应，而非正常低温分支。",
+    "optionExplanations": {
+      "A": "若无效值参与控制计算，会改变实际动作。",
+      "B": "无效值的含义是测量不可用，不是统一的温度。",
+      "C": "替代值和反应需由诊断与安全策略定义。",
+      "D": "有效性与物理量需要分开传播。失去温度证据时，应根据项目策略进入替代估计、降额或故障反应，而非正常低温分支。"
+    },
+    "engineeringContext": "ADCU 的 I2C 温度采集任务超时时，接口应同步上报 validity 和 age，不只传一个数。",
+    "commonMistakes": [
+      "误把“只影响界面颜色，不影响控制”用于本概念：若无效值参与控制计算，会改变实际动作。"
+    ],
+    "terminology": [
+      {
+        "term": "Thermal Sensor Invalid Value",
+        "fullName": "Thermal Sensor Plausibility Check",
+        "definition": "有效性与物理量需要分开传播。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux thermal sysfs API",
+        "url": "https://www.kernel.org/doc/html/latest/driver-api/thermal/sysfs-api.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch15-043"
+    ],
+    "tags": [
+      "Thermal Sensor Invalid Value",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 90,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch15-043",
+    "chapterId": "ch15",
+    "subchapterId": "ch15-s2",
+    "knowledgePointIds": [
+      "Thermal Cooling Binding"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Thermal Cooling Binding",
+    "question": "温度持续超 trip，但 cooling device 的状态始终不变。哪项配置最值得分层核查？",
+    "options": [
+      {
+        "id": "A",
+        "text": "直接认定所有传感器一定损坏"
+      },
+      {
+        "id": "B",
+        "text": "删除所有 trip 以避免报警"
+      },
+      {
+        "id": "C",
+        "text": "thermal zone、trip 与 cooling device 的绑定及 governor/策略是否适用"
+      },
+      {
+        "id": "D",
+        "text": "只修改显示温度的小数位数"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "温度检测到动作存在绑定和策略链路。应核查传感器更新、trip 越界、绑定约束和目标冷却状态，而非只看一次温度读数。",
+    "optionExplanations": {
+      "A": "温度观测可能正确，动作路径仍可配置错误。",
+      "B": "这会移除触发依据，不能验证根因。",
+      "C": "温度检测到动作存在绑定和策略链路。应核查传感器更新、trip 越界、绑定约束和目标冷却状态，而非只看一次温度读数。",
+      "D": "显示精度不决定冷却设备动作。"
+    },
+    "engineeringContext": "板级热配置文件换版后，驱动正常读温但 DVFS 不动作，可能是热区绑定遗漏。",
+    "commonMistakes": [
+      "误把“只修改显示温度的小数位数”用于本概念：显示精度不决定冷却设备动作。"
+    ],
+    "terminology": [
+      {
+        "term": "Thermal Cooling Binding",
+        "fullName": "Thermal Zone to Cooling-device Binding",
+        "definition": "温度检测到动作存在绑定和策略链路。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux thermal sysfs API",
+        "url": "https://www.kernel.org/doc/html/latest/driver-api/thermal/sysfs-api.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch15-044"
+    ],
+    "tags": [
+      "Thermal Cooling Binding",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 90,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch15-044",
+    "chapterId": "ch15",
+    "subchapterId": "ch15-s2",
+    "knowledgePointIds": [
+      "DTC Storage Conditions"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "DTC Storage Conditions",
+    "question": "Dem 已报告监控失败，但事件存储被配置条件禁止。哪种推断最合理？",
+    "options": [
+      {
+        "id": "A",
+        "text": "读取 DTC 可以自动绕过全部存储配置"
+      },
+      {
+        "id": "B",
+        "text": "不能只因没有存储记录就判定失败检测没有发生"
+      },
+      {
+        "id": "C",
+        "text": "只要没有存储，监控必然从未执行"
+      },
+      {
+        "id": "D",
+        "text": "存储条件会改变 CAN FD 的 DLC 映射"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "事件检测与事件存储不是同一个动作。排查时应分别观察监控报告、去抖状态、存储条件和内存条目。",
+    "optionExplanations": {
+      "A": "读取接口不能凭空制造未存储的记录。",
+      "B": "事件检测与事件存储不是同一个动作。排查时应分别观察监控报告、去抖状态、存储条件和内存条目。",
+      "C": "检测、状态维护与存储条件可以分层控制。",
+      "D": "诊断存储配置不改变链路协议。"
+    },
+    "engineeringContext": "启动过渡期允许监控运行但限制部分事件存储时，测试步骤需注明条件切换时间。",
+    "commonMistakes": [
+      "误把“只要没有存储，监控必然从未执行”用于本概念：检测、状态维护与存储条件可以分层控制。"
+    ],
+    "terminology": [
+      {
+        "term": "DTC Storage Conditions",
+        "fullName": "DTC Storage Conditions",
+        "definition": "事件检测与事件存储不是同一个动作。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR CP R22-11 Diagnostic Event Manager",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_DiagnosticEventManager.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch15-045"
+    ],
+    "tags": [
+      "DTC Storage Conditions",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 90,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch15-045",
+    "chapterId": "ch15",
+    "subchapterId": "ch15-s2",
+    "knowledgePointIds": [
+      "DTC Test Completion"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "DTC Test Completion",
+    "question": "DTC status 的 testNotCompletedSinceLastClear 置位时，最应避免哪种解读？",
+    "options": [
+      {
+        "id": "A",
+        "text": "把“测试尚未完成”直接当成“已经完成且通过”"
+      },
+      {
+        "id": "B",
+        "text": "测试完成情况与故障通过情况是不同维度"
+      },
+      {
+        "id": "C",
+        "text": "需要结合清除后的监控执行条件判断"
+      },
+      {
+        "id": "D",
+        "text": "不能仅靠该位确定物理根因"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "未完成不等于通过；需要考虑 monitor 是否被使能、条件是否达到以及本次测试是否完成。状态字各位应按各自语义解释。",
+    "optionExplanations": {
+      "A": "未完成不等于通过；需要考虑 monitor 是否被使能、条件是否达到以及本次测试是否完成。状态字各位应按各自语义解释。",
+      "B": "这种区分是必要的，并不是错误解读。",
+      "C": "该分析有助于解释未完成。",
+      "D": "该位是测试完成状态，并不直接命名根因。"
+    },
+    "engineeringContext": "维修清码后立即读取状态，若工况尚未满足，不能把未再次报错当作修复验收通过。",
+    "commonMistakes": [
+      "误把“测试完成情况与故障通过情况是不同维度”用于本概念：这种区分是必要的，并不是错误解读。"
+    ],
+    "terminology": [
+      {
+        "term": "DTC Test Completion",
+        "fullName": "Test Not Completed Since Last Clear",
+        "definition": "未完成不等于通过；需要考虑 monitor 是否被使能、条件是否达到以及本次测试是否完成。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR CP R22-11 Diagnostic Event Manager",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_DiagnosticEventManager.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch15-046"
+    ],
+    "tags": [
+      "DTC Test Completion",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 90,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch15-046",
+    "chapterId": "ch15",
+    "subchapterId": "ch15-s2",
+    "knowledgePointIds": [
+      "Thermal Measurement Location"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Thermal Measurement Location",
+    "question": "一颗芯片的片上传感器显示 95 °C，外壳热电偶显示 75 °C，首先应如何处理？",
+    "options": [
+      {
+        "id": "A",
+        "text": "要求两者任何时刻必须完全相等"
+      },
+      {
+        "id": "B",
+        "text": "只保留较低读数并删除较高数据"
+      },
+      {
+        "id": "C",
+        "text": "把两者直接相加作为最终温度"
+      },
+      {
+        "id": "D",
+        "text": "核对测点、时间对齐和测量链路，再判断差异是否合理"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "不同位置的温度可能受热阻、热容、传感器误差和采样时间影响；必须先建立测量语义，再评判异常。",
+    "optionExplanations": {
+      "A": "结区与壳体存在热梯度和热惯性。",
+      "B": "选择性删数据不能解释热风险。",
+      "C": "不同测点温度不能这样合成。",
+      "D": "不同位置的温度可能受热阻、热容、传感器误差和采样时间影响；必须先建立测量语义，再评判异常。"
+    },
+    "engineeringContext": "ADCU 整机温箱测试应记录热电偶粘贴位置、片上传感器名称和采样时标。",
+    "commonMistakes": [
+      "误把“要求两者任何时刻必须完全相等”用于本概念：结区与壳体存在热梯度和热惯性。"
+    ],
+    "terminology": [
+      {
+        "term": "Thermal Measurement Location",
+        "fullName": "Thermal Measurement Location",
+        "definition": "不同位置的温度可能受热阻、热容、传感器误差和采样时间影响；必须先建立测量语义，再评判异常。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux thermal sysfs API",
+        "url": "https://www.kernel.org/doc/html/latest/driver-api/thermal/sysfs-api.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch15-047"
+    ],
+    "tags": [
+      "Thermal Measurement Location",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 90,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch15-047",
+    "chapterId": "ch15",
+    "subchapterId": "ch15-s2",
+    "knowledgePointIds": [
+      "Watchdog Timeout vs Diagnosis"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Watchdog Timeout vs Diagnosis",
+    "question": "看门狗复位已发生，为什么仍需读取复位前后日志和 reset reason？",
+    "options": [
+      {
+        "id": "A",
+        "text": "复位原因寄存器永远自动给出唯一源代码行"
+      },
+      {
+        "id": "B",
+        "text": "复位完成就意味着故障根因被消除"
+      },
+      {
+        "id": "C",
+        "text": "看门狗是复位触发证据之一，仍需定位失活任务、时序和上游原因"
+      },
+      {
+        "id": "D",
+        "text": "看门狗复位一定证明 CPU 已永久损坏"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "复位原因是事件链中的一环。要把超时监督对象、任务执行证据和实际复位触发关联起来，不能以重启本身代替根因分析。",
+    "optionExplanations": {
+      "A": "它通常只记录有限硬件原因类别。",
+      "B": "重启可暂时恢复服务但不等于修复。",
+      "C": "复位原因是事件链中的一环。要把超时监督对象、任务执行证据和实际复位触发关联起来，不能以重启本身代替根因分析。",
+      "D": "软件死锁或调度失控等也可触发看门狗。"
+    },
+    "engineeringContext": "热降频后偶发看门狗，应对齐频率、任务 deadline 与喂狗窗口，而非先放宽所有监督。",
+    "commonMistakes": [
+      "误把“看门狗复位一定证明 CPU 已永久损坏”用于本概念：软件死锁或调度失控等也可触发看门狗。"
+    ],
+    "terminology": [
+      {
+        "term": "Watchdog Timeout vs Diagnosis",
+        "fullName": "Watchdog Timeout Evidence",
+        "definition": "复位原因是事件链中的一环。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR CP R22-11 Diagnostic Event Manager",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_DiagnosticEventManager.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch15-048"
+    ],
+    "tags": [
+      "Watchdog Timeout vs Diagnosis",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 90,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch15-048",
+    "chapterId": "ch15",
+    "subchapterId": "ch15-s3",
+    "knowledgePointIds": [
+      "Fan PWM Duty"
+    ],
+    "type": "calculation",
+    "difficulty": 3,
+    "title": "Fan PWM Duty",
+    "question": "教学风扇控制信号频率为 25 kHz，每周期高电平 8 μs。假定高电平占空比为有效命令，占空比是多少百分比？",
+    "options": [],
+    "correctAnswers": [
+      "20"
+    ],
+    "explanation": "周期 T=1/25000 s=40 μs；高电平占比为 8/40=0.2，即 20%。有效极性按题设，真实风扇需按接口手册确认。",
+    "optionExplanations": {},
+    "engineeringContext": "用示波器核对 PWM 配置值与引脚波形，避免把频率和占空比互换。",
+    "commonMistakes": [
+      "将 25 kHz 当成占空比，或遗漏 kHz 与 μs 的单位换算。"
+    ],
+    "terminology": [
+      {
+        "term": "Fan PWM Duty",
+        "fullName": "Fan Pulse-width-modulation Duty Cycle",
+        "definition": "周期 T=1/25000 s=40 μs；高电平占比为 8/40=0.2，即 20%。"
+      }
+    ],
+    "references": [
+      {
+        "title": "TI FAN31790: PWM and closed-loop RPM fan control",
+        "url": "https://www.ti.com/product/FAN31790"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch15-049"
+    ],
+    "tags": [
+      "Fan PWM Duty",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 150,
+    "version": "1.1.0",
+    "verificationStatus": "verified",
+    "numericAnswer": 20,
+    "tolerance": 1e-09,
+    "calculationFormula": "D=\\frac{t_{on}}{T}\\times100\\%=8\\,\\mu s\\times25\\,kHz\\times100\\%=20\\%"
+  },
+  {
+    "id": "ch15-049",
+    "chapterId": "ch15",
+    "subchapterId": "ch15-s3",
+    "knowledgePointIds": [
+      "Cooling Command without Feedback"
+    ],
+    "type": "troubleshooting",
+    "difficulty": 4,
+    "title": "Cooling Command without Feedback",
+    "question": "教学台架：PWM 波形随目标变化，TACH 始终为 0，但风扇肉眼可见在转。给出优先排查顺序。",
+    "options": [],
+    "correctAnswers": [
+      "先确认 TACH 测点、上拉和电平兼容性，检查是否有真实脉冲；若引脚有脉冲则核查 pinmux、计数器输入、边沿及采样窗；再核对每转脉冲数、单位和超时判定，不能据软件 RPM=0 直接断定风扇停转"
+    ],
+    "explanation": "先确认 TACH 测点、上拉和电平兼容性，检查是否有真实脉冲；若引脚有脉冲则核查 pinmux、计数器输入、边沿及采样窗；再核对每转脉冲数、单位和超时判定，不能据软件 RPM=0 直接断定风扇停转",
+    "optionExplanations": {},
+    "engineeringContext": "风扇反馈故障可导致误降额或误报警，应把驱动、反馈电气路径和软件换算分别取证。",
+    "commonMistakes": [
+      "看到软件 RPM=0 就跳过物理反馈测量而更换散热器。"
+    ],
+    "terminology": [
+      {
+        "term": "Cooling Command without Feedback",
+        "fullName": "Fan Actuation and Feedback Evidence",
+        "definition": "先确认 TACH 测点、上拉和电平兼容性，检查是否有真实脉冲；若引脚有脉冲则核查 pinmux、计数器输入、边沿及采样窗；再核对每转脉冲数、单位和超时判定，不能据软件 RPM=0 直接断定风扇停转。"
+      }
+    ],
+    "references": [
+      {
+        "title": "TI FAN31790: PWM and closed-loop RPM fan control",
+        "url": "https://www.ti.com/product/FAN31790"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch15-050"
+    ],
+    "tags": [
+      "Cooling Command without Feedback",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 240,
+    "version": "1.1.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "先确认 TACH 测点、上拉和电平兼容性，检查是否有真实脉冲",
+      "若引脚有脉冲则核查 pinmux、计数器输入、边沿及采样窗",
+      "再核对每转脉冲数、单位和超时判定，不能据软件 RPM=0 直接断定风扇停转"
+    ]
+  },
+  {
+    "id": "ch15-050",
+    "chapterId": "ch15",
+    "subchapterId": "ch15-s3",
+    "knowledgePointIds": [
+      "Thermal Recovery Stability"
+    ],
+    "type": "requirement",
+    "difficulty": 3,
+    "title": "Thermal Recovery Stability",
+    "question": "需求只写“温度恢复正常后恢复全部性能”。请补出至少三项可验证条件，避免反复降额/恢复抖动。",
+    "options": [],
+    "correctAnswers": [
+      "明确恢复温度门限、测点有效性与持续时间；区分降额进入门限与恢复门限并定义边界包含关系；规定恢复斜率、状态上报和故障仍活动时的优先级；给出含升降温、抖动与无效传感器输入的验证步骤"
+    ],
+    "explanation": "明确恢复温度门限、测点有效性与持续时间；区分降额进入门限与恢复门限并定义边界包含关系；规定恢复斜率、状态上报和故障仍活动时的优先级；给出含升降温、抖动与无效传感器输入的验证步骤",
+    "optionExplanations": {},
+    "engineeringContext": "ADCU 重负载在过温边界反复启停会产生性能抖动，恢复行为必须与进入行为共同设计。",
+    "commonMistakes": [
+      "仅增加一句“带滞回”但未定义测点、阈值和边界。"
+    ],
+    "terminology": [
+      {
+        "term": "Thermal Recovery Stability",
+        "fullName": "Thermal Recovery Acceptance",
+        "definition": "明确恢复温度门限、测点有效性与持续时间；区分降额进入门限与恢复门限并定义边界包含关系；规定恢复斜率、状态上报和故障仍活动时的优先级；给出含升降温、抖动与无效传感器输入的验证步骤。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux thermal sysfs API",
+        "url": "https://www.kernel.org/doc/html/latest/driver-api/thermal/sysfs-api.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch15-026"
+    ],
+    "tags": [
+      "Thermal Recovery Stability",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 240,
+    "version": "1.1.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "明确恢复温度门限、测点有效性与持续时间",
+      "区分降额进入门限与恢复门限并定义边界包含关系",
+      "规定恢复斜率、状态上报和故障仍活动时的优先级",
+      "给出含升降温、抖动与无效传感器输入的验证步骤"
+    ]
+  }
+]

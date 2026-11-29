@@ -1,0 +1,3087 @@
+[
+  {
+    "id": "ch10-001",
+    "chapterId": "ch10",
+    "subchapterId": "ch10-s1",
+    "knowledgePointIds": [
+      "RTE / Runtime Environment"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "RTE / Runtime Environment",
+    "question": "Classic 应用 SWC 通过什么标准化层与其他 SWC 和基础软件交互？",
+    "options": [
+      {
+        "id": "A",
+        "text": "RTE"
+      },
+      {
+        "id": "B",
+        "text": "PHY"
+      },
+      {
+        "id": "C",
+        "text": "BootROM"
+      },
+      {
+        "id": "D",
+        "text": "PCB"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "RTE 把应用组件接口映射到配置的通信和服务，降低 SWC 对具体 ECU 实现的依赖。",
+    "optionExplanations": {
+      "A": "RTE 把应用组件接口映射到配置的通信和服务，降低 SWC 对具体 ECU 实现的依赖。",
+      "B": "PHY 是物理层器件/功能。",
+      "C": "BootROM 不承担常规组件通信接口。",
+      "D": "PCB 是硬件载体。"
+    },
+    "engineeringContext": "复用应用组件。",
+    "commonMistakes": [
+      "把 SWC 直接绑定到寄存器地址。"
+    ],
+    "terminology": [
+      {
+        "term": "RTE / Runtime Environment",
+        "fullName": "RTE / Runtime Environment",
+        "definition": "RTE 把应用组件接口映射到配置的通信和服务，降低 SWC 对具体 ECU 实现的依赖。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR Classic Platform architecture",
+        "url": "https://www.autosar.org/standards/classic-platform"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch10-002"
+    ],
+    "tags": [
+      "RTE / Runtime Environment",
+      "ADCU"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch10-002",
+    "chapterId": "ch10",
+    "subchapterId": "ch10-s1",
+    "knowledgePointIds": [
+      "MCAL / Microcontroller Abstraction Layer"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "MCAL / Microcontroller Abstraction Layer",
+    "question": "更换 MCU 后，哪一层最直接承担寄存器级外设驱动适配？",
+    "options": [
+      {
+        "id": "A",
+        "text": "UDS Tester"
+      },
+      {
+        "id": "B",
+        "text": "SWC 的业务算法"
+      },
+      {
+        "id": "C",
+        "text": "ARXML 注释"
+      },
+      {
+        "id": "D",
+        "text": "MCAL"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "MCAL 提供微控制器相关驱动接口。更换 MCU 仍需评估上层时序、资源和配置，不能推断只替换一个库就必然完成移植。",
+    "optionExplanations": {
+      "A": "诊断仪不是 MCU 抽象层。",
+      "B": "业务算法应尽可能避免硬件适配细节。",
+      "C": "注释本身不实现硬件驱动。",
+      "D": "MCAL 提供微控制器相关驱动接口。更换 MCU 仍需评估上层时序、资源和配置，不能推断只替换一个库就必然完成移植。"
+    },
+    "engineeringContext": "MCU 平台迁移。",
+    "commonMistakes": [
+      "把抽象接口理解成完全免测试的硬件替换。"
+    ],
+    "terminology": [
+      {
+        "term": "MCAL / Microcontroller Abstraction Layer",
+        "fullName": "MCAL / Microcontroller Abstraction Layer",
+        "definition": "MCAL 提供微控制器相关驱动接口。"
+      }
+    ],
+    "references": [
+      {
+        "title": "TI MCAL overview",
+        "url": "https://software-dl.ti.com/mcu-plus-sdk/esd/PLATFORM_SW_MCAL/AM62xx/11.00.00.03/overview_of_mcal.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch10-003"
+    ],
+    "tags": [
+      "MCAL / Microcontroller Abstraction Layer",
+      "ADCU"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch10-003",
+    "chapterId": "ch10",
+    "subchapterId": "ch10-s1",
+    "knowledgePointIds": [
+      "PduR / PDU Router"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "PduR / PDU Router",
+    "question": "AUTOSAR 通信栈中主要负责按配置路由 PDU 的模块是？",
+    "options": [
+      {
+        "id": "A",
+        "text": "NvM"
+      },
+      {
+        "id": "B",
+        "text": "Port Driver"
+      },
+      {
+        "id": "C",
+        "text": "PduR"
+      },
+      {
+        "id": "D",
+        "text": "DEM"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "PduR 在上下层模块间转送 PDU；它不等于 IP 路由器，也不负责解释全部业务信号。",
+    "optionExplanations": {
+      "A": "NvM 管理非易失数据块。",
+      "B": "Port 配置 MCU 引脚属性。",
+      "C": "PduR 在上下层模块间转送 PDU；它不等于 IP 路由器，也不负责解释全部业务信号。",
+      "D": "DEM 负责诊断事件管理。"
+    },
+    "engineeringContext": "检查诊断 PDU 路由链。",
+    "commonMistakes": [
+      "把 PDU 路由误认为信号缩放或业务逻辑。"
+    ],
+    "terminology": [
+      {
+        "term": "PduR / PDU Router",
+        "fullName": "PduR / PDU Router",
+        "definition": "PduR 在上下层模块间转送 PDU；它不等于 IP 路由器，也不负责解释全部业务信号。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR Layered Software Architecture R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_EXP_LayeredSoftwareArchitecture.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch10-004"
+    ],
+    "tags": [
+      "PduR / PDU Router",
+      "ADCU"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch10-004",
+    "chapterId": "ch10",
+    "subchapterId": "ch10-s1",
+    "knowledgePointIds": [
+      "DCM vs DEM"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "DCM vs DEM",
+    "question": "请求 ReadDTCInformation 时，诊断协议处理与事件存储管理分别主要对应什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "RTE 与 PLL"
+      },
+      {
+        "id": "B",
+        "text": "DCM 与 DEM"
+      },
+      {
+        "id": "C",
+        "text": "DEM 与 Port"
+      },
+      {
+        "id": "D",
+        "text": "CanIf 与 ADC"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "DCM 处理诊断服务协议和访问流程，DEM 管理事件状态与 DTC 相关数据；DCM 可通过 DEM 接口取得诊断信息。",
+    "optionExplanations": {
+      "A": "PLL 是时钟功能。",
+      "B": "DCM 处理诊断服务协议和访问流程，DEM 管理事件状态与 DTC 相关数据；DCM 可通过 DEM 接口取得诊断信息。",
+      "C": "Port 不提供诊断协议处理。",
+      "D": "它们不是诊断应用层及事件管理职责。"
+    },
+    "engineeringContext": "DTC 服务源码追踪。",
+    "commonMistakes": [
+      "因为都有 Diagnostic 就混淆职责。"
+    ],
+    "terminology": [
+      {
+        "term": "DCM vs DEM",
+        "fullName": "DCM vs DEM",
+        "definition": "DCM 处理诊断服务协议和访问流程，DEM 管理事件状态与 DTC 相关数据；DCM 可通过 DEM 接口取得诊断信息。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR Diagnostic Communication Manager R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_DiagnosticCommunicationManager.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch10-005"
+    ],
+    "tags": [
+      "DCM vs DEM",
+      "ADCU"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch10-005",
+    "chapterId": "ch10",
+    "subchapterId": "ch10-s1",
+    "knowledgePointIds": [
+      "CanIf vs CanTp"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "CanIf vs CanTp",
+    "question": "CAN 诊断多帧分段与重组主要由哪个模块负责？",
+    "options": [
+      {
+        "id": "A",
+        "text": "CanTp"
+      },
+      {
+        "id": "B",
+        "text": "CanIf"
+      },
+      {
+        "id": "C",
+        "text": "Dio"
+      },
+      {
+        "id": "D",
+        "text": "Det"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "CanTp 实现 CAN 上的传输协议机制；CanIf 提供接口抽象，二者处于不同功能层。",
+    "optionExplanations": {
+      "A": "CanTp 实现 CAN 上的传输协议机制；CanIf 提供接口抽象，二者处于不同功能层。",
+      "B": "CanIf 抽象 CAN 驱动接口，不承担 ISO-TP 全部传输状态机。",
+      "C": "Dio 访问数字输入输出。",
+      "D": "Det 报告开发错误。"
+    },
+    "engineeringContext": "定位连续帧超时。",
+    "commonMistakes": [
+      "把 CAN 控制器收发成功当成 TP 重组成功。"
+    ],
+    "terminology": [
+      {
+        "term": "CanIf vs CanTp",
+        "fullName": "CanIf vs CanTp",
+        "definition": "CanTp 实现 CAN 上的传输协议机制；CanIf 提供接口抽象，二者处于不同功能层。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR Layered Software Architecture R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_EXP_LayeredSoftwareArchitecture.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch10-006"
+    ],
+    "tags": [
+      "CanIf vs CanTp",
+      "ADCU"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch10-006",
+    "chapterId": "ch10",
+    "subchapterId": "ch10-s1",
+    "knowledgePointIds": [
+      "ARXML"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "ARXML",
+    "question": "ARXML 在 AUTOSAR 工具链中的主要角色是？",
+    "options": [
+      {
+        "id": "A",
+        "text": "通用 ECU 可执行文件"
+      },
+      {
+        "id": "B",
+        "text": "CAN 物理波形"
+      },
+      {
+        "id": "C",
+        "text": "安全认证证书本身"
+      },
+      {
+        "id": "D",
+        "text": "描述模型和配置的交换格式"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "ARXML 承载系统、组件与配置等模型信息；配置工具可能据此生成代码，但仍需语义和一致性检查。",
+    "optionExplanations": {
+      "A": "ARXML 不是机器码镜像。",
+      "B": "ARXML 不是示波器波形。",
+      "C": "ARXML 文件存在不构成安全认证。",
+      "D": "ARXML 承载系统、组件与配置等模型信息；配置工具可能据此生成代码，但仍需语义和一致性检查。"
+    },
+    "engineeringContext": "跨工具交付接口模型。",
+    "commonMistakes": [
+      "认为 XML 可解析就表示配置正确。"
+    ],
+    "terminology": [
+      {
+        "term": "ARXML",
+        "fullName": "ARXML",
+        "definition": "ARXML 承载系统、组件与配置等模型信息；配置工具可能据此生成代码，但仍需语义和一致性检查。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR Classic Platform architecture",
+        "url": "https://www.autosar.org/standards/classic-platform"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch10-007"
+    ],
+    "tags": [
+      "ARXML",
+      "ADCU"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch10-007",
+    "chapterId": "ch10",
+    "subchapterId": "ch10-s1",
+    "knowledgePointIds": [
+      "Adaptive ARA"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Adaptive ARA",
+    "question": "Adaptive Platform 的 ARA 更接近什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "MCU 熔丝位"
+      },
+      {
+        "id": "B",
+        "text": "仅一种特定芯片的 BootROM"
+      },
+      {
+        "id": "C",
+        "text": "应用访问平台功能的标准化接口集合"
+      },
+      {
+        "id": "D",
+        "text": "CAN FD 仲裁位"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "ARA 面向 Adaptive 应用和功能集群的交互；它与 Classic 的 RTE 架构概念不能简单逐项等同。",
+    "optionExplanations": {
+      "A": "ARA 不代表硬件配置位。",
+      "B": "ARA 不是芯片特定启动代码。",
+      "C": "ARA 面向 Adaptive 应用和功能集群的交互；它与 Classic 的 RTE 架构概念不能简单逐项等同。",
+      "D": "ARA 不是 CAN 字段。"
+    },
+    "engineeringContext": "ADCU AP 软件架构阅读。",
+    "commonMistakes": [
+      "将 Adaptive 当成仅改名的 Classic BSW。"
+    ],
+    "terminology": [
+      {
+        "term": "Adaptive ARA",
+        "fullName": "Adaptive ARA",
+        "definition": "ARA 面向 Adaptive 应用和功能集群的交互；它与 Classic 的 RTE 架构概念不能简单逐项等同。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR Adaptive software architecture R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/AP/AUTOSAR_EXP_SWArchitecture.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch10-008"
+    ],
+    "tags": [
+      "Adaptive ARA",
+      "ADCU"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch10-008",
+    "chapterId": "ch10",
+    "subchapterId": "ch10-s1",
+    "knowledgePointIds": [
+      "CDD / Complex Device Driver"
+    ],
+    "type": "single",
+    "difficulty": 3,
+    "title": "CDD / Complex Device Driver",
+    "question": "需要满足特殊硬件快速访问且标准驱动路径不适合时，应如何看待 CDD？",
+    "options": [
+      {
+        "id": "A",
+        "text": "所有 SWC 都应绕过 RTE"
+      },
+      {
+        "id": "B",
+        "text": "可用作特殊实现路径，但仍需明确接口与安全约束"
+      },
+      {
+        "id": "C",
+        "text": "CDD 可以忽略并发和内存保护"
+      },
+      {
+        "id": "D",
+        "text": "CDD 等价于外部云服务"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "CDD 解决特殊驱动需求，不是取消架构规则的许可；应定义资源所有权、调用上下文和时序。",
+    "optionExplanations": {
+      "A": "滥用绕过会损害抽象与集成性。",
+      "B": "CDD 解决特殊驱动需求，不是取消架构规则的许可；应定义资源所有权、调用上下文和时序。",
+      "C": "特殊路径不豁免系统约束。",
+      "D": "它是 ECU 软件架构中的驱动概念。"
+    },
+    "engineeringContext": "高带宽传感器驱动集成。",
+    "commonMistakes": [
+      "使用 CDD 名称掩盖无约束的跨层访问。"
+    ],
+    "terminology": [
+      {
+        "term": "CDD / Complex Device Driver",
+        "fullName": "CDD / Complex Device Driver",
+        "definition": "CDD 解决特殊驱动需求，不是取消架构规则的许可；应定义资源所有权、调用上下文和时序。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR Classic Platform architecture",
+        "url": "https://www.autosar.org/standards/classic-platform"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch10-009"
+    ],
+    "tags": [
+      "CDD / Complex Device Driver",
+      "ADCU"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch10-009",
+    "chapterId": "ch10",
+    "subchapterId": "ch10-s1",
+    "knowledgePointIds": [
+      "NvM asynchronous workflow"
+    ],
+    "type": "multiple",
+    "difficulty": 3,
+    "title": "NvM asynchronous workflow",
+    "question": "使用异步 NvM 写入，哪些做法合理？（多选）",
+    "options": [
+      {
+        "id": "A",
+        "text": "检查请求是否被接受"
+      },
+      {
+        "id": "B",
+        "text": "等待/处理完成结果"
+      },
+      {
+        "id": "C",
+        "text": "保证数据缓冲区生命周期"
+      },
+      {
+        "id": "D",
+        "text": "函数返回后立即切断电源"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "B",
+      "C"
+    ],
+    "explanation": "必须围绕异步作业生命周期设计数据和关机握手，不能只检查 API 的即时返回值。",
+    "optionExplanations": {
+      "A": "接口接受与最终写成功是两个阶段。",
+      "B": "非易失介质操作可能失败或尚未结束。",
+      "C": "异步访问不能引用已经失效的局部缓冲区。",
+      "D": "请求接受不表示持久化完成。"
+    },
+    "engineeringContext": "关机配置保存。",
+    "commonMistakes": [
+      "把入队成功当作写入完成。"
+    ],
+    "terminology": [
+      {
+        "term": "NvM asynchronous workflow",
+        "fullName": "NvM asynchronous workflow",
+        "definition": "必须围绕异步作业生命周期设计数据和关机握手，不能只检查 API 的即时返回值。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR Layered Software Architecture R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_EXP_LayeredSoftwareArchitecture.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch10-010"
+    ],
+    "tags": [
+      "NvM asynchronous workflow",
+      "ADCU"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch10-010",
+    "chapterId": "ch10",
+    "subchapterId": "ch10-s2",
+    "knowledgePointIds": [
+      "AUTOSAR configuration integration"
+    ],
+    "type": "multiple",
+    "difficulty": 3,
+    "title": "AUTOSAR configuration integration",
+    "question": "集成来自不同供应商的 BSW 和 MCAL，哪些应核对？（多选）",
+    "options": [
+      {
+        "id": "A",
+        "text": "规范版本与接口兼容"
+      },
+      {
+        "id": "B",
+        "text": "中断、时钟与资源映射"
+      },
+      {
+        "id": "C",
+        "text": "生成代码与配置基线一致"
+      },
+      {
+        "id": "D",
+        "text": "只要都叫 AUTOSAR 就无需集成测试"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "B",
+      "C"
+    ],
+    "explanation": "版本、资源和生成物必须可追踪，再用实际通信与故障场景验证集成。",
+    "optionExplanations": {
+      "A": "不同 release 的接口和配置可能不同。",
+      "B": "这些决定运行时行为。",
+      "C": "旧生成物可能与新模型不匹配。",
+      "D": "标准化并不消除具体实现和配置差异。"
+    },
+    "engineeringContext": "量产软件基线集成。",
+    "commonMistakes": [
+      "把标准名称当成二进制兼容承诺。"
+    ],
+    "terminology": [
+      {
+        "term": "AUTOSAR configuration integration",
+        "fullName": "AUTOSAR configuration integration",
+        "definition": "版本、资源和生成物必须可追踪，再用实际通信与故障场景验证集成。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR Classic Platform architecture",
+        "url": "https://www.autosar.org/standards/classic-platform"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch10-011"
+    ],
+    "tags": [
+      "AUTOSAR configuration integration",
+      "ADCU"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch10-011",
+    "chapterId": "ch10",
+    "subchapterId": "ch10-s2",
+    "knowledgePointIds": [
+      "Runnable scheduling"
+    ],
+    "type": "boolean",
+    "difficulty": 2,
+    "title": "Runnable scheduling",
+    "question": "Classic Runnable 是被调度执行的实体，因此每个 Runnable 必然有一个独立 OS 线程。",
+    "options": [
+      {
+        "id": "A",
+        "text": "正确"
+      },
+      {
+        "id": "B",
+        "text": "错误"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Runnable 可映射到不同任务/事件配置，多个 Runnable 可由同一任务驱动；不能从组件数推断线程数。",
+    "optionExplanations": {
+      "A": "该断言不成立。Runnable 可映射到不同任务/事件配置，多个 Runnable 可由同一任务驱动；不能从组件数推断线程数。",
+      "B": "Runnable 可映射到不同任务/事件配置，多个 Runnable 可由同一任务驱动；不能从组件数推断线程数。"
+    },
+    "engineeringContext": "任务映射审查。",
+    "commonMistakes": [
+      "把模型执行实体与 OS 线程一一等同。"
+    ],
+    "terminology": [
+      {
+        "term": "Runnable scheduling",
+        "fullName": "Runnable scheduling",
+        "definition": "Runnable 可映射到不同任务/事件配置，多个 Runnable 可由同一任务驱动；不能从组件数推断线程数。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR Classic Platform architecture",
+        "url": "https://www.autosar.org/standards/classic-platform"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch10-012"
+    ],
+    "tags": [
+      "Runnable scheduling",
+      "ADCU"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch10-012",
+    "chapterId": "ch10",
+    "subchapterId": "ch10-s2",
+    "knowledgePointIds": [
+      "Generated code review"
+    ],
+    "type": "boolean",
+    "difficulty": 2,
+    "title": "Generated code review",
+    "question": "配置生成成功就足以证明 AUTOSAR 通信链路满足项目要求。",
+    "options": [
+      {
+        "id": "A",
+        "text": "正确"
+      },
+      {
+        "id": "B",
+        "text": "错误"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "生成成功只说明工具完成生成，不证明 PDU 路由、网络参数、时序和故障策略满足需求；仍需静态检查和集成验证。",
+    "optionExplanations": {
+      "A": "该断言不成立。生成成功只说明工具完成生成，不证明 PDU 路由、网络参数、时序和故障策略满足需求；仍需静态检查和集成验证。",
+      "B": "生成成功只说明工具完成生成，不证明 PDU 路由、网络参数、时序和故障策略满足需求；仍需静态检查和集成验证。"
+    },
+    "engineeringContext": "配置工具验收。",
+    "commonMistakes": [
+      "以工具无报错替代系统测试。"
+    ],
+    "terminology": [
+      {
+        "term": "Generated code review",
+        "fullName": "Generated code review",
+        "definition": "生成成功只说明工具完成生成，不证明 PDU 路由、网络参数、时序和故障策略满足需求；仍需静态检查和集成验证。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR Classic Platform architecture",
+        "url": "https://www.autosar.org/standards/classic-platform"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch10-013"
+    ],
+    "tags": [
+      "Generated code review",
+      "ADCU"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch10-013",
+    "chapterId": "ch10",
+    "subchapterId": "ch10-s2",
+    "knowledgePointIds": [
+      "Runnable utilization"
+    ],
+    "type": "calculation",
+    "difficulty": 3,
+    "title": "Runnable utilization",
+    "question": "教学模型：单核周期任务每 10 ms 执行一次，含 3 个 Runnable，其 WCET 为 1、2、0.5 ms。忽略所有额外开销，其 CPU 利用率百分数是多少？",
+    "options": [],
+    "correctAnswers": [
+      "35"
+    ],
+    "explanation": "执行量 3.5 ms 除以周期 10 ms 得 0.35，即 35%。真实可调度性还需考虑中断、阻塞、优先级与抖动。",
+    "optionExplanations": {},
+    "engineeringContext": "周期任务预算。",
+    "commonMistakes": [
+      "将利用率小于 100% 当成充分的实时性证明。"
+    ],
+    "terminology": [
+      {
+        "term": "Runnable utilization",
+        "fullName": "Runnable utilization",
+        "definition": "执行量 3.5 ms 除以周期 10 ms 得 0.35，即 35%。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR Classic Platform architecture",
+        "url": "https://www.autosar.org/standards/classic-platform"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch10-014"
+    ],
+    "tags": [
+      "Runnable utilization",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "numericAnswer": 35,
+    "tolerance": 0.001,
+    "calculationFormula": "U=(1+2+0.5)/10*100%"
+  },
+  {
+    "id": "ch10-014",
+    "chapterId": "ch10",
+    "subchapterId": "ch10-s2",
+    "knowledgePointIds": [
+      "NvM shutdown budget"
+    ],
+    "type": "calculation",
+    "difficulty": 3,
+    "title": "NvM shutdown budget",
+    "question": "教学模型：5 个串行 NvM 写作业，每个最坏 4 ms，最后还有 3 ms 完成处理，无重试。至少需预留多少 ms？",
+    "options": [],
+    "correctAnswers": [
+      "23"
+    ],
+    "explanation": "串行写入总计 20 ms，加完成处理 3 ms 为 23 ms；真实项目还需考虑排队、擦除、重试和供电保持裕量。",
+    "optionExplanations": {},
+    "engineeringContext": "关机保持时间估算。",
+    "commonMistakes": [
+      "遗漏作业完成后的处理阶段。"
+    ],
+    "terminology": [
+      {
+        "term": "NvM shutdown budget",
+        "fullName": "NvM shutdown budget",
+        "definition": "串行写入总计 20 ms，加完成处理 3 ms 为 23 ms；真实项目还需考虑排队、擦除、重试和供电保持裕量。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR Classic Platform architecture",
+        "url": "https://www.autosar.org/standards/classic-platform"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch10-015"
+    ],
+    "tags": [
+      "NvM shutdown budget",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "numericAnswer": 23,
+    "tolerance": 0.001,
+    "calculationFormula": "T=5*4+3"
+  },
+  {
+    "id": "ch10-015",
+    "chapterId": "ch10",
+    "subchapterId": "ch10-s2",
+    "knowledgePointIds": [
+      "CanIf routing trace"
+    ],
+    "type": "troubleshooting",
+    "difficulty": 4,
+    "title": "CanIf routing trace",
+    "question": "收到 CAN 帧但 DCM 未见请求，如何沿 Classic 栈定位？",
+    "options": [],
+    "correctAnswers": [
+      "按项目配置核对 CAN 控制器过滤、CanDrv/CanIf 的 Rx PDU 映射、CanTp 地址和 PCI、PduR 目标及 DCM 接收缓冲。逐层记录是否回调和长度，避免只在应用层延长超时。"
+    ],
+    "explanation": "按项目配置核对 CAN 控制器过滤、CanDrv/CanIf 的 Rx PDU 映射、CanTp 地址和 PCI、PduR 目标及 DCM 接收缓冲。逐层记录是否回调和长度，避免只在应用层延长超时。",
+    "optionExplanations": {},
+    "engineeringContext": "诊断接收集成故障。",
+    "commonMistakes": [
+      "总线有帧便断言诊断服务已收到。"
+    ],
+    "terminology": [
+      {
+        "term": "CanIf routing trace",
+        "fullName": "CanIf routing trace",
+        "definition": "按项目配置核对 CAN 控制器过滤、CanDrv/CanIf 的 Rx PDU 映射、CanTp 地址和 PCI、PduR 目标及 DCM 接收缓冲。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR Classic Platform architecture",
+        "url": "https://www.autosar.org/standards/classic-platform"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch10-016"
+    ],
+    "tags": [
+      "CanIf routing trace",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "逐层路径",
+      "PDU/地址配置",
+      "回调及长度证据"
+    ]
+  },
+  {
+    "id": "ch10-016",
+    "chapterId": "ch10",
+    "subchapterId": "ch10-s2",
+    "knowledgePointIds": [
+      "BswM vs EcuM"
+    ],
+    "type": "short",
+    "difficulty": 3,
+    "title": "BswM vs EcuM",
+    "question": "BswM 与 EcuM 都涉及状态，为什么不能直接删去其中一个当作重复模块？",
+    "options": [],
+    "correctAnswers": [
+      "EcuM 管理 ECU 生命周期相关功能；BswM 依据模式输入进行仲裁并执行配置动作。实际边界和灵活性依 release/配置而定，应以模块契约和状态交互分析区分职责。"
+    ],
+    "explanation": "EcuM 管理 ECU 生命周期相关功能；BswM 依据模式输入进行仲裁并执行配置动作。实际边界和灵活性依 release/配置而定，应以模块契约和状态交互分析区分职责。",
+    "optionExplanations": {},
+    "engineeringContext": "关机流程架构评审。",
+    "commonMistakes": [
+      "看到两个 state machine 就认为功能重复。"
+    ],
+    "terminology": [
+      {
+        "term": "BswM vs EcuM",
+        "fullName": "BswM vs EcuM",
+        "definition": "EcuM 管理 ECU 生命周期相关功能；BswM 依据模式输入进行仲裁并执行配置动作。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR Classic Platform architecture",
+        "url": "https://www.autosar.org/standards/classic-platform"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch10-017"
+    ],
+    "tags": [
+      "BswM vs EcuM",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "生命周期与模式仲裁",
+      "配置/版本边界",
+      "交互而非同名替代"
+    ]
+  },
+  {
+    "id": "ch10-017",
+    "chapterId": "ch10",
+    "subchapterId": "ch10-s2",
+    "knowledgePointIds": [
+      "ComM communication request"
+    ],
+    "type": "scenario",
+    "difficulty": 4,
+    "title": "ComM communication request",
+    "question": "应用不再需要通信却未释放 ComM 请求，可能如何影响休眠？",
+    "options": [],
+    "correctAnswers": [
+      "持续通信请求可能使通道维持通信，进而阻止网络/ECU 进入预期休眠路径。跟踪请求用户、模式变化和 NM 状态，修复请求/释放配对，并验证其他合法唤醒源。"
+    ],
+    "explanation": "持续通信请求可能使通道维持通信，进而阻止网络/ECU 进入预期休眠路径。跟踪请求用户、模式变化和 NM 状态，修复请求/释放配对，并验证其他合法唤醒源。",
+    "optionExplanations": {},
+    "engineeringContext": "暗电流超标排查。",
+    "commonMistakes": [
+      "只关闭 CAN 发送而不处理通信管理状态。"
+    ],
+    "terminology": [
+      {
+        "term": "ComM communication request",
+        "fullName": "ComM communication request",
+        "definition": "持续通信请求可能使通道维持通信，进而阻止网络/ECU 进入预期休眠路径。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR Classic Platform architecture",
+        "url": "https://www.autosar.org/standards/classic-platform"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch10-018"
+    ],
+    "tags": [
+      "ComM communication request",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "请求保持影响",
+      "追踪请求所有者",
+      "配对及回归测试"
+    ]
+  },
+  {
+    "id": "ch10-018",
+    "chapterId": "ch10",
+    "subchapterId": "ch10-s2",
+    "knowledgePointIds": [
+      "WdgM supervision"
+    ],
+    "type": "short",
+    "difficulty": 4,
+    "title": "WdgM supervision",
+    "question": "为什么把硬件 watchdog 周期性喂狗放进高优先级任务，不能自动证明所有软件路径健康？",
+    "options": [],
+    "correctAnswers": [
+      "喂狗任务可能仍运行，而其他任务已死锁或执行流错误。WdgM 的 alive、deadline、logical 等监督思路针对不同失效；应依据安全需求选择监督点、独立性与故障反应。"
+    ],
+    "explanation": "喂狗任务可能仍运行，而其他任务已死锁或执行流错误。WdgM 的 alive、deadline、logical 等监督思路针对不同失效；应依据安全需求选择监督点、独立性与故障反应。",
+    "optionExplanations": {},
+    "engineeringContext": "ADCU 安全监控设计。",
+    "commonMistakes": [
+      "把复位器件存在当作诊断覆盖率充分。"
+    ],
+    "terminology": [
+      {
+        "term": "WdgM supervision",
+        "fullName": "WdgM supervision",
+        "definition": "喂狗任务可能仍运行，而其他任务已死锁或执行流错误。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR Classic Platform architecture",
+        "url": "https://www.autosar.org/standards/classic-platform"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch10-019"
+    ],
+    "tags": [
+      "WdgM supervision",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "喂狗不覆盖全系统",
+      "不同监督维度",
+      "需求驱动反应"
+    ]
+  },
+  {
+    "id": "ch10-019",
+    "chapterId": "ch10",
+    "subchapterId": "ch10-s3",
+    "knowledgePointIds": [
+      "DEM debounce boundary"
+    ],
+    "type": "short",
+    "difficulty": 3,
+    "title": "DEM debounce boundary",
+    "question": "传感器一次异常采样后没有立刻生成 confirmed DTC，是否一定是 DEM bug？",
+    "options": [],
+    "correctAnswers": [
+      "不一定。事件上报、去抖、失败确认和操作循环规则可能要求不同条件。核对事件配置、输入状态、去抖进度与 DTC status 轨迹，再判定是否偏离需求。"
+    ],
+    "explanation": "不一定。事件上报、去抖、失败确认和操作循环规则可能要求不同条件。核对事件配置、输入状态、去抖进度与 DTC status 轨迹，再判定是否偏离需求。",
+    "optionExplanations": {},
+    "engineeringContext": "诊断事件集成。",
+    "commonMistakes": [
+      "把一次 failed sample 直接等同于 confirmed DTC。"
+    ],
+    "terminology": [
+      {
+        "term": "DEM debounce boundary",
+        "fullName": "DEM debounce boundary",
+        "definition": "不一定。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR Diagnostic Communication Manager R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_DiagnosticCommunicationManager.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch10-020"
+    ],
+    "tags": [
+      "DEM debounce boundary",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "区分原始异常与确认",
+      "配置和操作循环",
+      "状态轨迹证据"
+    ]
+  },
+  {
+    "id": "ch10-020",
+    "chapterId": "ch10",
+    "subchapterId": "ch10-s3",
+    "knowledgePointIds": [
+      "ARXML baseline mismatch"
+    ],
+    "type": "scenario",
+    "difficulty": 4,
+    "title": "ARXML baseline mismatch",
+    "question": "新 ARXML 已提交，但构建仍链接旧的生成文件，会造成什么问题？",
+    "options": [],
+    "correctAnswers": [
+      "模型与二进制接口不一致，可能出现信号布局、PDU 长度或调度配置偏差。应锁定工具版本、输入哈希和生成产物基线，CI 验证一致性并避免人工混搭。"
+    ],
+    "explanation": "模型与二进制接口不一致，可能出现信号布局、PDU 长度或调度配置偏差。应锁定工具版本、输入哈希和生成产物基线，CI 验证一致性并避免人工混搭。",
+    "optionExplanations": {},
+    "engineeringContext": "供应商交付合并。",
+    "commonMistakes": [
+      "只追踪手写源码而忽略生成配置。"
+    ],
+    "terminology": [
+      {
+        "term": "ARXML baseline mismatch",
+        "fullName": "ARXML baseline mismatch",
+        "definition": "模型与二进制接口不一致，可能出现信号布局、PDU 长度或调度配置偏差。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR Classic Platform architecture",
+        "url": "https://www.autosar.org/standards/classic-platform"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch10-021"
+    ],
+    "tags": [
+      "ARXML baseline mismatch",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "模型/产物不一致",
+      "可复现生成证据",
+      "CI基线约束"
+    ]
+  },
+  {
+    "id": "ch10-021",
+    "chapterId": "ch10",
+    "subchapterId": "ch10-s3",
+    "knowledgePointIds": [
+      "SchM exclusive area"
+    ],
+    "type": "code",
+    "difficulty": 4,
+    "title": "SchM exclusive area",
+    "question": "进入 SchM exclusive area 后能否执行无限等待的外设轮询？",
+    "options": [],
+    "correctAnswers": [
+      "通常不应这样设计。长时间占用排他区可能增加中断/任务阻塞并破坏实时预算；具体实现可能屏蔽中断或使用锁。应保持临界区短且有界，把等待移到可调度上下文。"
+    ],
+    "explanation": "通常不应这样设计。长时间占用排他区可能增加中断/任务阻塞并破坏实时预算；具体实现可能屏蔽中断或使用锁。应保持临界区短且有界，把等待移到可调度上下文。",
+    "optionExplanations": {},
+    "engineeringContext": "驱动并发源码评审。",
+    "commonMistakes": [
+      "认为进入排他区后耗时可以不受限制。"
+    ],
+    "terminology": [
+      {
+        "term": "SchM exclusive area",
+        "fullName": "SchM exclusive area",
+        "definition": "通常不应这样设计。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR Classic Platform architecture",
+        "url": "https://www.autosar.org/standards/classic-platform"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch10-022"
+    ],
+    "tags": [
+      "SchM exclusive area",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "实现相关锁语义",
+      "阻塞/实时风险",
+      "有界临界区"
+    ],
+    "codeBlock": "SchM_Enter_Driver_EXCLUSIVE();\nwhile (!device_ready()) { }\nSchM_Exit_Driver_EXCLUSIVE();",
+    "language": "c"
+  },
+  {
+    "id": "ch10-022",
+    "chapterId": "ch10",
+    "subchapterId": "ch10-s3",
+    "knowledgePointIds": [
+      "Classic and Adaptive coexistence"
+    ],
+    "type": "requirement",
+    "difficulty": 5,
+    "title": "Classic and Adaptive coexistence",
+    "question": "同一 ADCU 内 Classic 安全 MCU 与 Adaptive AP 共存，接口评审应覆盖哪些内容？",
+    "options": [],
+    "correctAnswers": [
+      "明确启动/关机握手、通信接口和数据新鲜度、时间同步、故障隔离、软件版本兼容及监控反应。平台标准化不能替代跨处理器系统接口需求。"
+    ],
+    "explanation": "明确启动/关机握手、通信接口和数据新鲜度、时间同步、故障隔离、软件版本兼容及监控反应。平台标准化不能替代跨处理器系统接口需求。",
+    "optionExplanations": {},
+    "engineeringContext": "FSI/AP 联调；具体 FSI 职责取决芯片。",
+    "commonMistakes": [
+      "根据平台名称自动推断安全责任分配。"
+    ],
+    "terminology": [
+      {
+        "term": "Classic and Adaptive coexistence",
+        "fullName": "Classic and Adaptive coexistence",
+        "definition": "明确启动/关机握手、通信接口和数据新鲜度、时间同步、故障隔离、软件版本兼容及监控反应。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR Adaptive software architecture R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/AP/AUTOSAR_EXP_SWArchitecture.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch10-023"
+    ],
+    "tags": [
+      "Classic and Adaptive coexistence",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "生命周期接口",
+      "数据与时钟",
+      "故障和版本边界"
+    ]
+  },
+  {
+    "id": "ch10-023",
+    "chapterId": "ch10",
+    "subchapterId": "ch10-s3",
+    "knowledgePointIds": [
+      "Adaptive Execution Management"
+    ],
+    "type": "short",
+    "difficulty": 3,
+    "title": "Adaptive Execution Management",
+    "question": "应用进程运行不代表业务服务可用，Execution Management 与服务可用性应如何区分？",
+    "options": [],
+    "correctAnswers": [
+      "进程生命周期状态与业务初始化/通信可用状态不是同一事件。应让应用报告所需执行状态，并依据服务提供与健康条件发布可用性；异常退出要关联重启和依赖策略。"
+    ],
+    "explanation": "进程生命周期状态与业务初始化/通信可用状态不是同一事件。应让应用报告所需执行状态，并依据服务提供与健康条件发布可用性；异常退出要关联重启和依赖策略。",
+    "optionExplanations": {},
+    "engineeringContext": "AP 启动依赖管理。",
+    "commonMistakes": [
+      "进程存在就立即发布全部服务可用。"
+    ],
+    "terminology": [
+      {
+        "term": "Adaptive Execution Management",
+        "fullName": "Adaptive Execution Management",
+        "definition": "进程生命周期状态与业务初始化/通信可用状态不是同一事件。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR Adaptive software architecture R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/AP/AUTOSAR_EXP_SWArchitecture.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch10-024"
+    ],
+    "tags": [
+      "Adaptive Execution Management",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "进程与业务状态区别",
+      "可用条件",
+      "异常生命周期"
+    ]
+  },
+  {
+    "id": "ch10-024",
+    "chapterId": "ch10",
+    "subchapterId": "ch10-s3",
+    "knowledgePointIds": [
+      "AUTOSAR timing requirement"
+    ],
+    "type": "requirement",
+    "difficulty": 4,
+    "title": "AUTOSAR timing requirement",
+    "question": "“COM 收到信号应立即通知应用”有哪些需澄清的时序与配置问题？",
+    "options": [],
+    "correctAnswers": [
+      "明确接收事件、COM 处理方式、更新位/超时策略、RTE 数据访问及任务激活方式、端到端截止时间。测试最坏相位、总线负载和任务阻塞，不用“立即”代替可测上限。"
+    ],
+    "explanation": "明确接收事件、COM 处理方式、更新位/超时策略、RTE 数据访问及任务激活方式、端到端截止时间。测试最坏相位、总线负载和任务阻塞，不用“立即”代替可测上限。",
+    "optionExplanations": {},
+    "engineeringContext": "信号链需求评审。",
+    "commonMistakes": [
+      "只测平均时延而不定义截止时间。"
+    ],
+    "terminology": [
+      {
+        "term": "AUTOSAR timing requirement",
+        "fullName": "AUTOSAR timing requirement",
+        "definition": "明确接收事件、COM 处理方式、更新位/超时策略、RTE 数据访问及任务激活方式、端到端截止时间。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR Classic Platform architecture",
+        "url": "https://www.autosar.org/standards/classic-platform"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch10-025"
+    ],
+    "tags": [
+      "AUTOSAR timing requirement",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "起点终点",
+      "处理/激活配置",
+      "最坏情况验证"
+    ]
+  },
+  {
+    "id": "ch10-025",
+    "chapterId": "ch10",
+    "subchapterId": "ch10-s3",
+    "knowledgePointIds": [
+      "Det vs production fault"
+    ],
+    "type": "short",
+    "difficulty": 2,
+    "title": "Det vs production fault",
+    "question": "Det 开发错误报告和量产诊断故障管理为什么要区分？",
+    "options": [],
+    "correctAnswers": [
+      "开发错误用于发现 API 使用或配置等开发问题；量产故障需定义去抖、存储、恢复和诊断读取。不能假设 Det 日志天然构成可售后读取的 DTC，也不能任意把运行故障仅写成开发日志。"
+    ],
+    "explanation": "开发错误用于发现 API 使用或配置等开发问题；量产故障需定义去抖、存储、恢复和诊断读取。不能假设 Det 日志天然构成可售后读取的 DTC，也不能任意把运行故障仅写成开发日志。",
+    "optionExplanations": {},
+    "engineeringContext": "故障报告设计。",
+    "commonMistakes": [
+      "所有错误只调用一次 Det 就算处理完成。"
+    ],
+    "terminology": [
+      {
+        "term": "Det vs production fault",
+        "fullName": "Det vs production fault",
+        "definition": "开发错误用于发现 API 使用或配置等开发问题；量产故障需定义去抖、存储、恢复和诊断读取。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR Classic Platform architecture",
+        "url": "https://www.autosar.org/standards/classic-platform"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch10-001"
+    ],
+    "tags": [
+      "Det vs production fault",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "开发与运行故障区别",
+      "持久化/去抖",
+      "诊断可读性"
+    ]
+  },
+  {
+    "id": "ch10-026",
+    "chapterId": "ch10",
+    "subchapterId": "ch10-s1",
+    "knowledgePointIds": [
+      "BSW"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "BSW · Basic Software",
+    "question": "AUTOSAR Classic 架构里的 BSW 通常指什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "Basic Software，为应用提供基础软件服务和硬件抽象等能力"
+      },
+      {
+        "id": "B",
+        "text": "Business Signal Writer，专指业务日志"
+      },
+      {
+        "id": "C",
+        "text": "Boot Slot Writer，唯一刷写分区"
+      },
+      {
+        "id": "D",
+        "text": "Binary Safety Wrapper，自动证明ASIL"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "BSW 是 Basic Software，包含服务层、ECU抽象层、微控制器抽象等部分。应用SWC与基础软件职责不同，具体模块按平台配置。",
+    "optionExplanations": {
+      "A": "BSW 是 Basic Software，包含服务层、ECU抽象层、微控制器抽象等部分。应用SWC与基础软件职责不同，具体模块按平台配置。",
+      "B": "BSW 不仅是日志组件，也不是这个英文名称。",
+      "C": "引导分区写入只是可能的功能，不是BSW整体定义。",
+      "D": "BSW框架不自动提供系统安全证明。"
+    },
+    "engineeringContext": "读ADC U分层软件架构时先把应用、RTE与BSW边界标清。",
+    "commonMistakes": [
+      "将“Business Signal Writer，专指业务日志”当作答案：BSW 不仅是日志组件，也不是这个英文名称。"
+    ],
+    "terminology": [
+      {
+        "term": "BSW",
+        "fullName": "Basic Software",
+        "definition": "BSW 是 Basic Software，包含服务层、ECU抽象层、微控制器抽象等部分。应用SWC与基础软件职责不同，具体模块按平台配置。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR Classic Platform",
+        "url": "https://www.autosar.org/standards/classic-platform"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch10-027"
+    ],
+    "tags": [
+      "BSW",
+      "ADCU",
+      "基础扩展"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch10-027",
+    "chapterId": "ch10",
+    "subchapterId": "ch10-s1",
+    "knowledgePointIds": [
+      "SWC"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "SWC · Software Component",
+    "question": "Classic AUTOSAR 的应用 SWC 全称是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "Switch Control，交换机端口控制器"
+      },
+      {
+        "id": "B",
+        "text": "Software Component"
+      },
+      {
+        "id": "C",
+        "text": "System Wakeup Counter，唤醒计数器"
+      },
+      {
+        "id": "D",
+        "text": "Serial Wire Clock，调试时钟"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "SWC是软件组件，接口与内部行为按组件描述建模；Runnable是其可调度执行实体之一，不能把SWC直接等同某个OS线程。",
+    "optionExplanations": {
+      "A": "SWC不专指以太网交换机硬件。",
+      "B": "SWC是软件组件，接口与内部行为按组件描述建模；Runnable是其可调度执行实体之一，不能把SWC直接等同某个OS线程。",
+      "C": "这不是应用组件缩写含义。",
+      "D": "调试引脚语境与应用架构中的SWC不同。"
+    },
+    "engineeringContext": "将感知状态处理设计为SWC时，分离组件接口和运行实体映射。",
+    "commonMistakes": [
+      "将“Switch Control，交换机端口控制器”当作答案：SWC不专指以太网交换机硬件。"
+    ],
+    "terminology": [
+      {
+        "term": "SWC",
+        "fullName": "Software Component",
+        "definition": "SWC是软件组件，接口与内部行为按组件描述建模；Runnable是其可调度执行实体之一，不能把SWC直接等同某个OS线程。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR Classic Platform",
+        "url": "https://www.autosar.org/standards/classic-platform"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch10-028"
+    ],
+    "tags": [
+      "SWC",
+      "ADCU",
+      "基础扩展"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch10-028",
+    "chapterId": "ch10",
+    "subchapterId": "ch10-s1",
+    "knowledgePointIds": [
+      "CanSM"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "CanSM · CAN State Manager",
+    "question": "Classic 中 CanSM 模块主要管理哪类状态协作？",
+    "options": [
+      {
+        "id": "A",
+        "text": "CAN 信号的业务单位与factor"
+      },
+      {
+        "id": "B",
+        "text": "全部CAN诊断DID的数据内容"
+      },
+      {
+        "id": "C",
+        "text": "CAN 通信栈的状态和模式切换"
+      },
+      {
+        "id": "D",
+        "text": "Flash器件擦除块映射"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "CanSM是CAN State Manager，协调CAN控制器/收发器等相关通信状态；它与CanNm网络休眠协调、ComM用户请求不是同一个模块。",
+    "optionExplanations": {
+      "A": "信号编码与业务解释不是CanSM的主要职责。",
+      "B": "DID由诊断配置及业务实现提供。",
+      "C": "CanSM是CAN State Manager，协调CAN控制器/收发器等相关通信状态；它与CanNm网络休眠协调、ComM用户请求不是同一个模块。",
+      "D": "这是存储驱动/抽象相关职责。"
+    },
+    "engineeringContext": "排查FullCom无法达成时，沿ComM→CanSM→控制器/收发器状态检查。",
+    "commonMistakes": [
+      "将“CAN 信号的业务单位与factor”当作答案：信号编码与业务解释不是CanSM的主要职责。"
+    ],
+    "terminology": [
+      {
+        "term": "CanSM",
+        "fullName": "CAN State Manager",
+        "definition": "CanSM是CAN State Manager，协调CAN控制器/收发器等相关通信状态；它与CanNm网络休眠协调、ComM用户请求不是同一个模块。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR Classic Platform",
+        "url": "https://www.autosar.org/standards/classic-platform"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch10-029"
+    ],
+    "tags": [
+      "CanSM",
+      "ADCU",
+      "基础扩展"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch10-029",
+    "chapterId": "ch10",
+    "subchapterId": "ch10-s1",
+    "knowledgePointIds": [
+      "EthSM"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "EthSM · Ethernet State Manager",
+    "question": "EthSM 名称对应的基础软件模块职责是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "生成每个UDS安全访问密钥"
+      },
+      {
+        "id": "B",
+        "text": "将所有TCP重传改为CAN重传"
+      },
+      {
+        "id": "C",
+        "text": "替代所有服务的业务状态机"
+      },
+      {
+        "id": "D",
+        "text": "管理以太网通信的状态切换并协调相关下层状态"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "EthSM是Ethernet State Manager。网络链路、TCP/IP栈状态与用户通信请求的协调不能被简化为某个业务服务是否已启动。",
+    "optionExplanations": {
+      "A": "诊断密钥算法不属于EthSM定义。",
+      "B": "EthSM不做这种传输转换。",
+      "C": "服务状态与网络通信状态需分开。",
+      "D": "EthSM是Ethernet State Manager。网络链路、TCP/IP栈状态与用户通信请求的协调不能被简化为某个业务服务是否已启动。"
+    },
+    "engineeringContext": "ADCU以太网从NoCom到FullCom时检查下层状态通知与配置。",
+    "commonMistakes": [
+      "将“生成每个UDS安全访问密钥”当作答案：诊断密钥算法不属于EthSM定义。"
+    ],
+    "terminology": [
+      {
+        "term": "EthSM",
+        "fullName": "Ethernet State Manager",
+        "definition": "EthSM是Ethernet State Manager。网络链路、TCP/IP栈状态与用户通信请求的协调不能被简化为某个业务服务是否已启动。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR Classic Platform",
+        "url": "https://www.autosar.org/standards/classic-platform"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch10-030"
+    ],
+    "tags": [
+      "EthSM",
+      "ADCU",
+      "基础扩展"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch10-030",
+    "chapterId": "ch10",
+    "subchapterId": "ch10-s1",
+    "knowledgePointIds": [
+      "COM"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "COM · AUTOSAR Communication Module",
+    "question": "Classic AUTOSAR 的 COM 模块主要处理什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "配置驱动的信号与信号组通信处理"
+      },
+      {
+        "id": "B",
+        "text": "把C源代码编译成ELF"
+      },
+      {
+        "id": "C",
+        "text": "对所有以太网帧进行物理编码"
+      },
+      {
+        "id": "D",
+        "text": "只做CAN总线故障计数器维护"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "COM是AUTOSAR Communication模块，可按配置执行信号打包/解包等处理；不应把它当作整个网络栈的总称或硬件CAN控制器。",
+    "optionExplanations": {
+      "A": "COM是AUTOSAR Communication模块，可按配置执行信号打包/解包等处理；不应把它当作整个网络栈的总称或硬件CAN控制器。",
+      "B": "这是编译工具链工作。",
+      "C": "物理编码由PHY实现。",
+      "D": "CAN协议错误计数由控制器相关功能处理。"
+    },
+    "engineeringContext": "从RTE信号追到I-PDU时，核对COM信号位置、长度及配置。",
+    "commonMistakes": [
+      "将“把C源代码编译成ELF”当作答案：这是编译工具链工作。"
+    ],
+    "terminology": [
+      {
+        "term": "COM",
+        "fullName": "AUTOSAR Communication Module",
+        "definition": "COM是AUTOSAR Communication模块，可按配置执行信号打包/解包等处理；不应把它当作整个网络栈的总称或硬件CAN控制器。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR Classic Platform",
+        "url": "https://www.autosar.org/standards/classic-platform"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch10-031"
+    ],
+    "tags": [
+      "COM",
+      "ADCU",
+      "基础扩展"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch10-031",
+    "chapterId": "ch10",
+    "subchapterId": "ch10-s1",
+    "knowledgePointIds": [
+      "SoAd"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "SoAd · Socket Adaptor",
+    "question": "SoAd 的英文名称及定位是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "Software ADC，专门采集模拟电压"
+      },
+      {
+        "id": "B",
+        "text": "Socket Adaptor，在上层PDU交互与TCP/IP socket机制间适配"
+      },
+      {
+        "id": "C",
+        "text": "Secure OTA Download，负责验证所有升级签名"
+      },
+      {
+        "id": "D",
+        "text": "Source Address，固定表示DoIP源逻辑地址"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "SoAd是Socket Adaptor，提供PDU与socket连接相关适配。它不解析所有上层业务含义，也不替代TCP/IP协议栈。",
+    "optionExplanations": {
+      "A": "Ad不是ADC硬件采样的缩写。",
+      "B": "SoAd是Socket Adaptor，提供PDU与socket连接相关适配。它不解析所有上层业务含义，也不替代TCP/IP协议栈。",
+      "C": "SoAd不等于完整安全升级模块。",
+      "D": "SoAd是模块名，不是DoIP头字段。"
+    },
+    "engineeringContext": "追踪DoIP或其他socket-based BSW数据通路时辨认SoAd边界。",
+    "commonMistakes": [
+      "将“Software ADC，专门采集模拟电压”当作答案：Ad不是ADC硬件采样的缩写。"
+    ],
+    "terminology": [
+      {
+        "term": "SoAd",
+        "fullName": "Socket Adaptor",
+        "definition": "SoAd是Socket Adaptor，提供PDU与socket连接相关适配。它不解析所有上层业务含义，也不替代TCP/IP协议栈。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR Classic Platform",
+        "url": "https://www.autosar.org/standards/classic-platform"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch10-032"
+    ],
+    "tags": [
+      "SoAd",
+      "ADCU",
+      "基础扩展"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch10-032",
+    "chapterId": "ch10",
+    "subchapterId": "ch10-s1",
+    "knowledgePointIds": [
+      "Sd"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Sd · Service Discovery",
+    "question": "AUTOSAR 中 Sd 模块名最直接对应什么能力？",
+    "options": [
+      {
+        "id": "A",
+        "text": "静态掉电内存保存"
+      },
+      {
+        "id": "B",
+        "text": "Safe Degradation，所有功能降级"
+      },
+      {
+        "id": "C",
+        "text": "Service Discovery，服务发现"
+      },
+      {
+        "id": "D",
+        "text": "Serial Debug，JTAG调试"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Sd是服务发现模块，与SOME/IP-SD相关的服务发现、提供与订阅管理相联系；不等于所有SOME/IP业务服务实现。",
+    "optionExplanations": {
+      "A": "持久化一般涉及NvM等机制，Sd不是这项缩写。",
+      "B": "业务安全降级不是Sd的定义。",
+      "C": "Sd是服务发现模块，与SOME/IP-SD相关的服务发现、提供与订阅管理相联系；不等于所有SOME/IP业务服务实现。",
+      "D": "调试接口与服务发现不同。"
+    },
+    "engineeringContext": "Offer已出现但方法调用失败时，把发现路径与业务数据路径分开检查。",
+    "commonMistakes": [
+      "将“静态掉电内存保存”当作答案：持久化一般涉及NvM等机制，Sd不是这项缩写。"
+    ],
+    "terminology": [
+      {
+        "term": "Sd",
+        "fullName": "Service Discovery",
+        "definition": "Sd是服务发现模块，与SOME/IP-SD相关的服务发现、提供与订阅管理相联系；不等于所有SOME/IP业务服务实现。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR Classic Platform",
+        "url": "https://www.autosar.org/standards/classic-platform"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch10-033"
+    ],
+    "tags": [
+      "Sd",
+      "ADCU",
+      "基础扩展"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch10-033",
+    "chapterId": "ch10",
+    "subchapterId": "ch10-s1",
+    "knowledgePointIds": [
+      "FiM"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "FiM · Function Inhibition Manager",
+    "question": "FiM 的典型用途是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "直接控制所有电源轨的电压"
+      },
+      {
+        "id": "B",
+        "text": "通过擦除所有DTC实现故障修复"
+      },
+      {
+        "id": "C",
+        "text": "把网络服务全部映射为固定TCP端口"
+      },
+      {
+        "id": "D",
+        "text": "依据诊断事件等配置条件管理功能抑制许可"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "FiM是Function Inhibition Manager，面向功能许可/抑制与诊断信息的关联。哪些功能在什么状态下受抑制由配置和安全/业务策略决定。",
+    "optionExplanations": {
+      "A": "这涉及电源硬件及相应控制器。",
+      "B": "FiM不把清码等同物理修复。",
+      "C": "这不是功能抑制模块职责。",
+      "D": "FiM是Function Inhibition Manager，面向功能许可/抑制与诊断信息的关联。哪些功能在什么状态下受抑制由配置和安全/业务策略决定。"
+    },
+    "engineeringContext": "诊断故障出现后某功能被禁用，检查FiM配置与事件状态，而非只看应用开关。",
+    "commonMistakes": [
+      "将“直接控制所有电源轨的电压”当作答案：这涉及电源硬件及相应控制器。"
+    ],
+    "terminology": [
+      {
+        "term": "FiM",
+        "fullName": "Function Inhibition Manager",
+        "definition": "FiM是Function Inhibition Manager，面向功能许可/抑制与诊断信息的关联。哪些功能在什么状态下受抑制由配置和安全/业务策略决定。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR Classic Platform",
+        "url": "https://www.autosar.org/standards/classic-platform"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch10-034"
+    ],
+    "tags": [
+      "FiM",
+      "ADCU",
+      "基础扩展"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch10-034",
+    "chapterId": "ch10",
+    "subchapterId": "ch10-s1",
+    "knowledgePointIds": [
+      "MemIf"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "MemIf · Memory Abstraction Interface",
+    "question": "MemIf 位于存储架构中的典型作用是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "为上层提供对不同底层存储抽象模块的统一接口"
+      },
+      {
+        "id": "B",
+        "text": "在CPU中替代MMU完成地址翻译"
+      },
+      {
+        "id": "C",
+        "text": "把每一条NvM请求保证为同步完成"
+      },
+      {
+        "id": "D",
+        "text": "只负责网络报文字节序转换"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "MemIf是Memory Abstraction Interface，用于统一存储抽象访问；其下可能是Fee或Ea等模块，具体取决于配置。",
+    "optionExplanations": {
+      "A": "MemIf是Memory Abstraction Interface，用于统一存储抽象访问；其下可能是Fee或Ea等模块，具体取决于配置。",
+      "B": "MemIf不是硬件内存管理单元。",
+      "C": "异步存储工作流不能被接口名消除。",
+      "D": "MemIf属于存储架构，不是通信编解码器。"
+    },
+    "engineeringContext": "读NvM调用链时区分逻辑块管理、抽象接口和器件操作。",
+    "commonMistakes": [
+      "将“在CPU中替代MMU完成地址翻译”当作答案：MemIf不是硬件内存管理单元。"
+    ],
+    "terminology": [
+      {
+        "term": "MemIf",
+        "fullName": "Memory Abstraction Interface",
+        "definition": "MemIf是Memory Abstraction Interface，用于统一存储抽象访问；其下可能是Fee或Ea等模块，具体取决于配置。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR Classic Platform",
+        "url": "https://www.autosar.org/standards/classic-platform"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch10-035"
+    ],
+    "tags": [
+      "MemIf",
+      "ADCU",
+      "基础扩展"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch10-035",
+    "chapterId": "ch10",
+    "subchapterId": "ch10-s1",
+    "knowledgePointIds": [
+      "Fee"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Fee · Flash EEPROM Emulation",
+    "question": "AUTOSAR Fee 全称及主要目的是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "Flash Error Elimination，保证Flash永不故障"
+      },
+      {
+        "id": "B",
+        "text": "Flash EEPROM Emulation，在Flash介质上实现EEPROM样式的存储抽象"
+      },
+      {
+        "id": "C",
+        "text": "Frame End Encoding，生成CAN帧尾"
+      },
+      {
+        "id": "D",
+        "text": "Functional Event Entry，所有DTC事件表"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Fee通过Flash支持逻辑存储块抽象。逻辑写一次可能触发额外元数据更新或垃圾回收，不能将API写次数直接当物理擦除次数。",
+    "optionExplanations": {
+      "A": "软件抽象不能消除器件所有失效。",
+      "B": "Fee通过Flash支持逻辑存储块抽象。逻辑写一次可能触发额外元数据更新或垃圾回收，不能将API写次数直接当物理擦除次数。",
+      "C": "Fee不是通信帧编码模块。",
+      "D": "诊断事件管理不以Fee定义。"
+    },
+    "engineeringContext": "估算配置保存的寿命和断电一致性时，结合Fee策略与Flash约束。",
+    "commonMistakes": [
+      "将“Flash Error Elimination，保证Flash永不故障”当作答案：软件抽象不能消除器件所有失效。"
+    ],
+    "terminology": [
+      {
+        "term": "Fee",
+        "fullName": "Flash EEPROM Emulation",
+        "definition": "Fee通过Flash支持逻辑存储块抽象。逻辑写一次可能触发额外元数据更新或垃圾回收，不能将API写次数直接当物理擦除次数。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR Classic Platform",
+        "url": "https://www.autosar.org/standards/classic-platform"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch10-036"
+    ],
+    "tags": [
+      "Fee",
+      "ADCU",
+      "基础扩展"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch10-036",
+    "chapterId": "ch10",
+    "subchapterId": "ch10-s1",
+    "knowledgePointIds": [
+      "Ea"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Ea · EEPROM Abstraction",
+    "question": "AUTOSAR Ea 的英文全称和典型下层介质是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "Ethernet Arbitration，负责PHY仲裁"
+      },
+      {
+        "id": "B",
+        "text": "Error Active，CAN错误状态模块"
+      },
+      {
+        "id": "C",
+        "text": "EEPROM Abstraction，面向EEPROM驱动的存储抽象"
+      },
+      {
+        "id": "D",
+        "text": "Execution Allocation，Adaptive进程分配"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Ea与Fee都是存储抽象相关模块，但Ea通常关联EEPROM介质及其驱动，Fee则面向Flash模拟EEPROM。",
+    "optionExplanations": {
+      "A": "Ea不属于以太网收发状态管理。",
+      "B": "Error Active是CAN协议状态，不是这里的Ea模块。",
+      "C": "Ea与Fee都是存储抽象相关模块，但Ea通常关联EEPROM介质及其驱动，Fee则面向Flash模拟EEPROM。",
+      "D": "这不是Ea的存储模块定义。"
+    },
+    "engineeringContext": "核对NvM块映射时确认选择的底层抽象与实际器件一致。",
+    "commonMistakes": [
+      "将“Ethernet Arbitration，负责PHY仲裁”当作答案：Ea不属于以太网收发状态管理。"
+    ],
+    "terminology": [
+      {
+        "term": "Ea",
+        "fullName": "EEPROM Abstraction",
+        "definition": "Ea与Fee都是存储抽象相关模块，但Ea通常关联EEPROM介质及其驱动，Fee则面向Flash模拟EEPROM。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR Classic Platform",
+        "url": "https://www.autosar.org/standards/classic-platform"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch10-037"
+    ],
+    "tags": [
+      "Ea",
+      "ADCU",
+      "基础扩展"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch10-037",
+    "chapterId": "ch10",
+    "subchapterId": "ch10-s1",
+    "knowledgePointIds": [
+      "Fls"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Fls · Flash Driver",
+    "question": "Classic 的 Fls 模块最直接对应什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "高层业务参数的完整版本迁移"
+      },
+      {
+        "id": "B",
+        "text": "按DID处理所有诊断授权"
+      },
+      {
+        "id": "C",
+        "text": "直接为SOME/IP客户端注册服务"
+      },
+      {
+        "id": "D",
+        "text": "Flash Driver，访问Flash硬件的驱动"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Fls提供Flash设备操作相关接口与硬件访问；NvM块管理和Fee抽象是不同层，不能用驱动写成功替代逻辑块一致性确认。",
+    "optionExplanations": {
+      "A": "迁移策略通常属于上层逻辑，而非器件驱动本身。",
+      "B": "诊断授权属于Dcm及配置/业务逻辑。",
+      "C": "服务注册不属于Flash驱动职责。",
+      "D": "Fls提供Flash设备操作相关接口与硬件访问；NvM块管理和Fee抽象是不同层，不能用驱动写成功替代逻辑块一致性确认。"
+    },
+    "engineeringContext": "追踪NvM保存失败时，区分上层请求、抽象层结果和Flash硬件错误。",
+    "commonMistakes": [
+      "将“高层业务参数的完整版本迁移”当作答案：迁移策略通常属于上层逻辑，而非器件驱动本身。"
+    ],
+    "terminology": [
+      {
+        "term": "Fls",
+        "fullName": "Flash Driver",
+        "definition": "Fls提供Flash设备操作相关接口与硬件访问；NvM块管理和Fee抽象是不同层，不能用驱动写成功替代逻辑块一致性确认。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR Classic Platform",
+        "url": "https://www.autosar.org/standards/classic-platform"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch10-038"
+    ],
+    "tags": [
+      "Fls",
+      "ADCU",
+      "基础扩展"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch10-038",
+    "chapterId": "ch10",
+    "subchapterId": "ch10-s1",
+    "knowledgePointIds": [
+      "Dio"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Dio · Digital Input/Output",
+    "question": "AUTOSAR Dio Driver 的主要接口对象是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "数字输入/输出通道、端口或通道组"
+      },
+      {
+        "id": "B",
+        "text": "所有引脚的任意复用功能和上电电气规范"
+      },
+      {
+        "id": "C",
+        "text": "IP路由表中的下一跳"
+      },
+      {
+        "id": "D",
+        "text": "UDS诊断会话切换"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Dio是Digital Input/Output，通常提供数字电平读写。引脚复用、方向及初始配置需与Port等模块和硬件要求配合。",
+    "optionExplanations": {
+      "A": "Dio是Digital Input/Output，通常提供数字电平读写。引脚复用、方向及初始配置需与Port等模块和硬件要求配合。",
+      "B": "Dio并不替代Port配置及器件手册。",
+      "C": "Dio是微控制器数字I/O驱动。",
+      "D": "诊断服务不属于Dio接口职责。"
+    },
+    "engineeringContext": "定位GPIO电平异常时，把Dio写入与Port复用、供电和外部测点对应。",
+    "commonMistakes": [
+      "将“所有引脚的任意复用功能和上电电气规范”当作答案：Dio并不替代Port配置及器件手册。"
+    ],
+    "terminology": [
+      {
+        "term": "Dio",
+        "fullName": "Digital Input/Output",
+        "definition": "Dio是Digital Input/Output，通常提供数字电平读写。引脚复用、方向及初始配置需与Port等模块和硬件要求配合。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR Classic Platform",
+        "url": "https://www.autosar.org/standards/classic-platform"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch10-039"
+    ],
+    "tags": [
+      "Dio",
+      "ADCU",
+      "基础扩展"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch10-039",
+    "chapterId": "ch10",
+    "subchapterId": "ch10-s2",
+    "knowledgePointIds": [
+      "NvM Logical Block"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "NvM Logical Block · Nonvolatile Memory Logical Block",
+    "question": "为何一个NvM逻辑块不能简单等同一个Flash物理擦除扇区？",
+    "options": [
+      {
+        "id": "A",
+        "text": "因为所有NvM数据必定只存在RAM"
+      },
+      {
+        "id": "B",
+        "text": "NvM管理逻辑数据，底层抽象还可能处理映射、元数据和物理擦除约束"
+      },
+      {
+        "id": "C",
+        "text": "因为Flash无需擦除就能任意改写"
+      },
+      {
+        "id": "D",
+        "text": "因为逻辑块ID就是Flash物理地址"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "逻辑块是上层数据组织，物理布局由存储栈和器件约束共同决定；磨损和空间预算必须沿层次分析。",
+    "optionExplanations": {
+      "A": "NvM面向非易失性存储，但可有RAM镜像等配置。",
+      "B": "逻辑块是上层数据组织，物理布局由存储栈和器件约束共同决定；磨损和空间预算必须沿层次分析。",
+      "C": "Flash编程和擦除存在器件约束。",
+      "D": "逻辑ID与物理地址不是必然一一对应。"
+    },
+    "engineeringContext": "审查参数掉电保存方案时，不用“块数×擦除扇区”直接推导最终物理布局。",
+    "commonMistakes": [
+      "将“因为所有NvM数据必定只存在RAM”当作答案：NvM面向非易失性存储，但可有RAM镜像等配置。"
+    ],
+    "terminology": [
+      {
+        "term": "NvM Logical Block",
+        "fullName": "Nonvolatile Memory Logical Block",
+        "definition": "逻辑块是上层数据组织，物理布局由存储栈和器件约束共同决定；磨损和空间预算必须沿层次分析。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR Classic Platform",
+        "url": "https://www.autosar.org/standards/classic-platform"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch10-040"
+    ],
+    "tags": [
+      "NvM Logical Block",
+      "ADCU",
+      "接口分析"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch10-040",
+    "chapterId": "ch10",
+    "subchapterId": "ch10-s2",
+    "knowledgePointIds": [
+      "CanTp vs CanNm"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "CanTp vs CanNm · CAN Transport Layer / CAN Network Management",
+    "question": "CanTp 与 CanNm 的分工如何区分？",
+    "options": [
+      {
+        "id": "A",
+        "text": "两者都只负责把应用信号转换单位"
+      },
+      {
+        "id": "B",
+        "text": "CanNm把大DID响应切成CF，CanTp发NM PDU"
+      },
+      {
+        "id": "C",
+        "text": "CanTp负责ISO-TP分段传输，CanNm负责CAN网络管理协作"
+      },
+      {
+        "id": "D",
+        "text": "两者都直接读取Ethernet PHY寄存器"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "传输层分段和网络唤醒/休眠协调是不同问题。诊断无法传输时不能仅凭网络活跃就判定CanTp工作正常。",
+    "optionExplanations": {
+      "A": "信号缩放并非两模块主要职责。",
+      "B": "把两个职责颠倒了。",
+      "C": "传输层分段和网络唤醒/休眠协调是不同问题。诊断无法传输时不能仅凭网络活跃就判定CanTp工作正常。",
+      "D": "它们属于CAN相关栈。"
+    },
+    "engineeringContext": "诊断刷写期间区分NM保活与ISO-TP数据传输两条交互路径。",
+    "commonMistakes": [
+      "将“两者都只负责把应用信号转换单位”当作答案：信号缩放并非两模块主要职责。"
+    ],
+    "terminology": [
+      {
+        "term": "CanTp vs CanNm",
+        "fullName": "CAN Transport Layer / CAN Network Management",
+        "definition": "传输层分段和网络唤醒/休眠协调是不同问题。诊断无法传输时不能仅凭网络活跃就判定CanTp工作正常。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR Classic Platform",
+        "url": "https://www.autosar.org/standards/classic-platform"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch10-041"
+    ],
+    "tags": [
+      "CanTp vs CanNm",
+      "ADCU",
+      "接口分析"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch10-041",
+    "chapterId": "ch10",
+    "subchapterId": "ch10-s2",
+    "knowledgePointIds": [
+      "PduR Routing Table"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "PduR Routing Table · PDU Router Configuration",
+    "question": "下层成功收到PDU但上层预期模块无回调，PduR侧最值得核查哪项？",
+    "options": [
+      {
+        "id": "A",
+        "text": "只改变应用信号的物理单位"
+      },
+      {
+        "id": "B",
+        "text": "假设上层ID必须等于总线CAN ID"
+      },
+      {
+        "id": "C",
+        "text": "删除所有配置再凭空重建"
+      },
+      {
+        "id": "D",
+        "text": "路由路径、PDU ID映射与目标模块配置"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "PduR根据生成配置转发PDU；软件ID可能在不同接口层分别定义，不能用数值相等推断路由正确。",
+    "optionExplanations": {
+      "A": "数据单位不解释缺失的路由回调。",
+      "B": "软件PDU handle与线上标识不同命名空间。",
+      "C": "应先依据路径和handle证据定位配置差异。",
+      "D": "PduR根据生成配置转发PDU；软件ID可能在不同接口层分别定义，不能用数值相等推断路由正确。"
+    },
+    "engineeringContext": "配置合并后某诊断连接只收不达DCM时逐段追踪PDU handle。",
+    "commonMistakes": [
+      "将“只改变应用信号的物理单位”当作答案：数据单位不解释缺失的路由回调。"
+    ],
+    "terminology": [
+      {
+        "term": "PduR Routing Table",
+        "fullName": "PDU Router Configuration",
+        "definition": "PduR根据生成配置转发PDU；软件ID可能在不同接口层分别定义，不能用数值相等推断路由正确。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR Classic Platform",
+        "url": "https://www.autosar.org/standards/classic-platform"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch10-042"
+    ],
+    "tags": [
+      "PduR Routing Table",
+      "ADCU",
+      "接口分析"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch10-042",
+    "chapterId": "ch10",
+    "subchapterId": "ch10-s2",
+    "knowledgePointIds": [
+      "Wakeup Validation"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Wakeup Validation · ECU Wakeup Validation",
+    "question": "检测到潜在wakeup后，执行wakeup validation的工程意义是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "确认满足项目定义的有效唤醒条件，避免把所有扰动当作有效请求"
+      },
+      {
+        "id": "B",
+        "text": "把任何电气毛刺都自动证明为合法业务"
+      },
+      {
+        "id": "C",
+        "text": "保证所有应用Runnable已经执行完成"
+      },
+      {
+        "id": "D",
+        "text": "自动清除全部DTC和安全等级"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "EcuM等电源管理相关机制须与唤醒源及通信栈协作。检测、验证、允许通信和启动应用是不同阶段，具体路径取决于配置。",
+    "optionExplanations": {
+      "A": "EcuM等电源管理相关机制须与唤醒源及通信栈协作。检测、验证、允许通信和启动应用是不同阶段，具体路径取决于配置。",
+      "B": "验证需要具体条件，而非自动接受。",
+      "C": "唤醒验证与应用完成状态不同。",
+      "D": "这种跨层动作没有通用必然关系。"
+    },
+    "engineeringContext": "排查夜间异常唤醒时记录原始唤醒源、验证结论与进入的电源状态。",
+    "commonMistakes": [
+      "将“把任何电气毛刺都自动证明为合法业务”当作答案：验证需要具体条件，而非自动接受。"
+    ],
+    "terminology": [
+      {
+        "term": "Wakeup Validation",
+        "fullName": "ECU Wakeup Validation",
+        "definition": "EcuM等电源管理相关机制须与唤醒源及通信栈协作。检测、验证、允许通信和启动应用是不同阶段，具体路径取决于配置。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR Classic Platform",
+        "url": "https://www.autosar.org/standards/classic-platform"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch10-043"
+    ],
+    "tags": [
+      "Wakeup Validation",
+      "ADCU",
+      "接口分析"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch10-043",
+    "chapterId": "ch10",
+    "subchapterId": "ch10-s2",
+    "knowledgePointIds": [
+      "EthIf vs TcpIp"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "EthIf vs TcpIp · Ethernet Interface / TCP-IP Stack",
+    "question": "EthIf 与 TcpIp 的主要层次区别是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "EthIf实现所有UDS服务，TcpIp实现NvM"
+      },
+      {
+        "id": "B",
+        "text": "EthIf提供Ethernet接口抽象，TcpIp实现IP及相关传输层协议能力"
+      },
+      {
+        "id": "C",
+        "text": "TcpIp直接定义每个MDI引脚电压容限"
+      },
+      {
+        "id": "D",
+        "text": "两者只是同一模块的随意别名"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "网络接口抽象与IP/TCP/UDP协议处理有不同职责。Link Up与socket可用之间有多层状态，调试应沿模块接口追踪。",
+    "optionExplanations": {
+      "A": "这些业务与存储职责不属于这里。",
+      "B": "网络接口抽象与IP/TCP/UDP协议处理有不同职责。Link Up与socket可用之间有多层状态，调试应沿模块接口追踪。",
+      "C": "引脚电气规格属于PHY硬件。",
+      "D": "AUTOSAR按模块职责区分它们。"
+    },
+    "engineeringContext": "服务连接失败时分别检查EthIf链路通知和TcpIp地址/连接状态。",
+    "commonMistakes": [
+      "将“EthIf实现所有UDS服务，TcpIp实现NvM”当作答案：这些业务与存储职责不属于这里。"
+    ],
+    "terminology": [
+      {
+        "term": "EthIf vs TcpIp",
+        "fullName": "Ethernet Interface / TCP-IP Stack",
+        "definition": "网络接口抽象与IP/TCP/UDP协议处理有不同职责。Link Up与socket可用之间有多层状态，调试应沿模块接口追踪。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR Classic Platform",
+        "url": "https://www.autosar.org/standards/classic-platform"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch10-044"
+    ],
+    "tags": [
+      "EthIf vs TcpIp",
+      "ADCU",
+      "接口分析"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch10-044",
+    "chapterId": "ch10",
+    "subchapterId": "ch10-s2",
+    "knowledgePointIds": [
+      "WdgM Checkpoint"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "WdgM Checkpoint · Watchdog Manager Supervision Checkpoint",
+    "question": "WdgM检查点最有价值的用途是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "仅证明一个后台喂狗线程仍能调度"
+      },
+      {
+        "id": "B",
+        "text": "为UDS请求自动生成密钥"
+      },
+      {
+        "id": "C",
+        "text": "为受监督实体的执行进展和配置的时序/逻辑监督提供证据"
+      },
+      {
+        "id": "D",
+        "text": "使关键代码执行时间变为零"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "WdgM根据配置使用检查点进行alive、deadline或logical等监督；具体启用哪些监督及其阈值需要明确，不能仅凭模块存在声称全面覆盖。",
+    "optionExplanations": {
+      "A": "检查点应关联受监督功能，不能只盲目喂硬件狗。",
+      "B": "这与执行监督不是同一功能。",
+      "C": "WdgM根据配置使用检查点进行alive、deadline或logical等监督；具体启用哪些监督及其阈值需要明确，不能仅凭模块存在声称全面覆盖。",
+      "D": "监督不会消除执行开销与阻塞。"
+    },
+    "engineeringContext": "选择关键任务检查点时，让入口、完成和异常路径对应真实功能进展。",
+    "commonMistakes": [
+      "将“仅证明一个后台喂狗线程仍能调度”当作答案：检查点应关联受监督功能，不能只盲目喂硬件狗。"
+    ],
+    "terminology": [
+      {
+        "term": "WdgM Checkpoint",
+        "fullName": "Watchdog Manager Supervision Checkpoint",
+        "definition": "WdgM根据配置使用检查点进行alive、deadline或logical等监督；具体启用哪些监督及其阈值需要明确，不能仅凭模块存在声称全面覆盖。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR Classic Platform",
+        "url": "https://www.autosar.org/standards/classic-platform"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch10-045"
+    ],
+    "tags": [
+      "WdgM Checkpoint",
+      "ADCU",
+      "接口分析"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch10-045",
+    "chapterId": "ch10",
+    "subchapterId": "ch10-s2",
+    "knowledgePointIds": [
+      "Adaptive Manifest"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Adaptive Manifest · AUTOSAR Adaptive Manifest",
+    "question": "Adaptive部署语境中的Manifest主要用来表达什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "直接替代ELF内所有可执行指令"
+      },
+      {
+        "id": "B",
+        "text": "等同于CAN DBC中的每个SG_信号"
+      },
+      {
+        "id": "C",
+        "text": "永远只包含一行VIN文本"
+      },
+      {
+        "id": "D",
+        "text": "机器、执行或服务实例等配置描述，具体种类依规范定义"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Manifest是Adaptive配置描述的重要载体。可执行文件正确也不能证明其部署、启动和通信配置相容。",
+    "optionExplanations": {
+      "A": "配置描述与程序指令不等同。",
+      "B": "两者面对不同配置对象和体系。",
+      "C": "Manifest具有结构化部署/配置含义。",
+      "D": "Manifest是Adaptive配置描述的重要载体。可执行文件正确也不能证明其部署、启动和通信配置相容。"
+    },
+    "engineeringContext": "在ADCU部署新进程时同时管理可执行件与相关Manifest的基线。",
+    "commonMistakes": [
+      "将“直接替代ELF内所有可执行指令”当作答案：配置描述与程序指令不等同。"
+    ],
+    "terminology": [
+      {
+        "term": "Adaptive Manifest",
+        "fullName": "AUTOSAR Adaptive Manifest",
+        "definition": "Manifest是Adaptive配置描述的重要载体。可执行文件正确也不能证明其部署、启动和通信配置相容。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR Classic Platform",
+        "url": "https://www.autosar.org/standards/classic-platform"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch10-046"
+    ],
+    "tags": [
+      "Adaptive Manifest",
+      "ADCU",
+      "接口分析"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch10-046",
+    "chapterId": "ch10",
+    "subchapterId": "ch10-s2",
+    "knowledgePointIds": [
+      "Platform Health Management"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Platform Health Management · AUTOSAR Adaptive Platform Health Management",
+    "question": "Adaptive PHM 的目标更接近哪项？",
+    "options": [
+      {
+        "id": "A",
+        "text": "监督平台/应用执行健康并按配置触发相关恢复处理"
+      },
+      {
+        "id": "B",
+        "text": "替代物理温度传感器测量所有结温"
+      },
+      {
+        "id": "C",
+        "text": "保证网络每帧绝对不丢失"
+      },
+      {
+        "id": "D",
+        "text": "直接把任意用户需求转换为代码"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "PHM即Platform Health Management，与受监督实体、检查点和恢复动作协作；失效反应的安全合理性仍需系统级设计。",
+    "optionExplanations": {
+      "A": "PHM即Platform Health Management，与受监督实体、检查点和恢复动作协作；失效反应的安全合理性仍需系统级设计。",
+      "B": "健康管理不等于硬件热测量。",
+      "C": "执行监督不提供这种传输保证。",
+      "D": "PHM不是需求自动生成器。"
+    },
+    "engineeringContext": "分析Adaptive进程无响应时，把PHM监督配置与Execution Management恢复策略对齐。",
+    "commonMistakes": [
+      "将“替代物理温度传感器测量所有结温”当作答案：健康管理不等于硬件热测量。"
+    ],
+    "terminology": [
+      {
+        "term": "Platform Health Management",
+        "fullName": "AUTOSAR Adaptive Platform Health Management",
+        "definition": "PHM即Platform Health Management，与受监督实体、检查点和恢复动作协作；失效反应的安全合理性仍需系统级设计。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR Classic Platform",
+        "url": "https://www.autosar.org/standards/classic-platform"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch10-047"
+    ],
+    "tags": [
+      "Platform Health Management",
+      "ADCU",
+      "接口分析"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch10-047",
+    "chapterId": "ch10",
+    "subchapterId": "ch10-s2",
+    "knowledgePointIds": [
+      "Multicore Configuration"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Multicore Configuration · AUTOSAR Multicore Integration",
+    "question": "把一个BSW调用移动到另一核后出现问题，哪项是合理的集成核查？",
+    "options": [
+      {
+        "id": "A",
+        "text": "API名字没变就足以证明所有上下文合法"
+      },
+      {
+        "id": "B",
+        "text": "核查分区/核归属、允许调用上下文、跨核通信与共享资源同步"
+      },
+      {
+        "id": "C",
+        "text": "只把所有变量改成volatile即可"
+      },
+      {
+        "id": "D",
+        "text": "删掉所有超时以免报错"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "AUTOSAR集成需要遵循模块接口和配置约束。多核移动可能改变执行上下文、并发及回调路径，应由具体版本和供应商实现说明支撑。",
+    "optionExplanations": {
+      "A": "相同接口名不消除调用上下文约束。",
+      "B": "AUTOSAR集成需要遵循模块接口和配置约束。多核移动可能改变执行上下文、并发及回调路径，应由具体版本和供应商实现说明支撑。",
+      "C": "volatile不提供互斥、原子性或完整内存序。",
+      "D": "这样会掩盖失效而非修复并发/上下文错误。"
+    },
+    "engineeringContext": "ADCU迁移BSW任务核分配时做配置差异和时序验证。",
+    "commonMistakes": [
+      "将“API名字没变就足以证明所有上下文合法”当作答案：相同接口名不消除调用上下文约束。"
+    ],
+    "terminology": [
+      {
+        "term": "Multicore Configuration",
+        "fullName": "AUTOSAR Multicore Integration",
+        "definition": "AUTOSAR集成需要遵循模块接口和配置约束。多核移动可能改变执行上下文、并发及回调路径，应由具体版本和供应商实现说明支撑。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR Classic Platform",
+        "url": "https://www.autosar.org/standards/classic-platform"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch10-048"
+    ],
+    "tags": [
+      "Multicore Configuration",
+      "ADCU",
+      "接口分析"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch10-048",
+    "chapterId": "ch10",
+    "subchapterId": "ch10-s3",
+    "knowledgePointIds": [
+      "NvM Logical Storage Budget"
+    ],
+    "type": "calculation",
+    "difficulty": 3,
+    "title": "NvM Logical Storage Budget · Nonvolatile Memory Logical Storage Budget",
+    "question": "教学预算：16个逻辑存储记录，每个含32 byte业务数据、4 byte CRC、8 byte元数据。忽略对齐及底层冗余，逻辑总量多少byte？",
+    "options": [],
+    "correctAnswers": [
+      "704"
+    ],
+    "explanation": "每记录44 byte，16条共704 byte。这只是题设逻辑预算；Fee垃圾回收、冗余块、磨损均衡及Flash擦除单元会增加实际需求。",
+    "optionExplanations": {},
+    "engineeringContext": "在评审NvM参数预算时先区分逻辑数据量和物理介质预留量。",
+    "commonMistakes": [
+      "把32×16当完整预算，漏掉校验与元数据；或把704 byte直接当最终Flash保留量。"
+    ],
+    "terminology": [
+      {
+        "term": "NvM Logical Storage Budget",
+        "fullName": "Nonvolatile Memory Logical Storage Budget",
+        "definition": "每记录44 byte，16条共704 byte。这只是题设逻辑预算；Fee垃圾回收、冗余块、磨损均衡及Flash擦除单元会增加实际需求。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR Classic Platform",
+        "url": "https://www.autosar.org/standards/classic-platform"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch10-049"
+    ],
+    "tags": [
+      "NvM Logical Storage Budget",
+      "ADCU",
+      "接口分析"
+    ],
+    "estimatedTime": 150,
+    "version": "1.1.0",
+    "verificationStatus": "verified",
+    "numericAnswer": 704,
+    "tolerance": 1e-06,
+    "calculationFormula": "M=16\\times(32+4+8)=704\\;byte"
+  },
+  {
+    "id": "ch10-049",
+    "chapterId": "ch10",
+    "subchapterId": "ch10-s3",
+    "knowledgePointIds": [
+      "FiM Permission Diagnosis"
+    ],
+    "type": "troubleshooting",
+    "difficulty": 4,
+    "title": "FiM Permission Diagnosis · Function Inhibition Configuration Diagnosis",
+    "question": "某故障已停止上报FAILED，应用功能仍被FiM禁止。按证据分析，不能先假定FiM实现错误。",
+    "options": [],
+    "correctAnswers": [
+      "读取实际DEM事件状态与操作周期/恢复条件；核查FiM使用哪些状态位和事件组合；核查许可查询和通知路径；对照配置触发恢复并记录状态转移。"
+    ],
+    "explanation": "“不再上报失败”不等于所有已存诊断状态都已清除，许可还可能受其他事件影响。先辨别上报值、持久状态和配置逻辑。",
+    "optionExplanations": {},
+    "engineeringContext": "热传感故障消失后控制功能恢复条件联调。",
+    "commonMistakes": [
+      "只清一个DTC或重启应用就宣布FiM错误已修复。"
+    ],
+    "terminology": [
+      {
+        "term": "FiM Permission Diagnosis",
+        "fullName": "Function Inhibition Configuration Diagnosis",
+        "definition": "“不再上报失败”不等于所有已存诊断状态都已清除，许可还可能受其他事件影响。先辨别上报值、持久状态和配置逻辑。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR Classic Platform",
+        "url": "https://www.autosar.org/standards/classic-platform"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch10-050"
+    ],
+    "tags": [
+      "FiM Permission Diagnosis",
+      "ADCU",
+      "接口分析"
+    ],
+    "estimatedTime": 150,
+    "version": "1.1.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "列出事件实时报告与DEM状态的区别",
+      "查FiM全部关联事件和抑制掩码",
+      "对齐许可查询/通知与应用反应",
+      "通过恢复场景证据验证配置"
+    ]
+  },
+  {
+    "id": "ch10-050",
+    "chapterId": "ch10",
+    "subchapterId": "ch10-s3",
+    "knowledgePointIds": [
+      "Manifest Baseline Contract"
+    ],
+    "type": "troubleshooting",
+    "difficulty": 4,
+    "title": "Manifest Baseline Contract · Executable and Manifest Baseline Consistency",
+    "question": "升级后Adaptive可执行文件能在命令行运行，但受平台管理时无法启动。如何排查配置与交付基线？",
+    "options": [],
+    "correctAnswers": [
+      "核查Execution Manifest、机器/状态相关配置、可执行路径、权限、依赖及启动条件；确认可执行件与生成配置来自兼容基线；分析平台管理日志并最小化复现。"
+    ],
+    "explanation": "命令行直接运行与受Execution Management启动具有不同环境、配置及状态前提。成功运行二进制不能验证完整平台部署合同。",
+    "optionExplanations": {},
+    "engineeringContext": "ADCU软件发布中把可执行件和Manifest作为一致交付单元。",
+    "commonMistakes": [
+      "只反复编译二进制，忽略Manifest版本与启动上下文。"
+    ],
+    "terminology": [
+      {
+        "term": "Manifest Baseline Contract",
+        "fullName": "Executable and Manifest Baseline Consistency",
+        "definition": "命令行直接运行与受Execution Management启动具有不同环境、配置及状态前提。成功运行二进制不能验证完整平台部署合同。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR Classic Platform",
+        "url": "https://www.autosar.org/standards/classic-platform"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch10-026"
+    ],
+    "tags": [
+      "Manifest Baseline Contract",
+      "ADCU",
+      "接口分析"
+    ],
+    "estimatedTime": 150,
+    "version": "1.1.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "检查可执行件与配置基线",
+      "检查启动条件、依赖、权限和路径",
+      "比较手动与平台管理环境",
+      "以平台日志和恢复启动的对照证据收敛"
+    ]
+  }
+]

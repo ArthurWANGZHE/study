@@ -1,0 +1,3088 @@
+[
+  {
+    "id": "ch09-001",
+    "chapterId": "ch09",
+    "subchapterId": "ch09-s1",
+    "knowledgePointIds": [
+      "SOME/IP Message ID"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "SOME/IP Message ID",
+    "question": "SOME/IP Message ID 由哪两个标识组成？",
+    "options": [
+      {
+        "id": "A",
+        "text": "Service ID 与 Method/Event ID"
+      },
+      {
+        "id": "B",
+        "text": "Client ID 与 Session ID"
+      },
+      {
+        "id": "C",
+        "text": "源 MAC 与目的 MAC"
+      },
+      {
+        "id": "D",
+        "text": "VID 与 PCP"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Message ID 用于定位服务中的方法或事件；Request ID 用于关联请求实例，两者用途不同。",
+    "optionExplanations": {
+      "A": "Message ID 用于定位服务中的方法或事件；Request ID 用于关联请求实例，两者用途不同。",
+      "B": "这两个字段构成 Request ID。",
+      "C": "MAC 属于以太网层。",
+      "D": "这两个属于 VLAN 标签。"
+    },
+    "engineeringContext": "查找错误服务路由。",
+    "commonMistakes": [
+      "把 Message ID 与 Request ID 互换。"
+    ],
+    "terminology": [
+      {
+        "term": "SOME/IP Message ID",
+        "fullName": "SOME/IP Message ID",
+        "definition": "Message ID 用于定位服务中的方法或事件；Request ID 用于关联请求实例，两者用途不同。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR SOME/IP Protocol R21-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R21-11/FO/AUTOSAR_PRS_SOMEIPProtocol.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch09-002"
+    ],
+    "tags": [
+      "SOME/IP Message ID",
+      "ADCU"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch09-002",
+    "chapterId": "ch09",
+    "subchapterId": "ch09-s1",
+    "knowledgePointIds": [
+      "SOME/IP Length"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "SOME/IP Length",
+    "question": "SOME/IP 负载为 20 字节，固定头 16 字节，Length 字段应为？",
+    "options": [
+      {
+        "id": "A",
+        "text": "20"
+      },
+      {
+        "id": "B",
+        "text": "36"
+      },
+      {
+        "id": "C",
+        "text": "16"
+      },
+      {
+        "id": "D",
+        "text": "28"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Length=8+payload，故为 28；消息总字节数=8+Length=36。此题无额外 E2E 头或 TP 扩展。",
+    "optionExplanations": {
+      "A": "Length 还覆盖从 Request ID 开始的 8 字节固定头尾部。",
+      "B": "36 是包含完整固定头的消息总长度。",
+      "C": "固定头大小并不等于本报文 Length。",
+      "D": "Length=8+payload，故为 28；消息总字节数=8+Length=36。此题无额外 E2E 头或 TP 扩展。"
+    },
+    "engineeringContext": "实现接收长度校验。",
+    "commonMistakes": [
+      "把 Length 当成仅负载长度。"
+    ],
+    "terminology": [
+      {
+        "term": "SOME/IP Length",
+        "fullName": "SOME/IP Length",
+        "definition": "Length=8+payload，故为 28；消息总字节数=8+Length=36。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR SOME/IP Protocol R21-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R21-11/FO/AUTOSAR_PRS_SOMEIPProtocol.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch09-003"
+    ],
+    "tags": [
+      "SOME/IP Length",
+      "ADCU"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch09-003",
+    "chapterId": "ch09",
+    "subchapterId": "ch09-s1",
+    "knowledgePointIds": [
+      "SOME/IP Request ID"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "SOME/IP Request ID",
+    "question": "并行请求的响应需要关联到原请求，最直接检查哪个字段？",
+    "options": [
+      {
+        "id": "A",
+        "text": "IPv4 TTL"
+      },
+      {
+        "id": "B",
+        "text": "VLAN DEI"
+      },
+      {
+        "id": "C",
+        "text": "Request ID"
+      },
+      {
+        "id": "D",
+        "text": "Ethernet FCS"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "服务端响应保留对应请求的 Request ID，客户端结合连接/服务上下文管理未完成调用。",
+    "optionExplanations": {
+      "A": "TTL 是 IP 转发跳数相关字段。",
+      "B": "DEI 不标识请求实例。",
+      "C": "服务端响应保留对应请求的 Request ID，客户端结合连接/服务上下文管理未完成调用。",
+      "D": "FCS 不表示应用请求关联。"
+    },
+    "engineeringContext": "并行诊断服务代理。",
+    "commonMistakes": [
+      "仅按响应到达顺序匹配并行调用。"
+    ],
+    "terminology": [
+      {
+        "term": "SOME/IP Request ID",
+        "fullName": "SOME/IP Request ID",
+        "definition": "服务端响应保留对应请求的 Request ID，客户端结合连接/服务上下文管理未完成调用。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR SOME/IP Protocol R21-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R21-11/FO/AUTOSAR_PRS_SOMEIPProtocol.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch09-004"
+    ],
+    "tags": [
+      "SOME/IP Request ID",
+      "ADCU"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch09-004",
+    "chapterId": "ch09",
+    "subchapterId": "ch09-s1",
+    "knowledgePointIds": [
+      "SOME/IP Field"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "SOME/IP Field",
+    "question": "Field 的 Getter、Setter、Notifier 分别用于什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "供电、休眠、复位"
+      },
+      {
+        "id": "B",
+        "text": "读取、写入、变化通知"
+      },
+      {
+        "id": "C",
+        "text": "路由、加密、解密"
+      },
+      {
+        "id": "D",
+        "text": "建链、拆链、重传"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Field 可提供 Getter、Setter 和通知能力；具体接口是否同时提供三者由服务定义决定。",
+    "optionExplanations": {
+      "A": "电源服务可能使用 Field，但三者不由 Field 定义。",
+      "B": "Field 可提供 Getter、Setter 和通知能力；具体接口是否同时提供三者由服务定义决定。",
+      "C": "Field 访问器不是网络安全功能。",
+      "D": "这些不是 Field 的语义。"
+    },
+    "engineeringContext": "车辆状态服务接口评审。",
+    "commonMistakes": [
+      "认为所有 Field 都必须有全部访问器。"
+    ],
+    "terminology": [
+      {
+        "term": "SOME/IP Field",
+        "fullName": "SOME/IP Field",
+        "definition": "Field 可提供 Getter、Setter 和通知能力；具体接口是否同时提供三者由服务定义决定。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR SOME/IP Protocol R21-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R21-11/FO/AUTOSAR_PRS_SOMEIPProtocol.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch09-005"
+    ],
+    "tags": [
+      "SOME/IP Field",
+      "ADCU"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch09-005",
+    "chapterId": "ch09",
+    "subchapterId": "ch09-s1",
+    "knowledgePointIds": [
+      "SOME/IP Fire-and-forget"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "SOME/IP Fire-and-forget",
+    "question": "Fire-and-forget 调用最显著的接口语义是？",
+    "options": [
+      {
+        "id": "A",
+        "text": "不期待正常的应用响应"
+      },
+      {
+        "id": "B",
+        "text": "服务一定执行成功"
+      },
+      {
+        "id": "C",
+        "text": "底层一定使用 UDP"
+      },
+      {
+        "id": "D",
+        "text": "无需定义方法输入参数"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "调用方不等待正常的响应消息；要确认业务效果，需要另行定义状态反馈或可靠性机制。",
+    "optionExplanations": {
+      "A": "调用方不等待正常的响应消息；要确认业务效果，需要另行定义状态反馈或可靠性机制。",
+      "B": "无响应语义不构成成功证明。",
+      "C": "语义不等于固定传输协议。",
+      "D": "是否有参数由接口契约决定。"
+    },
+    "engineeringContext": "非关键通知型控制接口。",
+    "commonMistakes": [
+      "把“不等响应”理解成“无失败可能”。"
+    ],
+    "terminology": [
+      {
+        "term": "SOME/IP Fire-and-forget",
+        "fullName": "SOME/IP Fire-and-forget",
+        "definition": "调用方不等待正常的响应消息；要确认业务效果，需要另行定义状态反馈或可靠性机制。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR SOME/IP Protocol R21-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R21-11/FO/AUTOSAR_PRS_SOMEIPProtocol.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch09-006"
+    ],
+    "tags": [
+      "SOME/IP Fire-and-forget",
+      "ADCU"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch09-006",
+    "chapterId": "ch09",
+    "subchapterId": "ch09-s1",
+    "knowledgePointIds": [
+      "SD OfferService"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "SD OfferService",
+    "question": "SOME/IP-SD OfferService 主要用于什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "替代所有事件负载"
+      },
+      {
+        "id": "B",
+        "text": "强制把 TCP 改为 UDP"
+      },
+      {
+        "id": "C",
+        "text": "认证固件签名"
+      },
+      {
+        "id": "D",
+        "text": "宣告服务实例可用性"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Offer 描述服务实例、版本和端点等发现信息；收到 Offer 后仍需检查版本兼容和所需连接条件。",
+    "optionExplanations": {
+      "A": "Offer 不承载所有业务事件值。",
+      "B": "Offer 不改变传输协议栈定义。",
+      "C": "这是安全更新验证职责。",
+      "D": "Offer 描述服务实例、版本和端点等发现信息；收到 Offer 后仍需检查版本兼容和所需连接条件。"
+    },
+    "engineeringContext": "启动期服务发现。",
+    "commonMistakes": [
+      "认为收到 Offer 等于每个方法调用已成功。"
+    ],
+    "terminology": [
+      {
+        "term": "SD OfferService",
+        "fullName": "SD OfferService",
+        "definition": "Offer 描述服务实例、版本和端点等发现信息；收到 Offer 后仍需检查版本兼容和所需连接条件。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR SOME/IP-SD R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/FO/AUTOSAR_PRS_SOMEIPServiceDiscoveryProtocol.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch09-007"
+    ],
+    "tags": [
+      "SD OfferService",
+      "ADCU"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch09-007",
+    "chapterId": "ch09",
+    "subchapterId": "ch09-s1",
+    "knowledgePointIds": [
+      "SD Eventgroup"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "SD Eventgroup",
+    "question": "为什么订阅 SOME/IP 事件时需要 Eventgroup？",
+    "options": [
+      {
+        "id": "A",
+        "text": "所有事件组必须只有一个事件"
+      },
+      {
+        "id": "B",
+        "text": "事件组取消版本检查"
+      },
+      {
+        "id": "C",
+        "text": "SD 以事件组管理订阅关系"
+      },
+      {
+        "id": "D",
+        "text": "事件组就是 IP 子网"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "事件/Field Notifier 归属事件组，客户端订阅目标组。应从服务定义核对组与事件的映射。",
+    "optionExplanations": {
+      "A": "一组可含多个事件/通知，具体由接口定义。",
+      "B": "事件组不能替代接口版本兼容。",
+      "C": "事件/Field Notifier 归属事件组，客户端订阅目标组。应从服务定义核对组与事件的映射。",
+      "D": "Eventgroup 为服务接口层对象。"
+    },
+    "engineeringContext": "定位有 Offer 但无事件。",
+    "commonMistakes": [
+      "把事件 ID 直接当作 Eventgroup ID。"
+    ],
+    "terminology": [
+      {
+        "term": "SD Eventgroup",
+        "fullName": "SD Eventgroup",
+        "definition": "事件/Field Notifier 归属事件组，客户端订阅目标组。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR SOME/IP-SD R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/FO/AUTOSAR_PRS_SOMEIPServiceDiscoveryProtocol.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch09-008"
+    ],
+    "tags": [
+      "SD Eventgroup",
+      "ADCU"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch09-008",
+    "chapterId": "ch09",
+    "subchapterId": "ch09-s1",
+    "knowledgePointIds": [
+      "SOME/IP Return Code"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "SOME/IP Return Code",
+    "question": "普通响应中的 Return Code 应如何使用？",
+    "options": [
+      {
+        "id": "A",
+        "text": "可以忽略消息长度和版本"
+      },
+      {
+        "id": "B",
+        "text": "与 Message Type 和服务契约一起解释"
+      },
+      {
+        "id": "C",
+        "text": "等价于 TCP ACK 序号"
+      },
+      {
+        "id": "D",
+        "text": "永远代表物理网络故障"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "消息类型表明响应/错误等语义，Return Code 表明相应结果；业务 payload 还可能有额外状态。",
+    "optionExplanations": {
+      "A": "这些校验独立且不可省略。",
+      "B": "消息类型表明响应/错误等语义，Return Code 表明相应结果；业务 payload 还可能有额外状态。",
+      "C": "这是应用协议字段而非传输确认。",
+      "D": "应用错误也可以通过协议报告。"
+    },
+    "engineeringContext": "跨供应商接口联调。",
+    "commonMistakes": [
+      "仅看返回码字节而忽略上下文。"
+    ],
+    "terminology": [
+      {
+        "term": "SOME/IP Return Code",
+        "fullName": "SOME/IP Return Code",
+        "definition": "消息类型表明响应/错误等语义，Return Code 表明相应结果；业务 payload 还可能有额外状态。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR SOME/IP Protocol R21-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R21-11/FO/AUTOSAR_PRS_SOMEIPProtocol.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch09-009"
+    ],
+    "tags": [
+      "SOME/IP Return Code",
+      "ADCU"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch09-009",
+    "chapterId": "ch09",
+    "subchapterId": "ch09-s1",
+    "knowledgePointIds": [
+      "SOME/IP header validation"
+    ],
+    "type": "multiple",
+    "difficulty": 3,
+    "title": "SOME/IP header validation",
+    "question": "接收不可信 SOME/IP 流量，哪些验证合理？（多选）",
+    "options": [
+      {
+        "id": "A",
+        "text": "校验 Length 与可用缓冲区"
+      },
+      {
+        "id": "B",
+        "text": "核对协议和接口版本"
+      },
+      {
+        "id": "C",
+        "text": "按接口定义检查负载约束"
+      },
+      {
+        "id": "D",
+        "text": "因有 TCP 就信任所有长度"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "B",
+      "C"
+    ],
+    "explanation": "先校验封装边界，再验证接口和业务内容；同时给缓冲区设置上限。",
+    "optionExplanations": {
+      "A": "防止越界并处理 TCP 半包。",
+      "B": "不兼容版本不能按相同布局盲目解析。",
+      "C": "固定头有效不代表业务数据有效。",
+      "D": "TCP 保证传输语义，不保证应用长度合法。"
+    },
+    "engineeringContext": "服务网关输入校验。",
+    "commonMistakes": [
+      "把可靠传输视作可信输入。"
+    ],
+    "terminology": [
+      {
+        "term": "SOME/IP header validation",
+        "fullName": "SOME/IP header validation",
+        "definition": "先校验封装边界，再验证接口和业务内容；同时给缓冲区设置上限。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR SOME/IP Protocol R21-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R21-11/FO/AUTOSAR_PRS_SOMEIPProtocol.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch09-010"
+    ],
+    "tags": [
+      "SOME/IP header validation",
+      "ADCU"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch09-010",
+    "chapterId": "ch09",
+    "subchapterId": "ch09-s2",
+    "knowledgePointIds": [
+      "SOME/IP service unavailable"
+    ],
+    "type": "multiple",
+    "difficulty": 4,
+    "title": "SOME/IP service unavailable",
+    "question": "客户端长期收不到目标服务事件，哪些应检查？（多选）",
+    "options": [
+      {
+        "id": "A",
+        "text": "订阅对应 Eventgroup 及 ACK"
+      },
+      {
+        "id": "B",
+        "text": "SD TTL 与续订"
+      },
+      {
+        "id": "C",
+        "text": "组播地址、VLAN、路由策略"
+      },
+      {
+        "id": "D",
+        "text": "只查看 CAN 终端电阻"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "B",
+      "C"
+    ],
+    "explanation": "同时检查控制面订阅状态和事件数据路径，并核对服务版本与端点。",
+    "optionExplanations": {
+      "A": "未建立订阅时不能假设服务会推送。",
+      "B": "订阅有效期可能到期。",
+      "C": "控制面成功不保证数据面可达。",
+      "D": "题设为以太网服务问题，CAN 电阻不能解释该数据路径。"
+    },
+    "engineeringContext": "SD 抓包联调。",
+    "commonMistakes": [
+      "有 Offer 就忽略订阅与网络策略。"
+    ],
+    "terminology": [
+      {
+        "term": "SOME/IP service unavailable",
+        "fullName": "SOME/IP service unavailable",
+        "definition": "同时检查控制面订阅状态和事件数据路径，并核对服务版本与端点。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR SOME/IP-SD R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/FO/AUTOSAR_PRS_SOMEIPServiceDiscoveryProtocol.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch09-011"
+    ],
+    "tags": [
+      "SOME/IP service unavailable",
+      "ADCU"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch09-011",
+    "chapterId": "ch09",
+    "subchapterId": "ch09-s2",
+    "knowledgePointIds": [
+      "SOME/IP instance identity"
+    ],
+    "type": "boolean",
+    "difficulty": 2,
+    "title": "SOME/IP instance identity",
+    "question": "SOME/IP 固定 16 字节头中含有独立的 Service Instance ID 字段。",
+    "options": [
+      {
+        "id": "A",
+        "text": "正确"
+      },
+      {
+        "id": "B",
+        "text": "错误"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "固定头含 Service ID 等字段，没有独立 Instance ID 字段；实例由发现/端点和配置上下文区分。",
+    "optionExplanations": {
+      "A": "该断言不成立。固定头含 Service ID 等字段，没有独立 Instance ID 字段；实例由发现/端点和配置上下文区分。",
+      "B": "固定头含 Service ID 等字段，没有独立 Instance ID 字段；实例由发现/端点和配置上下文区分。"
+    },
+    "engineeringContext": "同一服务多实例设计。",
+    "commonMistakes": [
+      "从业务头里搜索并不存在的实例字段。"
+    ],
+    "terminology": [
+      {
+        "term": "SOME/IP instance identity",
+        "fullName": "SOME/IP instance identity",
+        "definition": "固定头含 Service ID 等字段，没有独立 Instance ID 字段；实例由发现/端点和配置上下文区分。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR SOME/IP Protocol R21-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R21-11/FO/AUTOSAR_PRS_SOMEIPProtocol.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch09-012"
+    ],
+    "tags": [
+      "SOME/IP instance identity",
+      "ADCU"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch09-012",
+    "chapterId": "ch09",
+    "subchapterId": "ch09-s2",
+    "knowledgePointIds": [
+      "SD TTL expiration"
+    ],
+    "type": "boolean",
+    "difficulty": 2,
+    "title": "SD TTL expiration",
+    "question": "SD TTL 过期后，客户端仍可以把旧 Offer 当作永久可用承诺。",
+    "options": [
+      {
+        "id": "A",
+        "text": "正确"
+      },
+      {
+        "id": "B",
+        "text": "错误"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "TTL 限定可用信息有效期。客户端需处理停止提供、超时和重启，旧信息不能作为永久服务可用保证。",
+    "optionExplanations": {
+      "A": "该断言不成立。TTL 限定可用信息有效期。客户端需处理停止提供、超时和重启，旧信息不能作为永久服务可用保证。",
+      "B": "TTL 限定可用信息有效期。客户端需处理停止提供、超时和重启，旧信息不能作为永久服务可用保证。"
+    },
+    "engineeringContext": "服务恢复状态机。",
+    "commonMistakes": [
+      "缓存端点后永不失效。"
+    ],
+    "terminology": [
+      {
+        "term": "SD TTL expiration",
+        "fullName": "SD TTL expiration",
+        "definition": "TTL 限定可用信息有效期。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR SOME/IP-SD R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/FO/AUTOSAR_PRS_SOMEIPServiceDiscoveryProtocol.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch09-013"
+    ],
+    "tags": [
+      "SD TTL expiration",
+      "ADCU"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch09-013",
+    "chapterId": "ch09",
+    "subchapterId": "ch09-s2",
+    "knowledgePointIds": [
+      "SOME/IP total length"
+    ],
+    "type": "calculation",
+    "difficulty": 3,
+    "title": "SOME/IP total length",
+    "question": "固定头无扩展，Length 字段为 0x00000018，整条 SOME/IP 消息有多少字节？",
+    "options": [],
+    "correctAnswers": [
+      "32"
+    ],
+    "explanation": "Length 24 从 Request ID 起计数，前面的 Message ID 与 Length 自身共 8 字节未计入，总长 32 字节。",
+    "optionExplanations": {},
+    "engineeringContext": "流式报文分割。",
+    "commonMistakes": [
+      "在 Length 上再加 16 导致多等待 8 字节。"
+    ],
+    "terminology": [
+      {
+        "term": "SOME/IP total length",
+        "fullName": "SOME/IP total length",
+        "definition": "Length 24 从 Request ID 起计数，前面的 Message ID 与 Length 自身共 8 字节未计入，总长 32 字节。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR SOME/IP Protocol R21-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R21-11/FO/AUTOSAR_PRS_SOMEIPProtocol.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch09-014"
+    ],
+    "tags": [
+      "SOME/IP total length",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "numericAnswer": 32,
+    "tolerance": 0.001,
+    "calculationFormula": "TotalBytes=8+Length=8+24"
+  },
+  {
+    "id": "ch09-014",
+    "chapterId": "ch09",
+    "subchapterId": "ch09-s2",
+    "knowledgePointIds": [
+      "SD TTL timeline"
+    ],
+    "type": "calculation",
+    "difficulty": 3,
+    "title": "SD TTL timeline",
+    "question": "教学模型：t=5 s 收到 TTL=10 s 的 Offer，其后没有续期或停止消息，信息在 t=多少秒到期？",
+    "options": [],
+    "correctAnswers": [
+      "15"
+    ],
+    "explanation": "有效期按接收时刻加 TTL，本模型为 5+10=15 s；实际计时精度和状态转换应按使用的 SD 规范与实现核对。",
+    "optionExplanations": {},
+    "engineeringContext": "测试超时与续约边界。",
+    "commonMistakes": [
+      "从 ECU 上电时刻开始算本次 TTL。"
+    ],
+    "terminology": [
+      {
+        "term": "SD TTL timeline",
+        "fullName": "SD TTL timeline",
+        "definition": "有效期按接收时刻加 TTL，本模型为 5+10=15 s；实际计时精度和状态转换应按使用的 SD 规范与实现核对。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR SOME/IP-SD R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/FO/AUTOSAR_PRS_SOMEIPServiceDiscoveryProtocol.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch09-015"
+    ],
+    "tags": [
+      "SD TTL timeline",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "numericAnswer": 15,
+    "tolerance": 0.001,
+    "calculationFormula": "Expiry=ReceiveTime+TTL"
+  },
+  {
+    "id": "ch09-015",
+    "chapterId": "ch09",
+    "subchapterId": "ch09-s2",
+    "knowledgePointIds": [
+      "SOME/IP header decode"
+    ],
+    "type": "ethernet",
+    "difficulty": 3,
+    "title": "SOME/IP header decode",
+    "question": "解析教学头 1234 0001 00000008 0042 0007 01 01 00 00；指出 Service、Method、Client、Session 和 payload 长度。",
+    "options": [],
+    "correctAnswers": [
+      "按网络字节序：Service=0x1234，Method=0x0001，Client=0x0042，Session=0x0007。Length=8，只覆盖剩余固定头，因此 payload 为 0 字节；Message Type 0x00 表示请求。"
+    ],
+    "explanation": "按网络字节序：Service=0x1234，Method=0x0001，Client=0x0042，Session=0x0007。Length=8，只覆盖剩余固定头，因此 payload 为 0 字节；Message Type 0x00 表示请求。",
+    "optionExplanations": {},
+    "engineeringContext": "SOME/IP 手工解码。",
+    "commonMistakes": [
+      "把 8 解释成 8 字节业务 payload。"
+    ],
+    "terminology": [
+      {
+        "term": "SOME/IP header decode",
+        "fullName": "SOME/IP header decode",
+        "definition": "按网络字节序：Service=0x1234，Method=0x0001，Client=0x0042，Session=0x0007。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR SOME/IP Protocol R21-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R21-11/FO/AUTOSAR_PRS_SOMEIPProtocol.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch09-016"
+    ],
+    "tags": [
+      "SOME/IP header decode",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "四个 ID 正确",
+      "Length 与负载关系",
+      "请求消息类型"
+    ],
+    "packetData": "12 34 00 01 00 00 00 08 00 42 00 07 01 01 00 00"
+  },
+  {
+    "id": "ch09-016",
+    "chapterId": "ch09",
+    "subchapterId": "ch09-s2",
+    "knowledgePointIds": [
+      "SD startup phases"
+    ],
+    "type": "short",
+    "difficulty": 3,
+    "title": "SD startup phases",
+    "question": "为什么服务发现启动使用随机等待、重复发送与稳定期周期宣告，而非所有 ECU 同时高速发包？",
+    "options": [],
+    "correctAnswers": [
+      "分散初始发送可降低同步启动的瞬时拥塞；重复阶段提高快速发现机会，稳定期降低持续开销。实际计时参数由项目配置，不存在适用于全部车型的一组固定等待时间。"
+    ],
+    "explanation": "分散初始发送可降低同步启动的瞬时拥塞；重复阶段提高快速发现机会，稳定期降低持续开销。实际计时参数由项目配置，不存在适用于全部车型的一组固定等待时间。",
+    "optionExplanations": {},
+    "engineeringContext": "整车冷启动发现性能。",
+    "commonMistakes": [
+      "把某车型 SD 定时值当成协议唯一值。"
+    ],
+    "terminology": [
+      {
+        "term": "SD startup phases",
+        "fullName": "SD startup phases",
+        "definition": "分散初始发送可降低同步启动的瞬时拥塞；重复阶段提高快速发现机会，稳定期降低持续开销。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR SOME/IP-SD R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/FO/AUTOSAR_PRS_SOMEIPServiceDiscoveryProtocol.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch09-017"
+    ],
+    "tags": [
+      "SD startup phases",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "减小启动同步突发",
+      "发现速度与负载权衡",
+      "配置参数不能泛化"
+    ]
+  },
+  {
+    "id": "ch09-017",
+    "chapterId": "ch09",
+    "subchapterId": "ch09-s2",
+    "knowledgePointIds": [
+      "Subscription vs method"
+    ],
+    "type": "troubleshooting",
+    "difficulty": 3,
+    "title": "Subscription vs method",
+    "question": "方法调用成功但事件收不到，为什么不能据此排除服务发现问题？",
+    "options": [],
+    "correctAnswers": [
+      "方法请求/响应和事件订阅是不同交互。方法端点可达不证明 Eventgroup 订阅已被接受；需检查 Subscribe/ACK、TTL、组播端点及事件触发条件。"
+    ],
+    "explanation": "方法请求/响应和事件订阅是不同交互。方法端点可达不证明 Eventgroup 订阅已被接受；需检查 Subscribe/ACK、TTL、组播端点及事件触发条件。",
+    "optionExplanations": {},
+    "engineeringContext": "感知服务方法正常但状态推送缺失。",
+    "commonMistakes": [
+      "把一个成功的 RPC 等同于所有服务能力可用。"
+    ],
+    "terminology": [
+      {
+        "term": "Subscription vs method",
+        "fullName": "Subscription vs method",
+        "definition": "方法请求/响应和事件订阅是不同交互。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR SOME/IP-SD R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/FO/AUTOSAR_PRS_SOMEIPServiceDiscoveryProtocol.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch09-018"
+    ],
+    "tags": [
+      "Subscription vs method",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "两类交互区别",
+      "订阅证据",
+      "数据面与触发条件"
+    ]
+  },
+  {
+    "id": "ch09-018",
+    "chapterId": "ch09",
+    "subchapterId": "ch09-s2",
+    "knowledgePointIds": [
+      "SOME/IP serialization"
+    ],
+    "type": "short",
+    "difficulty": 3,
+    "title": "SOME/IP serialization",
+    "question": "接口定义一个 uint16 后跟 uint32，为什么不能直接把 C struct 的 sizeof 字节发送？",
+    "options": [],
+    "correctAnswers": [
+      "C ABI 可能插入 padding、使用主机字节序并因编译选项改变布局。应按接口序列化规则明确字段宽度、顺序和对齐，使用黄金向量跨平台验证。"
+    ],
+    "explanation": "C ABI 可能插入 padding、使用主机字节序并因编译选项改变布局。应按接口序列化规则明确字段宽度、顺序和对齐，使用黄金向量跨平台验证。",
+    "optionExplanations": {},
+    "engineeringContext": "Arm ECU 与 PC 工具通信。",
+    "commonMistakes": [
+      "把内存布局当成线上协议契约。"
+    ],
+    "terminology": [
+      {
+        "term": "SOME/IP serialization",
+        "fullName": "SOME/IP serialization",
+        "definition": "C ABI 可能插入 padding、使用主机字节序并因编译选项改变布局。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR SOME/IP Protocol R21-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R21-11/FO/AUTOSAR_PRS_SOMEIPProtocol.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch09-019"
+    ],
+    "tags": [
+      "SOME/IP serialization",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "padding/ABI",
+      "字节序",
+      "黄金向量验证"
+    ]
+  },
+  {
+    "id": "ch09-019",
+    "chapterId": "ch09",
+    "subchapterId": "ch09-s3",
+    "knowledgePointIds": [
+      "Interface version evolution"
+    ],
+    "type": "requirement",
+    "difficulty": 4,
+    "title": "Interface version evolution",
+    "question": "服务增加一个可选参数，能否只改服务器代码并保持所有旧客户端兼容？",
+    "options": [],
+    "correctAnswers": [
+      "不能直接推断。需评估消息布局、可选字段的编码规则与接口版本契约。用旧客户端/新服务器及反向组合做兼容测试；若不兼容应更新版本或保留旧接口。"
+    ],
+    "explanation": "不能直接推断。需评估消息布局、可选字段的编码规则与接口版本契约。用旧客户端/新服务器及反向组合做兼容测试；若不兼容应更新版本或保留旧接口。",
+    "optionExplanations": {},
+    "engineeringContext": "跨供应商 API 升级。",
+    "commonMistakes": [
+      "把源码里的 optional 自动等同于线兼容。"
+    ],
+    "terminology": [
+      {
+        "term": "Interface version evolution",
+        "fullName": "Interface version evolution",
+        "definition": "不能直接推断。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR SOME/IP Protocol R21-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R21-11/FO/AUTOSAR_PRS_SOMEIPProtocol.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch09-020"
+    ],
+    "tags": [
+      "Interface version evolution",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "布局影响",
+      "版本策略",
+      "双向兼容测试"
+    ]
+  },
+  {
+    "id": "ch09-020",
+    "chapterId": "ch09",
+    "subchapterId": "ch09-s3",
+    "knowledgePointIds": [
+      "SOME/IP-TP distinction"
+    ],
+    "type": "short",
+    "difficulty": 3,
+    "title": "SOME/IP-TP distinction",
+    "question": "SOME/IP-TP 与 TCP 分段是否是同一机制？",
+    "options": [],
+    "correctAnswers": [
+      "不是。SOME/IP-TP 是协议级大消息分段/重组机制，常用于 UDP 承载场景；TCP 则提供字节流传输。分别检查 TP 偏移/重组超时与 TCP 序号，不能混用两套状态。"
+    ],
+    "explanation": "不是。SOME/IP-TP 是协议级大消息分段/重组机制，常用于 UDP 承载场景；TCP 则提供字节流传输。分别检查 TP 偏移/重组超时与 TCP 序号，不能混用两套状态。",
+    "optionExplanations": {},
+    "engineeringContext": "大感知对象列表传输。",
+    "commonMistakes": [
+      "用 TCP ACK 推断 SOME/IP-TP 重组完成。"
+    ],
+    "terminology": [
+      {
+        "term": "SOME/IP-TP distinction",
+        "fullName": "SOME/IP-TP distinction",
+        "definition": "不是。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR SOME/IP Protocol R21-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R21-11/FO/AUTOSAR_PRS_SOMEIPProtocol.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch09-021"
+    ],
+    "tags": [
+      "SOME/IP-TP distinction",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "应用协议与传输层分开",
+      "重组状态不同",
+      "抓包字段不同"
+    ]
+  },
+  {
+    "id": "ch09-021",
+    "chapterId": "ch09",
+    "subchapterId": "ch09-s3",
+    "knowledgePointIds": [
+      "Request timeout strategy"
+    ],
+    "type": "scenario",
+    "difficulty": 4,
+    "title": "Request timeout strategy",
+    "question": "一个改变执行器状态的方法超时后，为什么盲目重试可能有副作用？",
+    "options": [],
+    "correctAnswers": [
+      "超时只说明客户端未收到预期响应，不证明服务器未执行。需定义幂等性、事务/请求关联和重试预算，并通过状态查询确认效果；非幂等操作尤其不能无限重发。"
+    ],
+    "explanation": "超时只说明客户端未收到预期响应，不证明服务器未执行。需定义幂等性、事务/请求关联和重试预算，并通过状态查询确认效果；非幂等操作尤其不能无限重发。",
+    "optionExplanations": {},
+    "engineeringContext": "远程控制接口可靠性。",
+    "commonMistakes": [
+      "所有方法都按“读取”一样安全重试。"
+    ],
+    "terminology": [
+      {
+        "term": "Request timeout strategy",
+        "fullName": "Request timeout strategy",
+        "definition": "超时只说明客户端未收到预期响应，不证明服务器未执行。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR SOME/IP Protocol R21-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R21-11/FO/AUTOSAR_PRS_SOMEIPProtocol.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch09-022"
+    ],
+    "tags": [
+      "Request timeout strategy",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "超时非未执行",
+      "幂等性",
+      "状态确认与预算"
+    ]
+  },
+  {
+    "id": "ch09-022",
+    "chapterId": "ch09",
+    "subchapterId": "ch09-s3",
+    "knowledgePointIds": [
+      "SD reboot handling"
+    ],
+    "type": "short",
+    "difficulty": 4,
+    "title": "SD reboot handling",
+    "question": "服务端重启后 IP 未改变，客户端为何仍需清理部分旧状态？",
+    "options": [],
+    "correctAnswers": [
+      "TCP 会话、订阅、未完成请求与服务可用性都可能失效。依据 SD 重启检测和传输断链事件清理关联状态，重新发现/订阅，避免复用旧会话结果。"
+    ],
+    "explanation": "TCP 会话、订阅、未完成请求与服务可用性都可能失效。依据 SD 重启检测和传输断链事件清理关联状态，重新发现/订阅，避免复用旧会话结果。",
+    "optionExplanations": {},
+    "engineeringContext": "ADCU 应用单独重启。",
+    "commonMistakes": [
+      "IP 不变就认为应用状态未变。"
+    ],
+    "terminology": [
+      {
+        "term": "SD reboot handling",
+        "fullName": "SD reboot handling",
+        "definition": "TCP 会话、订阅、未完成请求与服务可用性都可能失效。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR SOME/IP-SD R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/FO/AUTOSAR_PRS_SOMEIPServiceDiscoveryProtocol.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch09-023"
+    ],
+    "tags": [
+      "SD reboot handling",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "状态失效范围",
+      "重启/断链证据",
+      "重新建立订阅"
+    ]
+  },
+  {
+    "id": "ch09-023",
+    "chapterId": "ch09",
+    "subchapterId": "ch09-s3",
+    "knowledgePointIds": [
+      "Service safety boundary"
+    ],
+    "type": "scenario",
+    "difficulty": 3,
+    "title": "Service safety boundary",
+    "question": "一个服务返回“车速有效”，客户端是否可以不做超时检查？",
+    "options": [],
+    "correctAnswers": [
+      "不可以。有效位反映发送时或业务计算时的状态，不证明接收数据仍新鲜。客户端应按接口安全需求检查数据年龄、更新周期和失效反应；具体时间限值由分析确定。"
+    ],
+    "explanation": "不可以。有效位反映发送时或业务计算时的状态，不证明接收数据仍新鲜。客户端应按接口安全需求检查数据年龄、更新周期和失效反应；具体时间限值由分析确定。",
+    "optionExplanations": {},
+    "engineeringContext": "跨 ECU 车速服务消费。",
+    "commonMistakes": [
+      "用有效位代替数据年龄。"
+    ],
+    "terminology": [
+      {
+        "term": "Service safety boundary",
+        "fullName": "Service safety boundary",
+        "definition": "不可以。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR SOME/IP Protocol R21-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R21-11/FO/AUTOSAR_PRS_SOMEIPProtocol.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch09-024"
+    ],
+    "tags": [
+      "Service safety boundary",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "有效性与新鲜度分开",
+      "接收超时",
+      "项目安全需求约束"
+    ]
+  },
+  {
+    "id": "ch09-024",
+    "chapterId": "ch09",
+    "subchapterId": "ch09-s3",
+    "knowledgePointIds": [
+      "Request ID concurrency"
+    ],
+    "type": "code",
+    "difficulty": 4,
+    "title": "Request ID concurrency",
+    "question": "两个并发调用共用相同 Request ID，响应顺序又可变，会出现什么问题？",
+    "options": [],
+    "correctAnswers": [
+      "客户端可能无法唯一匹配响应与调用，造成回调错误或超时状态污染。应在未完成调用的相关作用域内管理唯一性，处理回绕、取消及迟到响应。"
+    ],
+    "explanation": "客户端可能无法唯一匹配响应与调用，造成回调错误或超时状态污染。应在未完成调用的相关作用域内管理唯一性，处理回绕、取消及迟到响应。",
+    "optionExplanations": {},
+    "engineeringContext": "并发 RPC 客户端源码审查。",
+    "commonMistakes": [
+      "只按 arrival order 匹配响应。"
+    ],
+    "terminology": [
+      {
+        "term": "Request ID concurrency",
+        "fullName": "Request ID concurrency",
+        "definition": "客户端可能无法唯一匹配响应与调用，造成回调错误或超时状态污染。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR SOME/IP Protocol R21-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R21-11/FO/AUTOSAR_PRS_SOMEIPProtocol.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch09-025"
+    ],
+    "tags": [
+      "Request ID concurrency",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "关联冲突",
+      "作用域内唯一性",
+      "迟到/回绕处理"
+    ],
+    "codeBlock": "send(methodA, requestId=7);\nsend(methodB, requestId=7);\n// callbacks keyed only by requestId",
+    "language": "cpp"
+  },
+  {
+    "id": "ch09-025",
+    "chapterId": "ch09",
+    "subchapterId": "ch09-s3",
+    "knowledgePointIds": [
+      "SOME/IP availability requirement"
+    ],
+    "type": "requirement",
+    "difficulty": 5,
+    "title": "SOME/IP availability requirement",
+    "question": "为“服务恢复后客户端应自动工作”补充可测试的验收内容。",
+    "options": [],
+    "correctAnswers": [
+      "明确恢复事件、版本/实例选择、发现超时、订阅重新建立、缓存失效、首个有效新数据判据和失败退避。测试服务器进程重启、网络分区、重复 Offer 与旧响应迟到。"
+    ],
+    "explanation": "明确恢复事件、版本/实例选择、发现超时、订阅重新建立、缓存失效、首个有效新数据判据和失败退避。测试服务器进程重启、网络分区、重复 Offer 与旧响应迟到。",
+    "optionExplanations": {},
+    "engineeringContext": "服务恢复需求评审。",
+    "commonMistakes": [
+      "把收到任意 Offer 当成全部业务恢复。"
+    ],
+    "terminology": [
+      {
+        "term": "SOME/IP availability requirement",
+        "fullName": "SOME/IP availability requirement",
+        "definition": "明确恢复事件、版本/实例选择、发现超时、订阅重新建立、缓存失效、首个有效新数据判据和失败退避。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR SOME/IP-SD R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/FO/AUTOSAR_PRS_SOMEIPServiceDiscoveryProtocol.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch09-001"
+    ],
+    "tags": [
+      "SOME/IP availability requirement",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "可用判据",
+      "状态重建与缓存",
+      "异常与边界场景"
+    ]
+  },
+  {
+    "id": "ch09-026",
+    "chapterId": "ch09",
+    "subchapterId": "ch09-s1",
+    "knowledgePointIds": [
+      "SOME/IP"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "SOME/IP · Scalable service-Oriented MiddlewarE over IP",
+    "question": "SOME/IP 的名称描述的是哪类车载通信机制？",
+    "options": [
+      {
+        "id": "A",
+        "text": "通过 IP 网络提供可扩展服务导向中间件通信"
+      },
+      {
+        "id": "B",
+        "text": "以太网 PHY 的自动协商算法"
+      },
+      {
+        "id": "C",
+        "text": "只允许传 CAN 11-bit 标识符的封装"
+      },
+      {
+        "id": "D",
+        "text": "UDS 统一安全解锁算法"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "SOME/IP 是 Scalable service-Oriented MiddlewarE over IP，可用于方法调用和事件通信。它不是物理层，也不会自动赋予业务安全或实时保证。",
+    "optionExplanations": {
+      "A": "SOME/IP 是 Scalable service-Oriented MiddlewarE over IP，可用于方法调用和事件通信。它不是物理层，也不会自动赋予业务安全或实时保证。",
+      "B": "SOME/IP 位于 PHY 之上的软件协议层。",
+      "C": "SOME/IP 使用自身服务/方法等标识，不是 CAN 标识符容器。",
+      "D": "SOME/IP 不定义统一 UDS 密钥算法。"
+    },
+    "engineeringContext": "看到架构中的 SOME/IP 接口时，把服务定义与底层 TCP/UDP endpoint 分开识别。",
+    "commonMistakes": [
+      "将“以太网 PHY 的自动协商算法”当作答案：SOME/IP 位于 PHY 之上的软件协议层。"
+    ],
+    "terminology": [
+      {
+        "term": "SOME/IP",
+        "fullName": "Scalable service-Oriented MiddlewarE over IP",
+        "definition": "SOME/IP 是 Scalable service-Oriented MiddlewarE over IP，可用于方法调用和事件通信。它不是物理层，也不会自动赋予业务安全或实时保证。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR SOME/IP Protocol R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/FO/AUTOSAR_PRS_SOMEIPProtocol.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch09-027"
+    ],
+    "tags": [
+      "SOME/IP",
+      "ADCU",
+      "基础扩展"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch09-027",
+    "chapterId": "ch09",
+    "subchapterId": "ch09-s1",
+    "knowledgePointIds": [
+      "Protocol Version"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Protocol Version · SOME/IP Protocol Version",
+    "question": "SOME/IP 头里的 Protocol Version 与 Interface Version 分别属于什么语义？",
+    "options": [
+      {
+        "id": "A",
+        "text": "两者都表示 ECU 固件发布版本"
+      },
+      {
+        "id": "B",
+        "text": "前者标识协议格式版本，后者标识服务接口主版本"
+      },
+      {
+        "id": "C",
+        "text": "Protocol Version 表示 TCP 端口号"
+      },
+      {
+        "id": "D",
+        "text": "Interface Version 表示总线上 ECU 数量"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "协议格式版本与接口契约版本有不同的兼容性职责；修改业务接口不意味着可以任意改变协议字段格式。",
+    "optionExplanations": {
+      "A": "固件版本不等于协议/接口版本。",
+      "B": "协议格式版本与接口契约版本有不同的兼容性职责；修改业务接口不意味着可以任意改变协议字段格式。",
+      "C": "端口不在该字段编码。",
+      "D": "接口版本不是节点计数。"
+    },
+    "engineeringContext": "跨供应商联调时，分别核对协议版本和生成接口的主版本。",
+    "commonMistakes": [
+      "将“两者都表示 ECU 固件发布版本”当作答案：固件版本不等于协议/接口版本。"
+    ],
+    "terminology": [
+      {
+        "term": "Protocol Version",
+        "fullName": "SOME/IP Protocol Version",
+        "definition": "协议格式版本与接口契约版本有不同的兼容性职责；修改业务接口不意味着可以任意改变协议字段格式。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR SOME/IP Protocol R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/FO/AUTOSAR_PRS_SOMEIPProtocol.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch09-028"
+    ],
+    "tags": [
+      "Protocol Version",
+      "ADCU",
+      "基础扩展"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch09-028",
+    "chapterId": "ch09",
+    "subchapterId": "ch09-s1",
+    "knowledgePointIds": [
+      "Client ID"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Client ID · SOME/IP Client Identifier",
+    "question": "SOME/IP 的 Request ID 中 Client ID 主要用于区分什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "以太网 PHY 的 master/slave 角色"
+      },
+      {
+        "id": "B",
+        "text": "服务方法的业务编号"
+      },
+      {
+        "id": "C",
+        "text": "请求客户端的标识"
+      },
+      {
+        "id": "D",
+        "text": "VLAN 归属"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Client ID 与 Session ID 共同组成 Request ID，帮助关联请求和响应；它不是 IP/MAC 地址的替代编码。",
+    "optionExplanations": {
+      "A": "该角色是物理链路配置。",
+      "B": "方法标识位于 Message ID 的相应部分。",
+      "C": "Client ID 与 Session ID 共同组成 Request ID，帮助关联请求和响应；它不是 IP/MAC 地址的替代编码。",
+      "D": "VLAN ID 属于二层标签。"
+    },
+    "engineeringContext": "多个诊断辅助服务客户端并行访问时记录 Client ID 与会话号。",
+    "commonMistakes": [
+      "将“以太网 PHY 的 master/slave 角色”当作答案：该角色是物理链路配置。"
+    ],
+    "terminology": [
+      {
+        "term": "Client ID",
+        "fullName": "SOME/IP Client Identifier",
+        "definition": "Client ID 与 Session ID 共同组成 Request ID，帮助关联请求和响应；它不是 IP/MAC 地址的替代编码。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR SOME/IP Protocol R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/FO/AUTOSAR_PRS_SOMEIPProtocol.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch09-029"
+    ],
+    "tags": [
+      "Client ID",
+      "ADCU",
+      "基础扩展"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch09-029",
+    "chapterId": "ch09",
+    "subchapterId": "ch09-s1",
+    "knowledgePointIds": [
+      "Session ID"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Session ID · SOME/IP Session Identifier",
+    "question": "同一 SOME/IP 客户端发出多个并发调用时，Session ID 的直接作用更接近什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "声明服务器的 CPU 核数量"
+      },
+      {
+        "id": "B",
+        "text": "替代 Service ID 选择服务"
+      },
+      {
+        "id": "C",
+        "text": "直接表示 UDS programming session"
+      },
+      {
+        "id": "D",
+        "text": "在请求关联中区分各次会话/调用"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Session ID 是 Request ID 的组成部分，依协议规则使用；抓包须结合 Client ID、服务/方法与方向判断关联。",
+    "optionExplanations": {
+      "A": "Session ID 不反映硬件核数。",
+      "B": "服务选择与请求关联是不同功能。",
+      "C": "SOME/IP Session ID 与 UDS 诊断会话不是同一概念。",
+      "D": "Session ID 是 Request ID 的组成部分，依协议规则使用；抓包须结合 Client ID、服务/方法与方向判断关联。"
+    },
+    "engineeringContext": "排查并发请求的响应错配，不能只按收到先后次序配对。",
+    "commonMistakes": [
+      "将“声明服务器的 CPU 核数量”当作答案：Session ID 不反映硬件核数。"
+    ],
+    "terminology": [
+      {
+        "term": "Session ID",
+        "fullName": "SOME/IP Session Identifier",
+        "definition": "Session ID 是 Request ID 的组成部分，依协议规则使用；抓包须结合 Client ID、服务/方法与方向判断关联。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR SOME/IP Protocol R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/FO/AUTOSAR_PRS_SOMEIPProtocol.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch09-030"
+    ],
+    "tags": [
+      "Session ID",
+      "ADCU",
+      "基础扩展"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch09-030",
+    "chapterId": "ch09",
+    "subchapterId": "ch09-s1",
+    "knowledgePointIds": [
+      "Method"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Method · SOME/IP Service Method",
+    "question": "服务接口中的 Method 最接近哪种交互抽象？",
+    "options": [
+      {
+        "id": "A",
+        "text": "客户端调用服务提供者的一项操作"
+      },
+      {
+        "id": "B",
+        "text": "所有接收节点无需订阅就永久广播的数据"
+      },
+      {
+        "id": "C",
+        "text": "车载交换机硬件端口"
+      },
+      {
+        "id": "D",
+        "text": "Linux 内核线程固定优先级"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Method 是服务导向接口中的操作；是否有返回值、错误与超时需由接口契约定义。它和 Event 的通知用途不同。",
+    "optionExplanations": {
+      "A": "Method 是服务导向接口中的操作；是否有返回值、错误与超时需由接口契约定义。它和 Event 的通知用途不同。",
+      "B": "方法调用不等于无条件广播通知。",
+      "C": "这是网络硬件资源。",
+      "D": "调度优先级不是服务方法。"
+    },
+    "engineeringContext": "将“读取配置”或“触发计算”表达为明确的服务操作。",
+    "commonMistakes": [
+      "将“所有接收节点无需订阅就永久广播的数据”当作答案：方法调用不等于无条件广播通知。"
+    ],
+    "terminology": [
+      {
+        "term": "Method",
+        "fullName": "SOME/IP Service Method",
+        "definition": "Method 是服务导向接口中的操作；是否有返回值、错误与超时需由接口契约定义。它和 Event 的通知用途不同。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR SOME/IP Protocol R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/FO/AUTOSAR_PRS_SOMEIPProtocol.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch09-031"
+    ],
+    "tags": [
+      "Method",
+      "ADCU",
+      "基础扩展"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch09-031",
+    "chapterId": "ch09",
+    "subchapterId": "ch09-s1",
+    "knowledgePointIds": [
+      "Event"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Event · SOME/IP Event Notification",
+    "question": "SOME/IP Event 主要用于什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "仅表示某个 UDS NRC"
+      },
+      {
+        "id": "B",
+        "text": "服务提供者发送数据或状态通知"
+      },
+      {
+        "id": "C",
+        "text": "对每一帧执行 MAC 地址学习"
+      },
+      {
+        "id": "D",
+        "text": "强制所有请求等待返回值"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Event 表示通知型接口元素，通常结合 SD Eventgroup 的订阅关系使用。通知频率与触发语义仍属服务契约。",
+    "optionExplanations": {
+      "A": "UDS NRC 是诊断应用的否定响应码。",
+      "B": "Event 表示通知型接口元素，通常结合 SD Eventgroup 的订阅关系使用。通知频率与触发语义仍属服务契约。",
+      "C": "这是二层交换机行为。",
+      "D": "事件通知并非同步方法返回值。"
+    },
+    "engineeringContext": "把感知目标列表周期更新定义为事件时，明确更新率、失效与订阅条件。",
+    "commonMistakes": [
+      "将“仅表示某个 UDS NRC”当作答案：UDS NRC 是诊断应用的否定响应码。"
+    ],
+    "terminology": [
+      {
+        "term": "Event",
+        "fullName": "SOME/IP Event Notification",
+        "definition": "Event 表示通知型接口元素，通常结合 SD Eventgroup 的订阅关系使用。通知频率与触发语义仍属服务契约。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR SOME/IP Protocol R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/FO/AUTOSAR_PRS_SOMEIPProtocol.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch09-032"
+    ],
+    "tags": [
+      "Event",
+      "ADCU",
+      "基础扩展"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch09-032",
+    "chapterId": "ch09",
+    "subchapterId": "ch09-s1",
+    "knowledgePointIds": [
+      "Getter"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Getter · SOME/IP Field Getter",
+    "question": "Field 的 Getter 操作主要表达什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "请求修改字段当前值"
+      },
+      {
+        "id": "B",
+        "text": "订阅字段变化通知"
+      },
+      {
+        "id": "C",
+        "text": "读取字段当前值"
+      },
+      {
+        "id": "D",
+        "text": "设置以太网 PHY 速率"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Field 可由读取、写入及通知能力组合描述。Getter 是读取访问器，具体是否提供由接口定义决定。",
+    "optionExplanations": {
+      "A": "写字段的访问器通常是 Setter。",
+      "B": "订阅与 Notifier 机制不是 Getter 的直接读取操作。",
+      "C": "Field 可由读取、写入及通知能力组合描述。Getter 是读取访问器，具体是否提供由接口定义决定。",
+      "D": "Field 只是接口元素，并无固定 PHY 配置语义。"
+    },
+    "engineeringContext": "读取热管理服务的目标转速时，确认调用的是读取操作而非订阅事件。",
+    "commonMistakes": [
+      "将“请求修改字段当前值”当作答案：写字段的访问器通常是 Setter。"
+    ],
+    "terminology": [
+      {
+        "term": "Getter",
+        "fullName": "SOME/IP Field Getter",
+        "definition": "Field 可由读取、写入及通知能力组合描述。Getter 是读取访问器，具体是否提供由接口定义决定。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR SOME/IP Protocol R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/FO/AUTOSAR_PRS_SOMEIPProtocol.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch09-033"
+    ],
+    "tags": [
+      "Getter",
+      "ADCU",
+      "基础扩展"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch09-033",
+    "chapterId": "ch09",
+    "subchapterId": "ch09-s1",
+    "knowledgePointIds": [
+      "Setter"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Setter · SOME/IP Field Setter",
+    "question": "Field 的 Setter 与 Getter 的主要区别是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "Setter 只用于设置 UDP 校验和"
+      },
+      {
+        "id": "B",
+        "text": "Getter 总是写值，Setter 总是读值"
+      },
+      {
+        "id": "C",
+        "text": "两者都是服务发现 OfferService"
+      },
+      {
+        "id": "D",
+        "text": "Setter 请求设置字段值，Getter 请求读取字段值"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Setter 属于修改字段的访问器；允许值范围、授权、冲突处理及响应语义应由接口契约明确，不应假定写请求必然生效。",
+    "optionExplanations": {
+      "A": "字段访问器没有这种固定网络头用途。",
+      "B": "把访问方向颠倒了。",
+      "C": "访问器属于服务接口操作，OfferService 用于可用性发现。",
+      "D": "Setter 属于修改字段的访问器；允许值范围、授权、冲突处理及响应语义应由接口契约明确，不应假定写请求必然生效。"
+    },
+    "engineeringContext": "客户设置电源管理字段时，需要检查业务拒绝及实际状态回读。",
+    "commonMistakes": [
+      "将“Setter 只用于设置 UDP 校验和”当作答案：字段访问器没有这种固定网络头用途。"
+    ],
+    "terminology": [
+      {
+        "term": "Setter",
+        "fullName": "SOME/IP Field Setter",
+        "definition": "Setter 属于修改字段的访问器；允许值范围、授权、冲突处理及响应语义应由接口契约明确，不应假定写请求必然生效。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR SOME/IP Protocol R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/FO/AUTOSAR_PRS_SOMEIPProtocol.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch09-034"
+    ],
+    "tags": [
+      "Setter",
+      "ADCU",
+      "基础扩展"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch09-034",
+    "chapterId": "ch09",
+    "subchapterId": "ch09-s1",
+    "knowledgePointIds": [
+      "Notifier"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Notifier · SOME/IP Field Notifier",
+    "question": "字段提供 Notifier 能力，最直接带来什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "可向订阅方通知该字段的更新"
+      },
+      {
+        "id": "B",
+        "text": "自动保证所有历史值永久补发"
+      },
+      {
+        "id": "C",
+        "text": "强制所有字段都只读"
+      },
+      {
+        "id": "D",
+        "text": "跳过服务发现直接保证服务可用"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Notifier 是字段通知能力，与 Getter/Setter 分工不同。事件触发、初值通知和重订阅行为需要按接口配置和适用规范核对。",
+    "optionExplanations": {
+      "A": "Notifier 是字段通知能力，与 Getter/Setter 分工不同。事件触发、初值通知和重订阅行为需要按接口配置和适用规范核对。",
+      "B": "通知不自动构成持久消息队列。",
+      "C": "是否可写由 Setter 等接口能力决定。",
+      "D": "Notifier 不替代服务发现和连接状态。"
+    },
+    "engineeringContext": "订阅 ECU 工作模式字段时，设计首次有效值与断线恢复策略。",
+    "commonMistakes": [
+      "将“自动保证所有历史值永久补发”当作答案：通知不自动构成持久消息队列。"
+    ],
+    "terminology": [
+      {
+        "term": "Notifier",
+        "fullName": "SOME/IP Field Notifier",
+        "definition": "Notifier 是字段通知能力，与 Getter/Setter 分工不同。事件触发、初值通知和重订阅行为需要按接口配置和适用规范核对。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR SOME/IP Protocol R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/FO/AUTOSAR_PRS_SOMEIPProtocol.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch09-035"
+    ],
+    "tags": [
+      "Notifier",
+      "ADCU",
+      "基础扩展"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch09-035",
+    "chapterId": "ch09",
+    "subchapterId": "ch09-s1",
+    "knowledgePointIds": [
+      "FindService"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "FindService · SOME/IP Service Discovery FindService",
+    "question": "SD 中 FindService 的基本意图是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "服务器正式发送业务错误响应"
+      },
+      {
+        "id": "B",
+        "text": "客户端查找符合条件的服务实例"
+      },
+      {
+        "id": "C",
+        "text": "向交换机申请 VLAN ID"
+      },
+      {
+        "id": "D",
+        "text": "清除全部现存订阅关系"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "FindService 是发现请求；匹配服务与版本等条件后，客户端还需处理 Offer、endpoint 和实际服务可用性。",
+    "optionExplanations": {
+      "A": "业务错误由对应消息类型/返回码表达。",
+      "B": "FindService 是发现请求；匹配服务与版本等条件后，客户端还需处理 Offer、endpoint 和实际服务可用性。",
+      "C": "SD 不管理交换机 VLAN 分配。",
+      "D": "查找服务不是全局取消订阅。"
+    },
+    "engineeringContext": "ADCU 启动后搜索供应商服务时，检查查找条件是否匹配。",
+    "commonMistakes": [
+      "将“服务器正式发送业务错误响应”当作答案：业务错误由对应消息类型/返回码表达。"
+    ],
+    "terminology": [
+      {
+        "term": "FindService",
+        "fullName": "SOME/IP Service Discovery FindService",
+        "definition": "FindService 是发现请求；匹配服务与版本等条件后，客户端还需处理 Offer、endpoint 和实际服务可用性。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR SOME/IP Service Discovery R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/FO/AUTOSAR_PRS_SOMEIPServiceDiscoveryProtocol.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch09-036"
+    ],
+    "tags": [
+      "FindService",
+      "ADCU",
+      "基础扩展"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch09-036",
+    "chapterId": "ch09",
+    "subchapterId": "ch09-s1",
+    "knowledgePointIds": [
+      "SubscribeEventgroupAck"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "SubscribeEventgroupAck · SOME/IP SD Subscription Acknowledgment",
+    "question": "收到 SubscribeEventgroupAck 时，首先应把它解释为哪层确认？",
+    "options": [
+      {
+        "id": "A",
+        "text": "TCP 对所有应用字节的累计 ACK"
+      },
+      {
+        "id": "B",
+        "text": "某次方法调用的业务返回值"
+      },
+      {
+        "id": "C",
+        "text": "SD 对某个事件组订阅请求的确认"
+      },
+      {
+        "id": "D",
+        "text": "以太网每一帧都已经交付所有订阅者"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "订阅确认与事件实际到达是不同证据。还需结合 TTL、endpoint、事件触发和网络路由判断后续接收。",
+    "optionExplanations": {
+      "A": "TCP ACK 是传输层机制。",
+      "B": "订阅确认不是任意方法响应。",
+      "C": "订阅确认与事件实际到达是不同证据。还需结合 TTL、endpoint、事件触发和网络路由判断后续接收。",
+      "D": "确认订阅不证明之后每个事件都送达。"
+    },
+    "engineeringContext": "订阅成功却无目标列表时，分别检查 ACK、事件生成和数据路径。",
+    "commonMistakes": [
+      "将“TCP 对所有应用字节的累计 ACK”当作答案：TCP ACK 是传输层机制。"
+    ],
+    "terminology": [
+      {
+        "term": "SubscribeEventgroupAck",
+        "fullName": "SOME/IP SD Subscription Acknowledgment",
+        "definition": "订阅确认与事件实际到达是不同证据。还需结合 TTL、endpoint、事件触发和网络路由判断后续接收。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR SOME/IP Service Discovery R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/FO/AUTOSAR_PRS_SOMEIPServiceDiscoveryProtocol.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch09-037"
+    ],
+    "tags": [
+      "SubscribeEventgroupAck",
+      "ADCU",
+      "基础扩展"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch09-037",
+    "chapterId": "ch09",
+    "subchapterId": "ch09-s1",
+    "knowledgePointIds": [
+      "Endpoint"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Endpoint · IP Transport Endpoint",
+    "question": "SOME/IP/SD 所称 endpoint 最贴切的网络描述是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "仅指 Service ID 的另一个名称"
+      },
+      {
+        "id": "B",
+        "text": "仅指 802.1Q 的 PCP 三位值"
+      },
+      {
+        "id": "C",
+        "text": "固定指某个 SoC CPU 寄存器地址"
+      },
+      {
+        "id": "D",
+        "text": "服务通信使用的 IP 地址、端口及传输协议等端点信息"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Endpoint 描述如何到达通信实体，服务标识描述接口身份；地址变化不应被错误当成业务接口版本变化。",
+    "optionExplanations": {
+      "A": "服务身份与网络可达端点不同。",
+      "B": "PCP 是帧优先级字段。",
+      "C": "网络 endpoint 不是片内寄存器地址。",
+      "D": "Endpoint 描述如何到达通信实体，服务标识描述接口身份；地址变化不应被错误当成业务接口版本变化。"
+    },
+    "engineeringContext": "解析 SD Offer 的选项时，核对 IP、端口和 TCP/UDP 与本地配置。",
+    "commonMistakes": [
+      "将“仅指 Service ID 的另一个名称”当作答案：服务身份与网络可达端点不同。"
+    ],
+    "terminology": [
+      {
+        "term": "Endpoint",
+        "fullName": "IP Transport Endpoint",
+        "definition": "Endpoint 描述如何到达通信实体，服务标识描述接口身份；地址变化不应被错误当成业务接口版本变化。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR SOME/IP Service Discovery R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/FO/AUTOSAR_PRS_SOMEIPServiceDiscoveryProtocol.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch09-038"
+    ],
+    "tags": [
+      "Endpoint",
+      "ADCU",
+      "基础扩展"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch09-038",
+    "chapterId": "ch09",
+    "subchapterId": "ch09-s1",
+    "knowledgePointIds": [
+      "Multicast Delivery"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Multicast Delivery · IP Multicast for SOME/IP Events",
+    "question": "SOME/IP Event 使用 multicast endpoint 时，更贴切的目的是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "利用组播网络交付给组成员，而非为每个接收者单独复制单播流"
+      },
+      {
+        "id": "B",
+        "text": "为事件内容自动加密"
+      },
+      {
+        "id": "C",
+        "text": "保证未经订阅的所有 ECU 都应处理事件"
+      },
+      {
+        "id": "D",
+        "text": "把 UDP 自动变成可靠有序字节流"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "组播是网络分发机制，应用订阅与接收接口配置仍然重要。网络可见不代表应用已接受该服务事件。",
+    "optionExplanations": {
+      "A": "组播是网络分发机制，应用订阅与接收接口配置仍然重要。网络可见不代表应用已接受该服务事件。",
+      "B": "组播本身不提供密码学保密性。",
+      "C": "网络组成员关系和应用订阅条件仍需检查。",
+      "D": "组播不提供 TCP 的字节流语义。"
+    },
+    "engineeringContext": "多消费者事件丢失时同时检查事件组订阅和组播转发表。",
+    "commonMistakes": [
+      "将“为事件内容自动加密”当作答案：组播本身不提供密码学保密性。"
+    ],
+    "terminology": [
+      {
+        "term": "Multicast Delivery",
+        "fullName": "IP Multicast for SOME/IP Events",
+        "definition": "组播是网络分发机制，应用订阅与接收接口配置仍然重要。网络可见不代表应用已接受该服务事件。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR SOME/IP Service Discovery R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/FO/AUTOSAR_PRS_SOMEIPServiceDiscoveryProtocol.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch09-039"
+    ],
+    "tags": [
+      "Multicast Delivery",
+      "ADCU",
+      "基础扩展"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch09-039",
+    "chapterId": "ch09",
+    "subchapterId": "ch09-s2",
+    "knowledgePointIds": [
+      "REQUEST_NO_RETURN"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "REQUEST_NO_RETURN · SOME/IP Fire-and-forget Message Type",
+    "question": "在所引用 SOME/IP 规范中，REQUEST_NO_RETURN 的典型消息类型编码是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "0x00"
+      },
+      {
+        "id": "B",
+        "text": "0x01"
+      },
+      {
+        "id": "C",
+        "text": "0x80"
+      },
+      {
+        "id": "D",
+        "text": "0x81"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "REQUEST_NO_RETURN 为 0x01，表达无返回调用；抓包还需看是否带 TP 标志以及接口定义，不能凭业务名称推断类型。",
+    "optionExplanations": {
+      "A": "0x00 是 REQUEST，不能据此要求对方按无返回调用处理。",
+      "B": "REQUEST_NO_RETURN 为 0x01，表达无返回调用；抓包还需看是否带 TP 标志以及接口定义，不能凭业务名称推断类型。",
+      "C": "0x80 表示 RESPONSE。",
+      "D": "0x81 表示 ERROR。"
+    },
+    "engineeringContext": "核查“触发后不等待结果”的调用是否生成正确消息类型。",
+    "commonMistakes": [
+      "将“0x00”当作答案：0x00 是 REQUEST，不能据此要求对方按无返回调用处理。"
+    ],
+    "terminology": [
+      {
+        "term": "REQUEST_NO_RETURN",
+        "fullName": "SOME/IP Fire-and-forget Message Type",
+        "definition": "REQUEST_NO_RETURN 为 0x01，表达无返回调用；抓包还需看是否带 TP 标志以及接口定义，不能凭业务名称推断类型。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR SOME/IP Protocol R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/FO/AUTOSAR_PRS_SOMEIPProtocol.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch09-040"
+    ],
+    "tags": [
+      "REQUEST_NO_RETURN",
+      "ADCU",
+      "接口分析"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch09-040",
+    "chapterId": "ch09",
+    "subchapterId": "ch09-s2",
+    "knowledgePointIds": [
+      "NOTIFICATION"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "NOTIFICATION · SOME/IP Notification Message Type",
+    "question": "普通未使用 TP 的 SOME/IP Event 通知，Message Type 应与哪一值对应？",
+    "options": [
+      {
+        "id": "A",
+        "text": "0x80"
+      },
+      {
+        "id": "B",
+        "text": "0x00"
+      },
+      {
+        "id": "C",
+        "text": "0x02"
+      },
+      {
+        "id": "D",
+        "text": "0x81"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "NOTIFICATION=0x02 用于事件消息。消息类型和 Method/Event ID 的命名空间应结合检查，不能用 TCP PUSH 标志代替事件识别。",
+    "optionExplanations": {
+      "A": "0x80 是 RESPONSE，表示请求的返回。",
+      "B": "0x00 是 REQUEST，不是事件通知。",
+      "C": "NOTIFICATION=0x02 用于事件消息。消息类型和 Method/Event ID 的命名空间应结合检查，不能用 TCP PUSH 标志代替事件识别。",
+      "D": "0x81 是 ERROR 类型。"
+    },
+    "engineeringContext": "编写事件抓包过滤器时，先明确 SOME/IP 头与承载传输层的不同字段。",
+    "commonMistakes": [
+      "将“0x80”当作答案：0x80 是 RESPONSE，表示请求的返回。"
+    ],
+    "terminology": [
+      {
+        "term": "NOTIFICATION",
+        "fullName": "SOME/IP Notification Message Type",
+        "definition": "NOTIFICATION=0x02 用于事件消息。消息类型和 Method/Event ID 的命名空间应结合检查，不能用 TCP PUSH 标志代替事件识别。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR SOME/IP Protocol R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/FO/AUTOSAR_PRS_SOMEIPProtocol.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch09-041"
+    ],
+    "tags": [
+      "NOTIFICATION",
+      "ADCU",
+      "接口分析"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch09-041",
+    "chapterId": "ch09",
+    "subchapterId": "ch09-s2",
+    "knowledgePointIds": [
+      "RESPONSE vs ERROR"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "RESPONSE vs ERROR · SOME/IP Response and Error Types",
+    "question": "同一请求关联下，0x80 与 0x81 两种普通 Message Type 的差异是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "前者 UDP、后者 TCP"
+      },
+      {
+        "id": "B",
+        "text": "前者为客户端、后者为服务器的 MAC 地址"
+      },
+      {
+        "id": "C",
+        "text": "两者都只能表示服务发现 Offer"
+      },
+      {
+        "id": "D",
+        "text": "前者为 RESPONSE，后者为 ERROR"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Message Type 表达消息交互角色；Return Code 提供返回状态信息。分析响应时要同时验证 Request ID 和接口定义。",
+    "optionExplanations": {
+      "A": "传输协议不是通过这两个类型值选择。",
+      "B": "类型字段不编码 MAC。",
+      "C": "SD entry 类型不是这些通用响应类型的同义词。",
+      "D": "Message Type 表达消息交互角色；Return Code 提供返回状态信息。分析响应时要同时验证 Request ID 和接口定义。"
+    },
+    "engineeringContext": "跨 ECU 调用失败时，避免只读 payload 而忽略类型与返回码。",
+    "commonMistakes": [
+      "将“前者 UDP、后者 TCP”当作答案：传输协议不是通过这两个类型值选择。"
+    ],
+    "terminology": [
+      {
+        "term": "RESPONSE vs ERROR",
+        "fullName": "SOME/IP Response and Error Types",
+        "definition": "Message Type 表达消息交互角色；Return Code 提供返回状态信息。分析响应时要同时验证 Request ID 和接口定义。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR SOME/IP Protocol R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/FO/AUTOSAR_PRS_SOMEIPProtocol.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch09-042"
+    ],
+    "tags": [
+      "RESPONSE vs ERROR",
+      "ADCU",
+      "接口分析"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch09-042",
+    "chapterId": "ch09",
+    "subchapterId": "ch09-s2",
+    "knowledgePointIds": [
+      "Header Byte Order"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Header Byte Order · SOME/IP Network Byte Order",
+    "question": "SOME/IP 通用头中多字节数值字段应采用怎样的字节序？",
+    "options": [
+      {
+        "id": "A",
+        "text": "网络字节序（大端）"
+      },
+      {
+        "id": "B",
+        "text": "必须采用接收 CPU 的本机字节序"
+      },
+      {
+        "id": "C",
+        "text": "每个字段随机选择"
+      },
+      {
+        "id": "D",
+        "text": "与 DBC Intel 信号完全等同"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "SOME/IP 头使用网络字节序。Payload 的序列化布局还要遵循对应类型和接口配置，不能把头规则随意外推成任意内存布局。",
+    "optionExplanations": {
+      "A": "SOME/IP 头使用网络字节序。Payload 的序列化布局还要遵循对应类型和接口配置，不能把头规则随意外推成任意内存布局。",
+      "B": "不同 CPU 需要按线格式解码，不能直接强转结构体。",
+      "C": "线协议必须有确定编码。",
+      "D": "DBC 信号位编号不是 SOME/IP 头的网络序定义。"
+    },
+    "engineeringContext": "在小端 SoC 上解析 Service ID/Length 时使用显式字节转换。",
+    "commonMistakes": [
+      "将“必须采用接收 CPU 的本机字节序”当作答案：不同 CPU 需要按线格式解码，不能直接强转结构体。"
+    ],
+    "terminology": [
+      {
+        "term": "Header Byte Order",
+        "fullName": "SOME/IP Network Byte Order",
+        "definition": "SOME/IP 头使用网络字节序。Payload 的序列化布局还要遵循对应类型和接口配置，不能把头规则随意外推成任意内存布局。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR SOME/IP Protocol R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/FO/AUTOSAR_PRS_SOMEIPProtocol.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch09-043"
+    ],
+    "tags": [
+      "Header Byte Order",
+      "ADCU",
+      "接口分析"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch09-043",
+    "chapterId": "ch09",
+    "subchapterId": "ch09-s2",
+    "knowledgePointIds": [
+      "Method ID Namespace"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Method ID Namespace · SOME/IP Method/Event Identifier",
+    "question": "为什么解析器不能把所有 16 位 Method/Event ID 都当普通方法编号？",
+    "options": [
+      {
+        "id": "A",
+        "text": "任何大于 0xFF 的编号都是 IP 地址"
+      },
+      {
+        "id": "B",
+        "text": "规范对方法和事件的标识空间有区分，应同时校验接口及消息类型"
+      },
+      {
+        "id": "C",
+        "text": "Event 没有标识字段"
+      },
+      {
+        "id": "D",
+        "text": "只按 CAN ID 就能区分 SOME/IP 方法"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "SOME/IP 对 Method/Event ID 的高位语义有定义；解析器应按适用版本和配置识别，避免将事件误派发为可调用方法。",
+    "optionExplanations": {
+      "A": "16 位服务接口编号不是 IP 地址。",
+      "B": "SOME/IP 对 Method/Event ID 的高位语义有定义；解析器应按适用版本和配置识别，避免将事件误派发为可调用方法。",
+      "C": "事件也需要标识以匹配接口。",
+      "D": "SOME/IP 不通过 CAN ID 选择方法。"
+    },
+    "engineeringContext": "审查服务代理分发表时加入事件/方法空间检查和非法类型处理。",
+    "commonMistakes": [
+      "将“任何大于 0xFF 的编号都是 IP 地址”当作答案：16 位服务接口编号不是 IP 地址。"
+    ],
+    "terminology": [
+      {
+        "term": "Method ID Namespace",
+        "fullName": "SOME/IP Method/Event Identifier",
+        "definition": "SOME/IP 对 Method/Event ID 的高位语义有定义；解析器应按适用版本和配置识别，避免将事件误派发为可调用方法。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR SOME/IP Protocol R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/FO/AUTOSAR_PRS_SOMEIPProtocol.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch09-044"
+    ],
+    "tags": [
+      "Method ID Namespace",
+      "ADCU",
+      "接口分析"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch09-044",
+    "chapterId": "ch09",
+    "subchapterId": "ch09-s2",
+    "knowledgePointIds": [
+      "Return Code E_OK"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Return Code E_OK · SOME/IP Successful Processing Return Code",
+    "question": "在相应 SOME/IP 成功响应语境中，Return Code=0x00 通常表示什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "所有执行器都已达到物理目标"
+      },
+      {
+        "id": "B",
+        "text": "服务器处于 UDS Programming Session"
+      },
+      {
+        "id": "C",
+        "text": "E_OK，即该协议层的成功状态"
+      },
+      {
+        "id": "D",
+        "text": "payload 长度为零"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "E_OK 是返回状态，不应超出服务契约解释。例如命令已受理与机械运动完成可以是不同事件。",
+    "optionExplanations": {
+      "A": "协议返回状态不自动证明物理闭环已完成。",
+      "B": "这是诊断会话状态，不能由该返回码推断。",
+      "C": "E_OK 是返回状态，不应超出服务契约解释。例如命令已受理与机械运动完成可以是不同事件。",
+      "D": "Length 才控制消息长度，E_OK 不编码长度。"
+    },
+    "engineeringContext": "评审状态机时明确方法成功响应究竟代表接受、执行还是完成。",
+    "commonMistakes": [
+      "将“所有执行器都已达到物理目标”当作答案：协议返回状态不自动证明物理闭环已完成。"
+    ],
+    "terminology": [
+      {
+        "term": "Return Code E_OK",
+        "fullName": "SOME/IP Successful Processing Return Code",
+        "definition": "E_OK 是返回状态，不应超出服务契约解释。例如命令已受理与机械运动完成可以是不同事件。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR SOME/IP Protocol R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/FO/AUTOSAR_PRS_SOMEIPProtocol.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch09-045"
+    ],
+    "tags": [
+      "Return Code E_OK",
+      "ADCU",
+      "接口分析"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch09-045",
+    "chapterId": "ch09",
+    "subchapterId": "ch09-s2",
+    "knowledgePointIds": [
+      "SD Option Reference"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "SD Option Reference · SOME/IP SD Entry and Option Association",
+    "question": "SD 报文里发现了一个 endpoint option，能否直接认定它属于第一条 entry？",
+    "options": [
+      {
+        "id": "A",
+        "text": "能，所有 option 永远只属于第一条 entry"
+      },
+      {
+        "id": "B",
+        "text": "只按 IP 最后一字节匹配 entry"
+      },
+      {
+        "id": "C",
+        "text": "只按 entry 在抓包界面的颜色匹配"
+      },
+      {
+        "id": "D",
+        "text": "不能；必须按 entry 中的 option 索引与计数建立关联"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "SD entry 通过索引/计数引用选项集合。解析器应做数组边界检查并处理每条 entry 的真实引用关系。",
+    "optionExplanations": {
+      "A": "一个 SD 消息可包含多 entry，不能固定归给第一条。",
+      "B": "这种匹配没有协议依据。",
+      "C": "显示颜色不是线格式关联字段。",
+      "D": "SD entry 通过索引/计数引用选项集合。解析器应做数组边界检查并处理每条 entry 的真实引用关系。"
+    },
+    "engineeringContext": "多实例 Offer 合并发送时，避免把一个实例的 IP/端口绑定给另一个实例。",
+    "commonMistakes": [
+      "将“能，所有 option 永远只属于第一条 entry”当作答案：一个 SD 消息可包含多 entry，不能固定归给第一条。"
+    ],
+    "terminology": [
+      {
+        "term": "SD Option Reference",
+        "fullName": "SOME/IP SD Entry and Option Association",
+        "definition": "SD entry 通过索引/计数引用选项集合。解析器应做数组边界检查并处理每条 entry 的真实引用关系。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR SOME/IP Service Discovery R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/FO/AUTOSAR_PRS_SOMEIPServiceDiscoveryProtocol.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch09-046"
+    ],
+    "tags": [
+      "SD Option Reference",
+      "ADCU",
+      "接口分析"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch09-046",
+    "chapterId": "ch09",
+    "subchapterId": "ch09-s2",
+    "knowledgePointIds": [
+      "StopSubscribe"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "StopSubscribe · SOME/IP SD Subscription TTL Zero",
+    "question": "有效上下文中，一个 SubscribeEventgroup entry 的 TTL=0 主要表达什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "停止该订阅的语义，而非请求永久订阅"
+      },
+      {
+        "id": "B",
+        "text": "希望订阅永久不失效"
+      },
+      {
+        "id": "C",
+        "text": "将所有服务自动升级主版本"
+      },
+      {
+        "id": "D",
+        "text": "通知服务器已完成所有历史事件处理"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "TTL=0 需要结合 entry 类型解释：Offer 的停止与 Subscribe 的停止具有不同对象。不能只把所有 TTL 0 都称为同一个服务掉线。",
+    "optionExplanations": {
+      "A": "TTL=0 需要结合 entry 类型解释：Offer 的停止与 Subscribe 的停止具有不同对象。不能只把所有 TTL 0 都称为同一个服务掉线。",
+      "B": "TTL=0 不是无限寿命。",
+      "C": "TTL 不控制接口版本。",
+      "D": "取消订阅不证明业务消费进度。"
+    },
+    "engineeringContext": "清理事件订阅时，核对 entry 类型及服务/实例/事件组目标。",
+    "commonMistakes": [
+      "将“希望订阅永久不失效”当作答案：TTL=0 不是无限寿命。"
+    ],
+    "terminology": [
+      {
+        "term": "StopSubscribe",
+        "fullName": "SOME/IP SD Subscription TTL Zero",
+        "definition": "TTL=0 需要结合 entry 类型解释：Offer 的停止与 Subscribe 的停止具有不同对象。不能只把所有 TTL 0 都称为同一个服务掉线。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR SOME/IP Service Discovery R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/FO/AUTOSAR_PRS_SOMEIPServiceDiscoveryProtocol.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch09-047"
+    ],
+    "tags": [
+      "StopSubscribe",
+      "ADCU",
+      "接口分析"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch09-047",
+    "chapterId": "ch09",
+    "subchapterId": "ch09-s2",
+    "knowledgePointIds": [
+      "SOME/IP-TP Offset"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "SOME/IP-TP Offset · SOME/IP Transport Protocol Offset",
+    "question": "SOME/IP-TP 分段报文中的 offset 主要帮助接收方完成什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "估计 PHY 当前电压"
+      },
+      {
+        "id": "B",
+        "text": "定位片段在完整 payload 中的位置以重组"
+      },
+      {
+        "id": "C",
+        "text": "表示 IPv4 的 TTL"
+      },
+      {
+        "id": "D",
+        "text": "代替所有应用数据长度检查"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "TP offset 和分段标志共同服务于重组；接收端还需检查边界、重复或冲突片段及超时，不能将其理解为 TCP 字节 ACK。",
+    "optionExplanations": {
+      "A": "分段偏移与电气测量无关。",
+      "B": "TP offset 和分段标志共同服务于重组；接收端还需检查边界、重复或冲突片段及超时，不能将其理解为 TCP 字节 ACK。",
+      "C": "IPv4 TTL 是另一层的头字段。",
+      "D": "偏移合法不等于总长度或资源分配安全。"
+    },
+    "engineeringContext": "解析 UDP 上大消息的分段时，先区分 SOME/IP-TP 与 IP 分片。",
+    "commonMistakes": [
+      "将“估计 PHY 当前电压”当作答案：分段偏移与电气测量无关。"
+    ],
+    "terminology": [
+      {
+        "term": "SOME/IP-TP Offset",
+        "fullName": "SOME/IP Transport Protocol Offset",
+        "definition": "TP offset 和分段标志共同服务于重组；接收端还需检查边界、重复或冲突片段及超时，不能将其理解为 TCP 字节 ACK。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR SOME/IP Protocol R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/FO/AUTOSAR_PRS_SOMEIPProtocol.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch09-048"
+    ],
+    "tags": [
+      "SOME/IP-TP Offset",
+      "ADCU",
+      "接口分析"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch09-048",
+    "chapterId": "ch09",
+    "subchapterId": "ch09-s3",
+    "knowledgePointIds": [
+      "SOME/IP Payload Length"
+    ],
+    "type": "calculation",
+    "difficulty": 3,
+    "title": "SOME/IP Payload Length · SOME/IP Length-to-Payload Conversion",
+    "question": "教学报文：SOME/IP 通用头为16 byte，Length字段为0x00000020；Length从Request ID起计，包含后8 byte头。payload多少byte？",
+    "options": [],
+    "correctAnswers": [
+      "24"
+    ],
+    "explanation": "Length=32 包含 Request ID 起的8 byte头和payload，因此payload=24。总消息长度为40 byte，不应直接把Length当payload。",
+    "optionExplanations": {},
+    "engineeringContext": "对完整 SOME/IP 报文做应用缓冲区边界检查。",
+    "commonMistakes": [
+      "用32直接作为payload，忽略Length包含通用头后半部分。"
+    ],
+    "terminology": [
+      {
+        "term": "SOME/IP Payload Length",
+        "fullName": "SOME/IP Length-to-Payload Conversion",
+        "definition": "Length=32 包含 Request ID 起的8 byte头和payload，因此payload=24。总消息长度为40 byte，不应直接把Length当payload。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR SOME/IP Protocol R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/FO/AUTOSAR_PRS_SOMEIPProtocol.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch09-049"
+    ],
+    "tags": [
+      "SOME/IP Payload Length",
+      "ADCU",
+      "接口分析"
+    ],
+    "estimatedTime": 150,
+    "version": "1.1.0",
+    "verificationStatus": "verified",
+    "numericAnswer": 24,
+    "tolerance": 1e-06,
+    "calculationFormula": "L_{payload}=32-8=24\\;byte"
+  },
+  {
+    "id": "ch09-049",
+    "chapterId": "ch09",
+    "subchapterId": "ch09-s3",
+    "knowledgePointIds": [
+      "Setter Success Contract"
+    ],
+    "type": "scenario",
+    "difficulty": 4,
+    "title": "Setter Success Contract · SOME/IP Field Write Semantics",
+    "question": "工程接口规定 Setter 正响应只表示新目标值已受理。客户端收到响应后立刻报告“执行器已达到目标”，请评审。",
+    "options": [],
+    "correctAnswers": [
+      "不能把受理等同完成；客户端应根据接口定义等待实际反馈或完成事件，并处理超时、偏差及拒绝/覆盖。"
+    ],
+    "explanation": "协议层成功、服务受理与物理执行结果是三个可能不同的观察点。本题已给出 Setter 合同，因此完成判据必须另找业务证据。",
+    "optionExplanations": {},
+    "engineeringContext": "热管理风扇目标转速写入成功后，实际 RPM 仍有爬升时间。",
+    "commonMistakes": [
+      "把E_OK统一解释为所有物理动作已经完成。"
+    ],
+    "terminology": [
+      {
+        "term": "Setter Success Contract",
+        "fullName": "SOME/IP Field Write Semantics",
+        "definition": "协议层成功、服务受理与物理执行结果是三个可能不同的观察点。本题已给出 Setter 合同，因此完成判据必须另找业务证据。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR SOME/IP Protocol R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/FO/AUTOSAR_PRS_SOMEIPProtocol.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch09-050"
+    ],
+    "tags": [
+      "Setter Success Contract",
+      "ADCU",
+      "接口分析"
+    ],
+    "estimatedTime": 150,
+    "version": "1.1.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "识别Setter合同只承诺受理",
+      "定义实际状态/完成事件和测量点",
+      "给出完成超时与失败处理",
+      "避免用网络往返时间代替执行器响应时间"
+    ]
+  },
+  {
+    "id": "ch09-050",
+    "chapterId": "ch09",
+    "subchapterId": "ch09-s3",
+    "knowledgePointIds": [
+      "SD Endpoint Staleness"
+    ],
+    "type": "troubleshooting",
+    "difficulty": 4,
+    "title": "SD Endpoint Staleness · Service Discovery Endpoint Refresh",
+    "question": "同一个服务实例重启后换了IP端口，客户端仍向旧endpoint发请求。说明应保存和更新的状态及验证步骤。",
+    "options": [],
+    "correctAnswers": [
+      "记录Offer与TTL、实例/版本和endpoint引用；按适用SD重启与失效规则更新缓存，丢弃过期可用性及旧连接，重新建立通信并验证新端点。"
+    ],
+    "explanation": "服务身份与网络端点不同寿命。实现不能只把第一次Offer永久绑定；同时要防止迟到旧报文覆盖新状态，具体重启处理遵循适用规范。",
+    "optionExplanations": {},
+    "engineeringContext": "ADCU 服务进程或通信栈重启后的可用性恢复验证。",
+    "commonMistakes": [
+      "仅不断重发旧TCP连接而不核对SD新Offer及缓存生命周期。"
+    ],
+    "terminology": [
+      {
+        "term": "SD Endpoint Staleness",
+        "fullName": "Service Discovery Endpoint Refresh",
+        "definition": "服务身份与网络端点不同寿命。实现不能只把第一次Offer永久绑定；同时要防止迟到旧报文覆盖新状态，具体重启处理遵循适用规范。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR SOME/IP Service Discovery R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/FO/AUTOSAR_PRS_SOMEIPServiceDiscoveryProtocol.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch09-026"
+    ],
+    "tags": [
+      "SD Endpoint Staleness",
+      "ADCU",
+      "接口分析"
+    ],
+    "estimatedTime": 150,
+    "version": "1.1.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "区分实例身份与endpoint",
+      "检查Offer、TTL和重启信息",
+      "关闭/替换过期缓存与连接",
+      "用抓包和应用状态证实新端点生效"
+    ]
+  }
+]

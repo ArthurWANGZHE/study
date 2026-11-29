@@ -1,0 +1,1633 @@
+{
+  "scope": "Authoritative active question_bank.json",
+  "uniqueUrls": 96,
+  "reachable": 92,
+  "results": [
+    {
+      "url": "https://1.ieee802.org/tsn/",
+      "status": 200,
+      "resolvedUrl": "https://1.ieee802.org/tsn/",
+      "questions": [
+        "ch08-037"
+      ],
+      "webToolReadConfirmed": false
+    },
+    {
+      "url": "https://csrc.nist.gov/glossary/term/availability",
+      "status": 200,
+      "resolvedUrl": "https://csrc.nist.gov/glossary/term/availability",
+      "questions": [
+        "ch17-001"
+      ],
+      "webToolReadConfirmed": false
+    },
+    {
+      "url": "https://csrc.nist.gov/glossary/term/cryptoperiod",
+      "status": 200,
+      "resolvedUrl": "https://csrc.nist.gov/glossary/term/cryptoperiod",
+      "questions": [
+        "ch17-032"
+      ],
+      "webToolReadConfirmed": false
+    },
+    {
+      "url": "https://csrc.nist.gov/glossary/term/digital_signature",
+      "status": 200,
+      "resolvedUrl": "https://csrc.nist.gov/glossary/term/digital_signature",
+      "questions": [
+        "ch17-007"
+      ],
+      "webToolReadConfirmed": false
+    },
+    {
+      "url": "https://csrc.nist.gov/glossary/term/message_authentication_code",
+      "status": 200,
+      "resolvedUrl": "https://csrc.nist.gov/glossary/term/message_authentication_code",
+      "questions": [
+        "ch17-008"
+      ],
+      "webToolReadConfirmed": false
+    },
+    {
+      "url": "https://csrc.nist.gov/glossary/term/nonce",
+      "status": 200,
+      "resolvedUrl": "https://csrc.nist.gov/glossary/term/nonce",
+      "questions": [
+        "ch17-033"
+      ],
+      "webToolReadConfirmed": false
+    },
+    {
+      "url": "https://csrc.nist.gov/glossary/term/public_key_infrastructure",
+      "status": 200,
+      "resolvedUrl": "https://csrc.nist.gov/glossary/term/public_key_infrastructure",
+      "questions": [
+        "ch17-029",
+        "ch17-030",
+        "ch17-031",
+        "ch17-046"
+      ],
+      "webToolReadConfirmed": false
+    },
+    {
+      "url": "https://csrc.nist.gov/pubs/sp/800/193/final",
+      "status": 200,
+      "resolvedUrl": "https://csrc.nist.gov/pubs/sp/800/193/final",
+      "questions": [
+        "ch17-004",
+        "ch17-005",
+        "ch17-006",
+        "ch17-012",
+        "ch17-036",
+        "ch17-037",
+        "ch17-041",
+        "ch17-045",
+        "ch17-047",
+        "ch17-051",
+        "ch17-052",
+        "ch17-053"
+      ],
+      "webToolReadConfirmed": false
+    },
+    {
+      "url": "https://csrc.nist.gov/pubs/sp/800/38/a/final",
+      "status": 200,
+      "resolvedUrl": "https://csrc.nist.gov/pubs/sp/800/38/a/final",
+      "questions": [
+        "ch17-042"
+      ],
+      "webToolReadConfirmed": false
+    },
+    {
+      "url": "https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final",
+      "status": 200,
+      "resolvedUrl": "https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final",
+      "questions": [
+        "ch17-027",
+        "ch17-028",
+        "ch17-034",
+        "ch17-035",
+        "ch17-038",
+        "ch17-039",
+        "ch17-040",
+        "ch17-043",
+        "ch17-044"
+      ],
+      "webToolReadConfirmed": false
+    },
+    {
+      "url": "https://developer.arm.com/community/arm-research/b/articles/posts/error-correlation-prediction-for-lockstep-processors-in-safety-critical-systems",
+      "status": null,
+      "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)>",
+      "questions": [
+        "ch16-008",
+        "ch16-009"
+      ],
+      "webToolReadConfirmed": true
+    },
+    {
+      "url": "https://docs.kernel.org/core-api/wrappers/atomic_t.html",
+      "status": 206,
+      "resolvedUrl": "https://docs.kernel.org/core-api/wrappers/atomic_t.html",
+      "questions": [
+        "ch05-044"
+      ],
+      "webToolReadConfirmed": false
+    },
+    {
+      "url": "https://docs.kernel.org/driver-api/early-userspace/early_userspace_support.html",
+      "status": 206,
+      "resolvedUrl": "https://docs.kernel.org/driver-api/early-userspace/early_userspace_support.html",
+      "questions": [
+        "ch05-033"
+      ],
+      "webToolReadConfirmed": false
+    },
+    {
+      "url": "https://docs.kernel.org/driver-api/gpio/intro.html",
+      "status": 206,
+      "resolvedUrl": "https://docs.kernel.org/driver-api/gpio/intro.html",
+      "questions": [
+        "ch03-036",
+        "ch03-041",
+        "ch04-036",
+        "ch05-027"
+      ],
+      "webToolReadConfirmed": false
+    },
+    {
+      "url": "https://docs.kernel.org/driver-api/pm/devices.html",
+      "status": 206,
+      "resolvedUrl": "https://docs.kernel.org/driver-api/pm/devices.html",
+      "questions": [
+        "ch04-032",
+        "ch04-035",
+        "ch04-036",
+        "ch04-040",
+        "ch04-043",
+        "ch04-044",
+        "ch04-045",
+        "ch04-046"
+      ],
+      "webToolReadConfirmed": false
+    },
+    {
+      "url": "https://docs.kernel.org/locking/spinlocks.html",
+      "status": 206,
+      "resolvedUrl": "https://docs.kernel.org/locking/spinlocks.html",
+      "questions": [
+        "ch05-031",
+        "ch05-041",
+        "ch05-043"
+      ],
+      "webToolReadConfirmed": false
+    },
+    {
+      "url": "https://docs.kernel.org/networking/bridge.html",
+      "status": 206,
+      "resolvedUrl": "https://docs.kernel.org/networking/bridge.html",
+      "questions": [
+        "ch08-026",
+        "ch08-030",
+        "ch08-031",
+        "ch08-032",
+        "ch08-033",
+        "ch08-034",
+        "ch08-040",
+        "ch08-041",
+        "ch08-042",
+        "ch08-046",
+        "ch08-047"
+      ],
+      "webToolReadConfirmed": false
+    },
+    {
+      "url": "https://docs.kernel.org/networking/can.html",
+      "status": 206,
+      "resolvedUrl": "https://docs.kernel.org/networking/can.html",
+      "questions": [
+        "ch07-032",
+        "ch07-033",
+        "ch07-043",
+        "ch07-044"
+      ],
+      "webToolReadConfirmed": false
+    },
+    {
+      "url": "https://docs.kernel.org/networking/iso15765-2.html",
+      "status": 206,
+      "resolvedUrl": "https://docs.kernel.org/networking/iso15765-2.html",
+      "questions": [
+        "ch13-001",
+        "ch13-002",
+        "ch13-003",
+        "ch13-004",
+        "ch13-005",
+        "ch13-006",
+        "ch13-011",
+        "ch13-026",
+        "ch13-027",
+        "ch13-028",
+        "ch13-029",
+        "ch13-030",
+        "ch13-031",
+        "ch13-032",
+        "ch13-033",
+        "ch13-034",
+        "ch13-039",
+        "ch13-040",
+        "ch13-041",
+        "ch13-042",
+        "ch13-043",
+        "ch13-051",
+        "ch13-052",
+        "ch13-053",
+        "ch13-054"
+      ],
+      "webToolReadConfirmed": false
+    },
+    {
+      "url": "https://docs.kernel.org/power/runtime_pm.html",
+      "status": 206,
+      "resolvedUrl": "https://docs.kernel.org/power/runtime_pm.html",
+      "questions": [
+        "ch04-041",
+        "ch04-044",
+        "ch04-046"
+      ],
+      "webToolReadConfirmed": false
+    },
+    {
+      "url": "https://docs.mcuboot.com/design.html",
+      "status": 206,
+      "resolvedUrl": "https://docs.mcuboot.com/design.html",
+      "questions": [
+        "ch14-003",
+        "ch14-004",
+        "ch14-005",
+        "ch14-008",
+        "ch14-009",
+        "ch14-010",
+        "ch14-011",
+        "ch14-012",
+        "ch14-026",
+        "ch14-027",
+        "ch14-028",
+        "ch14-029",
+        "ch14-030",
+        "ch14-031",
+        "ch14-032",
+        "ch14-033",
+        "ch14-037",
+        "ch14-038",
+        "ch14-039",
+        "ch14-040",
+        "ch14-044",
+        "ch14-045",
+        "ch14-046",
+        "ch14-047",
+        "ch14-051",
+        "ch14-052",
+        "ch14-053"
+      ],
+      "webToolReadConfirmed": false
+    },
+    {
+      "url": "https://documentation.infineon.com/aurixtc3xx/docs/vln1745575913166",
+      "status": 206,
+      "resolvedUrl": "https://documentation.infineon.com/aurixtc3xx/docs/vln1745575913166",
+      "questions": [
+        "ch15-001",
+        "ch16-002",
+        "ch16-003",
+        "ch16-004",
+        "ch16-005",
+        "ch16-007",
+        "ch16-010",
+        "ch16-011",
+        "ch16-012",
+        "ch16-026",
+        "ch16-027",
+        "ch16-028",
+        "ch16-029",
+        "ch16-030",
+        "ch16-031",
+        "ch16-032",
+        "ch16-033",
+        "ch16-034",
+        "ch16-035",
+        "ch16-036",
+        "ch16-037",
+        "ch16-039",
+        "ch16-040",
+        "ch16-041",
+        "ch16-042",
+        "ch16-043",
+        "ch16-044",
+        "ch16-045",
+        "ch16-046",
+        "ch16-047"
+      ],
+      "webToolReadConfirmed": false
+    },
+    {
+      "url": "https://gcc.gnu.org/onlinedocs/gcc/Gcov.html",
+      "status": 206,
+      "resolvedUrl": "https://gcc.gnu.org/onlinedocs/gcc/Gcov.html",
+      "questions": [
+        "ch20-035"
+      ],
+      "webToolReadConfirmed": false
+    },
+    {
+      "url": "https://gcc.gnu.org/onlinedocs/gcc/Overall-Options.html",
+      "status": 206,
+      "resolvedUrl": "https://gcc.gnu.org/onlinedocs/gcc/Overall-Options.html",
+      "questions": [
+        "ch05-026",
+        "ch05-029",
+        "ch05-030",
+        "ch05-037",
+        "ch05-038",
+        "ch05-039",
+        "ch05-040"
+      ],
+      "webToolReadConfirmed": false
+    },
+    {
+      "url": "https://gssc.esa.int/navipedia/index.php/GNSS",
+      "status": 200,
+      "resolvedUrl": "https://gssc.esa.int/navipedia/index.php/GNSS",
+      "questions": [
+        "ch01-037"
+      ],
+      "webToolReadConfirmed": false
+    },
+    {
+      "url": "https://jabil.com/capability/electronics.html",
+      "status": null,
+      "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)>",
+      "questions": [
+        "ch01-026",
+        "ch03-039",
+        "ch03-040"
+      ],
+      "webToolReadConfirmed": true
+    },
+    {
+      "url": "https://kernel.org/doc/html/latest/process/debugging/index.html",
+      "status": 206,
+      "resolvedUrl": "https://kernel.org/doc/html/latest/process/debugging/index.html",
+      "questions": [
+        "ch20-009",
+        "ch20-010",
+        "ch20-011",
+        "ch20-013",
+        "ch20-026",
+        "ch20-027",
+        "ch20-028",
+        "ch20-036",
+        "ch20-037",
+        "ch20-038",
+        "ch20-039",
+        "ch20-040",
+        "ch20-041",
+        "ch20-043",
+        "ch20-044",
+        "ch20-046",
+        "ch20-047"
+      ],
+      "webToolReadConfirmed": false
+    },
+    {
+      "url": "https://kvaser.com/about-can/can-fd-2/",
+      "status": 200,
+      "resolvedUrl": "https://kvaser.com/about-can/can-fd-2/",
+      "questions": [
+        "ch07-005"
+      ],
+      "webToolReadConfirmed": false
+    },
+    {
+      "url": "https://kvaser.com/can-fd-protocol-tutorial/",
+      "status": 200,
+      "resolvedUrl": "https://kvaser.com/can-fd-protocol-tutorial/",
+      "questions": [
+        "ch07-012"
+      ],
+      "webToolReadConfirmed": false
+    },
+    {
+      "url": "https://kvaser.com/can-protocol-tutorial/",
+      "status": 200,
+      "resolvedUrl": "https://kvaser.com/can-protocol-tutorial/",
+      "questions": [
+        "ch07-001",
+        "ch07-002",
+        "ch07-003",
+        "ch07-004",
+        "ch07-006",
+        "ch07-007",
+        "ch07-008",
+        "ch07-009",
+        "ch07-011",
+        "ch07-026",
+        "ch07-027",
+        "ch07-030",
+        "ch07-031",
+        "ch07-034",
+        "ch07-035",
+        "ch07-036",
+        "ch07-037",
+        "ch07-041",
+        "ch07-042",
+        "ch07-044",
+        "ch07-045"
+      ],
+      "webToolReadConfirmed": false
+    },
+    {
+      "url": "https://kvaser.com/canlib-webhelp/page_user_guide_can_frame_types_types.htm",
+      "status": 206,
+      "resolvedUrl": "https://kvaser.com/canlib-webhelp/page_user_guide_can_frame_types_types.htm",
+      "questions": [
+        "ch07-001",
+        "ch07-002",
+        "ch07-003",
+        "ch07-004",
+        "ch07-006",
+        "ch07-007",
+        "ch07-008",
+        "ch07-009",
+        "ch07-011",
+        "ch07-028",
+        "ch07-029",
+        "ch07-032",
+        "ch07-033",
+        "ch07-042",
+        "ch07-045"
+      ],
+      "webToolReadConfirmed": false
+    },
+    {
+      "url": "https://onlinedocs.microchip.com/oxy/GUID-D6315DA4-4399-4D39-80F4-F1F66A173640-en-US-4/GUID-3C5E0112-DE30-4F38-A65C-84B378E658CE.html",
+      "status": 206,
+      "resolvedUrl": "https://onlinedocs.microchip.com/oxy/GUID-D6315DA4-4399-4D39-80F4-F1F66A173640-en-US-4/GUID-3C5E0112-DE30-4F38-A65C-84B378E658CE.html",
+      "questions": [
+        "ch07-010"
+      ],
+      "webToolReadConfirmed": false
+    },
+    {
+      "url": "https://onlinedocs.microchip.com/oxy/GUID-EBE53747-692E-4A56-B6E9-64B682F1ABBC-en-US-20/GUID-DD271013-EC41-4FBD-A5F3-ED41C1480087.html",
+      "status": 206,
+      "resolvedUrl": "https://onlinedocs.microchip.com/oxy/GUID-EBE53747-692E-4A56-B6E9-64B682F1ABBC-en-US-20/GUID-DD271013-EC41-4FBD-A5F3-ED41C1480087.html",
+      "questions": [
+        "ch07-039"
+      ],
+      "webToolReadConfirmed": false
+    },
+    {
+      "url": "https://onlinedocs.microchip.com/oxy/GUID-FA73463A-EB90-493D-A558-196E2EA36553-en-US-1/GUID-E40384CE-AADE-42A4-B529-F5522A91CAF8.html",
+      "status": 206,
+      "resolvedUrl": "https://onlinedocs.microchip.com/oxy/GUID-FA73463A-EB90-493D-A558-196E2EA36553-en-US-1/GUID-E40384CE-AADE-42A4-B529-F5522A91CAF8.html",
+      "questions": [
+        "ch07-038",
+        "ch07-040",
+        "ch07-046"
+      ],
+      "webToolReadConfirmed": false
+    },
+    {
+      "url": "https://software-dl.ti.com/hercules/hercules_docs/latest/hercules/Hardware_Kits/hardware_kits.html",
+      "status": 206,
+      "resolvedUrl": "https://software-dl.ti.com/hercules/hercules_docs/latest/hercules/Hardware_Kits/hardware_kits.html",
+      "questions": [
+        "ch03-001",
+        "ch03-002",
+        "ch03-003",
+        "ch03-004",
+        "ch03-005",
+        "ch03-006",
+        "ch03-007",
+        "ch03-008",
+        "ch03-009",
+        "ch03-010",
+        "ch03-011",
+        "ch03-012"
+      ],
+      "webToolReadConfirmed": false
+    },
+    {
+      "url": "https://software-dl.ti.com/mcu-plus-sdk/esd/PLATFORM_SW_MCAL/AM62xx/11.00.00.03/overview_of_mcal.html",
+      "status": 206,
+      "resolvedUrl": "https://software-dl.ti.com/mcu-plus-sdk/esd/PLATFORM_SW_MCAL/AM62xx/11.00.00.03/overview_of_mcal.html",
+      "questions": [
+        "ch10-002"
+      ],
+      "webToolReadConfirmed": false
+    },
+    {
+      "url": "https://sourceware.org/binutils/docs/ld/Output-Section-LMA.html",
+      "status": 206,
+      "resolvedUrl": "https://sourceware.org/binutils/docs/ld/Output-Section-LMA.html",
+      "questions": [
+        "ch05-039",
+        "ch05-045"
+      ],
+      "webToolReadConfirmed": false
+    },
+    {
+      "url": "https://uptane.org/docs/1.0.0/standard/uptane-standard",
+      "status": 206,
+      "resolvedUrl": "https://uptane.org/docs/1.0.0/standard/uptane-standard",
+      "questions": [
+        "ch14-006"
+      ],
+      "webToolReadConfirmed": false
+    },
+    {
+      "url": "https://uptane.org/docs/2.1.0/standard/uptane-standard",
+      "status": 206,
+      "resolvedUrl": "https://uptane.org/docs/2.1.0/standard/uptane-standard",
+      "questions": [
+        "ch14-034",
+        "ch14-035",
+        "ch14-036",
+        "ch14-041",
+        "ch14-042",
+        "ch14-043"
+      ],
+      "webToolReadConfirmed": false
+    },
+    {
+      "url": "https://vda-qmc.de/wp-content/uploads/2023/12/Automotive-SPICE-PAM-v40.pdf",
+      "status": 206,
+      "resolvedUrl": "https://vda-qmc.de/wp-content/uploads/2023/12/Automotive-SPICE-PAM-v40.pdf",
+      "questions": [
+        "ch19-001",
+        "ch19-002",
+        "ch19-003",
+        "ch19-004",
+        "ch19-005",
+        "ch19-006",
+        "ch19-007",
+        "ch19-008",
+        "ch19-009",
+        "ch19-010",
+        "ch19-011",
+        "ch19-012",
+        "ch19-013",
+        "ch19-014",
+        "ch19-015",
+        "ch19-026",
+        "ch19-027",
+        "ch19-028",
+        "ch19-029",
+        "ch19-030",
+        "ch19-031",
+        "ch19-032",
+        "ch19-033",
+        "ch19-034",
+        "ch19-035",
+        "ch19-036",
+        "ch19-037",
+        "ch19-038",
+        "ch19-039",
+        "ch19-040",
+        "ch19-041",
+        "ch19-042",
+        "ch19-043",
+        "ch19-044",
+        "ch19-045",
+        "ch19-046",
+        "ch19-047",
+        "ch19-051",
+        "ch19-052",
+        "ch19-053",
+        "ch20-002",
+        "ch20-012",
+        "ch20-014"
+      ],
+      "webToolReadConfirmed": false
+    },
+    {
+      "url": "https://www.arm.com/architecture/cpu",
+      "status": null,
+      "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)>",
+      "questions": [
+        "ch02-001",
+        "ch02-002",
+        "ch02-003",
+        "ch02-004",
+        "ch02-005",
+        "ch02-006",
+        "ch02-007",
+        "ch02-008",
+        "ch02-009",
+        "ch02-010",
+        "ch02-011",
+        "ch02-012",
+        "ch02-026",
+        "ch02-027",
+        "ch02-028",
+        "ch02-029",
+        "ch02-030",
+        "ch02-031",
+        "ch02-032",
+        "ch02-033",
+        "ch02-034",
+        "ch02-035",
+        "ch02-036",
+        "ch02-037",
+        "ch02-038",
+        "ch02-039",
+        "ch02-040",
+        "ch02-043",
+        "ch02-044",
+        "ch02-046",
+        "ch03-041",
+        "ch04-033",
+        "ch04-034",
+        "ch05-026",
+        "ch05-032",
+        "ch05-033"
+      ],
+      "webToolReadConfirmed": true
+    },
+    {
+      "url": "https://www.autosar.org/fileadmin/standards/R21-11/FO/AUTOSAR_PRS_SOMEIPProtocol.pdf",
+      "status": 206,
+      "resolvedUrl": "https://www.autosar.org/fileadmin/standards/R21-11/FO/AUTOSAR_PRS_SOMEIPProtocol.pdf",
+      "questions": [
+        "ch09-001",
+        "ch09-002",
+        "ch09-003",
+        "ch09-004",
+        "ch09-005",
+        "ch09-008",
+        "ch09-009",
+        "ch09-011"
+      ],
+      "webToolReadConfirmed": false
+    },
+    {
+      "url": "https://www.autosar.org/fileadmin/standards/R22-11/AP/AUTOSAR_EXP_SWArchitecture.pdf",
+      "status": 206,
+      "resolvedUrl": "https://www.autosar.org/fileadmin/standards/R22-11/AP/AUTOSAR_EXP_SWArchitecture.pdf",
+      "questions": [
+        "ch10-007"
+      ],
+      "webToolReadConfirmed": false
+    },
+    {
+      "url": "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_EXP_LayeredSoftwareArchitecture.pdf",
+      "status": 206,
+      "resolvedUrl": "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_EXP_LayeredSoftwareArchitecture.pdf",
+      "questions": [
+        "ch10-003",
+        "ch10-005",
+        "ch10-009",
+        "ch10-051",
+        "ch10-052",
+        "ch10-053"
+      ],
+      "webToolReadConfirmed": false
+    },
+    {
+      "url": "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_CANNetworkManagement.pdf",
+      "status": 206,
+      "resolvedUrl": "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_CANNetworkManagement.pdf",
+      "questions": [
+        "ch11-001",
+        "ch11-002",
+        "ch11-003",
+        "ch11-004",
+        "ch11-005",
+        "ch11-006",
+        "ch11-007",
+        "ch11-008",
+        "ch11-009",
+        "ch11-010",
+        "ch11-011",
+        "ch11-012",
+        "ch11-026",
+        "ch11-027",
+        "ch11-028",
+        "ch11-029",
+        "ch11-030",
+        "ch11-031",
+        "ch11-033",
+        "ch11-034",
+        "ch11-035",
+        "ch11-036",
+        "ch11-039",
+        "ch11-040",
+        "ch11-041",
+        "ch11-042",
+        "ch11-043",
+        "ch11-046",
+        "ch11-047",
+        "ch11-051",
+        "ch11-052",
+        "ch11-053"
+      ],
+      "webToolReadConfirmed": false
+    },
+    {
+      "url": "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_DiagnosticCommunicationManager.pdf",
+      "status": 206,
+      "resolvedUrl": "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_DiagnosticCommunicationManager.pdf",
+      "questions": [
+        "ch10-004",
+        "ch12-001",
+        "ch12-002",
+        "ch12-003",
+        "ch12-004",
+        "ch12-005",
+        "ch12-006",
+        "ch12-007",
+        "ch12-008",
+        "ch12-009",
+        "ch12-010",
+        "ch12-011",
+        "ch12-012",
+        "ch12-026",
+        "ch12-027",
+        "ch12-028",
+        "ch12-029",
+        "ch12-030",
+        "ch12-031",
+        "ch12-032",
+        "ch12-033",
+        "ch12-034",
+        "ch12-035",
+        "ch12-036",
+        "ch12-037",
+        "ch12-038",
+        "ch12-039",
+        "ch12-040",
+        "ch12-041",
+        "ch12-042",
+        "ch12-043",
+        "ch12-044",
+        "ch12-045",
+        "ch12-046",
+        "ch12-047",
+        "ch12-051",
+        "ch12-052",
+        "ch12-053",
+        "ch12-054",
+        "ch14-001",
+        "ch14-002",
+        "ch14-007"
+      ],
+      "webToolReadConfirmed": false
+    },
+    {
+      "url": "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_DiagnosticEventManager.pdf",
+      "status": 206,
+      "resolvedUrl": "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_DiagnosticEventManager.pdf",
+      "questions": [
+        "ch15-002",
+        "ch15-003",
+        "ch15-004",
+        "ch15-005",
+        "ch15-006",
+        "ch15-007",
+        "ch15-026",
+        "ch15-027",
+        "ch15-028",
+        "ch15-035",
+        "ch15-036",
+        "ch15-037",
+        "ch15-038",
+        "ch15-044",
+        "ch15-045",
+        "ch15-047",
+        "ch15-051",
+        "ch15-052",
+        "ch15-053"
+      ],
+      "webToolReadConfirmed": false
+    },
+    {
+      "url": "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_DiagnosticOverIP.pdf",
+      "status": 206,
+      "resolvedUrl": "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_DiagnosticOverIP.pdf",
+      "questions": [
+        "ch13-007",
+        "ch13-008",
+        "ch13-009",
+        "ch13-010",
+        "ch13-012",
+        "ch13-035",
+        "ch13-036",
+        "ch13-037",
+        "ch13-038",
+        "ch13-044",
+        "ch13-045",
+        "ch13-046",
+        "ch13-047"
+      ],
+      "webToolReadConfirmed": false
+    },
+    {
+      "url": "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_NetworkManagementInterface.pdf",
+      "status": 206,
+      "resolvedUrl": "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_NetworkManagementInterface.pdf",
+      "questions": [
+        "ch11-032",
+        "ch11-037",
+        "ch11-038",
+        "ch11-044",
+        "ch11-045"
+      ],
+      "webToolReadConfirmed": false
+    },
+    {
+      "url": "https://www.autosar.org/fileadmin/standards/R22-11/FO/AUTOSAR_PRS_SOMEIPProtocol.pdf",
+      "status": 206,
+      "resolvedUrl": "https://www.autosar.org/fileadmin/standards/R22-11/FO/AUTOSAR_PRS_SOMEIPProtocol.pdf",
+      "questions": [
+        "ch09-026",
+        "ch09-027",
+        "ch09-028",
+        "ch09-029",
+        "ch09-030",
+        "ch09-031",
+        "ch09-032",
+        "ch09-033",
+        "ch09-034",
+        "ch09-039",
+        "ch09-040",
+        "ch09-041",
+        "ch09-042",
+        "ch09-043",
+        "ch09-044",
+        "ch09-047"
+      ],
+      "webToolReadConfirmed": false
+    },
+    {
+      "url": "https://www.autosar.org/fileadmin/standards/R22-11/FO/AUTOSAR_PRS_SOMEIPServiceDiscoveryProtocol.pdf",
+      "status": 206,
+      "resolvedUrl": "https://www.autosar.org/fileadmin/standards/R22-11/FO/AUTOSAR_PRS_SOMEIPServiceDiscoveryProtocol.pdf",
+      "questions": [
+        "ch09-006",
+        "ch09-007",
+        "ch09-010",
+        "ch09-012",
+        "ch09-035",
+        "ch09-036",
+        "ch09-037",
+        "ch09-038",
+        "ch09-045",
+        "ch09-046",
+        "ch09-051",
+        "ch09-052",
+        "ch09-053"
+      ],
+      "webToolReadConfirmed": false
+    },
+    {
+      "url": "https://www.autosar.org/fileadmin/standards/R22-11/FO/AUTOSAR_PRS_SecOcProtocol.pdf",
+      "status": 206,
+      "resolvedUrl": "https://www.autosar.org/fileadmin/standards/R22-11/FO/AUTOSAR_PRS_SecOcProtocol.pdf",
+      "questions": [
+        "ch17-009",
+        "ch17-010"
+      ],
+      "webToolReadConfirmed": false
+    },
+    {
+      "url": "https://www.autosar.org/standards/classic-platform",
+      "status": 200,
+      "resolvedUrl": "https://www.autosar.org/standards/classic-platform",
+      "questions": [
+        "ch10-001",
+        "ch10-006",
+        "ch10-008",
+        "ch10-010",
+        "ch10-011",
+        "ch10-012",
+        "ch10-026",
+        "ch10-027",
+        "ch10-028",
+        "ch10-029",
+        "ch10-030",
+        "ch10-031",
+        "ch10-032",
+        "ch10-033",
+        "ch10-034",
+        "ch10-035",
+        "ch10-036",
+        "ch10-037",
+        "ch10-038",
+        "ch10-039",
+        "ch10-040",
+        "ch10-041",
+        "ch10-042",
+        "ch10-043",
+        "ch10-044",
+        "ch10-045",
+        "ch10-046",
+        "ch10-047"
+      ],
+      "webToolReadConfirmed": false
+    },
+    {
+      "url": "https://www.bosch-mobility.com/en/solutions/control-units/",
+      "status": 200,
+      "resolvedUrl": "https://www.bosch-mobility.com/en/solutions/control-units/",
+      "questions": [
+        "ch01-001",
+        "ch01-002",
+        "ch01-003",
+        "ch01-004",
+        "ch01-005",
+        "ch01-006",
+        "ch01-007",
+        "ch01-008",
+        "ch01-009",
+        "ch01-010",
+        "ch01-011",
+        "ch01-012"
+      ],
+      "webToolReadConfirmed": false
+    },
+    {
+      "url": "https://www.bosch-mobility.com/en/solutions/control-units/vehicle-control-unit/",
+      "status": 200,
+      "resolvedUrl": "https://www.bosch-mobility.com/en/solutions/control-units/vehicle-control-unit/",
+      "questions": [
+        "ch01-027"
+      ],
+      "webToolReadConfirmed": false
+    },
+    {
+      "url": "https://www.bosch-mobility.com/en/solutions/sensors/",
+      "status": 200,
+      "resolvedUrl": "https://www.bosch-mobility.com/en/solutions/sensors/",
+      "questions": [
+        "ch01-035",
+        "ch01-038",
+        "ch01-043"
+      ],
+      "webToolReadConfirmed": false
+    },
+    {
+      "url": "https://www.bosch-mobility.com/en/solutions/sensors/inertial-measurement-unit/",
+      "status": 200,
+      "resolvedUrl": "https://www.bosch-mobility.com/en/solutions/sensors/inertial-measurement-unit/",
+      "questions": [
+        "ch01-036",
+        "ch01-043"
+      ],
+      "webToolReadConfirmed": false
+    },
+    {
+      "url": "https://www.bosch-mobility.com/en/solutions/vehicle-computer/vehicle-integration-platform/",
+      "status": 200,
+      "resolvedUrl": "https://www.bosch-mobility.com/en/solutions/vehicle-computer/vehicle-integration-platform/",
+      "questions": [
+        "ch01-001",
+        "ch01-002",
+        "ch01-003",
+        "ch01-004",
+        "ch01-005",
+        "ch01-006",
+        "ch01-007",
+        "ch01-008",
+        "ch01-009",
+        "ch01-010",
+        "ch01-011",
+        "ch01-012",
+        "ch01-031",
+        "ch01-034",
+        "ch01-039",
+        "ch01-040",
+        "ch01-041",
+        "ch01-042",
+        "ch01-044",
+        "ch01-046",
+        "ch04-028"
+      ],
+      "webToolReadConfirmed": false
+    },
+    {
+      "url": "https://www.etas.com/en/products-services/cybersecurity-services/escrypt-threat-analysis-and-risk-assessment/",
+      "status": 200,
+      "resolvedUrl": "https://www.etas.com/en/products-services/cybersecurity-services/escrypt-threat-analysis-and-risk-assessment/",
+      "questions": [
+        "ch17-026"
+      ],
+      "webToolReadConfirmed": false
+    },
+    {
+      "url": "https://www.hella.com/partnerworld/assets/documents/1694_SA_Brochure_HELLA_EN.pdf",
+      "status": 206,
+      "resolvedUrl": "https://www.hella.com/partnerworld/assets/documents/1694_SA_Brochure_HELLA_EN.pdf",
+      "questions": [
+        "ch04-026",
+        "ch04-027",
+        "ch04-029"
+      ],
+      "webToolReadConfirmed": false
+    },
+    {
+      "url": "https://www.ieee802.org/1/pages/802.1as.html",
+      "status": null,
+      "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1011)>",
+      "questions": [
+        "ch08-036"
+      ],
+      "webToolReadConfirmed": false
+    },
+    {
+      "url": "https://www.infineon.com/applications/automotive/infotainment/telematics-control-unit",
+      "status": null,
+      "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1011)>",
+      "questions": [
+        "ch01-029",
+        "ch01-030"
+      ],
+      "webToolReadConfirmed": true
+    },
+    {
+      "url": "https://www.infineon.com/applications/automotive/zonal-architecture",
+      "status": null,
+      "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1011)>",
+      "questions": [
+        "ch01-028",
+        "ch01-032",
+        "ch01-033",
+        "ch01-045"
+      ],
+      "webToolReadConfirmed": true
+    },
+    {
+      "url": "https://www.iso.org/publication/PUB200262.html",
+      "status": 403,
+      "error": "HTTP Error 403: Forbidden",
+      "questions": [
+        "ch16-001",
+        "ch16-051",
+        "ch16-052",
+        "ch16-053"
+      ],
+      "webToolReadConfirmed": false
+    },
+    {
+      "url": "https://www.iso.org/standard/70918.html",
+      "status": 403,
+      "error": "HTTP Error 403: Forbidden",
+      "questions": [
+        "ch17-002",
+        "ch17-003",
+        "ch17-014"
+      ],
+      "webToolReadConfirmed": false
+    },
+    {
+      "url": "https://www.iso.org/standard/77490.html",
+      "status": 403,
+      "error": "HTTP Error 403: Forbidden",
+      "questions": [
+        "ch16-013"
+      ],
+      "webToolReadConfirmed": false
+    },
+    {
+      "url": "https://www.kernel.org/doc/html/latest/admin-guide/pm/sleep-states.html",
+      "status": 206,
+      "resolvedUrl": "https://www.kernel.org/doc/html/latest/admin-guide/pm/sleep-states.html",
+      "questions": [
+        "ch04-001",
+        "ch04-002",
+        "ch04-003",
+        "ch04-004",
+        "ch04-005",
+        "ch04-006",
+        "ch04-007",
+        "ch04-008",
+        "ch04-009",
+        "ch04-010",
+        "ch04-011",
+        "ch04-012",
+        "ch04-051",
+        "ch04-052",
+        "ch04-053",
+        "ch04-054"
+      ],
+      "webToolReadConfirmed": false
+    },
+    {
+      "url": "https://www.kernel.org/doc/html/latest/core-api/dma-api-howto.html",
+      "status": 206,
+      "resolvedUrl": "https://www.kernel.org/doc/html/latest/core-api/dma-api-howto.html",
+      "questions": [
+        "ch02-001",
+        "ch02-002",
+        "ch02-003",
+        "ch02-004",
+        "ch02-005",
+        "ch02-006",
+        "ch02-007",
+        "ch02-008",
+        "ch02-009",
+        "ch02-010",
+        "ch02-011",
+        "ch02-012",
+        "ch02-051",
+        "ch02-052",
+        "ch02-053"
+      ],
+      "webToolReadConfirmed": false
+    },
+    {
+      "url": "https://www.kernel.org/doc/html/latest/core-api/index.html",
+      "status": 206,
+      "resolvedUrl": "https://www.kernel.org/doc/html/latest/core-api/index.html",
+      "questions": [
+        "ch02-041",
+        "ch02-042",
+        "ch02-045",
+        "ch03-037",
+        "ch03-038",
+        "ch05-001",
+        "ch05-002",
+        "ch05-003",
+        "ch05-004",
+        "ch05-005",
+        "ch05-006",
+        "ch05-007",
+        "ch05-008",
+        "ch05-009",
+        "ch05-010",
+        "ch05-011",
+        "ch05-012",
+        "ch05-027",
+        "ch05-028",
+        "ch05-029",
+        "ch05-030",
+        "ch05-031",
+        "ch05-034",
+        "ch05-035",
+        "ch05-036",
+        "ch05-041",
+        "ch05-042",
+        "ch05-046"
+      ],
+      "webToolReadConfirmed": false
+    },
+    {
+      "url": "https://www.kernel.org/doc/html/latest/dev-tools/kunit/index.html",
+      "status": 206,
+      "resolvedUrl": "https://www.kernel.org/doc/html/latest/dev-tools/kunit/index.html",
+      "questions": [
+        "ch20-030",
+        "ch20-031",
+        "ch20-032",
+        "ch20-033",
+        "ch20-034",
+        "ch20-042"
+      ],
+      "webToolReadConfirmed": false
+    },
+    {
+      "url": "https://www.kernel.org/doc/html/latest/driver-api/thermal/sysfs-api.html",
+      "status": 206,
+      "resolvedUrl": "https://www.kernel.org/doc/html/latest/driver-api/thermal/sysfs-api.html",
+      "questions": [
+        "ch15-008",
+        "ch15-009",
+        "ch15-010",
+        "ch15-013",
+        "ch15-029",
+        "ch15-032",
+        "ch15-033",
+        "ch15-034",
+        "ch15-039",
+        "ch15-041",
+        "ch15-042",
+        "ch15-043",
+        "ch15-046"
+      ],
+      "webToolReadConfirmed": false
+    },
+    {
+      "url": "https://www.kernel.org/doc/html/latest/fault-injection/fault-injection.html",
+      "status": 206,
+      "resolvedUrl": "https://www.kernel.org/doc/html/latest/fault-injection/fault-injection.html",
+      "questions": [
+        "ch20-006",
+        "ch20-045",
+        "ch20-051",
+        "ch20-052",
+        "ch20-053"
+      ],
+      "webToolReadConfirmed": false
+    },
+    {
+      "url": "https://www.kernel.org/doc/html/latest/locking/index.html",
+      "status": 206,
+      "resolvedUrl": "https://www.kernel.org/doc/html/latest/locking/index.html",
+      "questions": [
+        "ch05-001",
+        "ch05-002",
+        "ch05-003",
+        "ch05-004",
+        "ch05-005",
+        "ch05-006",
+        "ch05-007",
+        "ch05-008",
+        "ch05-009",
+        "ch05-010",
+        "ch05-011",
+        "ch05-012",
+        "ch05-051",
+        "ch05-052",
+        "ch05-053"
+      ],
+      "webToolReadConfirmed": false
+    },
+    {
+      "url": "https://www.kernel.org/doc/html/latest/networking/can.html",
+      "status": 206,
+      "resolvedUrl": "https://www.kernel.org/doc/html/latest/networking/can.html",
+      "questions": [
+        "ch07-051",
+        "ch07-052",
+        "ch07-053",
+        "ch07-054"
+      ],
+      "webToolReadConfirmed": false
+    },
+    {
+      "url": "https://www.kernel.org/doc/html/latest/watchdog/watchdog-api.html",
+      "status": 206,
+      "resolvedUrl": "https://www.kernel.org/doc/html/latest/watchdog/watchdog-api.html",
+      "questions": [
+        "ch15-011",
+        "ch15-012"
+      ],
+      "webToolReadConfirmed": false
+    },
+    {
+      "url": "https://www.mathworks.com/campaigns/offers/embedded-ai-cheat-sheet.html",
+      "status": 403,
+      "error": "HTTP Error 403: Forbidden",
+      "questions": [
+        "ch20-029"
+      ],
+      "webToolReadConfirmed": true
+    },
+    {
+      "url": "https://www.nasa.gov/reference/4-0-system-design-processes/",
+      "status": 200,
+      "resolvedUrl": "https://www.nasa.gov/reference/4-0-system-design-processes/",
+      "questions": [
+        "ch18-027",
+        "ch18-030",
+        "ch18-031",
+        "ch18-032",
+        "ch18-033",
+        "ch18-034",
+        "ch18-035",
+        "ch18-037",
+        "ch18-039",
+        "ch18-044",
+        "ch18-046"
+      ],
+      "webToolReadConfirmed": false
+    },
+    {
+      "url": "https://www.nasa.gov/reference/5-0-product-realization/",
+      "status": 200,
+      "resolvedUrl": "https://www.nasa.gov/reference/5-0-product-realization/",
+      "questions": [
+        "ch18-004",
+        "ch20-001",
+        "ch20-003",
+        "ch20-004",
+        "ch20-005",
+        "ch20-007",
+        "ch20-008"
+      ],
+      "webToolReadConfirmed": false
+    },
+    {
+      "url": "https://www.nasa.gov/reference/appendix-c-how-to-write-a-good-requirement/",
+      "status": 200,
+      "resolvedUrl": "https://www.nasa.gov/reference/appendix-c-how-to-write-a-good-requirement/",
+      "questions": [
+        "ch01-051",
+        "ch01-052",
+        "ch01-053",
+        "ch18-001",
+        "ch18-002",
+        "ch18-003",
+        "ch18-005",
+        "ch18-006",
+        "ch18-007",
+        "ch18-008",
+        "ch18-009",
+        "ch18-010",
+        "ch18-011",
+        "ch18-012",
+        "ch18-013",
+        "ch18-026",
+        "ch18-028",
+        "ch18-029",
+        "ch18-036",
+        "ch18-038",
+        "ch18-040",
+        "ch18-041",
+        "ch18-042",
+        "ch18-043",
+        "ch18-045",
+        "ch18-047",
+        "ch18-051",
+        "ch18-052",
+        "ch18-053",
+        "ch18-054"
+      ],
+      "webToolReadConfirmed": false
+    },
+    {
+      "url": "https://www.nxp.com/docs/en/data-sheet/TJA1145.pdf",
+      "status": 404,
+      "error": "HTTP Error 404: Not Found",
+      "questions": [
+        "ch04-035",
+        "ch04-037",
+        "ch04-038",
+        "ch04-039"
+      ],
+      "webToolReadConfirmed": true
+    },
+    {
+      "url": "https://www.rfc-editor.org/rfc/rfc1122.html",
+      "status": 200,
+      "resolvedUrl": "https://www.rfc-editor.org/rfc/rfc1122.html",
+      "questions": [
+        "ch06-026",
+        "ch06-027",
+        "ch06-028",
+        "ch06-029",
+        "ch06-030",
+        "ch06-031",
+        "ch06-032",
+        "ch06-033",
+        "ch06-034",
+        "ch06-035",
+        "ch06-036",
+        "ch06-037",
+        "ch06-038",
+        "ch06-039",
+        "ch06-040",
+        "ch06-041",
+        "ch06-042",
+        "ch06-043",
+        "ch06-044",
+        "ch06-045",
+        "ch06-046",
+        "ch06-051",
+        "ch06-052",
+        "ch06-053"
+      ],
+      "webToolReadConfirmed": false
+    },
+    {
+      "url": "https://www.rfc-editor.org/rfc/rfc768",
+      "status": 200,
+      "resolvedUrl": "https://www.rfc-editor.org/info/rfc768/",
+      "questions": [
+        "ch06-001",
+        "ch06-002",
+        "ch06-003",
+        "ch06-004",
+        "ch06-005",
+        "ch06-006",
+        "ch06-007",
+        "ch06-008",
+        "ch06-009",
+        "ch06-010",
+        "ch06-011",
+        "ch06-012"
+      ],
+      "webToolReadConfirmed": false
+    },
+    {
+      "url": "https://www.rfc-editor.org/rfc/rfc768.html",
+      "status": 200,
+      "resolvedUrl": "https://www.rfc-editor.org/rfc/rfc768.html",
+      "questions": [
+        "ch08-004",
+        "ch08-010"
+      ],
+      "webToolReadConfirmed": false
+    },
+    {
+      "url": "https://www.rfc-editor.org/rfc/rfc791",
+      "status": 200,
+      "resolvedUrl": "https://www.rfc-editor.org/info/rfc791/",
+      "questions": [
+        "ch06-001",
+        "ch06-002",
+        "ch06-003",
+        "ch06-004",
+        "ch06-005",
+        "ch06-006",
+        "ch06-007",
+        "ch06-008",
+        "ch06-009",
+        "ch06-010",
+        "ch06-011",
+        "ch06-012"
+      ],
+      "webToolReadConfirmed": false
+    },
+    {
+      "url": "https://www.rfc-editor.org/rfc/rfc791.html",
+      "status": 200,
+      "resolvedUrl": "https://www.rfc-editor.org/rfc/rfc791.html",
+      "questions": [
+        "ch08-005",
+        "ch08-012",
+        "ch08-043",
+        "ch08-044",
+        "ch08-046"
+      ],
+      "webToolReadConfirmed": false
+    },
+    {
+      "url": "https://www.rfc-editor.org/rfc/rfc826.html",
+      "status": 200,
+      "resolvedUrl": "https://www.rfc-editor.org/rfc/rfc826.html",
+      "questions": [
+        "ch08-002"
+      ],
+      "webToolReadConfirmed": false
+    },
+    {
+      "url": "https://www.rfc-editor.org/rfc/rfc8446",
+      "status": 200,
+      "resolvedUrl": "https://www.rfc-editor.org/info/rfc8446/",
+      "questions": [
+        "ch17-011"
+      ],
+      "webToolReadConfirmed": false
+    },
+    {
+      "url": "https://www.rfc-editor.org/rfc/rfc9293.html",
+      "status": 200,
+      "resolvedUrl": "https://www.rfc-editor.org/rfc/rfc9293.html",
+      "questions": [
+        "ch08-001",
+        "ch08-003",
+        "ch08-006",
+        "ch08-007",
+        "ch08-008",
+        "ch08-009",
+        "ch08-011",
+        "ch08-045",
+        "ch08-051",
+        "ch08-052",
+        "ch08-053",
+        "ch08-054"
+      ],
+      "webToolReadConfirmed": false
+    },
+    {
+      "url": "https://www.ti.com/document-viewer/lit/html/SSZTAP3",
+      "status": 200,
+      "resolvedUrl": "https://www.ti.com/document-viewer/lit/html/SSZTAP3",
+      "questions": [
+        "ch03-032",
+        "ch03-033",
+        "ch03-043",
+        "ch03-044",
+        "ch04-029",
+        "ch04-030",
+        "ch04-031",
+        "ch04-033",
+        "ch04-034",
+        "ch04-041",
+        "ch04-042",
+        "ch04-043"
+      ],
+      "webToolReadConfirmed": false
+    },
+    {
+      "url": "https://www.ti.com/document-viewer/lit/html/SSZTAP3/GUID-543A8FAB-B6AE-4F74-9D8F-B9C3ED30F21C",
+      "status": 200,
+      "resolvedUrl": "https://www.ti.com/document-viewer/lit/html/SSZTAP3/GUID-543A8FAB-B6AE-4F74-9D8F-B9C3ED30F21C",
+      "questions": [
+        "ch04-001",
+        "ch04-002",
+        "ch04-003",
+        "ch04-004",
+        "ch04-005",
+        "ch04-006",
+        "ch04-007",
+        "ch04-008",
+        "ch04-009",
+        "ch04-010",
+        "ch04-011",
+        "ch04-012"
+      ],
+      "webToolReadConfirmed": false
+    },
+    {
+      "url": "https://www.ti.com/en-us/product-category/data-converters/integrated-special-function/precision-adcs-dacs",
+      "status": 200,
+      "resolvedUrl": "https://www.ti.com/en-us/product-category/data-converters/integrated-special-function/precision-adcs-dacs",
+      "questions": [
+        "ch03-034",
+        "ch03-035",
+        "ch03-045"
+      ],
+      "webToolReadConfirmed": false
+    },
+    {
+      "url": "https://www.ti.com/lit/an/slva485/slva485.pdf",
+      "status": 206,
+      "resolvedUrl": "https://www.ti.com/lit/an/slva485/slva485.pdf",
+      "questions": [
+        "ch03-001",
+        "ch03-002",
+        "ch03-003",
+        "ch03-004",
+        "ch03-005",
+        "ch03-006",
+        "ch03-007",
+        "ch03-008",
+        "ch03-009",
+        "ch03-010",
+        "ch03-011",
+        "ch03-012",
+        "ch03-026",
+        "ch03-027",
+        "ch03-028",
+        "ch03-029",
+        "ch03-030",
+        "ch03-031",
+        "ch03-042",
+        "ch03-045",
+        "ch03-046",
+        "ch03-051",
+        "ch03-052",
+        "ch03-053"
+      ],
+      "webToolReadConfirmed": false
+    },
+    {
+      "url": "https://www.ti.com/lit/ds/symlink/dp83tc812r-q1.pdf",
+      "status": 206,
+      "resolvedUrl": "https://www.ti.com/lit/ds/symlink/dp83tc812r-q1.pdf",
+      "questions": [
+        "ch08-027",
+        "ch08-028",
+        "ch08-029",
+        "ch08-035",
+        "ch08-038",
+        "ch08-039"
+      ],
+      "webToolReadConfirmed": false
+    },
+    {
+      "url": "https://www.ti.com/lit/fs/spruid8d/spruid8d.pdf",
+      "status": 206,
+      "resolvedUrl": "https://www.ti.com/lit/fs/spruid8d/spruid8d.pdf",
+      "questions": [
+        "ch16-006",
+        "ch16-014",
+        "ch16-038"
+      ],
+      "webToolReadConfirmed": false
+    },
+    {
+      "url": "https://www.ti.com/product/FAN31790",
+      "status": 200,
+      "resolvedUrl": "https://www.ti.com/product/FAN31790",
+      "questions": [
+        "ch15-030",
+        "ch15-031",
+        "ch15-040"
+      ],
+      "webToolReadConfirmed": false
+    },
+    {
+      "url": "https://www.vehicle-certification-agency.gov.uk/connected-and-automated-vehicles/cyber-security-and-software-updating/",
+      "status": null,
+      "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)>",
+      "questions": [
+        "ch17-013"
+      ],
+      "webToolReadConfirmed": true
+    }
+  ],
+  "note": "HTTP reachability is not a semantic or standards certification. webToolReadConfirmed records separately documented official-page reads when the local Python client could not validate the certificate chain. TLS verification remains enabled."
+}

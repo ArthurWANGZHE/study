@@ -1,0 +1,61 @@
+{
+  "chapters": 9,
+  "sections": 124,
+  "characters": 60386,
+  "exampleChecksPassed": 30,
+  "offlineManualContainsAllCurrentSources": true,
+  "browserDownloadContainsAllNineChapters": true,
+  "questionBankUnchanged": true,
+  "bankSha256": "1C5E027138AD5D9536A7BB38E4DCD9A9F1AD2DAB999B6B2C8FBDAADFE499989D",
+  "documents": [
+    {
+      "file": "ch06.md",
+      "characters": 6378,
+      "sha256": "8ec30532b16dcd64addf40da64a55900edc5e35f25aece0035cd0fb1922414b7"
+    },
+    {
+      "file": "ch07.md",
+      "characters": 7521,
+      "sha256": "ac6be19dae7ba0be028ee09210496fa4c7e0ae68b775dcd6c914d1580201f45d"
+    },
+    {
+      "file": "ch08.md",
+      "characters": 8821,
+      "sha256": "9aecd2a06b17e7c6bab14601e9788d4a5435f81e5b9d72b0fdc2ffddcbe1ce44"
+    },
+    {
+      "file": "ch09.md",
+      "characters": 6147,
+      "sha256": "dd2c125f0327629f78d9b931e4390f10405f67599fdfa416ba2c0530e437495b"
+    },
+    {
+      "file": "ch10.md",
+      "characters": 6575,
+      "sha256": "f5b72588cc9c793e623393b8074628ce8cc232cb829ce538c14b91fdfb8ca3fd"
+    },
+    {
+      "file": "ch11.md",
+      "characters": 5990,
+      "sha256": "8b305a3b3686fab35701e048c5a4c7184759e5f76ec4f4bb6f40cee6a87cfad9"
+    },
+    {
+      "file": "ch12.md",
+      "characters": 6012,
+      "sha256": "4a7bf68071421bd1355c6701fbc6b963b60af6869d5c3406a8b61ee70b01361f"
+    },
+    {
+      "file": "ch13.md",
+      "characters": 6434,
+      "sha256": "cc2f494bfe83bf3e5a4af610253282a38b16e5c214d249ee8490951ac8c2a451"
+    },
+    {
+      "file": "ch14.md",
+      "characters": 6508,
+      "sha256": "44f360c6c990fce516478e62fc9ae918df2325b03296ed9ddce0110eeafc22f7"
+    }
+  ],
+  "frontend": "44 passed; 2 deferred R03 staging tests skipped",
+  "python": "13 passed",
+  "browser": "All nine chapters render; section anchor navigation, combined download and the matching chapter follow-up practice verified. The final source-citation addition is included in the final rebuild and offline manual.",
+  "screenshot": "reports/learning-documents.jpg"
+}

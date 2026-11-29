@@ -1,0 +1,63 @@
+{
+  "preview": "http://127.0.0.1:4173/autolab-check/",
+  "assetChecks": [
+    {
+      "path": "/autolab-check/assets/index-B4SQcCAD.js",
+      "status": 200,
+      "bytes": 328362
+    },
+    {
+      "path": "/autolab-check/assets/react-core-54jUTN2k.js",
+      "status": 200,
+      "bytes": 351087
+    },
+    {
+      "path": "/autolab-check/assets/local-db-BQrjiXQA.js",
+      "status": 200,
+      "bytes": 100976
+    },
+    {
+      "path": "/autolab-check/assets/question-bank-Bw8I1bcG.js",
+      "status": 200,
+      "bytes": 1437479
+    },
+    {
+      "path": "/autolab-check/assets/formulas-B3lgzAjs.js",
+      "status": 200,
+      "bytes": 261329
+    },
+    {
+      "path": "/autolab-check/assets/charts-B__M8-xU.js",
+      "status": 200,
+      "bytes": 493863
+    },
+    {
+      "path": "/autolab-check/assets/formulas-DQxKU-ET.css",
+      "status": 200,
+      "bytes": 30114
+    },
+    {
+      "path": "/autolab-check/assets/index-B6NPUAk4.css",
+      "status": 200,
+      "bytes": 34654
+    }
+  ],
+  "questions": 895,
+  "questionBankUnchanged": true,
+  "separateOutputs": true,
+  "frontendTests": 49,
+  "frontendSkipped": 2,
+  "backendTests": 13,
+  "published": false,
+  "rootBuildChecked": true,
+  "rootAssetCount": 8,
+  "browserChecks": [
+    "Project subpath dashboard:895 questions; no load-error banner",
+    "Independent lesson and outline render under project path",
+    "Combined handbook download matches all9 current chapter sources",
+    "Static settings offer backup restore, omit server bank replacement, show GitHub update instructions"
+  ],
+  "workflow": "YAML parsed and required permissions, default-branch gating, PR non-deployment and dist-pages artifact checked; official action refs verified",
+  "previewStopped": true,
+  "screenshot": "reports/pages-settings.jpg"
+}

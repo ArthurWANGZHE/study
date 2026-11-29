@@ -1,0 +1,3234 @@
+[
+  {
+    "id": "ch04-001",
+    "chapterId": "ch04",
+    "subchapterId": "ch04-s1",
+    "knowledgePointIds": [
+      "KL30 / KL15"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "KL30 / KL15",
+    "question": "在常见车辆端子命名中，KL30 与 KL15 通常表示什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "蓄电池常电与点火相关供电/状态"
+      },
+      {
+        "id": "B",
+        "text": "两条固定速率的 CAN 信号"
+      },
+      {
+        "id": "C",
+        "text": "主 CPU 和 GPU 的名字"
+      },
+      {
+        "id": "D",
+        "text": "规定所有车型均为同一电压阈值"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "这是常见端子语义；虚拟 KL15、具体引脚和有效条件需查整车项目定义。",
+    "optionExplanations": {
+      "A": "这是常见端子语义；虚拟 KL15、具体引脚和有效条件需查整车项目定义。",
+      "B": "端子名本身不规定网络速率。",
+      "C": "不是计算核分类。",
+      "D": "端子名称不定义统一阈值。"
+    },
+    "engineeringContext": "ADCU 工程训练：KL30 / KL15。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "误选“两条固定速率的 CAN 信号”：端子名本身不规定网络速率。"
+    ],
+    "terminology": [
+      {
+        "term": "KL30 / KL15",
+        "fullName": "KL30 / KL15",
+        "definition": "这是常见端子语义"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux: System sleep states",
+        "url": "https://www.kernel.org/doc/html/latest/admin-guide/pm/sleep-states.html"
+      },
+      {
+        "title": "TI: Power sequencing",
+        "url": "https://www.ti.com/document-viewer/lit/html/SSZTAP3/GUID-543A8FAB-B6AE-4F74-9D8F-B9C3ED30F21C"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch04-002"
+    ],
+    "tags": [
+      "KL30 / KL15",
+      "single",
+      "ADCU"
+    ],
+    "estimatedTime": 45,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch04-002",
+    "chapterId": "ch04",
+    "subchapterId": "ch04-s1",
+    "knowledgePointIds": [
+      "Hysteresis"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Hysteresis",
+    "question": "使用不同进入和退出阈值，主要解决什么问题？",
+    "options": [
+      {
+        "id": "A",
+        "text": "让上下阈值必须相等"
+      },
+      {
+        "id": "B",
+        "text": "减少阈值附近噪声造成的反复切换"
+      },
+      {
+        "id": "C",
+        "text": "使输入测量永远无误差"
+      },
+      {
+        "id": "D",
+        "text": "将全部状态切换延迟固定为 1 s"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "滞回利用状态记忆形成阈值区间；不能单独滤除所有短脉冲。",
+    "optionExplanations": {
+      "A": "阈值分离正是滞回核心。",
+      "B": "滞回利用状态记忆形成阈值区间；不能单独滤除所有短脉冲。",
+      "C": "滞回不改变传感器精度。",
+      "D": "时间延迟属于计时/去抖设计。"
+    },
+    "engineeringContext": "ADCU 工程训练：Hysteresis。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "误选“使输入测量永远无误差”：滞回不改变传感器精度。"
+    ],
+    "terminology": [
+      {
+        "term": "Hysteresis",
+        "fullName": "Hysteresis",
+        "definition": "滞回利用状态记忆形成阈值区间"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux: System sleep states",
+        "url": "https://www.kernel.org/doc/html/latest/admin-guide/pm/sleep-states.html"
+      },
+      {
+        "title": "TI: Power sequencing",
+        "url": "https://www.ti.com/document-viewer/lit/html/SSZTAP3/GUID-543A8FAB-B6AE-4F74-9D8F-B9C3ED30F21C"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch04-003"
+    ],
+    "tags": [
+      "Hysteresis",
+      "single",
+      "ADCU"
+    ],
+    "estimatedTime": 45,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch04-003",
+    "chapterId": "ch04",
+    "subchapterId": "ch04-s1",
+    "knowledgePointIds": [
+      "Debounce"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Debounce",
+    "question": "欠压需连续保持 20 ms 才触发，这一教学规则主要属于什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "地址转换"
+      },
+      {
+        "id": "B",
+        "text": "加密握手"
+      },
+      {
+        "id": "C",
+        "text": "基于持续时间的去抖"
+      },
+      {
+        "id": "D",
+        "text": "电流限幅"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "去抖对短暂变化进行时间确认；采样周期、边界及计时复位方式必须定义。",
+    "optionExplanations": {
+      "A": "与 MMU 无关。",
+      "B": "不属于网络安全协议。",
+      "C": "去抖对短暂变化进行时间确认；采样周期、边界及计时复位方式必须定义。",
+      "D": "限流作用于电流，不是条件持续计时。"
+    },
+    "engineeringContext": "ADCU 工程训练：Debounce。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "误选“电流限幅”：限流作用于电流，不是条件持续计时。"
+    ],
+    "terminology": [
+      {
+        "term": "Debounce",
+        "fullName": "Debounce",
+        "definition": "去抖对短暂变化进行时间确认"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux: System sleep states",
+        "url": "https://www.kernel.org/doc/html/latest/admin-guide/pm/sleep-states.html"
+      },
+      {
+        "title": "TI: Power sequencing",
+        "url": "https://www.ti.com/document-viewer/lit/html/SSZTAP3/GUID-543A8FAB-B6AE-4F74-9D8F-B9C3ED30F21C"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch04-004"
+    ],
+    "tags": [
+      "Debounce",
+      "single",
+      "ADCU"
+    ],
+    "estimatedTime": 45,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch04-004",
+    "chapterId": "ch04",
+    "subchapterId": "ch04-s1",
+    "knowledgePointIds": [
+      "Suspend to RAM"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Suspend to RAM",
+    "question": "典型 Suspend-to-RAM 为什么不能等同于完全断电？",
+    "options": [
+      {
+        "id": "A",
+        "text": "RAM 变成永久非易失存储"
+      },
+      {
+        "id": "B",
+        "text": "全部外设始终满速运行"
+      },
+      {
+        "id": "C",
+        "text": "不需要任何唤醒源"
+      },
+      {
+        "id": "D",
+        "text": "恢复所需 RAM 内容需要保留"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "STR 保留内存状态以缩短恢复路径；具体电源域和唤醒能力依平台实现。",
+    "optionExplanations": {
+      "A": "保留依赖相应供电/刷新。",
+      "B": "低功耗状态通常会关闭部分资源。",
+      "C": "从挂起恢复仍需支持的唤醒路径。",
+      "D": "STR 保留内存状态以缩短恢复路径；具体电源域和唤醒能力依平台实现。"
+    },
+    "engineeringContext": "ADCU 工程训练：Suspend to RAM。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "误选“RAM 变成永久非易失存储”：保留依赖相应供电/刷新。"
+    ],
+    "terminology": [
+      {
+        "term": "Suspend to RAM",
+        "fullName": "Suspend to RAM",
+        "definition": "STR 保留内存状态以缩短恢复路径"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux: System sleep states",
+        "url": "https://www.kernel.org/doc/html/latest/admin-guide/pm/sleep-states.html"
+      },
+      {
+        "title": "TI: Power sequencing",
+        "url": "https://www.ti.com/document-viewer/lit/html/SSZTAP3/GUID-543A8FAB-B6AE-4F74-9D8F-B9C3ED30F21C"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch04-005"
+    ],
+    "tags": [
+      "Suspend to RAM",
+      "single",
+      "ADCU"
+    ],
+    "estimatedTime": 45,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch04-005",
+    "chapterId": "ch04",
+    "subchapterId": "ch04-s1",
+    "knowledgePointIds": [
+      "Wakeup Validation"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Wakeup Validation",
+    "question": "远程唤醒事件后再验证请求，主要目的是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "区分有效工作请求与噪声或非目标活动"
+      },
+      {
+        "id": "B",
+        "text": "保证每个总线边沿都立即启动全部应用"
+      },
+      {
+        "id": "C",
+        "text": "取消电气唤醒检测"
+      },
+      {
+        "id": "D",
+        "text": "证明车辆已有驾驶员接管"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "物理唤醒只说明检测器触发；是否保持 ECU 活跃需结合通信与项目策略确认。",
+    "optionExplanations": {
+      "A": "物理唤醒只说明检测器触发；是否保持 ECU 活跃需结合通信与项目策略确认。",
+      "B": "这会放大不必要唤醒。",
+      "C": "验证通常位于检测之后。",
+      "D": "唤醒信号不含该证据。"
+    },
+    "engineeringContext": "ADCU 工程训练：Wakeup Validation。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "误选“保证每个总线边沿都立即启动全部应用”：这会放大不必要唤醒。"
+    ],
+    "terminology": [
+      {
+        "term": "Wakeup Validation",
+        "fullName": "Wakeup Validation",
+        "definition": "物理唤醒只说明检测器触发"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux: System sleep states",
+        "url": "https://www.kernel.org/doc/html/latest/admin-guide/pm/sleep-states.html"
+      },
+      {
+        "title": "TI: Power sequencing",
+        "url": "https://www.ti.com/document-viewer/lit/html/SSZTAP3/GUID-543A8FAB-B6AE-4F74-9D8F-B9C3ED30F21C"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch04-006"
+    ],
+    "tags": [
+      "Wakeup Validation",
+      "single",
+      "ADCU"
+    ],
+    "estimatedTime": 45,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch04-006",
+    "chapterId": "ch04",
+    "subchapterId": "ch04-s1",
+    "knowledgePointIds": [
+      "After-run"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "After-run",
+    "question": "点火关闭后 ECU 继续运行完成持久化，是哪类需求？",
+    "options": [
+      {
+        "id": "A",
+        "text": "以太网 MAC 学习"
+      },
+      {
+        "id": "B",
+        "text": "After-run，受控延时运行"
+      },
+      {
+        "id": "C",
+        "text": "无条件立即切断电源"
+      },
+      {
+        "id": "D",
+        "text": "CPU 指令重排序"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "After-run 需定义完成条件和超时上限，并考虑电量及故障退路；不应无期限保持。",
+    "optionExplanations": {
+      "A": "与电源延时保持无关。",
+      "B": "After-run 需定义完成条件和超时上限，并考虑电量及故障退路；不应无期限保持。",
+      "C": "与继续完成工作的题设相反。",
+      "D": "这是执行顺序问题。"
+    },
+    "engineeringContext": "ADCU 工程训练：After-run。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "误选“无条件立即切断电源”：与继续完成工作的题设相反。"
+    ],
+    "terminology": [
+      {
+        "term": "After-run",
+        "fullName": "After-run",
+        "definition": "After-run 需定义完成条件和超时上限，并考虑电量及故障退路"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux: System sleep states",
+        "url": "https://www.kernel.org/doc/html/latest/admin-guide/pm/sleep-states.html"
+      },
+      {
+        "title": "TI: Power sequencing",
+        "url": "https://www.ti.com/document-viewer/lit/html/SSZTAP3/GUID-543A8FAB-B6AE-4F74-9D8F-B9C3ED30F21C"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch04-007"
+    ],
+    "tags": [
+      "After-run",
+      "single",
+      "ADCU"
+    ],
+    "estimatedTime": 45,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch04-007",
+    "chapterId": "ch04",
+    "subchapterId": "ch04-s1",
+    "knowledgePointIds": [
+      "Graceful Shutdown"
+    ],
+    "type": "single",
+    "difficulty": 3,
+    "title": "Graceful Shutdown",
+    "question": "收到下电请求后，合理的正常路径是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "只置一个标志，不通知依赖方"
+      },
+      {
+        "id": "B",
+        "text": "永远等待任意应用确认"
+      },
+      {
+        "id": "C",
+        "text": "停止新任务、保存必要状态、释放资源并报告就绪"
+      },
+      {
+        "id": "D",
+        "text": "先断电再保存内存"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "有序下电在限定时间内完成收尾；异常超时需要单独的强制策略与数据完整性设计。",
+    "optionExplanations": {
+      "A": "依赖关系和收尾无法得到保证。",
+      "B": "可能导致持续耗电和无法休眠。",
+      "C": "有序下电在限定时间内完成收尾；异常超时需要单独的强制策略与数据完整性设计。",
+      "D": "断电后通常无法完成保存。"
+    },
+    "engineeringContext": "ADCU 工程训练：Graceful Shutdown。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "误选“先断电再保存内存”：断电后通常无法完成保存。"
+    ],
+    "terminology": [
+      {
+        "term": "Graceful Shutdown",
+        "fullName": "Graceful Shutdown",
+        "definition": "有序下电在限定时间内完成收尾"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux: System sleep states",
+        "url": "https://www.kernel.org/doc/html/latest/admin-guide/pm/sleep-states.html"
+      },
+      {
+        "title": "TI: Power sequencing",
+        "url": "https://www.ti.com/document-viewer/lit/html/SSZTAP3/GUID-543A8FAB-B6AE-4F74-9D8F-B9C3ED30F21C"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch04-008"
+    ],
+    "tags": [
+      "Graceful Shutdown",
+      "single",
+      "ADCU"
+    ],
+    "estimatedTime": 45,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch04-008",
+    "chapterId": "ch04",
+    "subchapterId": "ch04-s1",
+    "knowledgePointIds": [
+      "Power Hold"
+    ],
+    "type": "single",
+    "difficulty": 3,
+    "title": "Power Hold",
+    "question": "Power Hold 信号设计最需要明确什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "固定认为所有车型都高电平有效"
+      },
+      {
+        "id": "B",
+        "text": "只定义 GPIO 名字"
+      },
+      {
+        "id": "C",
+        "text": "只在正常启动测试一次"
+      },
+      {
+        "id": "D",
+        "text": "保持责任方、释放条件及异常超时行为"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "保持电源是一种跨实体协议；需要处理 AP 崩溃、复位和关机中再次唤醒等竞态。",
+    "optionExplanations": {
+      "A": "有效电平取决于电路。",
+      "B": "缺少行为及失效策略。",
+      "C": "不能覆盖关机和故障路径。",
+      "D": "保持电源是一种跨实体协议；需要处理 AP 崩溃、复位和关机中再次唤醒等竞态。"
+    },
+    "engineeringContext": "ADCU 工程训练：Power Hold。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "误选“固定认为所有车型都高电平有效”：有效电平取决于电路。"
+    ],
+    "terminology": [
+      {
+        "term": "Power Hold",
+        "fullName": "Power Hold",
+        "definition": "保持电源是一种跨实体协议"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux: System sleep states",
+        "url": "https://www.kernel.org/doc/html/latest/admin-guide/pm/sleep-states.html"
+      },
+      {
+        "title": "TI: Power sequencing",
+        "url": "https://www.ti.com/document-viewer/lit/html/SSZTAP3/GUID-543A8FAB-B6AE-4F74-9D8F-B9C3ED30F21C"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch04-009"
+    ],
+    "tags": [
+      "Power Hold",
+      "single",
+      "ADCU"
+    ],
+    "estimatedTime": 45,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch04-009",
+    "chapterId": "ch04",
+    "subchapterId": "ch04-s1",
+    "knowledgePointIds": [
+      "AON"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "AON",
+    "question": "Always-on 电源域通常用于什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "维持部分低功耗监控与唤醒能力"
+      },
+      {
+        "id": "B",
+        "text": "保证 SoC 全部模块满速常开"
+      },
+      {
+        "id": "C",
+        "text": "断电后无源运行所有算法"
+      },
+      {
+        "id": "D",
+        "text": "等价于 DDR 全速运行"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "AON 只表示相对于受控主域持续可用；有哪些资源属于该域需查平台电源树。",
+    "optionExplanations": {
+      "A": "AON 只表示相对于受控主域持续可用；有哪些资源属于该域需查平台电源树。",
+      "B": "这与低功耗域划分目的不符。",
+      "C": "仍需能源。",
+      "D": "DDR 的电源和保留状态独立定义。"
+    },
+    "engineeringContext": "ADCU 工程训练：AON。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "误选“保证 SoC 全部模块满速常开”：这与低功耗域划分目的不符。"
+    ],
+    "terminology": [
+      {
+        "term": "AON",
+        "fullName": "Always On",
+        "definition": "AON 只表示相对于受控主域持续可用"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux: System sleep states",
+        "url": "https://www.kernel.org/doc/html/latest/admin-guide/pm/sleep-states.html"
+      },
+      {
+        "title": "TI: Power sequencing",
+        "url": "https://www.ti.com/document-viewer/lit/html/SSZTAP3/GUID-543A8FAB-B6AE-4F74-9D8F-B9C3ED30F21C"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch04-010"
+    ],
+    "tags": [
+      "AON",
+      "single",
+      "ADCU"
+    ],
+    "estimatedTime": 45,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch04-010",
+    "chapterId": "ch04",
+    "subchapterId": "ch04-s2",
+    "knowledgePointIds": [
+      "Brownout"
+    ],
+    "type": "single",
+    "difficulty": 3,
+    "title": "Brownout",
+    "question": "电源短暂下降引起处理器异常，首先应关注什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "只修改 UI 字体"
+      },
+      {
+        "id": "B",
+        "text": "供电波形、复位原因及欠压监控配置"
+      },
+      {
+        "id": "C",
+        "text": "立即认定为软件堆溢出"
+      },
+      {
+        "id": "D",
+        "text": "只比较平均电压"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Brownout 是供电不足相关条件；需要时域证据并区分源端跌落、线束压降及局部负载突变。",
+    "optionExplanations": {
+      "A": "不影响电源故障。",
+      "B": "Brownout 是供电不足相关条件；需要时域证据并区分源端跌落、线束压降及局部负载突变。",
+      "C": "缺少软件内存故障证据。",
+      "D": "短瞬态可能被掩盖。"
+    },
+    "engineeringContext": "ADCU 工程训练：Brownout。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "误选“立即认定为软件堆溢出”：缺少软件内存故障证据。"
+    ],
+    "terminology": [
+      {
+        "term": "Brownout",
+        "fullName": "Brownout",
+        "definition": "Brownout 是供电不足相关条件"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux: System sleep states",
+        "url": "https://www.kernel.org/doc/html/latest/admin-guide/pm/sleep-states.html"
+      },
+      {
+        "title": "TI: Power sequencing",
+        "url": "https://www.ti.com/document-viewer/lit/html/SSZTAP3/GUID-543A8FAB-B6AE-4F74-9D8F-B9C3ED30F21C"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch04-011"
+    ],
+    "tags": [
+      "Brownout",
+      "single",
+      "ADCU"
+    ],
+    "estimatedTime": 45,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch04-011",
+    "chapterId": "ch04",
+    "subchapterId": "ch04-s2",
+    "knowledgePointIds": [
+      "Power State Contract"
+    ],
+    "type": "multiple",
+    "difficulty": 3,
+    "title": "Power State Contract",
+    "question": "【多选】一个可验证的 ECU 电源状态转换至少应定义哪些？",
+    "options": [
+      {
+        "id": "A",
+        "text": "只有 Sleep 和 Active 两个名字"
+      },
+      {
+        "id": "B",
+        "text": "触发事件及前置条件/guard"
+      },
+      {
+        "id": "C",
+        "text": "动作、完成确认和超时策略"
+      },
+      {
+        "id": "D",
+        "text": "默认每个 OEM 使用同一状态图"
+      }
+    ],
+    "correctAnswers": [
+      "B",
+      "C"
+    ],
+    "explanation": "事件/guard 决定转换资格，动作和超时决定完成行为；状态名称不能代替转换契约。",
+    "optionExplanations": {
+      "A": "名称不足以执行或测试。",
+      "B": "需要明确何时允许转换。",
+      "C": "需要明确转换如何完成及失败退路。",
+      "D": "OEM 与平台定义可以不同。"
+    },
+    "engineeringContext": "ADCU 工程训练：Power State Contract。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "忽略题设适用条件：状态名称不能代替转换契约。"
+    ],
+    "terminology": [
+      {
+        "term": "Power State Contract",
+        "fullName": "Power State Contract",
+        "definition": "事件/guard 决定转换资格，动作和超时决定完成行为"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux: System sleep states",
+        "url": "https://www.kernel.org/doc/html/latest/admin-guide/pm/sleep-states.html"
+      },
+      {
+        "title": "TI: Power sequencing",
+        "url": "https://www.ti.com/document-viewer/lit/html/SSZTAP3/GUID-543A8FAB-B6AE-4F74-9D8F-B9C3ED30F21C"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch04-012"
+    ],
+    "tags": [
+      "Power State Contract",
+      "multiple",
+      "ADCU"
+    ],
+    "estimatedTime": 45,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch04-012",
+    "chapterId": "ch04",
+    "subchapterId": "ch04-s2",
+    "knowledgePointIds": [
+      "CAN Wakeup"
+    ],
+    "type": "boolean",
+    "difficulty": 2,
+    "title": "CAN Wakeup",
+    "question": "【判断】CAN 收发器触发唤醒就证明 AP 已恢复且应用服务可用。",
+    "options": [
+      {
+        "id": "A",
+        "text": "正确"
+      },
+      {
+        "id": "B",
+        "text": "错误"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "物理唤醒、处理器恢复、网络恢复和应用就绪是不同阶段，需分别观测和计时。",
+    "optionExplanations": {
+      "A": "将底层事件与应用服务可用性混为一谈。",
+      "B": "必须确认完整恢复链路。"
+    },
+    "engineeringContext": "ADCU 工程训练：CAN Wakeup。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "忽略题设适用条件：物理唤醒、处理器恢复、网络恢复和应用就绪是不同阶段，需分别观测和计时。"
+    ],
+    "terminology": [
+      {
+        "term": "CAN Wakeup",
+        "fullName": "CAN Wakeup",
+        "definition": "物理唤醒、处理器恢复、网络恢复和应用就绪是不同阶段，需分别观测和计时。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux: System sleep states",
+        "url": "https://www.kernel.org/doc/html/latest/admin-guide/pm/sleep-states.html"
+      },
+      {
+        "title": "TI: Power sequencing",
+        "url": "https://www.ti.com/document-viewer/lit/html/SSZTAP3/GUID-543A8FAB-B6AE-4F74-9D8F-B9C3ED30F21C"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch04-013"
+    ],
+    "tags": [
+      "CAN Wakeup",
+      "boolean",
+      "ADCU"
+    ],
+    "estimatedTime": 45,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch04-013",
+    "chapterId": "ch04",
+    "subchapterId": "ch04-s2",
+    "knowledgePointIds": [
+      "FSM Guard"
+    ],
+    "type": "fill",
+    "difficulty": 2,
+    "title": "FSM Guard",
+    "question": "电源状态机收到 ShutdownReq 后，只有 pendingWrites==0 才允许从 Active 转到 Off。这个决定转换是否可执行的布尔条件称为____（填写英文术语）。",
+    "options": [],
+    "correctAnswers": [
+      "guard"
+    ],
+    "explanation": "pendingWrites==0 是 guard（守卫条件）；ShutdownReq 是触发事件，进入 Off 或执行关断属于转换目标与动作。Guard 为假时不能仅因事件到达就执行该条转换。",
+    "optionExplanations": {},
+    "engineeringContext": "在 FSI 与 AP 下电协调中，把待写数据为零等保护条件显式建模为 guard，并测试事件已到但条件尚未满足的分支；本题状态名和条件为教学模型。",
+    "commonMistakes": [
+      "把收到 ShutdownReq 直接等同于允许下电，漏掉 guard 检查；或把检查条件误称为执行动作。"
+    ],
+    "terminology": [
+      {
+        "term": "FSM Guard",
+        "fullName": "Guard Condition",
+        "definition": "pendingWrites==0 是 guard（守卫条件）"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux: System sleep states",
+        "url": "https://www.kernel.org/doc/html/latest/admin-guide/pm/sleep-states.html"
+      },
+      {
+        "title": "TI: Power sequencing",
+        "url": "https://www.ti.com/document-viewer/lit/html/SSZTAP3/GUID-543A8FAB-B6AE-4F74-9D8F-B9C3ED30F21C"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch04-014"
+    ],
+    "tags": [
+      "FSM Guard",
+      "fill",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.1",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch04-014",
+    "chapterId": "ch04",
+    "subchapterId": "ch04-s2",
+    "knowledgePointIds": [
+      "Sleep Consumption"
+    ],
+    "type": "calculation",
+    "difficulty": 3,
+    "title": "Sleep Consumption",
+    "question": "教学 ECU 休眠电流 2 mA，连续停车 72 h，不计电池自放电，耗电量多少 mAh？（仅输入数值，单位 mAh）",
+    "options": [],
+    "correctAnswers": [
+      "144"
+    ],
+    "explanation": "电荷量=2 mA×72 h=144 mAh；电池可用容量还受温度、老化和其他节点负载影响。",
+    "optionExplanations": {},
+    "engineeringContext": "ADCU 工程训练：Sleep Consumption。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "忽略题设适用条件：电池可用容量还受温度、老化和其他节点负载影响。"
+    ],
+    "terminology": [
+      {
+        "term": "Sleep Consumption",
+        "fullName": "Sleep Consumption",
+        "definition": "电荷量=2 mA×72 h=144 mAh"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux: System sleep states",
+        "url": "https://www.kernel.org/doc/html/latest/admin-guide/pm/sleep-states.html"
+      },
+      {
+        "title": "TI: Power sequencing",
+        "url": "https://www.ti.com/document-viewer/lit/html/SSZTAP3/GUID-543A8FAB-B6AE-4F74-9D8F-B9C3ED30F21C"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch04-015"
+    ],
+    "tags": [
+      "Sleep Consumption",
+      "calculation",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "numericAnswer": 144,
+    "tolerance": 1e-06,
+    "calculationFormula": "Q = I × t = 2 × 72"
+  },
+  {
+    "id": "ch04-015",
+    "chapterId": "ch04",
+    "subchapterId": "ch04-s2",
+    "knowledgePointIds": [
+      "After-run Energy"
+    ],
+    "type": "calculation",
+    "difficulty": 3,
+    "title": "After-run Energy",
+    "question": "教学收尾阶段 ECU 恒定消耗 8 W，持续 15 s，消耗能量多少 J？（仅输入数值，单位 J）",
+    "options": [],
+    "correctAnswers": [
+      "120"
+    ],
+    "explanation": "能量=8 W×15 s=120 J；它不是功率 120 W，也不能不经电压换算直接写成 mAh。",
+    "optionExplanations": {},
+    "engineeringContext": "ADCU 工程训练：After-run Energy。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "忽略题设适用条件：它不是功率 120 W，也不能不经电压换算直接写成 mAh。"
+    ],
+    "terminology": [
+      {
+        "term": "After-run Energy",
+        "fullName": "After-run Energy",
+        "definition": "能量=8 W×15 s=120 J"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux: System sleep states",
+        "url": "https://www.kernel.org/doc/html/latest/admin-guide/pm/sleep-states.html"
+      },
+      {
+        "title": "TI: Power sequencing",
+        "url": "https://www.ti.com/document-viewer/lit/html/SSZTAP3/GUID-543A8FAB-B6AE-4F74-9D8F-B9C3ED30F21C"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch04-016"
+    ],
+    "tags": [
+      "After-run Energy",
+      "calculation",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "numericAnswer": 120,
+    "tolerance": 1e-06,
+    "calculationFormula": "E=P×t=8×15"
+  },
+  {
+    "id": "ch04-016",
+    "chapterId": "ch04",
+    "subchapterId": "ch04-s2",
+    "knowledgePointIds": [
+      "Debounce Samples"
+    ],
+    "type": "calculation",
+    "difficulty": 3,
+    "title": "Debounce Samples",
+    "question": "每 5 ms 采样一次；教学规则为连续 4 个样本欠压才触发。首个欠压样本在 t=5 ms，首次触发在多少 ms？（仅输入数值，单位 ms）",
+    "options": [],
+    "correctAnswers": [
+      "20"
+    ],
+    "explanation": "欠压样本在 5、10、15、20 ms，第 4 个在 20 ms；此为按样本计数模型，不等同于从首次样本后再等待整 20 ms。",
+    "optionExplanations": {},
+    "engineeringContext": "ADCU 工程训练：Debounce Samples。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "忽略题设适用条件：此为按样本计数模型，不等同于从首次样本后再等待整 20 ms。"
+    ],
+    "terminology": [
+      {
+        "term": "Debounce Samples",
+        "fullName": "Debounce Samples",
+        "definition": "欠压样本在 5、10、15、20 ms，第 4 个在 20 ms"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux: System sleep states",
+        "url": "https://www.kernel.org/doc/html/latest/admin-guide/pm/sleep-states.html"
+      },
+      {
+        "title": "TI: Power sequencing",
+        "url": "https://www.ti.com/document-viewer/lit/html/SSZTAP3/GUID-543A8FAB-B6AE-4F74-9D8F-B9C3ED30F21C"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch04-017"
+    ],
+    "tags": [
+      "Debounce Samples",
+      "calculation",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "numericAnswer": 20,
+    "tolerance": 1e-06,
+    "calculationFormula": "t_trigger = 5 + (4−1)×5"
+  },
+  {
+    "id": "ch04-017",
+    "chapterId": "ch04",
+    "subchapterId": "ch04-s2",
+    "knowledgePointIds": [
+      "FSI / AP Shutdown"
+    ],
+    "type": "scenario",
+    "difficulty": 4,
+    "title": "FSI / AP Shutdown",
+    "question": "教学协议：FSI 发 ShutdownReq，AP 保存数据后发 Ready，FSI 断 AP 电源。怎样处理 AP 永不 Ready？",
+    "options": [],
+    "correctAnswers": [
+      "规定可配置且有依据的等待期限；记录超时证据并进入项目定义的降级/强制断电策略；对持久化采用掉电可恢复设计"
+    ],
+    "explanation": "正常握手和超时退路必须同时存在。题设不规定行业通用超时数值，数值应由数据完整性与电池预算导出。",
+    "optionExplanations": {},
+    "engineeringContext": "ADCU 工程训练：FSI / AP Shutdown。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "忽略题设适用条件：正常握手和超时退路必须同时存在。题设不规定行业通用超时数值，数值应由数据完整性与电池预算导出。"
+    ],
+    "terminology": [
+      {
+        "term": "FSI / AP Shutdown",
+        "fullName": "FSI / AP Shutdown",
+        "definition": "正常握手和超时退路必须同时存在。题设不规定行业通用超时数值，数值应由数据完整性与电池预算导出。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux: System sleep states",
+        "url": "https://www.kernel.org/doc/html/latest/admin-guide/pm/sleep-states.html"
+      },
+      {
+        "title": "TI: Power sequencing",
+        "url": "https://www.ti.com/document-viewer/lit/html/SSZTAP3/GUID-543A8FAB-B6AE-4F74-9D8F-B9C3ED30F21C"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch04-018"
+    ],
+    "tags": [
+      "FSI / AP Shutdown",
+      "scenario",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "规定可配置且有依据的等待期限",
+      "记录超时证据并进入项目定义的降级/强制断电策略",
+      "对持久化采用掉电可恢复设计"
+    ],
+    "diagram": "sequenceDiagram\nFSI->>AP: ShutdownReq\nAP->>AP: Persist critical data\nAP-->>FSI: Ready\nFSI->>PMIC: Remove AP power"
+  },
+  {
+    "id": "ch04-018",
+    "chapterId": "ch04",
+    "subchapterId": "ch04-s2",
+    "knowledgePointIds": [
+      "Shutdown Race"
+    ],
+    "type": "scenario",
+    "difficulty": 5,
+    "title": "Shutdown Race",
+    "question": "AP 已发 Ready，FSI 尚未断电时收到有效唤醒。状态机如何避免先启动应用再被断电？",
+    "options": [],
+    "correctAnswers": [
+      "定义关机与唤醒优先级和可撤销点；用确认或新会话完成取消关机；在电源切换后重新走启动路径并测试临界窗口"
+    ],
+    "explanation": "单个 Ready 标志不足以解决跨核竞态。需要双方对当前阶段和最终动作达成一致。",
+    "optionExplanations": {},
+    "engineeringContext": "ADCU 工程训练：Shutdown Race。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "忽略题设适用条件：单个 Ready 标志不足以解决跨核竞态。需要双方对当前阶段和最终动作达成一致。"
+    ],
+    "terminology": [
+      {
+        "term": "Shutdown Race",
+        "fullName": "Shutdown Race",
+        "definition": "单个 Ready 标志不足以解决跨核竞态。需要双方对当前阶段和最终动作达成一致。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux: System sleep states",
+        "url": "https://www.kernel.org/doc/html/latest/admin-guide/pm/sleep-states.html"
+      },
+      {
+        "title": "TI: Power sequencing",
+        "url": "https://www.ti.com/document-viewer/lit/html/SSZTAP3/GUID-543A8FAB-B6AE-4F74-9D8F-B9C3ED30F21C"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch04-019"
+    ],
+    "tags": [
+      "Shutdown Race",
+      "scenario",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "定义关机与唤醒优先级和可撤销点",
+      "用确认或新会话完成取消关机",
+      "在电源切换后重新走启动路径并测试临界窗口"
+    ]
+  },
+  {
+    "id": "ch04-019",
+    "chapterId": "ch04",
+    "subchapterId": "ch04-s3",
+    "knowledgePointIds": [
+      "Sleep Inhibition"
+    ],
+    "type": "troubleshooting",
+    "difficulty": 4,
+    "title": "Sleep Inhibition",
+    "question": "车辆熄火 30 min 仍耗电，日志显示诊断会话反复延长。提出排查顺序。",
+    "options": [],
+    "correctAnswers": [
+      "记录实际电流并确认未休眠的电源域；追踪诊断保持、网络请求和应用引用计数；关联 tester 报文及释放日志后隔离复现"
+    ],
+    "explanation": "先定位实际保持源，再检查是否合规；直接删除诊断保持可能破坏刷写与诊断流程。",
+    "optionExplanations": {},
+    "engineeringContext": "ADCU 工程训练：Sleep Inhibition。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "忽略题设适用条件：直接删除诊断保持可能破坏刷写与诊断流程。"
+    ],
+    "terminology": [
+      {
+        "term": "Sleep Inhibition",
+        "fullName": "Sleep Inhibition",
+        "definition": "先定位实际保持源，再检查是否合规"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux: System sleep states",
+        "url": "https://www.kernel.org/doc/html/latest/admin-guide/pm/sleep-states.html"
+      },
+      {
+        "title": "TI: Power sequencing",
+        "url": "https://www.ti.com/document-viewer/lit/html/SSZTAP3/GUID-543A8FAB-B6AE-4F74-9D8F-B9C3ED30F21C"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch04-020"
+    ],
+    "tags": [
+      "Sleep Inhibition",
+      "troubleshooting",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "记录实际电流并确认未休眠的电源域",
+      "追踪诊断保持、网络请求和应用引用计数",
+      "关联 tester 报文及释放日志后隔离复现"
+    ]
+  },
+  {
+    "id": "ch04-020",
+    "chapterId": "ch04",
+    "subchapterId": "ch04-s3",
+    "knowledgePointIds": [
+      "Hysteresis Sequence"
+    ],
+    "type": "short",
+    "difficulty": 3,
+    "title": "Hysteresis Sequence",
+    "question": "教学过温规则：T≥100°C 进入限频，T≤90°C 退出；初态正常。输入 99、101、97、91、89°C 时状态依次如何？",
+    "options": [],
+    "correctAnswers": [
+      "正常、限频、限频、限频、正常；滞回区内保持上一次状态"
+    ],
+    "explanation": "101 触发进入；97 和 91 未达退出阈值，因此保持；89 才退出。所有温度均为教学阈值。",
+    "optionExplanations": {},
+    "engineeringContext": "ADCU 工程训练：Hysteresis Sequence。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "忽略题设适用条件：89 才退出。所有温度均为教学阈值。"
+    ],
+    "terminology": [
+      {
+        "term": "Hysteresis Sequence",
+        "fullName": "Hysteresis Sequence",
+        "definition": "101 触发进入"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux: System sleep states",
+        "url": "https://www.kernel.org/doc/html/latest/admin-guide/pm/sleep-states.html"
+      },
+      {
+        "title": "TI: Power sequencing",
+        "url": "https://www.ti.com/document-viewer/lit/html/SSZTAP3/GUID-543A8FAB-B6AE-4F74-9D8F-B9C3ED30F21C"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch04-021"
+    ],
+    "tags": [
+      "Hysteresis Sequence",
+      "short",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "正常、限频、限频、限频、正常",
+      "滞回区内保持上一次状态"
+    ]
+  },
+  {
+    "id": "ch04-021",
+    "chapterId": "ch04",
+    "subchapterId": "ch04-s3",
+    "knowledgePointIds": [
+      "Power Sequencing"
+    ],
+    "type": "short",
+    "difficulty": 3,
+    "title": "Power Sequencing",
+    "question": "为何“同时拉高所有 regulator enable”不一定满足 SoC 上电要求？",
+    "options": [],
+    "correctAnswers": [
+      "各轨上升斜率和负载不同；核查先后顺序、轨间压差及 PGOOD；使用实际波形验证而非只看 enable 时刻"
+    ],
+    "explanation": "使能时刻不是有效电压到达时刻。序列应遵从芯片规定，不能把某板卡顺序推广到其他平台。",
+    "optionExplanations": {},
+    "engineeringContext": "ADCU 工程训练：Power Sequencing。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "忽略题设适用条件：使能时刻不是有效电压到达时刻。序列应遵从芯片规定，不能把某板卡顺序推广到其他平台。"
+    ],
+    "terminology": [
+      {
+        "term": "Power Sequencing",
+        "fullName": "Power Sequencing",
+        "definition": "使能时刻不是有效电压到达时刻。序列应遵从芯片规定，不能把某板卡顺序推广到其他平台。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux: System sleep states",
+        "url": "https://www.kernel.org/doc/html/latest/admin-guide/pm/sleep-states.html"
+      },
+      {
+        "title": "TI: Power sequencing",
+        "url": "https://www.ti.com/document-viewer/lit/html/SSZTAP3/GUID-543A8FAB-B6AE-4F74-9D8F-B9C3ED30F21C"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch04-022"
+    ],
+    "tags": [
+      "Power Sequencing",
+      "short",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "各轨上升斜率和负载不同",
+      "核查先后顺序、轨间压差及 PGOOD",
+      "使用实际波形验证而非只看 enable 时刻"
+    ]
+  },
+  {
+    "id": "ch04-022",
+    "chapterId": "ch04",
+    "subchapterId": "ch04-s3",
+    "knowledgePointIds": [
+      "Wake Storm"
+    ],
+    "type": "troubleshooting",
+    "difficulty": 4,
+    "title": "Wake Storm",
+    "question": "ECU 每隔几秒自动醒来又睡去，如何区分本地定时器与网络噪声？",
+    "options": [],
+    "correctAnswers": [
+      "保存唤醒原因寄存器及时间戳；同步记录 CAN/Ethernet 活动和电流；分别屏蔽候选源做受控对照并检查清除条件"
+    ],
+    "explanation": "电流曲线只显示结果。原因寄存器可能被后续代码清除，要在正确阶段读取并排除过期标志。",
+    "optionExplanations": {},
+    "engineeringContext": "ADCU 工程训练：Wake Storm。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "忽略题设适用条件：电流曲线只显示结果。原因寄存器可能被后续代码清除，要在正确阶段读取并排除过期标志。"
+    ],
+    "terminology": [
+      {
+        "term": "Wake Storm",
+        "fullName": "Wake Storm",
+        "definition": "电流曲线只显示结果。原因寄存器可能被后续代码清除，要在正确阶段读取并排除过期标志。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux: System sleep states",
+        "url": "https://www.kernel.org/doc/html/latest/admin-guide/pm/sleep-states.html"
+      },
+      {
+        "title": "TI: Power sequencing",
+        "url": "https://www.ti.com/document-viewer/lit/html/SSZTAP3/GUID-543A8FAB-B6AE-4F74-9D8F-B9C3ED30F21C"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch04-023"
+    ],
+    "tags": [
+      "Wake Storm",
+      "troubleshooting",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "保存唤醒原因寄存器及时间戳",
+      "同步记录 CAN/Ethernet 活动和电流",
+      "分别屏蔽候选源做受控对照并检查清除条件"
+    ]
+  },
+  {
+    "id": "ch04-023",
+    "chapterId": "ch04",
+    "subchapterId": "ch04-s3",
+    "knowledgePointIds": [
+      "Suspend Resume Driver"
+    ],
+    "type": "code",
+    "difficulty": 4,
+    "title": "Suspend Resume Driver",
+    "question": "设备在 suspend 时关闭时钟，IRQ 仍到达并访问寄存器。说明风险与处理方向。",
+    "options": [],
+    "correctAnswers": [
+      "无时钟/断电域访问可能挂死或触发总线错误；协调 IRQ 屏蔽与设备 suspend 顺序；按平台机制配置专用 wake IRQ"
+    ],
+    "explanation": "运行态中断与系统唤醒中断不同。应使用驱动电源管理契约，避免在资源不可用时执行普通 ISR。",
+    "optionExplanations": {},
+    "engineeringContext": "ADCU 工程训练：Suspend Resume Driver。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "忽略题设适用条件：运行态中断与系统唤醒中断不同。应使用驱动电源管理契约，避免在资源不可用时执行普通 ISR。"
+    ],
+    "terminology": [
+      {
+        "term": "Suspend Resume Driver",
+        "fullName": "Suspend Resume Driver",
+        "definition": "运行态中断与系统唤醒中断不同。应使用驱动电源管理契约，避免在资源不可用时执行普通 ISR。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux: System suspend and device interrupts",
+        "url": "https://www.kernel.org/doc/html/latest/power/suspend-and-interrupts.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch04-024"
+    ],
+    "tags": [
+      "Suspend Resume Driver",
+      "code",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "无时钟/断电域访问可能挂死或触发总线错误",
+      "协调 IRQ 屏蔽与设备 suspend 顺序",
+      "按平台机制配置专用 wake IRQ"
+    ],
+    "codeBlock": "/* Teaching pseudocode */\nsuspend_device() { clock_disable(); }\nirq_handler() { return read_register(STATUS); }",
+    "language": "c"
+  },
+  {
+    "id": "ch04-024",
+    "chapterId": "ch04",
+    "subchapterId": "ch04-s3",
+    "knowledgePointIds": [
+      "Current Measurement"
+    ],
+    "type": "troubleshooting",
+    "difficulty": 4,
+    "title": "Current Measurement",
+    "question": "测静态电流时串入万用表后 ECU 行为改变，可能有哪些测量影响？",
+    "options": [],
+    "correctAnswers": [
+      "电流档分流电阻和导线带来压降；换档或断线可能引发复位；仪表带宽可能漏掉短唤醒，应选合适量程并核对供电"
+    ],
+    "explanation": "测量装置属于电路的一部分。必须记录接法、负担电压和采样带宽，避免把测量扰动当作产品行为。",
+    "optionExplanations": {},
+    "engineeringContext": "ADCU 工程训练：Current Measurement。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "忽略题设适用条件：测量装置属于电路的一部分。必须记录接法、负担电压和采样带宽，避免把测量扰动当作产品行为。"
+    ],
+    "terminology": [
+      {
+        "term": "Current Measurement",
+        "fullName": "Current Measurement",
+        "definition": "测量装置属于电路的一部分。必须记录接法、负担电压和采样带宽，避免把测量扰动当作产品行为。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux: System sleep states",
+        "url": "https://www.kernel.org/doc/html/latest/admin-guide/pm/sleep-states.html"
+      },
+      {
+        "title": "TI: Power sequencing",
+        "url": "https://www.ti.com/document-viewer/lit/html/SSZTAP3/GUID-543A8FAB-B6AE-4F74-9D8F-B9C3ED30F21C"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch04-025"
+    ],
+    "tags": [
+      "Current Measurement",
+      "troubleshooting",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "电流档分流电阻和导线带来压降",
+      "换档或断线可能引发复位",
+      "仪表带宽可能漏掉短唤醒，应选合适量程并核对供电"
+    ]
+  },
+  {
+    "id": "ch04-025",
+    "chapterId": "ch04",
+    "subchapterId": "ch04-s3",
+    "knowledgePointIds": [
+      "Power Requirement"
+    ],
+    "type": "requirement",
+    "difficulty": 4,
+    "title": "Power Requirement",
+    "question": "评审“车辆熄火后 ECU 应尽快休眠”。将其改为可验证形式时需补足什么？",
+    "options": [],
+    "correctAnswers": [
+      "明确熄火事件来源和有效性；规定允许保持条件及完成时限；定义休眠电流、测量窗口和异常退路"
+    ],
+    "explanation": "“尽快”无客观判定依据。数值需由项目预算确定，不能编造通用强制电流或超时值。",
+    "optionExplanations": {},
+    "engineeringContext": "ADCU 工程训练：Power Requirement。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "忽略题设适用条件：“尽快”无客观判定依据。数值需由项目预算确定，不能编造通用强制电流或超时值。"
+    ],
+    "terminology": [
+      {
+        "term": "Power Requirement",
+        "fullName": "Power Requirement",
+        "definition": "“尽快”无客观判定依据。数值需由项目预算确定，不能编造通用强制电流或超时值。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux: System sleep states",
+        "url": "https://www.kernel.org/doc/html/latest/admin-guide/pm/sleep-states.html"
+      },
+      {
+        "title": "TI: Power sequencing",
+        "url": "https://www.ti.com/document-viewer/lit/html/SSZTAP3/GUID-543A8FAB-B6AE-4F74-9D8F-B9C3ED30F21C"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch04-001"
+    ],
+    "tags": [
+      "Power Requirement",
+      "requirement",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "明确熄火事件来源和有效性",
+      "规定允许保持条件及完成时限",
+      "定义休眠电流、测量窗口和异常退路"
+    ]
+  },
+  {
+    "id": "ch04-026",
+    "chapterId": "ch04",
+    "subchapterId": "ch04-s1",
+    "knowledgePointIds": [
+      "KL31"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "KL31",
+    "question": "传统端子命名中的 KL31 通常对应什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "电源负极/接地回路"
+      },
+      {
+        "id": "B",
+        "text": "点火开关后的正极供电"
+      },
+      {
+        "id": "C",
+        "text": "启动机控制信号"
+      },
+      {
+        "id": "D",
+        "text": "以太网收发器的协议地址"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "端子 31 通常表示电池负极或接地连接；真实电位与连接质量仍受回流阻抗影响。",
+    "optionExplanations": {
+      "A": "端子 31 通常表示电池负极或接地连接；真实电位与连接质量仍受回流阻抗影响。",
+      "B": "这通常与端子 15 语境相关，不是端子 31。",
+      "C": "这通常与端子 50 语境相关。",
+      "D": "电源端子名称不是网络地址。"
+    },
+    "engineeringContext": "电源问题排查不能只测 KL30 对台架地，还应核查 ECU KL31 回路。",
+    "commonMistakes": [
+      "把“点火开关后的正极供电”当作答案：这通常与端子 15 语境相关，不是端子 31。"
+    ],
+    "terminology": [
+      {
+        "term": "KL31",
+        "fullName": "Terminal 31 / Ground Return",
+        "definition": "端子 31 通常表示电池负极或接地连接；真实电位与连接质量仍受回流阻抗影响"
+      }
+    ],
+    "references": [
+      {
+        "title": "HELLA: Terminal designations",
+        "url": "https://www.hella.com/partnerworld/assets/documents/1694_SA_Brochure_HELLA_EN.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch04-027"
+    ],
+    "tags": [
+      "KL31",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch04-027",
+    "chapterId": "ch04",
+    "subchapterId": "ch04-s1",
+    "knowledgePointIds": [
+      "KL50"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "KL50",
+    "question": "传统端子编号 50 最常与什么功能相关？",
+    "options": [
+      {
+        "id": "A",
+        "text": "所有 ECU 的统一唤醒 CAN ID"
+      },
+      {
+        "id": "B",
+        "text": "启动机控制"
+      },
+      {
+        "id": "C",
+        "text": "电池永久正极端子"
+      },
+      {
+        "id": "D",
+        "text": "车身接地端子"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "端子 50 常指启动机控制路径；现代车辆也可能通过网络信号表达启动状态，需看项目接口。",
+    "optionExplanations": {
+      "A": "端子号不定义通用 CAN 报文。",
+      "B": "端子 50 常指启动机控制路径；现代车辆也可能通过网络信号表达启动状态，需看项目接口。",
+      "C": "常见端子 30 才与电池正极有关。",
+      "D": "常见端子 31 与接地有关。"
+    },
+    "engineeringContext": "分析 crank 场景时，应确认软件所用“启动中”来自硬线、网络还是派生状态。",
+    "commonMistakes": [
+      "把“电池永久正极端子”当作答案：常见端子 30 才与电池正极有关。"
+    ],
+    "terminology": [
+      {
+        "term": "KL50",
+        "fullName": "Terminal 50 / Starter Control",
+        "definition": "端子 50 常指启动机控制路径；现代车辆也可能通过网络信号表达启动状态，需看项目接口"
+      }
+    ],
+    "references": [
+      {
+        "title": "HELLA: Terminal designations",
+        "url": "https://www.hella.com/partnerworld/assets/documents/1694_SA_Brochure_HELLA_EN.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch04-028"
+    ],
+    "tags": [
+      "KL50",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch04-028",
+    "chapterId": "ch04",
+    "subchapterId": "ch04-s1",
+    "knowledgePointIds": [
+      "Virtual KL15"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Virtual KL15",
+    "question": "项目称某 CAN 信号为 Virtual KL15，最合理的解释是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "它在所有车型都具有完全相同的时序"
+      },
+      {
+        "id": "B",
+        "text": "表示 KL31 接地线被虚拟删除"
+      },
+      {
+        "id": "C",
+        "text": "用通信或软件逻辑表达项目定义的点火状态"
+      },
+      {
+        "id": "D",
+        "text": "CAN 帧内部必然传输 12 V 电压"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Virtual KL15 不必是一个真实电压引脚；需定义来源、超时、有效性和状态映射。",
+    "optionExplanations": {
+      "A": "虚拟状态的时序和映射由项目定义。",
+      "B": "接地回路与虚拟点火状态不是同一概念。",
+      "C": "Virtual KL15 不必是一个真实电压引脚；需定义来源、超时、有效性和状态映射。",
+      "D": "网络传输编码数据，不直接搬运引脚电压。"
+    },
+    "engineeringContext": "ADCU 点火信号失联时，应按项目约定处理“未知”，而非自行把缺报当作关闭。",
+    "commonMistakes": [
+      "把“CAN 帧内部必然传输 12 V 电压”当作答案：网络传输编码数据，不直接搬运引脚电压。"
+    ],
+    "terminology": [
+      {
+        "term": "Virtual KL15",
+        "fullName": "Virtual Ignition Signal",
+        "definition": "Virtual KL15 不必是一个真实电压引脚；需定义来源、超时、有效性和状态映射"
+      }
+    ],
+    "references": [
+      {
+        "title": "Bosch: Vehicle integration platform",
+        "url": "https://www.bosch-mobility.com/en/solutions/vehicle-computer/vehicle-integration-platform/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch04-029"
+    ],
+    "tags": [
+      "Virtual KL15",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch04-029",
+    "chapterId": "ch04",
+    "subchapterId": "ch04-s1",
+    "knowledgePointIds": [
+      "Cranking"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Cranking",
+    "question": "在传统发动机启动语境中，Cranking 指什么阶段？",
+    "options": [
+      {
+        "id": "A",
+        "text": "发动机已经稳定怠速的所有时段"
+      },
+      {
+        "id": "B",
+        "text": "ECU 文件系统的格式化阶段"
+      },
+      {
+        "id": "C",
+        "text": "所有 ECU 已完全无电的状态"
+      },
+      {
+        "id": "D",
+        "text": "启动机带动发动机转动的阶段"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Cranking 是起动转动过程，常伴随较大电流与供电变化；具体电压波形需按车辆电源规范验证。",
+    "optionExplanations": {
+      "A": "起动过程与已稳定运行不完全相同。",
+      "B": "这是软件存储操作，不是车辆起动。",
+      "C": "起动机动作需要供电。",
+      "D": "Cranking 是起动转动过程，常伴随较大电流与供电变化；具体电压波形需按车辆电源规范验证。"
+    },
+    "engineeringContext": "ADCU 启动异常若只出现在 crank，需对齐供电、reset 与启动状态证据。",
+    "commonMistakes": [
+      "把“发动机已经稳定怠速的所有时段”当作答案：起动过程与已稳定运行不完全相同。"
+    ],
+    "terminology": [
+      {
+        "term": "Cranking",
+        "fullName": "Engine Cranking",
+        "definition": "Cranking 是起动转动过程，常伴随较大电流与供电变化；具体电压波形需按车辆电源规范验证"
+      }
+    ],
+    "references": [
+      {
+        "title": "HELLA: Terminal designations",
+        "url": "https://www.hella.com/partnerworld/assets/documents/1694_SA_Brochure_HELLA_EN.pdf"
+      },
+      {
+        "title": "TI: Power sequencing requirements",
+        "url": "https://www.ti.com/document-viewer/lit/html/SSZTAP3"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch04-030"
+    ],
+    "tags": [
+      "Cranking",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch04-030",
+    "chapterId": "ch04",
+    "subchapterId": "ch04-s1",
+    "knowledgePointIds": [
+      "Load Dump"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Load Dump",
+    "question": "车载电源讨论中的 Load Dump 主要是一类什么问题？",
+    "options": [
+      {
+        "id": "A",
+        "text": "电源负载/电池连接突变相关的过压瞬态"
+      },
+      {
+        "id": "B",
+        "text": "CPU 正常释放堆内存"
+      },
+      {
+        "id": "C",
+        "text": "CAN 上每个报文都被正常确认"
+      },
+      {
+        "id": "D",
+        "text": "只要电池电压低于正常值就一律称此名"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Load dump 是车辆电源瞬态的一类场景；其测试幅值、持续时间和抑制条件必须由适用规范给出。",
+    "optionExplanations": {
+      "A": "Load dump 是车辆电源瞬态的一类场景；其测试幅值、持续时间和抑制条件必须由适用规范给出。",
+      "B": "英文 load 在此指电源负载，不是软件负载。",
+      "C": "通信 ACK 不是供电瞬态。",
+      "D": "欠压与该类过压瞬态须区分。"
+    },
+    "engineeringContext": "设计 ADCU 前级保护时，应明确台架脉冲条件，不能把某项目电压值当作所有车辆通用值。",
+    "commonMistakes": [
+      "把“CPU 正常释放堆内存”当作答案：英文 load 在此指电源负载，不是软件负载。"
+    ],
+    "terminology": [
+      {
+        "term": "Load Dump",
+        "fullName": "Load-Dump Transient",
+        "definition": "Load dump 是车辆电源瞬态的一类场景；其测试幅值、持续时间和抑制条件必须由适用规范给出"
+      }
+    ],
+    "references": [
+      {
+        "title": "TI: Power sequencing requirements",
+        "url": "https://www.ti.com/document-viewer/lit/html/SSZTAP3"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch04-031"
+    ],
+    "tags": [
+      "Load Dump",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch04-031",
+    "chapterId": "ch04",
+    "subchapterId": "ch04-s1",
+    "knowledgePointIds": [
+      "Overvoltage"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Overvoltage",
+    "question": "Overvoltage 的中文含义是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "低功耗待机"
+      },
+      {
+        "id": "B",
+        "text": "过电压"
+      },
+      {
+        "id": "C",
+        "text": "欠电压"
+      },
+      {
+        "id": "D",
+        "text": "过电流"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "过电压表示电压超过所采用的限值；必须指明检测点、阈值及时间判据，而非只给一个模糊状态名。",
+    "optionExplanations": {
+      "A": "待机是状态，不是电压越上限的定义。",
+      "B": "过电压表示电压超过所采用的限值；必须指明检测点、阈值及时间判据，而非只给一个模糊状态名。",
+      "C": "Undervoltage 才表示欠压。",
+      "D": "Overcurrent 衡量电流，不能替代电压。"
+    },
+    "engineeringContext": "AP 主电源和电池输入可具有不同限值，故障记录要注明监测通道。",
+    "commonMistakes": [
+      "把“欠电压”当作答案：Undervoltage 才表示欠压。"
+    ],
+    "terminology": [
+      {
+        "term": "Overvoltage",
+        "fullName": "Overvoltage",
+        "definition": "过电压表示电压超过所采用的限值；必须指明检测点、阈值及时间判据，而非只给一个模糊状态名"
+      }
+    ],
+    "references": [
+      {
+        "title": "TI: Power sequencing requirements",
+        "url": "https://www.ti.com/document-viewer/lit/html/SSZTAP3"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch04-032"
+    ],
+    "tags": [
+      "Overvoltage",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch04-032",
+    "chapterId": "ch04",
+    "subchapterId": "ch04-s1",
+    "knowledgePointIds": [
+      "Resume"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Resume",
+    "question": "在保持部分上下文的低功耗流程中，Resume 通常指什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "只表示删除全部用户数据"
+      },
+      {
+        "id": "B",
+        "text": "必然绕过所有设备状态检查"
+      },
+      {
+        "id": "C",
+        "text": "从挂起状态恢复到工作状态的过程"
+      },
+      {
+        "id": "D",
+        "text": "只表示首次出厂烧录"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Resume 恢复此前暂停的系统/设备运行；其路径不一定等同冷启动，需处理保留与丢失的状态。",
+    "optionExplanations": {
+      "A": "恢复低功耗状态不以清空数据为定义。",
+      "B": "实际仍要恢复设备并验证依赖。",
+      "C": "Resume 恢复此前暂停的系统/设备运行；其路径不一定等同冷启动，需处理保留与丢失的状态。",
+      "D": "烧录与挂起恢复是不同生命周期事件。"
+    },
+    "engineeringContext": "驱动 resume 不能假定所有寄存器都保持，也不能无条件重做会破坏保留状态的初始化。",
+    "commonMistakes": [
+      "把“只表示首次出厂烧录”当作答案：烧录与挂起恢复是不同生命周期事件。"
+    ],
+    "terminology": [
+      {
+        "term": "Resume",
+        "fullName": "Resume from Suspend",
+        "definition": "Resume 恢复此前暂停的系统/设备运行；其路径不一定等同冷启动，需处理保留与丢失的状态"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux: Device power management basics",
+        "url": "https://docs.kernel.org/driver-api/pm/devices.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch04-033"
+    ],
+    "tags": [
+      "Resume",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch04-033",
+    "chapterId": "ch04",
+    "subchapterId": "ch04-s1",
+    "knowledgePointIds": [
+      "Warm Reset"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Warm Reset",
+    "question": "Warm reset 在项目评审中最需要额外说明什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "全球所有芯片都会保留同一组寄存器"
+      },
+      {
+        "id": "B",
+        "text": "它严格意味着芯片温度高于某固定值"
+      },
+      {
+        "id": "C",
+        "text": "它等同所有电源轨完全掉电"
+      },
+      {
+        "id": "D",
+        "text": "它具体覆盖哪些复位域和保留哪些状态"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Warm reset 是常用命名，但保留存储、电源与外设状态因平台而变；不能直接套用其他芯片经验。",
+    "optionExplanations": {
+      "A": "复位覆盖由平台设计决定。",
+      "B": "warm 在此是复位类别，不是热阈值。",
+      "C": "热复位通常与冷上电区分，不能无条件等同。",
+      "D": "Warm reset 是常用命名，但保留存储、电源与外设状态因平台而变；不能直接套用其他芯片经验。"
+    },
+    "engineeringContext": "FSI 向 AP 发出 warm reset 请求时，接口应列出共享队列和外设是否被清空。",
+    "commonMistakes": [
+      "把“全球所有芯片都会保留同一组寄存器”当作答案：复位覆盖由平台设计决定。"
+    ],
+    "terminology": [
+      {
+        "term": "Warm Reset",
+        "fullName": "Warm Reset",
+        "definition": "Warm reset 是常用命名，但保留存储、电源与外设状态因平台而变；不能直接套用其他芯片经验"
+      }
+    ],
+    "references": [
+      {
+        "title": "Arm: CPU architecture",
+        "url": "https://www.arm.com/architecture/cpu"
+      },
+      {
+        "title": "TI: Power sequencing requirements",
+        "url": "https://www.ti.com/document-viewer/lit/html/SSZTAP3"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch04-034"
+    ],
+    "tags": [
+      "Warm Reset",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch04-034",
+    "chapterId": "ch04",
+    "subchapterId": "ch04-s1",
+    "knowledgePointIds": [
+      "Cold Reset"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Cold Reset",
+    "question": "将某流程称为 Cold Boot 时，工程上应如何使用这个名称？",
+    "options": [
+      {
+        "id": "A",
+        "text": "确认项目对断电、复位及初始化起点的定义"
+      },
+      {
+        "id": "B",
+        "text": "默认它只发生在冬季"
+      },
+      {
+        "id": "C",
+        "text": "直接认为任何单线程重启都是冷启动"
+      },
+      {
+        "id": "D",
+        "text": "省略 BootROM 和存储依赖检查"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Cold Boot 通常指从较彻底的掉电/初始条件启动；具体电源保留和复位范围仍需平台说明。",
+    "optionExplanations": {
+      "A": "Cold Boot 通常指从较彻底的掉电/初始条件启动；具体电源保留和复位范围仍需平台说明。",
+      "B": "cold 是启动类别，不代表天气。",
+      "C": "线程生命周期不等于整个平台启动条件。",
+      "D": "完整启动流程仍有硬件和存储依赖。"
+    },
+    "engineeringContext": "对比 AP 冷启动与 suspend resume 耗时时，应先固定两个实验的初始供电条件。",
+    "commonMistakes": [
+      "把“默认它只发生在冬季”当作答案：cold 是启动类别，不代表天气。"
+    ],
+    "terminology": [
+      {
+        "term": "Cold Reset",
+        "fullName": "Cold Reset / Cold Boot",
+        "definition": "Cold Boot 通常指从较彻底的掉电/初始条件启动；具体电源保留和复位范围仍需平台说明"
+      }
+    ],
+    "references": [
+      {
+        "title": "Arm: CPU architecture",
+        "url": "https://www.arm.com/architecture/cpu"
+      },
+      {
+        "title": "TI: Power sequencing requirements",
+        "url": "https://www.ti.com/document-viewer/lit/html/SSZTAP3"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch04-035"
+    ],
+    "tags": [
+      "Cold Reset",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch04-035",
+    "chapterId": "ch04",
+    "subchapterId": "ch04-s1",
+    "knowledgePointIds": [
+      "Wakeup Source"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Wakeup Source",
+    "question": "Wakeup source 在电源状态机里表示什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "所有普通报文的必然同义词"
+      },
+      {
+        "id": "B",
+        "text": "能够触发或请求离开低功耗状态的事件来源"
+      },
+      {
+        "id": "C",
+        "text": "任何应用打印日志的字符串"
+      },
+      {
+        "id": "D",
+        "text": "睡眠电流的测量单位"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "唤醒源可能来自 GPIO、定时器或通信外设等；能否在目标低功耗态工作取决于保留电源与路由配置。",
+    "optionExplanations": {
+      "A": "普通通信活动不保证具备有效唤醒能力。",
+      "B": "唤醒源可能来自 GPIO、定时器或通信外设等；能否在目标低功耗态工作取决于保留电源与路由配置。",
+      "C": "日志文本不是硬件唤醒路径本身。",
+      "D": "电流量与事件来源不同。"
+    },
+    "engineeringContext": "启用 CAN 唤醒前，应检查收发器、控制器和唤醒中断路径，而不是只开应用层接收。",
+    "commonMistakes": [
+      "把“任何应用打印日志的字符串”当作答案：日志文本不是硬件唤醒路径本身。"
+    ],
+    "terminology": [
+      {
+        "term": "Wakeup Source",
+        "fullName": "Wakeup Source",
+        "definition": "唤醒源可能来自 GPIO、定时器或通信外设等；能否在目标低功耗态工作取决于保留电源与路由配置"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux: Device power management basics",
+        "url": "https://docs.kernel.org/driver-api/pm/devices.html"
+      },
+      {
+        "title": "NXP TJA1145: CAN SIC transceiver with partial networking",
+        "url": "https://www.nxp.com/docs/en/data-sheet/TJA1145.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch04-036"
+    ],
+    "tags": [
+      "Wakeup Source",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch04-036",
+    "chapterId": "ch04",
+    "subchapterId": "ch04-s1",
+    "knowledgePointIds": [
+      "Local Wakeup"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Local Wakeup",
+    "question": "项目把本 ECU 按键接入低功耗唤醒 GPIO，通常更接近哪种唤醒？",
+    "options": [
+      {
+        "id": "A",
+        "text": "DoIP 路由激活"
+      },
+      {
+        "id": "B",
+        "text": "应用升级后回滚"
+      },
+      {
+        "id": "C",
+        "text": "本地唤醒"
+      },
+      {
+        "id": "D",
+        "text": "远程网络唤醒"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Local wakeup 来源于本地输入/事件；最终是否被接受仍须按项目进行有效性与状态检查。",
+    "optionExplanations": {
+      "A": "路由激活是诊断传输流程，不定义按键事件。",
+      "B": "软件更新流程不等同唤醒来源。",
+      "C": "Local wakeup 来源于本地输入/事件；最终是否被接受仍须按项目进行有效性与状态检查。",
+      "D": "本题信号来自本地按键，不是网络远端。"
+    },
+    "engineeringContext": "按键唤醒测试应覆盖复位、高阻和抖动情况，而不只发送网络报文。",
+    "commonMistakes": [
+      "把“远程网络唤醒”当作答案：本题信号来自本地按键，不是网络远端。"
+    ],
+    "terminology": [
+      {
+        "term": "Local Wakeup",
+        "fullName": "Local Wakeup Event",
+        "definition": "Local wakeup 来源于本地输入/事件；最终是否被接受仍须按项目进行有效性与状态检查"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux: GPIO introduction",
+        "url": "https://docs.kernel.org/driver-api/gpio/intro.html"
+      },
+      {
+        "title": "Linux: Device power management basics",
+        "url": "https://docs.kernel.org/driver-api/pm/devices.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch04-037"
+    ],
+    "tags": [
+      "Local Wakeup",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch04-037",
+    "chapterId": "ch04",
+    "subchapterId": "ch04-s1",
+    "knowledgePointIds": [
+      "Remote Wakeup"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Remote Wakeup",
+    "question": "ECU 通过车载网络活动从低功耗中被唤醒，来源通常归为什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "CPU 软件主动暂停自己"
+      },
+      {
+        "id": "B",
+        "text": "本机晶振首次焊接"
+      },
+      {
+        "id": "C",
+        "text": "电源芯片自然达到标称效率"
+      },
+      {
+        "id": "D",
+        "text": "远程/网络唤醒"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "远程唤醒由外部网络事件触发；具体检测可能在低功耗收发器中完成，不等于 AP 已能解析完整应用业务。",
+    "optionExplanations": {
+      "A": "主动挂起不是外部唤醒。",
+      "B": "装配动作不是运行时网络事件。",
+      "C": "效率变化不是定义中的网络触发。",
+      "D": "远程唤醒由外部网络事件触发；具体检测可能在低功耗收发器中完成，不等于 AP 已能解析完整应用业务。"
+    },
+    "engineeringContext": "验证 FSI/AP 协调时，应分开记录收发器唤醒、FSI 接受和 AP 启动三个时刻。",
+    "commonMistakes": [
+      "把“CPU 软件主动暂停自己”当作答案：主动挂起不是外部唤醒。"
+    ],
+    "terminology": [
+      {
+        "term": "Remote Wakeup",
+        "fullName": "Remote Network Wakeup",
+        "definition": "远程唤醒由外部网络事件触发；具体检测可能在低功耗收发器中完成，不等于 AP 已能解析完整应用业务"
+      }
+    ],
+    "references": [
+      {
+        "title": "NXP TJA1145: CAN SIC transceiver with partial networking",
+        "url": "https://www.nxp.com/docs/en/data-sheet/TJA1145.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch04-038"
+    ],
+    "tags": [
+      "Remote Wakeup",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch04-038",
+    "chapterId": "ch04",
+    "subchapterId": "ch04-s1",
+    "knowledgePointIds": [
+      "WUP"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "WUP",
+    "question": "NXP TJA1145 等支持唤醒的 CAN 收发器资料中的 WUP 指什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "Wake-Up Pattern，唤醒模式/波形序列"
+      },
+      {
+        "id": "B",
+        "text": "Write Update Partition，写升级分区"
+      },
+      {
+        "id": "C",
+        "text": "全部 UDS 请求的统称"
+      },
+      {
+        "id": "D",
+        "text": "任意数字 IO 高电平的通用名称"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "WUP 是收发器识别的唤醒模式；其检测机制与选择性唤醒帧过滤不同，应以器件配置和时序要求为准。",
+    "optionExplanations": {
+      "A": "WUP 是收发器识别的唤醒模式；其检测机制与选择性唤醒帧过滤不同，应以器件配置和时序要求为准。",
+      "B": "升级分区不是该 CAN 唤醒缩写。",
+      "C": "UDS 是更高层诊断服务。",
+      "D": "题目限定收发器的 CAN 检测机制。"
+    },
+    "engineeringContext": "调试 CAN wakeup 时，需使用满足收发器检测条件的刺激并记录唤醒引脚。",
+    "commonMistakes": [
+      "把“Write Update Partition，写升级分区”当作答案：升级分区不是该 CAN 唤醒缩写。"
+    ],
+    "terminology": [
+      {
+        "term": "WUP",
+        "fullName": "Wake-Up Pattern",
+        "definition": "WUP 是收发器识别的唤醒模式；其检测机制与选择性唤醒帧过滤不同，应以器件配置和时序要求为准"
+      }
+    ],
+    "references": [
+      {
+        "title": "NXP TJA1145: CAN SIC transceiver with partial networking",
+        "url": "https://www.nxp.com/docs/en/data-sheet/TJA1145.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch04-039"
+    ],
+    "tags": [
+      "WUP",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch04-039",
+    "chapterId": "ch04",
+    "subchapterId": "ch04-s1",
+    "knowledgePointIds": [
+      "WUF"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "WUF",
+    "question": "支持 Partial Networking 的 CAN 收发器中的 WUF 更接近哪一概念？",
+    "options": [
+      {
+        "id": "A",
+        "text": "电源轨固定的电压单位"
+      },
+      {
+        "id": "B",
+        "text": "满足配置过滤条件的选择性唤醒帧"
+      },
+      {
+        "id": "C",
+        "text": "所有 CAN 节点都必须固定支持的任意远程帧"
+      },
+      {
+        "id": "D",
+        "text": "只有软件 UI 中的消息提示"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "WUF 为选择性唤醒提供帧级条件；具体 ID/数据过滤能力和启用方式依器件，不能推断所有 CAN 收发器都支持。",
+    "optionExplanations": {
+      "A": "Frame 是通信帧，非电压单位。",
+      "B": "WUF 为选择性唤醒提供帧级条件；具体 ID/数据过滤能力和启用方式依器件，不能推断所有 CAN 收发器都支持。",
+      "C": "支持能力和帧条件需查器件，不能泛化。",
+      "D": "WUF 是通信唤醒机制，不是页面通知。"
+    },
+    "engineeringContext": "更新 PNC/唤醒矩阵时，应同步核对收发器的过滤配置和实际发送帧。",
+    "commonMistakes": [
+      "把“所有 CAN 节点都必须固定支持的任意远程帧”当作答案：支持能力和帧条件需查器件，不能泛化。"
+    ],
+    "terminology": [
+      {
+        "term": "WUF",
+        "fullName": "Wake-Up Frame",
+        "definition": "WUF 为选择性唤醒提供帧级条件；具体 ID/数据过滤能力和启用方式依器件，不能推断所有 CAN 收发器都支持"
+      }
+    ],
+    "references": [
+      {
+        "title": "NXP TJA1145: CAN SIC transceiver with partial networking",
+        "url": "https://www.nxp.com/docs/en/data-sheet/TJA1145.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch04-040"
+    ],
+    "tags": [
+      "WUF",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch04-040",
+    "chapterId": "ch04",
+    "subchapterId": "ch04-s1",
+    "knowledgePointIds": [
+      "FSM Event"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "FSM Event",
+    "question": "FSM 中 Event 最贴近哪种概念？",
+    "options": [
+      {
+        "id": "A",
+        "text": "状态迁移后执行的全部动作"
+      },
+      {
+        "id": "B",
+        "text": "当前 ECU 固定供电电压"
+      },
+      {
+        "id": "C",
+        "text": "被状态机处理的触发事件"
+      },
+      {
+        "id": "D",
+        "text": "迁移条件表达式本身总称"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Event 提供发生了什么的信息；当前状态和 guard 共同决定是否迁移，event 本身不等于条件表达式。",
+    "optionExplanations": {
+      "A": "动作是 action，不是 event。",
+      "B": "电压可形成事件输入，但数值本身不是 event 定义。",
+      "C": "Event 提供发生了什么的信息；当前状态和 guard 共同决定是否迁移，event 本身不等于条件表达式。",
+      "D": "条件通常称 guard，需与触发事件区分。"
+    },
+    "engineeringContext": "例如 ShutdownRequest 是事件，而“无刷写会话”可作为允许下电的 guard。",
+    "commonMistakes": [
+      "把“迁移条件表达式本身总称”当作答案：条件通常称 guard，需与触发事件区分。"
+    ],
+    "terminology": [
+      {
+        "term": "FSM Event",
+        "fullName": "Finite-State Machine Event",
+        "definition": "Event 提供发生了什么的信息；当前状态和 guard 共同决定是否迁移，event 本身不等于条件表达式"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux: Device power management basics",
+        "url": "https://docs.kernel.org/driver-api/pm/devices.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch04-041"
+    ],
+    "tags": [
+      "FSM Event",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch04-041",
+    "chapterId": "ch04",
+    "subchapterId": "ch04-s2",
+    "knowledgePointIds": [
+      "Quiescent Current vs ECU Dark Current"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Quiescent Current vs ECU Dark Current",
+    "question": "某稳压器 datasheet 的 quiescent current 能否直接当作整机休眠电流？",
+    "options": [
+      {
+        "id": "A",
+        "text": "可以，任意 PMIC 的静态电流就是全车电流"
+      },
+      {
+        "id": "B",
+        "text": "不能，因为二者一个是电压一个是频率"
+      },
+      {
+        "id": "C",
+        "text": "只要 AP 停止调度，所有器件静态电流都变零"
+      },
+      {
+        "id": "D",
+        "text": "不能，整机还包含其他支路和负载"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "器件静态电流与 ECU 电池端暗电流的测量边界不同；必须明确输入输出、负载与工作模式。",
+    "optionExplanations": {
+      "A": "忽略其他器件与连接的消耗。",
+      "B": "二者都是电流，但边界不同。",
+      "C": "低功耗路径仍可能持续耗电。",
+      "D": "器件静态电流与 ECU 电池端暗电流的测量边界不同；必须明确输入输出、负载与工作模式。"
+    },
+    "engineeringContext": "ADCU 睡眠电流超标时，应分支测量 PMIC、收发器、MCU 和外围电路。",
+    "commonMistakes": [
+      "把“可以，任意 PMIC 的静态电流就是全车电流”当作答案：忽略其他器件与连接的消耗。"
+    ],
+    "terminology": [
+      {
+        "term": "Quiescent Current vs ECU Dark Current",
+        "fullName": "Quiescent Current and ECU Sleep Current",
+        "definition": "器件静态电流与 ECU 电池端暗电流的测量边界不同；必须明确输入输出、负载与工作模式"
+      }
+    ],
+    "references": [
+      {
+        "title": "TI: Power sequencing requirements",
+        "url": "https://www.ti.com/document-viewer/lit/html/SSZTAP3"
+      },
+      {
+        "title": "Linux: Runtime power management",
+        "url": "https://docs.kernel.org/power/runtime_pm.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch04-042"
+    ],
+    "tags": [
+      "Quiescent Current vs ECU Dark Current",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch04-042",
+    "chapterId": "ch04",
+    "subchapterId": "ch04-s2",
+    "knowledgePointIds": [
+      "Inrush Current"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Inrush Current",
+    "question": "上电时输入电容充电造成的短时大电流通常称什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "Inrush current，浪涌/冲击电流"
+      },
+      {
+        "id": "B",
+        "text": "仅称稳定休眠电流"
+      },
+      {
+        "id": "C",
+        "text": "必然表示线路永久短路"
+      },
+      {
+        "id": "D",
+        "text": "属于 CAN 的错误帧计数"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "上电冲击与稳定工作电流不是同一个量；电源阻抗、充电控制和负载启动过程都会影响峰值。",
+    "optionExplanations": {
+      "A": "上电冲击与稳定工作电流不是同一个量；电源阻抗、充电控制和负载启动过程都会影响峰值。",
+      "B": "休眠电流描述低功耗稳态，不是上电充电峰值。",
+      "C": "充电也可能导致短时峰值，须取证区分。",
+      "D": "电源电流不是协议错误计数。"
+    },
+    "engineeringContext": "ADCU 冷启动导致台架限流时，应对齐输入电流、输入电压与 PMIC 启动状态。",
+    "commonMistakes": [
+      "把“仅称稳定休眠电流”当作答案：休眠电流描述低功耗稳态，不是上电充电峰值。"
+    ],
+    "terminology": [
+      {
+        "term": "Inrush Current",
+        "fullName": "Inrush Current",
+        "definition": "上电冲击与稳定工作电流不是同一个量；电源阻抗、充电控制和负载启动过程都会影响峰值"
+      }
+    ],
+    "references": [
+      {
+        "title": "TI: Power sequencing requirements",
+        "url": "https://www.ti.com/document-viewer/lit/html/SSZTAP3"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch04-043"
+    ],
+    "tags": [
+      "Inrush Current",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch04-043",
+    "chapterId": "ch04",
+    "subchapterId": "ch04-s2",
+    "knowledgePointIds": [
+      "Shutdown ACK vs Ready"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Shutdown ACK vs Ready",
+    "question": "项目规定 ACK 表示“已收到下电请求”，Ready 表示“数据持久化完成”。收到 ACK 后能直接断电吗？",
+    "options": [
+      {
+        "id": "A",
+        "text": "只要 CAN 总线空闲就能代替 Ready"
+      },
+      {
+        "id": "B",
+        "text": "不能，仍须等待 Ready 或按项目超时策略处理"
+      },
+      {
+        "id": "C",
+        "text": "能，所有 ACK 都等于持久化完成"
+      },
+      {
+        "id": "D",
+        "text": "永远不能断电，任何故障都无限等待"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "已接收与已完成是不同语义；项目必须明确双方握手的每个里程碑，不能只按名称推断。",
+    "optionExplanations": {
+      "A": "总线空闲不能证明数据落盘。",
+      "B": "已接收与已完成是不同语义；项目必须明确双方握手的每个里程碑，不能只按名称推断。",
+      "C": "题设明确 ACK 仅表示接收。",
+      "D": "仍需要项目定义的超时和强制策略。"
+    },
+    "engineeringContext": "FSI 提前撤销 AP Power Hold 可能破坏文件系统或 NvM 数据。",
+    "commonMistakes": [
+      "把“能，所有 ACK 都等于持久化完成”当作答案：题设明确 ACK 仅表示接收。"
+    ],
+    "terminology": [
+      {
+        "term": "Shutdown ACK vs Ready",
+        "fullName": "Shutdown Acknowledgement and Readiness",
+        "definition": "已接收与已完成是不同语义；项目必须明确双方握手的每个里程碑，不能只按名称推断"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux: Device power management basics",
+        "url": "https://docs.kernel.org/driver-api/pm/devices.html"
+      },
+      {
+        "title": "TI: Power sequencing requirements",
+        "url": "https://www.ti.com/document-viewer/lit/html/SSZTAP3"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch04-044"
+    ],
+    "tags": [
+      "Shutdown ACK vs Ready",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch04-044",
+    "chapterId": "ch04",
+    "subchapterId": "ch04-s2",
+    "knowledgePointIds": [
+      "Keep Alive Lease"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Keep Alive Lease",
+    "question": "项目采用有到期时间的 keep-alive 租约，续租报文停止后最需要什么行为约定？",
+    "options": [
+      {
+        "id": "A",
+        "text": "收到任何网包就无条件永久延长"
+      },
+      {
+        "id": "B",
+        "text": "只依据 CPU 主频判断租约"
+      },
+      {
+        "id": "C",
+        "text": "明确到期的时限起点、释放条件及故障策略"
+      },
+      {
+        "id": "D",
+        "text": "永久保持唤醒且无需记录所有者"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "租约避免请求方失联后无限保持唤醒，但过期如何处理必须与车辆状态和安全需求一致。",
+    "optionExplanations": {
+      "A": "无关通信不能自动替代有效续租。",
+      "B": "时间行为需有明确时基和语义。",
+      "C": "租约避免请求方失联后无限保持唤醒，但过期如何处理必须与车辆状态和安全需求一致。",
+      "D": "这会使失联请求长期阻止休眠。"
+    },
+    "engineeringContext": "远程诊断连接异常退出后，ECU 不应只依赖永远不会再来的显式 Release 消息。",
+    "commonMistakes": [
+      "把“永久保持唤醒且无需记录所有者”当作答案：这会使失联请求长期阻止休眠。"
+    ],
+    "terminology": [
+      {
+        "term": "Keep Alive Lease",
+        "fullName": "Keep-Alive Lease Timeout",
+        "definition": "租约避免请求方失联后无限保持唤醒，但过期如何处理必须与车辆状态和安全需求一致"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux: Runtime power management",
+        "url": "https://docs.kernel.org/power/runtime_pm.html"
+      },
+      {
+        "title": "Linux: Device power management basics",
+        "url": "https://docs.kernel.org/driver-api/pm/devices.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch04-045"
+    ],
+    "tags": [
+      "Keep Alive Lease",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch04-045",
+    "chapterId": "ch04",
+    "subchapterId": "ch04-s3",
+    "knowledgePointIds": [
+      "State Transition Priority"
+    ],
+    "type": "single",
+    "difficulty": 3,
+    "title": "State Transition Priority",
+    "question": "教学状态机同一周期收到 SleepRequest 与经验证的 WakeRequest，若未定义优先级会产生什么风险？",
+    "options": [
+      {
+        "id": "A",
+        "text": "会自动由 CAN ID 对所有电源事件仲裁"
+      },
+      {
+        "id": "B",
+        "text": "任何编译器都会自动生成正确车辆策略"
+      },
+      {
+        "id": "C",
+        "text": "所有事件都会在硬件中自然互相抵消"
+      },
+      {
+        "id": "D",
+        "text": "结果依处理顺序变化，可能出现不一致的上下电行为"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "同时事件需要明确仲裁或原子处理规则；不能把实现偶然的队列顺序当作需求。",
+    "optionExplanations": {
+      "A": "CAN 仲裁不定义软件 FSM 的全部事件优先级。",
+      "B": "编译器不负责补齐系统行为需求。",
+      "C": "没有这种通用保证。",
+      "D": "同时事件需要明确仲裁或原子处理规则；不能把实现偶然的队列顺序当作需求。"
+    },
+    "engineeringContext": "系统集成应重放同周期事件顺序，验证 sleep/wake 冲突路径。",
+    "commonMistakes": [
+      "把“会自动由 CAN ID 对所有电源事件仲裁”当作答案：CAN 仲裁不定义软件 FSM 的全部事件优先级。"
+    ],
+    "terminology": [
+      {
+        "term": "State Transition Priority",
+        "fullName": "State Transition Priority",
+        "definition": "同时事件需要明确仲裁或原子处理规则；不能把实现偶然的队列顺序当作需求"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux: Device power management basics",
+        "url": "https://docs.kernel.org/driver-api/pm/devices.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch04-046"
+    ],
+    "tags": [
+      "State Transition Priority",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch04-046",
+    "chapterId": "ch04",
+    "subchapterId": "ch04-s2",
+    "knowledgePointIds": [
+      "Runtime PM vs System Suspend"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Runtime PM vs System Suspend",
+    "question": "Linux runtime PM 与 system suspend 的重要区别是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "runtime PM 可在系统仍运行时管理单个设备低功耗"
+      },
+      {
+        "id": "B",
+        "text": "runtime PM 只允许在全系统掉电后调用"
+      },
+      {
+        "id": "C",
+        "text": "system suspend 只是降低单个进程日志级别"
+      },
+      {
+        "id": "D",
+        "text": "runtime PM 完全不需要驱动参与"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "runtime PM 面向设备使用状态，system suspend 面向系统级休眠；设备之间仍存在依赖，不能任意独立断电。",
+    "optionExplanations": {
+      "A": "runtime PM 面向设备使用状态，system suspend 面向系统级休眠；设备之间仍存在依赖，不能任意独立断电。",
+      "B": "它可在正常系统运行期使用。",
+      "C": "系统休眠涉及更广泛的软硬件状态。",
+      "D": "驱动回调和设备依赖是重要组成。"
+    },
+    "engineeringContext": "摄像头闲置可 runtime suspend，而 AP 上其他任务仍继续执行。",
+    "commonMistakes": [
+      "把“runtime PM 只允许在全系统掉电后调用”当作答案：它可在正常系统运行期使用。"
+    ],
+    "terminology": [
+      {
+        "term": "Runtime PM vs System Suspend",
+        "fullName": "Runtime PM and System Sleep",
+        "definition": "runtime PM 面向设备使用状态，system suspend 面向系统级休眠；设备之间仍存在依赖，不能任意独立断电"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux: Runtime power management",
+        "url": "https://docs.kernel.org/power/runtime_pm.html"
+      },
+      {
+        "title": "Linux: Device power management basics",
+        "url": "https://docs.kernel.org/driver-api/pm/devices.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch04-047"
+    ],
+    "tags": [
+      "Runtime PM vs System Suspend",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch04-047",
+    "chapterId": "ch04",
+    "subchapterId": "ch04-s3",
+    "knowledgePointIds": [
+      "Shutdown Hold-up Capacitance"
+    ],
+    "type": "calculation",
+    "difficulty": 3,
+    "title": "Shutdown Hold-up Capacitance",
+    "question": "教学条件：下电保存阶段负载恒流 120 mA，需保持 20 ms，允许电容电压下降 0.6 V。忽略 ESR 和稳压损耗，至少需要多少 μF？（只输入数值，单位 μF）",
+    "options": [],
+    "correctAnswers": [
+      "4000"
+    ],
+    "explanation": "C=0.12 A×0.020 s÷0.6 V=0.004 F=4000 μF。真实保持还需考虑最低输入电压、ESR、容差、老化和转换效率。",
+    "optionExplanations": {},
+    "engineeringContext": "FSI/AP 下电握手的超时必须与实际供电保持能力兼容，不能只在软件中任意延长等待。",
+    "commonMistakes": [
+      "C=0.12 A×0.020 s÷0.6 V=0.004 F=4000 μF；不能省略题设条件。"
+    ],
+    "terminology": [
+      {
+        "term": "Shutdown Hold-up Capacitance",
+        "fullName": "Constant-Current Hold-up Teaching Model",
+        "definition": "C=0.12 A×0.020 s÷0.6 V=0.004 F=4000 μF"
+      }
+    ],
+    "references": [
+      {
+        "title": "TI: Power sequencing requirements",
+        "url": "https://www.ti.com/document-viewer/lit/html/SSZTAP3"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch04-048"
+    ],
+    "tags": [
+      "Shutdown Hold-up Capacitance",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 150,
+    "version": "1.1.0",
+    "verificationStatus": "verified",
+    "numericAnswer": 4000,
+    "tolerance": 1e-06,
+    "calculationFormula": "C=I\\Delta t/\\Delta V=(0.12\\times0.020)/0.6"
+  },
+  {
+    "id": "ch04-048",
+    "chapterId": "ch04",
+    "subchapterId": "ch04-s3",
+    "knowledgePointIds": [
+      "Suspend Failure Unwind"
+    ],
+    "type": "scenario",
+    "difficulty": 3,
+    "title": "Suspend Failure Unwind",
+    "question": "设备 A 已挂起，设备 B 挂起失败。系统若决定取消本次休眠，应如何处理 A 与上层状态？",
+    "options": [],
+    "correctAnswers": [
+      "按 PM 框架和依赖恢复已挂起设备；使软件状态与真实硬件一致；保留失败原因并允许受控重试"
+    ],
+    "explanation": "休眠是跨设备事务，失败分支需要 unwind；不能保留“部分硬件掉电但软件全部 active”的状态。",
+    "optionExplanations": {},
+    "engineeringContext": "ADCU 摄像头 suspend 失败时，应验证 Ethernet、存储等其他设备的恢复路径。",
+    "commonMistakes": [
+      "休眠是跨设备事务，失败分支需要 unwind；不能保留“部分硬件掉电但软件全部 active”的状态；不能省略题设条件。"
+    ],
+    "terminology": [
+      {
+        "term": "Suspend Failure Unwind",
+        "fullName": "Suspend Failure Recovery",
+        "definition": "休眠是跨设备事务，失败分支需要 unwind；不能保留“部分硬件掉电但软件全部 active”的状态"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux: Device power management basics",
+        "url": "https://docs.kernel.org/driver-api/pm/devices.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch04-049"
+    ],
+    "tags": [
+      "Suspend Failure Unwind",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 150,
+    "version": "1.1.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "按 PM 框架和依赖恢复已挂起设备",
+      "使软件状态与真实硬件一致",
+      "保留失败原因并允许受控重试"
+    ]
+  },
+  {
+    "id": "ch04-049",
+    "chapterId": "ch04",
+    "subchapterId": "ch04-s3",
+    "knowledgePointIds": [
+      "Wakeup during Final Suspend"
+    ],
+    "type": "troubleshooting",
+    "difficulty": 4,
+    "title": "Wakeup during Final Suspend",
+    "question": "ECU 最后一次检查“无唤醒请求”后、真正进入睡眠前来了唤醒沿。为什么简单再加一次普通 if 检查仍可能不够？",
+    "options": [],
+    "correctAnswers": [
+      "检查与睡眠之间仍有竞态窗口；需要平台唤醒锁存/PM 框架原子协调；测试各临界时刻的事件可见性"
+    ],
+    "explanation": "唤醒事件必须在软硬件交接窗口中可靠保留或使休眠中止，不能仅靠提高轮询频率消除所有窗口。",
+    "optionExplanations": {},
+    "engineeringContext": "使用 GPIO/收发器唤醒时，应验证 pending 位、唤醒使能与最终低功耗指令的顺序。",
+    "commonMistakes": [
+      "唤醒事件必须在软硬件交接窗口中可靠保留或使休眠中止，不能仅靠提高轮询频率消除所有窗口；不能省略题设条件。"
+    ],
+    "terminology": [
+      {
+        "term": "Wakeup during Final Suspend",
+        "fullName": "Wakeup Event Race",
+        "definition": "唤醒事件必须在软硬件交接窗口中可靠保留或使休眠中止，不能仅靠提高轮询频率消除所有窗口"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux: Device power management basics",
+        "url": "https://docs.kernel.org/driver-api/pm/devices.html"
+      },
+      {
+        "title": "Linux: GPIO introduction",
+        "url": "https://docs.kernel.org/driver-api/gpio/intro.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch04-050"
+    ],
+    "tags": [
+      "Wakeup during Final Suspend",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 150,
+    "version": "1.1.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "检查与睡眠之间仍有竞态窗口",
+      "需要平台唤醒锁存/PM 框架原子协调",
+      "测试各临界时刻的事件可见性"
+    ]
+  },
+  {
+    "id": "ch04-050",
+    "chapterId": "ch04",
+    "subchapterId": "ch04-s3",
+    "knowledgePointIds": [
+      "Forced Shutdown Evidence"
+    ],
+    "type": "requirement",
+    "difficulty": 4,
+    "title": "Forced Shutdown Evidence",
+    "question": "项目允许 Ready 超时后强制断电。请补充重启后的恢复需求要点。",
+    "options": [],
+    "correctAnswers": [
+      "记录可保留的超时原因和阶段；识别未完成写入并采取一致性恢复；规定诊断上报和限制重试；验证安全目标允许该强制动作"
+    ],
+    "explanation": "强制断电是项目恢复策略，不是任意故障下的通用默认；恢复动作和数据完整性需要闭环。",
+    "optionExplanations": {},
+    "engineeringContext": "异常供电与 AP 卡死测试必须覆盖再次上电后的分区/配置可用性。",
+    "commonMistakes": [
+      "强制断电是项目恢复策略，不是任意故障下的通用默认；恢复动作和数据完整性需要闭环；不能省略题设条件。"
+    ],
+    "terminology": [
+      {
+        "term": "Forced Shutdown Evidence",
+        "fullName": "Forced Shutdown Recovery Contract",
+        "definition": "强制断电是项目恢复策略，不是任意故障下的通用默认；恢复动作和数据完整性需要闭环"
+      }
+    ],
+    "references": [
+      {
+        "title": "TI: Power sequencing requirements",
+        "url": "https://www.ti.com/document-viewer/lit/html/SSZTAP3"
+      },
+      {
+        "title": "Linux: Device power management basics",
+        "url": "https://docs.kernel.org/driver-api/pm/devices.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch04-026"
+    ],
+    "tags": [
+      "Forced Shutdown Evidence",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 150,
+    "version": "1.1.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "记录可保留的超时原因和阶段",
+      "识别未完成写入并采取一致性恢复",
+      "规定诊断上报和限制重试",
+      "验证安全目标允许该强制动作"
+    ]
+  }
+]

@@ -1,0 +1,3089 @@
+[
+  {
+    "id": "ch11-001",
+    "chapterId": "ch11",
+    "subchapterId": "ch11-s1",
+    "knowledgePointIds": [
+      "Network Request"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Network Request",
+    "question": "AUTOSAR NM 的 Network Request 表达什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "本地用户需要维持网络通信"
+      },
+      {
+        "id": "B",
+        "text": "已断开电源"
+      },
+      {
+        "id": "C",
+        "text": "已成功清除 DTC"
+      },
+      {
+        "id": "D",
+        "text": "总线必然故障"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "网络请求是状态机输入，实际通道行为还受 NM/ComM 配置和其他状态影响。",
+    "optionExplanations": {
+      "A": "网络请求是状态机输入，实际通道行为还受 NM/ComM 配置和其他状态影响。",
+      "B": "请求网络不等于关闭 ECU。",
+      "C": "它不是诊断清码服务。",
+      "D": "通信需求本身不说明故障。"
+    },
+    "engineeringContext": "通信需求生命周期管理。",
+    "commonMistakes": [
+      "把 request 当成总线物理状态。"
+    ],
+    "terminology": [
+      {
+        "term": "Network Request",
+        "fullName": "Network Request",
+        "definition": "网络请求是状态机输入，实际通道行为还受 NM/ComM 配置和其他状态影响。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR CAN Network Management R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_CANNetworkManagement.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch11-002"
+    ],
+    "tags": [
+      "Network Request",
+      "ADCU"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch11-002",
+    "chapterId": "ch11",
+    "subchapterId": "ch11-s1",
+    "knowledgePointIds": [
+      "Network Release"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Network Release",
+    "question": "本地用户释放网络后，为什么不能立刻强制关闭收发器？",
+    "options": [
+      {
+        "id": "A",
+        "text": "释放命令会加密总线"
+      },
+      {
+        "id": "B",
+        "text": "所有其他 ECU 必然已休眠"
+      },
+      {
+        "id": "C",
+        "text": "CAN 控制器会自动完成全部数据保存"
+      },
+      {
+        "id": "D",
+        "text": "还需遵循 NM 协调与 ECU 关机条件"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "本地请求释放只是前提之一，状态机还要处理其他节点、定时器和应用保留条件。",
+    "optionExplanations": {
+      "A": "NM release 不承担加密。",
+      "B": "本地释放不证明其他节点状态。",
+      "C": "数据保存是软件和电源协同职责。",
+      "D": "本地请求释放只是前提之一，状态机还要处理其他节点、定时器和应用保留条件。"
+    },
+    "engineeringContext": "整车网络休眠。",
+    "commonMistakes": [
+      "将本地无需求等同于整网可断电。"
+    ],
+    "terminology": [
+      {
+        "term": "Network Release",
+        "fullName": "Network Release",
+        "definition": "本地请求释放只是前提之一，状态机还要处理其他节点、定时器和应用保留条件。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR CAN Network Management R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_CANNetworkManagement.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch11-003"
+    ],
+    "tags": [
+      "Network Release",
+      "ADCU"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch11-003",
+    "chapterId": "ch11",
+    "subchapterId": "ch11-s1",
+    "knowledgePointIds": [
+      "Repeat Message State"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Repeat Message State",
+    "question": "CAN NM 的 Repeat Message State 的主要作用更接近什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "修改 CAN 仲裁规则"
+      },
+      {
+        "id": "B",
+        "text": "保证 AP 所有文件已落盘"
+      },
+      {
+        "id": "C",
+        "text": "支持网络启动或重新同步时的 NM 报文交互"
+      },
+      {
+        "id": "D",
+        "text": "执行固件擦除"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "该状态用于 NM 网络模式内的节点协调。进入和退出条件应按使用 release 与配置分析，不把状态名映射成固定电源电压。",
+    "optionExplanations": {
+      "A": "仲裁规则由 CAN 协议定义。",
+      "B": "NM 不验证 AP 文件系统。",
+      "C": "该状态用于 NM 网络模式内的节点协调。进入和退出条件应按使用 release 与配置分析，不把状态名映射成固定电源电压。",
+      "D": "刷写不是该 NM 状态职责。"
+    },
+    "engineeringContext": "冷启动 NM trace 阅读。",
+    "commonMistakes": [
+      "把网络状态直接当成电源 rail 状态。"
+    ],
+    "terminology": [
+      {
+        "term": "Repeat Message State",
+        "fullName": "Repeat Message State",
+        "definition": "该状态用于 NM 网络模式内的节点协调。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR CAN Network Management R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_CANNetworkManagement.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch11-004"
+    ],
+    "tags": [
+      "Repeat Message State",
+      "ADCU"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch11-004",
+    "chapterId": "ch11",
+    "subchapterId": "ch11-s1",
+    "knowledgePointIds": [
+      "Ready Sleep State"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Ready Sleep State",
+    "question": "Ready Sleep 的合理理解是？",
+    "options": [
+      {
+        "id": "A",
+        "text": "CAN 终端电阻已移除"
+      },
+      {
+        "id": "B",
+        "text": "本地不再请求网络，但仍参与等待网络协调条件"
+      },
+      {
+        "id": "C",
+        "text": "ECU CPU 已完全断电"
+      },
+      {
+        "id": "D",
+        "text": "所有应用数据已保存"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Ready Sleep 属于网络模式中的休眠准备语义，与真正 Bus-Sleep 及 ECU 电源状态不可混为一谈。",
+    "optionExplanations": {
+      "A": "NM 不要求移除总线终端。",
+      "B": "Ready Sleep 属于网络模式中的休眠准备语义，与真正 Bus-Sleep 及 ECU 电源状态不可混为一谈。",
+      "C": "NM 软件状态不证明硬件已断电。",
+      "D": "需独立保存完成证据。"
+    },
+    "engineeringContext": "区分网络与电源状态。",
+    "commonMistakes": [
+      "日志出现 sleep 字样就认定暗电流应立即达标。"
+    ],
+    "terminology": [
+      {
+        "term": "Ready Sleep State",
+        "fullName": "Ready Sleep State",
+        "definition": "Ready Sleep 属于网络模式中的休眠准备语义，与真正 Bus-Sleep 及 ECU 电源状态不可混为一谈。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR CAN Network Management R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_CANNetworkManagement.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch11-005"
+    ],
+    "tags": [
+      "Ready Sleep State",
+      "ADCU"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch11-005",
+    "chapterId": "ch11",
+    "subchapterId": "ch11-s1",
+    "knowledgePointIds": [
+      "NM timeout"
+    ],
+    "type": "single",
+    "difficulty": 3,
+    "title": "NM timeout",
+    "question": "NM timeout 持续被有效接收的 NM 报文刷新，可能有什么结果？",
+    "options": [
+      {
+        "id": "A",
+        "text": "网络难以满足进入休眠的时序条件"
+      },
+      {
+        "id": "B",
+        "text": "必然清空诊断内存"
+      },
+      {
+        "id": "C",
+        "text": "自动提高 CAN FD 数据速率"
+      },
+      {
+        "id": "D",
+        "text": "所有硬件 wakeup 引脚变低"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "持续报文可能维持网络活动；应追溯发送节点、请求来源与实际状态，不仅删除接收超时。",
+    "optionExplanations": {
+      "A": "持续报文可能维持网络活动；应追溯发送节点、请求来源与实际状态，不仅删除接收超时。",
+      "B": "超时刷新与 DTC 清空无直接关系。",
+      "C": "NM 不自动改位速率。",
+      "D": "NM 报文不规定所有 GPIO 电平。"
+    },
+    "engineeringContext": "网络不休眠故障定位。",
+    "commonMistakes": [
+      "延长/缩短超时而不找持续活动的来源。"
+    ],
+    "terminology": [
+      {
+        "term": "NM timeout",
+        "fullName": "NM timeout",
+        "definition": "持续报文可能维持网络活动；应追溯发送节点、请求来源与实际状态，不仅删除接收超时。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR CAN Network Management R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_CANNetworkManagement.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch11-006"
+    ],
+    "tags": [
+      "NM timeout",
+      "ADCU"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch11-006",
+    "chapterId": "ch11",
+    "subchapterId": "ch11-s1",
+    "knowledgePointIds": [
+      "PNC / Partial Network Cluster"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "PNC / Partial Network Cluster",
+    "question": "PNC 主要表达什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "物理终端电阻值"
+      },
+      {
+        "id": "B",
+        "text": "每个 CAN 帧的 CRC"
+      },
+      {
+        "id": "C",
+        "text": "芯片温度传感器"
+      },
+      {
+        "id": "D",
+        "text": "按功能需要划分的部分网络通信集合"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "部分网络使不需要的网络部分有机会保持休眠，实际实现涉及系统映射、NM 信息与硬件支持。",
+    "optionExplanations": {
+      "A": "PNC 是逻辑网络需求概念。",
+      "B": "CRC 是数据完整性字段。",
+      "C": "PNC 不表示温度器件。",
+      "D": "部分网络使不需要的网络部分有机会保持休眠，实际实现涉及系统映射、NM 信息与硬件支持。"
+    },
+    "engineeringContext": "降低无关 ECU 唤醒。",
+    "commonMistakes": [
+      "把 PNC 简化成单个 ECU 的 IP 地址。"
+    ],
+    "terminology": [
+      {
+        "term": "PNC / Partial Network Cluster",
+        "fullName": "PNC / Partial Network Cluster",
+        "definition": "部分网络使不需要的网络部分有机会保持休眠，实际实现涉及系统映射、NM 信息与硬件支持。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR CAN Network Management R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_CANNetworkManagement.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch11-007"
+    ],
+    "tags": [
+      "PNC / Partial Network Cluster",
+      "ADCU"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch11-007",
+    "chapterId": "ch11",
+    "subchapterId": "ch11-s1",
+    "knowledgePointIds": [
+      "Selective wakeup"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Selective wakeup",
+    "question": "选择性唤醒的关键目标是？",
+    "options": [
+      {
+        "id": "A",
+        "text": "替代所有安全认证"
+      },
+      {
+        "id": "B",
+        "text": "保证零静态电流"
+      },
+      {
+        "id": "C",
+        "text": "只对满足配置条件的总线活动触发唤醒"
+      },
+      {
+        "id": "D",
+        "text": "任何毛刺都唤醒全车"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "选择性唤醒需要收发器能力与过滤配置配合；协议层部分网络信息与硬件唤醒功能应分别验证。",
+    "optionExplanations": {
+      "A": "唤醒过滤不等价于身份认证。",
+      "B": "监听唤醒仍有功耗。",
+      "C": "选择性唤醒需要收发器能力与过滤配置配合；协议层部分网络信息与硬件唤醒功能应分别验证。",
+      "D": "这与减少非必要唤醒的目标相反。"
+    },
+    "engineeringContext": "低功耗网络设计。",
+    "commonMistakes": [
+      "把过滤唤醒视作零功耗或安全防护。"
+    ],
+    "terminology": [
+      {
+        "term": "Selective wakeup",
+        "fullName": "Selective wakeup",
+        "definition": "选择性唤醒需要收发器能力与过滤配置配合；协议层部分网络信息与硬件唤醒功能应分别验证。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR CAN Network Management R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_CANNetworkManagement.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch11-008"
+    ],
+    "tags": [
+      "Selective wakeup",
+      "ADCU"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch11-008",
+    "chapterId": "ch11",
+    "subchapterId": "ch11-s1",
+    "knowledgePointIds": [
+      "NM vs power FSM"
+    ],
+    "type": "single",
+    "difficulty": 3,
+    "title": "NM vs power FSM",
+    "question": "日志显示 Bus-Sleep 后 AP 仍运行，首先应如何判断？",
+    "options": [
+      {
+        "id": "A",
+        "text": "更换所有终端电阻"
+      },
+      {
+        "id": "B",
+        "text": "检查网络状态与项目电源状态机的映射"
+      },
+      {
+        "id": "C",
+        "text": "立即认定 CAN 标准被违反"
+      },
+      {
+        "id": "D",
+        "text": "删除 AP 关机握手"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Bus-Sleep 是网络管理状态。AP 可能合法执行 after-run、保存或其他任务，是否异常由项目需求决定。",
+    "optionExplanations": {
+      "A": "无证据支持该硬件动作。",
+      "B": "Bus-Sleep 是网络管理状态。AP 可能合法执行 after-run、保存或其他任务，是否异常由项目需求决定。",
+      "C": "NM 状态不规定 AP 必须瞬时掉电。",
+      "D": "会破坏数据和系统依赖。"
+    },
+    "engineeringContext": "FSI/AP 下电协调。",
+    "commonMistakes": [
+      "用网络状态名推断全部电源行为。"
+    ],
+    "terminology": [
+      {
+        "term": "NM vs power FSM",
+        "fullName": "NM vs power FSM",
+        "definition": "Bus-Sleep 是网络管理状态。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR CAN Network Management R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_CANNetworkManagement.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch11-009"
+    ],
+    "tags": [
+      "NM vs power FSM",
+      "ADCU"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch11-009",
+    "chapterId": "ch11",
+    "subchapterId": "ch11-s1",
+    "knowledgePointIds": [
+      "No-sleep evidence"
+    ],
+    "type": "multiple",
+    "difficulty": 4,
+    "title": "No-sleep evidence",
+    "question": "整车网络不能休眠，哪些证据应一起采集？（多选）",
+    "options": [
+      {
+        "id": "A",
+        "text": "各节点 NM Tx/Rx 时间线"
+      },
+      {
+        "id": "B",
+        "text": "ComM 用户请求/释放记录"
+      },
+      {
+        "id": "C",
+        "text": "硬件唤醒源及电源状态"
+      },
+      {
+        "id": "D",
+        "text": "只保留最后一条 Bus-Sleep 日志"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "B",
+      "C"
+    ],
+    "explanation": "用同步时间线关联请求来源、NM 状态和硬件唤醒，先定位维持条件。",
+    "optionExplanations": {
+      "A": "有助找出持续刷新网络的节点。",
+      "B": "能定位本地未释放需求。",
+      "C": "可区分网络请求与硬件反复唤醒。",
+      "D": "单个末态无法还原持续活动来源。"
+    },
+    "engineeringContext": "暗电流异常专项。",
+    "commonMistakes": [
+      "只有总线抓包却不看内部请求者。"
+    ],
+    "terminology": [
+      {
+        "term": "No-sleep evidence",
+        "fullName": "No-sleep evidence",
+        "definition": "用同步时间线关联请求来源、NM 状态和硬件唤醒，先定位维持条件。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR CAN Network Management R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_CANNetworkManagement.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch11-010"
+    ],
+    "tags": [
+      "No-sleep evidence",
+      "ADCU"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch11-010",
+    "chapterId": "ch11",
+    "subchapterId": "ch11-s2",
+    "knowledgePointIds": [
+      "PN integration"
+    ],
+    "type": "multiple",
+    "difficulty": 3,
+    "title": "PN integration",
+    "question": "部分网络集成应检查哪些项？（多选）",
+    "options": [
+      {
+        "id": "A",
+        "text": "功能到 PNC 的映射"
+      },
+      {
+        "id": "B",
+        "text": "NM PDU 中 PN 信息布局"
+      },
+      {
+        "id": "C",
+        "text": "收发器唤醒过滤能力与配置"
+      },
+      {
+        "id": "D",
+        "text": "把所有通道硬编码为永远请求"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "B",
+      "C"
+    ],
+    "explanation": "逻辑功能、协议配置和硬件唤醒需端到端一致。",
+    "optionExplanations": {
+      "A": "错误映射会唤醒过多或不足。",
+      "B": "收发双方须一致解析。",
+      "C": "硬件能力决定低功耗接收行为。",
+      "D": "该做法绕过节能需求而非解决集成。"
+    },
+    "engineeringContext": "跨供应商部分网络验证。",
+    "commonMistakes": [
+      "只验证单 ECU 配置文件语法。"
+    ],
+    "terminology": [
+      {
+        "term": "PN integration",
+        "fullName": "PN integration",
+        "definition": "逻辑功能、协议配置和硬件唤醒需端到端一致。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR CAN Network Management R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_CANNetworkManagement.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch11-011"
+    ],
+    "tags": [
+      "PN integration",
+      "ADCU"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch11-011",
+    "chapterId": "ch11",
+    "subchapterId": "ch11-s2",
+    "knowledgePointIds": [
+      "NM User Data"
+    ],
+    "type": "boolean",
+    "difficulty": 2,
+    "title": "NM User Data",
+    "question": "NM User Data 中每个字节的业务意义都可不经项目接口定义直接套用到所有车型。",
+    "options": [
+      {
+        "id": "A",
+        "text": "正确"
+      },
+      {
+        "id": "B",
+        "text": "错误"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "NM 数据布局与配置受规范选项和项目定义影响。须核对所用 release、功能使能和通信矩阵，不能擅自解释为通用业务信号。",
+    "optionExplanations": {
+      "A": "该断言不成立。NM 数据布局与配置受规范选项和项目定义影响。须核对所用 release、功能使能和通信矩阵，不能擅自解释为通用业务信号。",
+      "B": "NM 数据布局与配置受规范选项和项目定义影响。须核对所用 release、功能使能和通信矩阵，不能擅自解释为通用业务信号。"
+    },
+    "engineeringContext": "跨项目 trace 复用。",
+    "commonMistakes": [
+      "将旧项目字节含义照搬到新平台。"
+    ],
+    "terminology": [
+      {
+        "term": "NM User Data",
+        "fullName": "NM User Data",
+        "definition": "NM 数据布局与配置受规范选项和项目定义影响。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR CAN Network Management R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_CANNetworkManagement.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch11-012"
+    ],
+    "tags": [
+      "NM User Data",
+      "ADCU"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch11-012",
+    "chapterId": "ch11",
+    "subchapterId": "ch11-s2",
+    "knowledgePointIds": [
+      "Local silence"
+    ],
+    "type": "boolean",
+    "difficulty": 2,
+    "title": "Local silence",
+    "question": "本 ECU 不发送应用 CAN 报文，就必然已经进入 Bus-Sleep。",
+    "options": [
+      {
+        "id": "A",
+        "text": "正确"
+      },
+      {
+        "id": "B",
+        "text": "错误"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "应用报文、NM 报文、控制器和收发器状态不是同一证据。需结合 NM 状态、定时器和网络活动判断。",
+    "optionExplanations": {
+      "A": "该断言不成立。应用报文、NM 报文、控制器和收发器状态不是同一证据。需结合 NM 状态、定时器和网络活动判断。",
+      "B": "应用报文、NM 报文、控制器和收发器状态不是同一证据。需结合 NM 状态、定时器和网络活动判断。"
+    },
+    "engineeringContext": "休眠判据评审。",
+    "commonMistakes": [
+      "用应用 Tx 静默替代网络状态观测。"
+    ],
+    "terminology": [
+      {
+        "term": "Local silence",
+        "fullName": "Local silence",
+        "definition": "应用报文、NM 报文、控制器和收发器状态不是同一证据。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR CAN Network Management R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_CANNetworkManagement.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch11-013"
+    ],
+    "tags": [
+      "Local silence",
+      "ADCU"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch11-013",
+    "chapterId": "ch11",
+    "subchapterId": "ch11-s2",
+    "knowledgePointIds": [
+      "NM timing teaching model"
+    ],
+    "type": "calculation",
+    "difficulty": 3,
+    "title": "NM timing teaching model",
+    "question": "教学状态机：最后一次 NM 在 t=100 ms，超时 500 ms 后进入准备阶段，再等待 200 ms，无其他活动。最早 t=多少 ms 可转入 Bus-Sleep？",
+    "options": [],
+    "correctAnswers": [
+      "800"
+    ],
+    "explanation": "按题设串行条件为 800 ms；真实 NM 有其他状态转换与配置条件，不能把题设数字当成 AUTOSAR 默认强制值。",
+    "optionExplanations": {},
+    "engineeringContext": "定时器边界练习。",
+    "commonMistakes": [
+      "把两个串行等待当成并行最大值。"
+    ],
+    "terminology": [
+      {
+        "term": "NM timing teaching model",
+        "fullName": "NM timing teaching model",
+        "definition": "按题设串行条件为 800 ms；真实 NM 有其他状态转换与配置条件，不能把题设数字当成 AUTOSAR 默认强制值。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR CAN Network Management R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_CANNetworkManagement.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch11-014"
+    ],
+    "tags": [
+      "NM timing teaching model",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "numericAnswer": 800,
+    "tolerance": 0.001,
+    "calculationFormula": "T=100+500+200"
+  },
+  {
+    "id": "ch11-014",
+    "chapterId": "ch11",
+    "subchapterId": "ch11-s2",
+    "knowledgePointIds": [
+      "NM PDU traffic model"
+    ],
+    "type": "calculation",
+    "difficulty": 3,
+    "title": "NM PDU traffic model",
+    "question": "教学模型：8 个节点各每 100 ms 发一个 8 字节 NM PDU，仅计算 payload，整网每秒 NM payload 字节数是多少？",
+    "options": [],
+    "correctAnswers": [
+      "640"
+    ],
+    "explanation": "每节点 10 帧/s，共 80 帧/s，每帧负载 8 字节，合计 640 B/s；不含 CAN 帧开销、填充、重传和其他业务。",
+    "optionExplanations": {},
+    "engineeringContext": "估算 NM 开销。",
+    "commonMistakes": [
+      "把 payload 字节率当成完整总线负载。"
+    ],
+    "terminology": [
+      {
+        "term": "NM PDU traffic model",
+        "fullName": "NM PDU traffic model",
+        "definition": "每节点 10 帧/s，共 80 帧/s，每帧负载 8 字节，合计 640 B/s；不含 CAN 帧开销、填充、重传和其他业务。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR CAN Network Management R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_CANNetworkManagement.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch11-015"
+    ],
+    "tags": [
+      "NM PDU traffic model",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "numericAnswer": 640,
+    "tolerance": 0.001,
+    "calculationFormula": "BytesPerSecond=8*(1000/100)*8"
+  },
+  {
+    "id": "ch11-015",
+    "chapterId": "ch11",
+    "subchapterId": "ch11-s2",
+    "knowledgePointIds": [
+      "Repeat message request"
+    ],
+    "type": "troubleshooting",
+    "difficulty": 4,
+    "title": "Repeat message request",
+    "question": "一节点唤醒后其他节点未如预期保持网络，如何检查 Repeat Message 相关交互？",
+    "options": [],
+    "correctAnswers": [
+      "对齐唤醒时刻、NM 状态和报文控制位，核对 Repeat Message 请求与定时配置、接收使能及 ComM 需求。比较各节点所用 release/选项，按状态图定位首先缺失的事件。"
+    ],
+    "explanation": "对齐唤醒时刻、NM 状态和报文控制位，核对 Repeat Message 请求与定时配置、接收使能及 ComM 需求。比较各节点所用 release/选项，按状态图定位首先缺失的事件。",
+    "optionExplanations": {},
+    "engineeringContext": "网络启动协同。",
+    "commonMistakes": [
+      "只看某一帧存在而忽略收发时序。"
+    ],
+    "terminology": [
+      {
+        "term": "Repeat message request",
+        "fullName": "Repeat message request",
+        "definition": "对齐唤醒时刻、NM 状态和报文控制位，核对 Repeat Message 请求与定时配置、接收使能及 ComM 需求。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR CAN Network Management R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_CANNetworkManagement.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch11-016"
+    ],
+    "tags": [
+      "Repeat message request",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "时间对齐",
+      "状态与控制位",
+      "版本和配置一致"
+    ]
+  },
+  {
+    "id": "ch11-016",
+    "chapterId": "ch11",
+    "subchapterId": "ch11-s2",
+    "knowledgePointIds": [
+      "Prepare Bus-Sleep wake"
+    ],
+    "type": "scenario",
+    "difficulty": 4,
+    "title": "Prepare Bus-Sleep wake",
+    "question": "教学模型已进入 Prepare Bus-Sleep，此时收到合法唤醒需求，应如何设计电源协同？",
+    "options": [],
+    "correctAnswers": [
+      "按照选定 NM 规范和 ECU 电源策略返回相应活动路径，取消未完成关机或安全重启资源。必须定义资源已部分关闭时的回退、请求锁存和竞态处理。"
+    ],
+    "explanation": "按照选定 NM 规范和 ECU 电源策略返回相应活动路径，取消未完成关机或安全重启资源。必须定义资源已部分关闭时的回退、请求锁存和竞态处理。",
+    "optionExplanations": {},
+    "engineeringContext": "关机瞬间再次开门。",
+    "commonMistakes": [
+      "仍按原定时无条件切断全部电源。"
+    ],
+    "terminology": [
+      {
+        "term": "Prepare Bus-Sleep wake",
+        "fullName": "Prepare Bus-Sleep wake",
+        "definition": "按照选定 NM 规范和 ECU 电源策略返回相应活动路径，取消未完成关机或安全重启资源。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR CAN Network Management R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_CANNetworkManagement.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch11-017"
+    ],
+    "tags": [
+      "Prepare Bus-Sleep wake",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "网络与电源交互",
+      "部分关机回退",
+      "竞态/锁存"
+    ]
+  },
+  {
+    "id": "ch11-017",
+    "chapterId": "ch11",
+    "subchapterId": "ch11-s2",
+    "knowledgePointIds": [
+      "Timer reset bug"
+    ],
+    "type": "code",
+    "difficulty": 4,
+    "title": "Timer reset bug",
+    "question": "代码每个周期都把 nmTimeout 设为初值，即使没有接收报文，可能出现什么现象？",
+    "options": [],
+    "correctAnswers": [
+      "超时计时永远无法到期，网络可能一直停留在活动路径。应只在规范定义的重启事件发生时重置，并测试无报文、边界接收与计时回绕。"
+    ],
+    "explanation": "超时计时永远无法到期，网络可能一直停留在活动路径。应只在规范定义的重启事件发生时重置，并测试无报文、边界接收与计时回绕。",
+    "optionExplanations": {},
+    "engineeringContext": "NM 定时器代码审查。",
+    "commonMistakes": [
+      "把周期性 main function 调用当成网络活动。"
+    ],
+    "terminology": [
+      {
+        "term": "Timer reset bug",
+        "fullName": "Timer reset bug",
+        "definition": "超时计时永远无法到期，网络可能一直停留在活动路径。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR CAN Network Management R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_CANNetworkManagement.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch11-018"
+    ],
+    "tags": [
+      "Timer reset bug",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "指出永不超时",
+      "事件驱动重置",
+      "边界测试"
+    ],
+    "codeBlock": "void Nm_Main(void) {\n  nmTimeout = timeoutInitial;\n  if (nmTimeout == 0) enterPrepareSleep();\n}",
+    "language": "c"
+  },
+  {
+    "id": "ch11-018",
+    "chapterId": "ch11",
+    "subchapterId": "ch11-s2",
+    "knowledgePointIds": [
+      "Wakeup loop root cause"
+    ],
+    "type": "troubleshooting",
+    "difficulty": 4,
+    "title": "Wakeup loop root cause",
+    "question": "每次 Bus-Sleep 后 50 ms 再次唤醒，周期重复，应怎样建立故障树？",
+    "options": [],
+    "correctAnswers": [
+      "区分本地引脚、收发器总线唤醒、软件请求和供电复位。同步测唤醒脚/电源与 NM trace，检查误配置发送者、GPIO 毛刺和重启后默认请求，逐项隔离验证。"
+    ],
+    "explanation": "区分本地引脚、收发器总线唤醒、软件请求和供电复位。同步测唤醒脚/电源与 NM trace，检查误配置发送者、GPIO 毛刺和重启后默认请求，逐项隔离验证。",
+    "optionExplanations": {},
+    "engineeringContext": "数值为教学观测，不是通用定时。",
+    "commonMistakes": [
+      "先固定认为是某一个 ECU 的 NM bug。"
+    ],
+    "terminology": [
+      {
+        "term": "Wakeup loop root cause",
+        "fullName": "Wakeup loop root cause",
+        "definition": "区分本地引脚、收发器总线唤醒、软件请求和供电复位。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR CAN Network Management R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_CANNetworkManagement.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch11-019"
+    ],
+    "tags": [
+      "Wakeup loop root cause",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "四类唤醒来源",
+      "软硬件同步证据",
+      "隔离验证"
+    ]
+  },
+  {
+    "id": "ch11-019",
+    "chapterId": "ch11",
+    "subchapterId": "ch11-s3",
+    "knowledgePointIds": [
+      "Diagnostic keep awake"
+    ],
+    "type": "scenario",
+    "difficulty": 3,
+    "title": "Diagnostic keep awake",
+    "question": "诊断会话为何可能与休眠发生冲突？",
+    "options": [],
+    "correctAnswers": [
+      "TesterPresent、刷写或诊断活动可能通过项目通信/电源保留策略维持网络；要区分 UDS 会话、ComM 请求和电源禁止休眠的关联。定义结束/超时释放路径，避免诊断断开后永久保留。"
+    ],
+    "explanation": "TesterPresent、刷写或诊断活动可能通过项目通信/电源保留策略维持网络；要区分 UDS 会话、ComM 请求和电源禁止休眠的关联。定义结束/超时释放路径，避免诊断断开后永久保留。",
+    "optionExplanations": {},
+    "engineeringContext": "维修诊断与功耗联调。",
+    "commonMistakes": [
+      "把 Programming Session 当成协议自动保证的永久供电。"
+    ],
+    "terminology": [
+      {
+        "term": "Diagnostic keep awake",
+        "fullName": "Diagnostic keep awake",
+        "definition": "TesterPresent、刷写或诊断活动可能通过项目通信/电源保留策略维持网络；要区分 UDS 会话、ComM 请求和电源禁止休眠的关联。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR CAN Network Management R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_CANNetworkManagement.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch11-020"
+    ],
+    "tags": [
+      "Diagnostic keep awake",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "层次区分",
+      "结束与超时释放",
+      "异常断开测试"
+    ]
+  },
+  {
+    "id": "ch11-020",
+    "chapterId": "ch11",
+    "subchapterId": "ch11-s3",
+    "knowledgePointIds": [
+      "Node-specific fault isolation"
+    ],
+    "type": "troubleshooting",
+    "difficulty": 4,
+    "title": "Node-specific fault isolation",
+    "question": "移除节点 A 后网络能睡，可以直接判定 A 的收发器损坏吗？",
+    "options": [],
+    "correctAnswers": [
+      "不能。A 可能有合法未释放的软件请求、错误周期 NM、配置差异，或被其他节点刺激。保留 A 内部状态并对照断开总线/停止应用/替换硬件，定位软硬件因果。"
+    ],
+    "explanation": "不能。A 可能有合法未释放的软件请求、错误周期 NM、配置差异，或被其他节点刺激。保留 A 内部状态并对照断开总线/停止应用/替换硬件，定位软硬件因果。",
+    "optionExplanations": {},
+    "engineeringContext": "工程故障闭环。",
+    "commonMistakes": [
+      "用拔除节点结果替代根因证据。"
+    ],
+    "terminology": [
+      {
+        "term": "Node-specific fault isolation",
+        "fullName": "Node-specific fault isolation",
+        "definition": "不能。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR CAN Network Management R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_CANNetworkManagement.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch11-021"
+    ],
+    "tags": [
+      "Node-specific fault isolation",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "现象不等于器件根因",
+      "内部需求证据",
+      "对照实验"
+    ]
+  },
+  {
+    "id": "ch11-021",
+    "chapterId": "ch11",
+    "subchapterId": "ch11-s3",
+    "knowledgePointIds": [
+      "PNC dependency graph"
+    ],
+    "type": "requirement",
+    "difficulty": 3,
+    "title": "PNC dependency graph",
+    "question": "功能 F 依赖两个 ECU，若 PNC 只包含发送方，会有什么风险？",
+    "options": [],
+    "correctAnswers": [
+      "接收或执行方可能仍休眠，导致功能请求无消费者。应从功能链建立依赖图，将通信/执行节点与必要网关纳入映射，并测试只唤醒最小集合时的端到端功能。"
+    ],
+    "explanation": "接收或执行方可能仍休眠，导致功能请求无消费者。应从功能链建立依赖图，将通信/执行节点与必要网关纳入映射，并测试只唤醒最小集合时的端到端功能。",
+    "optionExplanations": {},
+    "engineeringContext": "部分网络配置评审。",
+    "commonMistakes": [
+      "只按报文发送节点划分功能网络。"
+    ],
+    "terminology": [
+      {
+        "term": "PNC dependency graph",
+        "fullName": "PNC dependency graph",
+        "definition": "接收或执行方可能仍休眠，导致功能请求无消费者。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR CAN Network Management R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_CANNetworkManagement.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch11-022"
+    ],
+    "tags": [
+      "PNC dependency graph",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "依赖链",
+      "网关与接收者",
+      "最小集合验证"
+    ]
+  },
+  {
+    "id": "ch11-022",
+    "chapterId": "ch11",
+    "subchapterId": "ch11-s3",
+    "knowledgePointIds": [
+      "NM release ownership"
+    ],
+    "type": "code",
+    "difficulty": 4,
+    "title": "NM release ownership",
+    "question": "两个模块都能请求网络，计数/所有权管理不当可能怎样导致误休眠？",
+    "options": [],
+    "correctAnswers": [
+      "若模块 B 的释放清除了模块 A 的有效请求，网络可能提前休眠。应为每个合法用户管理独立请求状态，定义重复请求/释放语义并测试交错顺序。"
+    ],
+    "explanation": "若模块 B 的释放清除了模块 A 的有效请求，网络可能提前休眠。应为每个合法用户管理独立请求状态，定义重复请求/释放语义并测试交错顺序。",
+    "optionExplanations": {},
+    "engineeringContext": "多业务通信需求仲裁。",
+    "commonMistakes": [
+      "用一个全局 bool 随意覆盖所有用户。"
+    ],
+    "terminology": [
+      {
+        "term": "NM release ownership",
+        "fullName": "NM release ownership",
+        "definition": "若模块 B 的释放清除了模块 A 的有效请求，网络可能提前休眠。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR CAN Network Management R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_CANNetworkManagement.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch11-023"
+    ],
+    "tags": [
+      "NM release ownership",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "请求所有权",
+      "聚合规则",
+      "交错顺序测试"
+    ],
+    "codeBlock": "void releaseAnyUser(void) { networkRequested = false; }",
+    "language": "c"
+  },
+  {
+    "id": "ch11-023",
+    "chapterId": "ch11",
+    "subchapterId": "ch11-s3",
+    "knowledgePointIds": [
+      "UDPNM vs CAN NM"
+    ],
+    "type": "short",
+    "difficulty": 3,
+    "title": "UDPNM vs CAN NM",
+    "question": "为什么不能把 CAN NM 定时与报文配置文件直接复制为 UDP NM？",
+    "options": [],
+    "correctAnswers": [
+      "两种承载的下层接口、报文传递、组播和配置模型不同。可复用网络协调需求，但要按各自模块规范映射参数并重新验证丢包、链路恢复和启动时序。"
+    ],
+    "explanation": "两种承载的下层接口、报文传递、组播和配置模型不同。可复用网络协调需求，但要按各自模块规范映射参数并重新验证丢包、链路恢复和启动时序。",
+    "optionExplanations": {},
+    "engineeringContext": "以太网网络管理迁移。",
+    "commonMistakes": [
+      "把名称都有 NM 当作二进制相同。"
+    ],
+    "terminology": [
+      {
+        "term": "UDPNM vs CAN NM",
+        "fullName": "UDPNM vs CAN NM",
+        "definition": "两种承载的下层接口、报文传递、组播和配置模型不同。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR CAN Network Management R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_CANNetworkManagement.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch11-024"
+    ],
+    "tags": [
+      "UDPNM vs CAN NM",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "承载和接口差异",
+      "需求复用而非文件照搬",
+      "异常重新验证"
+    ]
+  },
+  {
+    "id": "ch11-024",
+    "chapterId": "ch11",
+    "subchapterId": "ch11-s3",
+    "knowledgePointIds": [
+      "Sleep acceptance criteria"
+    ],
+    "type": "requirement",
+    "difficulty": 4,
+    "title": "Sleep acceptance criteria",
+    "question": "编写网络休眠验收条件时，应至少区分哪三类观测？",
+    "options": [],
+    "correctAnswers": [
+      "区分网络通信静默/NM 状态、ECU 电源状态与稳态电流。定义起点、允许的 after-run、活动例外和测量窗口，并保证日志采集本身不阻止休眠。"
+    ],
+    "explanation": "区分网络通信静默/NM 状态、ECU 电源状态与稳态电流。定义起点、允许的 after-run、活动例外和测量窗口，并保证日志采集本身不阻止休眠。",
+    "optionExplanations": {},
+    "engineeringContext": "低功耗验收。",
+    "commonMistakes": [
+      "只写“总线无报文”就认定功耗达标。"
+    ],
+    "terminology": [
+      {
+        "term": "Sleep acceptance criteria",
+        "fullName": "Sleep acceptance criteria",
+        "definition": "区分网络通信静默/NM 状态、ECU 电源状态与稳态电流。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR CAN Network Management R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_CANNetworkManagement.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch11-025"
+    ],
+    "tags": [
+      "Sleep acceptance criteria",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "三类观测分离",
+      "计时窗口与例外",
+      "测量扰动"
+    ]
+  },
+  {
+    "id": "ch11-025",
+    "chapterId": "ch11",
+    "subchapterId": "ch11-s3",
+    "knowledgePointIds": [
+      "NM measurement disturbance"
+    ],
+    "type": "troubleshooting",
+    "difficulty": 3,
+    "title": "NM measurement disturbance",
+    "question": "为什么连接调试器后休眠问题消失或电流变高，都不能直接代表量产行为？",
+    "options": [],
+    "correctAnswers": [
+      "调试器可改变时序、时钟/复位和低功耗进入条件。采用不阻塞的事件记录与独立电流/总线观测，对比有无调试器并记录构建配置，才能排除观察扰动。"
+    ],
+    "explanation": "调试器可改变时序、时钟/复位和低功耗进入条件。采用不阻塞的事件记录与独立电流/总线观测，对比有无调试器并记录构建配置，才能排除观察扰动。",
+    "optionExplanations": {},
+    "engineeringContext": "间歇休眠故障。",
+    "commonMistakes": [
+      "忽略调试模式对硬件和软件的影响。"
+    ],
+    "terminology": [
+      {
+        "term": "NM measurement disturbance",
+        "fullName": "NM measurement disturbance",
+        "definition": "调试器可改变时序、时钟/复位和低功耗进入条件。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR CAN Network Management R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_CANNetworkManagement.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch11-001"
+    ],
+    "tags": [
+      "NM measurement disturbance",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "调试器影响",
+      "非侵入观测",
+      "构建与对照"
+    ]
+  },
+  {
+    "id": "ch11-026",
+    "chapterId": "ch11",
+    "subchapterId": "ch11-s1",
+    "knowledgePointIds": [
+      "NM"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "NM · Network Management",
+    "question": "车载通信中的 NM 英文全称是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "Network Management"
+      },
+      {
+        "id": "B",
+        "text": "Nonvolatile Memory"
+      },
+      {
+        "id": "C",
+        "text": "Nominal Measurement"
+      },
+      {
+        "id": "D",
+        "text": "Negative Message"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "NM是Network Management，用于网络运行和休眠相关的分布式协作。NM状态不能直接替代整机电源状态。",
+    "optionExplanations": {
+      "A": "NM是Network Management，用于网络运行和休眠相关的分布式协作。NM状态不能直接替代整机电源状态。",
+      "B": "非易失性存储一般用NvM等术语表达，不是本题网络管理。",
+      "C": "这不是AUTOSAR网络管理的名称。",
+      "D": "否定响应可能是诊断概念，不能解释NM。"
+    },
+    "engineeringContext": "在ADCU接口矩阵中区分网络管理PDU、业务报文和诊断流量。",
+    "commonMistakes": [
+      "将“Nonvolatile Memory”当作答案：非易失性存储一般用NvM等术语表达，不是本题网络管理。"
+    ],
+    "terminology": [
+      {
+        "term": "NM",
+        "fullName": "Network Management",
+        "definition": "NM是Network Management，用于网络运行和休眠相关的分布式协作。NM状态不能直接替代整机电源状态。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR CAN Network Management R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_CANNetworkManagement.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch11-027"
+    ],
+    "tags": [
+      "NM",
+      "ADCU",
+      "基础扩展"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch11-027",
+    "chapterId": "ch11",
+    "subchapterId": "ch11-s1",
+    "knowledgePointIds": [
+      "CBV"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "CBV · Control Bit Vector",
+    "question": "CAN NM PDU 中 CBV 的主要用途是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "保存任意完整的UDS诊断请求"
+      },
+      {
+        "id": "B",
+        "text": "携带定义的网络管理控制位"
+      },
+      {
+        "id": "C",
+        "text": "直接编码CAN控制器TEC值"
+      },
+      {
+        "id": "D",
+        "text": "取代整帧CAN标识符"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "CBV为Control Bit Vector。具体支持位、字段位置和配置必须按适用NM版本及生成配置解读，不能把任意字节都当CBV。",
+    "optionExplanations": {
+      "A": "CBV是控制字段，不是任意应用payload容器。",
+      "B": "CBV为Control Bit Vector。具体支持位、字段位置和配置必须按适用NM版本及生成配置解读，不能把任意字节都当CBV。",
+      "C": "错误计数器不等同NM控制位。",
+      "D": "CAN ID与NM payload字段不同。"
+    },
+    "engineeringContext": "解析NM trace时先确认CBV布局，再判断重复消息请求或PN相关位。",
+    "commonMistakes": [
+      "将“保存任意完整的UDS诊断请求”当作答案：CBV是控制字段，不是任意应用payload容器。"
+    ],
+    "terminology": [
+      {
+        "term": "CBV",
+        "fullName": "Control Bit Vector",
+        "definition": "CBV为Control Bit Vector。具体支持位、字段位置和配置必须按适用NM版本及生成配置解读，不能把任意字节都当CBV。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR CAN Network Management R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_CANNetworkManagement.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch11-028"
+    ],
+    "tags": [
+      "CBV",
+      "ADCU",
+      "基础扩展"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch11-028",
+    "chapterId": "ch11",
+    "subchapterId": "ch11-s1",
+    "knowledgePointIds": [
+      "Node Identifier"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Node Identifier · NM Node Identifier",
+    "question": "NM PDU 中配置的 Node Identifier 用来识别什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "每个应用信号的物理单位"
+      },
+      {
+        "id": "B",
+        "text": "该节点的全部IPv4地址"
+      },
+      {
+        "id": "C",
+        "text": "发送该NM PDU的节点标识"
+      },
+      {
+        "id": "D",
+        "text": "固定等于UDS的所有DID"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Node Identifier是NM层的节点标识概念，其是否存在、位置及与CAN ID的关系取决于配置。不能仅看一个数字就推断所有地址映射。",
+    "optionExplanations": {
+      "A": "单位由通信矩阵或业务定义，不由节点字段给出。",
+      "B": "NM节点ID不是完整IP地址编码。",
+      "C": "Node Identifier是NM层的节点标识概念，其是否存在、位置及与CAN ID的关系取决于配置。不能仅看一个数字就推断所有地址映射。",
+      "D": "节点身份与诊断数据标识不同。"
+    },
+    "engineeringContext": "多个供应商ECU联调时使用节点配置表识别谁持续发NM。",
+    "commonMistakes": [
+      "将“每个应用信号的物理单位”当作答案：单位由通信矩阵或业务定义，不由节点字段给出。"
+    ],
+    "terminology": [
+      {
+        "term": "Node Identifier",
+        "fullName": "NM Node Identifier",
+        "definition": "Node Identifier是NM层的节点标识概念，其是否存在、位置及与CAN ID的关系取决于配置。不能仅看一个数字就推断所有地址映射。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR CAN Network Management R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_CANNetworkManagement.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch11-029"
+    ],
+    "tags": [
+      "Node Identifier",
+      "ADCU",
+      "基础扩展"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch11-029",
+    "chapterId": "ch11",
+    "subchapterId": "ch11-s1",
+    "knowledgePointIds": [
+      "Repeat Message Request"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Repeat Message Request · NM Repeat Message Request Control",
+    "question": "NM 的重复消息请求更接近哪种意图？",
+    "options": [
+      {
+        "id": "A",
+        "text": "要求应用对每条CAN数据无限重传"
+      },
+      {
+        "id": "B",
+        "text": "命令所有节点立刻断电"
+      },
+      {
+        "id": "C",
+        "text": "触发UDS RequestDownload"
+      },
+      {
+        "id": "D",
+        "text": "请求相应节点进入或保持适用的Repeat Message协作过程"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Repeat Message Request服务于NM状态协作；它不是CAN错误重传，也不是把全部业务报文再发一遍。具体状态转移应查适用配置。",
+    "optionExplanations": {
+      "A": "Repeat Message机制不等于应用数据可靠重传。",
+      "B": "重复消息请求通常与网络重新同步/发现有关。",
+      "C": "NM控制不定义刷写服务启动。",
+      "D": "Repeat Message Request服务于NM状态协作；它不是CAN错误重传，也不是把全部业务报文再发一遍。具体状态转移应查适用配置。"
+    },
+    "engineeringContext": "节点新加入已唤醒网络时，结合控制位与各节点NM状态解释短期NM流量。",
+    "commonMistakes": [
+      "将“要求应用对每条CAN数据无限重传”当作答案：Repeat Message机制不等于应用数据可靠重传。"
+    ],
+    "terminology": [
+      {
+        "term": "Repeat Message Request",
+        "fullName": "NM Repeat Message Request Control",
+        "definition": "Repeat Message Request服务于NM状态协作；它不是CAN错误重传，也不是把全部业务报文再发一遍。具体状态转移应查适用配置。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR CAN Network Management R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_CANNetworkManagement.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch11-030"
+    ],
+    "tags": [
+      "Repeat Message Request",
+      "ADCU",
+      "基础扩展"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch11-030",
+    "chapterId": "ch11",
+    "subchapterId": "ch11-s1",
+    "knowledgePointIds": [
+      "Active Wakeup Bit"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Active Wakeup Bit · NM Active Wakeup Indication Bit",
+    "question": "NM 中可配置使用的 Active Wakeup Bit 更接近什么信息？",
+    "options": [
+      {
+        "id": "A",
+        "text": "节点主动唤醒相关的指示信息"
+      },
+      {
+        "id": "B",
+        "text": "电池电压的实时数值"
+      },
+      {
+        "id": "C",
+        "text": "指示每个收到此帧的ECU都已完全启动"
+      },
+      {
+        "id": "D",
+        "text": "替代全部唤醒源硬件记录"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "该位是NM控制语义中的唤醒相关指示，是否支持及何时置位需按所用规范和配置确认，不能当完整故障根因记录。",
+    "optionExplanations": {
+      "A": "该位是NM控制语义中的唤醒相关指示，是否支持及何时置位需按所用规范和配置确认，不能当完整故障根因记录。",
+      "B": "控制位不携带完整模拟电压值。",
+      "C": "一个发送节点的指示不能证明所有接收者启动完成。",
+      "D": "整机唤醒源可能来自多个硬件/软件路径。"
+    },
+    "engineeringContext": "异常唤醒复盘时，把NM指示与收发器、EcuM及电源日志对齐。",
+    "commonMistakes": [
+      "将“电池电压的实时数值”当作答案：控制位不携带完整模拟电压值。"
+    ],
+    "terminology": [
+      {
+        "term": "Active Wakeup Bit",
+        "fullName": "NM Active Wakeup Indication Bit",
+        "definition": "该位是NM控制语义中的唤醒相关指示，是否支持及何时置位需按所用规范和配置确认，不能当完整故障根因记录。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR CAN Network Management R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_CANNetworkManagement.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch11-031"
+    ],
+    "tags": [
+      "Active Wakeup Bit",
+      "ADCU",
+      "基础扩展"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch11-031",
+    "chapterId": "ch11",
+    "subchapterId": "ch11-s1",
+    "knowledgePointIds": [
+      "PNI"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "PNI · Partial Network Information",
+    "question": "NM 控制语境中 PNI 最贴切的全称是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "Physical Node Interrupt"
+      },
+      {
+        "id": "B",
+        "text": "Partial Network Information"
+      },
+      {
+        "id": "C",
+        "text": "Programming Network Image"
+      },
+      {
+        "id": "D",
+        "text": "Positive Negative Indicator"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "PNI关联部分网络信息的解释。PN位图、过滤和配置共同决定节点如何处理PN请求，不应只凭一个缩写认为所有节点实现一致。",
+    "optionExplanations": {
+      "A": "物理中断不是本题PN控制语义。",
+      "B": "PNI关联部分网络信息的解释。PN位图、过滤和配置共同决定节点如何处理PN请求，不应只凭一个缩写认为所有节点实现一致。",
+      "C": "升级镜像不等于部分网络信息。",
+      "D": "这不是AUTOSAR PN中PNI的名称。"
+    },
+    "engineeringContext": "核查网关PN报文时，先确认PN相关配置和信息字段是否按约定启用。",
+    "commonMistakes": [
+      "将“Physical Node Interrupt”当作答案：物理中断不是本题PN控制语义。"
+    ],
+    "terminology": [
+      {
+        "term": "PNI",
+        "fullName": "Partial Network Information",
+        "definition": "PNI关联部分网络信息的解释。PN位图、过滤和配置共同决定节点如何处理PN请求，不应只凭一个缩写认为所有节点实现一致。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR CAN Network Management R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_CANNetworkManagement.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch11-032"
+    ],
+    "tags": [
+      "PNI",
+      "ADCU",
+      "基础扩展"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch11-032",
+    "chapterId": "ch11",
+    "subchapterId": "ch11-s1",
+    "knowledgePointIds": [
+      "PNC Bit Vector"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "PNC Bit Vector · Partial Network Cluster Request Bit Vector",
+    "question": "PNC 请求位图中的某一位通常对应什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "固定对应同位号CAN数据字节的物理单位"
+      },
+      {
+        "id": "B",
+        "text": "固定对应一条CPU指令地址"
+      },
+      {
+        "id": "C",
+        "text": "配置约定的部分网络簇请求状态"
+      },
+      {
+        "id": "D",
+        "text": "必然一位对应全车唯一一个ECU"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "PNC是功能性网络分组，位图位置与簇含义需要有一致的系统配置；一个簇可以跨节点或通道。",
+    "optionExplanations": {
+      "A": "PNC位图不是DBC业务信号的自动副本。",
+      "B": "PNC是网络功能分组，不是指令索引。",
+      "C": "PNC是功能性网络分组，位图位置与簇含义需要有一致的系统配置；一个簇可以跨节点或通道。",
+      "D": "功能簇可涉及多个ECU，映射由系统设计决定。"
+    },
+    "engineeringContext": "为传感器功能启停设计PN映射时，核对所需供电/通信依赖。",
+    "commonMistakes": [
+      "将“固定对应同位号CAN数据字节的物理单位”当作答案：PNC位图不是DBC业务信号的自动副本。"
+    ],
+    "terminology": [
+      {
+        "term": "PNC Bit Vector",
+        "fullName": "Partial Network Cluster Request Bit Vector",
+        "definition": "PNC是功能性网络分组，位图位置与簇含义需要有一致的系统配置；一个簇可以跨节点或通道。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR Network Management Interface R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_NetworkManagementInterface.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch11-033"
+    ],
+    "tags": [
+      "PNC Bit Vector",
+      "ADCU",
+      "基础扩展"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch11-033",
+    "chapterId": "ch11",
+    "subchapterId": "ch11-s1",
+    "knowledgePointIds": [
+      "Normal Operation State"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Normal Operation State · AUTOSAR NM Normal Operation State",
+    "question": "NM 的 Normal Operation State 更贴近哪种局部状态？",
+    "options": [
+      {
+        "id": "A",
+        "text": "整机所有应用都已完成初始化"
+      },
+      {
+        "id": "B",
+        "text": "所有节点均已关闭收发器"
+      },
+      {
+        "id": "C",
+        "text": "节点正在执行Flash擦除"
+      },
+      {
+        "id": "D",
+        "text": "节点在网络运行模式中，仍具有本地网络请求的正常协作状态"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Normal Operation是NM状态机概念，要与本地请求、定时器及网络模式联系。它不等于ECU业务功能的全局“正常”证明。",
+    "optionExplanations": {
+      "A": "NM运行状态不证明应用启动完成。",
+      "B": "这是与网络运行相反的误解。",
+      "C": "刷写阶段不是NM状态名称的定义。",
+      "D": "Normal Operation是NM状态机概念，要与本地请求、定时器及网络模式联系。它不等于ECU业务功能的全局“正常”证明。"
+    },
+    "engineeringContext": "电源状态显示Active但NM仍运行时，分别检查局部网络请求与应用状态。",
+    "commonMistakes": [
+      "将“整机所有应用都已完成初始化”当作答案：NM运行状态不证明应用启动完成。"
+    ],
+    "terminology": [
+      {
+        "term": "Normal Operation State",
+        "fullName": "AUTOSAR NM Normal Operation State",
+        "definition": "Normal Operation是NM状态机概念，要与本地请求、定时器及网络模式联系。它不等于ECU业务功能的全局“正常”证明。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR CAN Network Management R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_CANNetworkManagement.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch11-034"
+    ],
+    "tags": [
+      "Normal Operation State",
+      "ADCU",
+      "基础扩展"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch11-034",
+    "chapterId": "ch11",
+    "subchapterId": "ch11-s1",
+    "knowledgePointIds": [
+      "Prepare Bus-Sleep"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Prepare Bus-Sleep · NM Prepare Bus-Sleep Mode",
+    "question": "Prepare Bus-Sleep 与 Bus-Sleep 的最重要区别是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "前者是进入总线休眠前的准备阶段，后者是总线休眠模式"
+      },
+      {
+        "id": "B",
+        "text": "两者只表示相同状态的两种拼写"
+      },
+      {
+        "id": "C",
+        "text": "前者必然表示ECU已断开KL30"
+      },
+      {
+        "id": "D",
+        "text": "后者只用于表示UDS默认会话"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Prepare Bus-Sleep提供休眠准备窗口。应用保存、电源控制及收发器切换仍需各自合同，不能收到准备通知就立即强制断电。",
+    "optionExplanations": {
+      "A": "Prepare Bus-Sleep提供休眠准备窗口。应用保存、电源控制及收发器切换仍需各自合同，不能收到准备通知就立即强制断电。",
+      "B": "规范区分模式及其进入/退出行为。",
+      "C": "NM准备状态不等于硬件断电。",
+      "D": "诊断会话与NM模式不同。"
+    },
+    "engineeringContext": "设计ADCU关机握手时记录网络准备阶段与整机shutdown-ready之间的关系。",
+    "commonMistakes": [
+      "将“两者只表示相同状态的两种拼写”当作答案：规范区分模式及其进入/退出行为。"
+    ],
+    "terminology": [
+      {
+        "term": "Prepare Bus-Sleep",
+        "fullName": "NM Prepare Bus-Sleep Mode",
+        "definition": "Prepare Bus-Sleep提供休眠准备窗口。应用保存、电源控制及收发器切换仍需各自合同，不能收到准备通知就立即强制断电。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR CAN Network Management R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_CANNetworkManagement.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch11-035"
+    ],
+    "tags": [
+      "Prepare Bus-Sleep",
+      "ADCU",
+      "基础扩展"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch11-035",
+    "chapterId": "ch11",
+    "subchapterId": "ch11-s1",
+    "knowledgePointIds": [
+      "Bus-Sleep Mode"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Bus-Sleep Mode · NM Bus-Sleep Mode",
+    "question": "NM 报告 Bus-Sleep Mode，能直接证明哪一项？",
+    "options": [
+      {
+        "id": "A",
+        "text": "整车所有电源轨电流均为零"
+      },
+      {
+        "id": "B",
+        "text": "该NM实例已处于定义的总线休眠模式"
+      },
+      {
+        "id": "C",
+        "text": "全部诊断故障已修复"
+      },
+      {
+        "id": "D",
+        "text": "所有软件线程都已被销毁"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Bus-Sleep是特定网络管理实例的模式。判断ECU低功耗还需电源状态、唤醒电路配置和实测电流证据。",
+    "optionExplanations": {
+      "A": "NM状态不测量整车电流，AON等域可能仍供电。",
+      "B": "Bus-Sleep是特定网络管理实例的模式。判断ECU低功耗还需电源状态、唤醒电路配置和实测电流证据。",
+      "C": "网络模式与物理故障恢复无必然关系。",
+      "D": "线程生命周期不由NM模式直接定义。"
+    },
+    "engineeringContext": "将网络休眠验收与ECU暗电流验收分别设计并关联时间线。",
+    "commonMistakes": [
+      "将“整车所有电源轨电流均为零”当作答案：NM状态不测量整车电流，AON等域可能仍供电。"
+    ],
+    "terminology": [
+      {
+        "term": "Bus-Sleep Mode",
+        "fullName": "NM Bus-Sleep Mode",
+        "definition": "Bus-Sleep是特定网络管理实例的模式。判断ECU低功耗还需电源状态、唤醒电路配置和实测电流证据。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR CAN Network Management R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_CANNetworkManagement.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch11-036"
+    ],
+    "tags": [
+      "Bus-Sleep Mode",
+      "ADCU",
+      "基础扩展"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch11-036",
+    "chapterId": "ch11",
+    "subchapterId": "ch11-s1",
+    "knowledgePointIds": [
+      "Passive Start-up"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Passive Start-up · NM Passive Start-up",
+    "question": "NM 的 passive start-up 通常表示哪类启动来源？",
+    "options": [
+      {
+        "id": "A",
+        "text": "CPU所有任务永久停止执行"
+      },
+      {
+        "id": "B",
+        "text": "自动将所有网络设成UDS编程会话"
+      },
+      {
+        "id": "C",
+        "text": "由网络侧活动触发本地NM启动，而非新增本地用户主动网络请求"
+      },
+      {
+        "id": "D",
+        "text": "发送端无需任何唤醒硬件支持"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "被动启动与本地主动请求应区别记录，否则会把“因对端唤醒加入网络”误判为本ECU持续申请网络。具体API与状态转移按实现配置核对。",
+    "optionExplanations": {
+      "A": "Passive不是处理器完全停机的同义词。",
+      "B": "NM启动不等于诊断会话切换。",
+      "C": "被动启动与本地主动请求应区别记录，否则会把“因对端唤醒加入网络”误判为本ECU持续申请网络。具体API与状态转移按实现配置核对。",
+      "D": "网络唤醒是否到达CPU仍依赖硬件/电源路径。"
+    },
+    "engineeringContext": "分析首个唤醒来源时，结合被动启动通知与本地用户请求日志。",
+    "commonMistakes": [
+      "将“CPU所有任务永久停止执行”当作答案：Passive不是处理器完全停机的同义词。"
+    ],
+    "terminology": [
+      {
+        "term": "Passive Start-up",
+        "fullName": "NM Passive Start-up",
+        "definition": "被动启动与本地主动请求应区别记录，否则会把“因对端唤醒加入网络”误判为本ECU持续申请网络。具体API与状态转移按实现配置核对。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR CAN Network Management R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_CANNetworkManagement.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch11-037"
+    ],
+    "tags": [
+      "Passive Start-up",
+      "ADCU",
+      "基础扩展"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch11-037",
+    "chapterId": "ch11",
+    "subchapterId": "ch11-s1",
+    "knowledgePointIds": [
+      "NM Coordinator"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "NM Coordinator · Network Management Coordinator",
+    "question": "AUTOSAR NM Coordinator 的核心目标是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "替代所有CAN控制器进行位级仲裁"
+      },
+      {
+        "id": "B",
+        "text": "把所有诊断DID分配为连续号码"
+      },
+      {
+        "id": "C",
+        "text": "保证全车任何网络都必须同时唤醒"
+      },
+      {
+        "id": "D",
+        "text": "在配置的多个网络/协调簇间协调休眠过程"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "NM协调功能作用于所配置的协调范围。已经休眠、不同协调簇或特殊通道须按规范和配置处理，不应无依据把所有总线绑成一个整体。",
+    "optionExplanations": {
+      "A": "CAN位仲裁是控制器协议机制。",
+      "B": "诊断数据配置不是NM协调器职责。",
+      "C": "协调范围由配置定义，不能扩张为全车绝对要求。",
+      "D": "NM协调功能作用于所配置的协调范围。已经休眠、不同协调簇或特殊通道须按规范和配置处理，不应无依据把所有总线绑成一个整体。"
+    },
+    "engineeringContext": "网关同时连接多条车载网络时，明确休眠依赖和协调边界。",
+    "commonMistakes": [
+      "将“替代所有CAN控制器进行位级仲裁”当作答案：CAN位仲裁是控制器协议机制。"
+    ],
+    "terminology": [
+      {
+        "term": "NM Coordinator",
+        "fullName": "Network Management Coordinator",
+        "definition": "NM协调功能作用于所配置的协调范围。已经休眠、不同协调簇或特殊通道须按规范和配置处理，不应无依据把所有总线绑成一个整体。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR Network Management Interface R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_NetworkManagementInterface.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch11-038"
+    ],
+    "tags": [
+      "NM Coordinator",
+      "ADCU",
+      "基础扩展"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch11-038",
+    "chapterId": "ch11",
+    "subchapterId": "ch11-s1",
+    "knowledgePointIds": [
+      "Remote Sleep Indication"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Remote Sleep Indication · NM Remote Sleep Indication",
+    "question": "Remote Sleep Indication 主要向上层/协调逻辑提供哪类信息？",
+    "options": [
+      {
+        "id": "A",
+        "text": "远端节点已满足相应网络休眠准备条件的指示"
+      },
+      {
+        "id": "B",
+        "text": "本机所有CPU核已经关机的硬件证明"
+      },
+      {
+        "id": "C",
+        "text": "接收的每个业务帧均认证成功"
+      },
+      {
+        "id": "D",
+        "text": "诊断服务器已接受所有下载数据"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "远端休眠指示是协调输入之一，不应单独替代本地网络释放、定时器与其他通道条件。取消指示也需参与状态判断。",
+    "optionExplanations": {
+      "A": "远端休眠指示是协调输入之一，不应单独替代本地网络释放、定时器与其他通道条件。取消指示也需参与状态判断。",
+      "B": "远端网络信息不等于本机硬件状态。",
+      "C": "这不是密码学认证结果。",
+      "D": "这不是刷写进度确认。"
+    },
+    "engineeringContext": "调试网关协调等待时，区分本地ready与远端ready以及取消事件。",
+    "commonMistakes": [
+      "将“本机所有CPU核已经关机的硬件证明”当作答案：远端网络信息不等于本机硬件状态。"
+    ],
+    "terminology": [
+      {
+        "term": "Remote Sleep Indication",
+        "fullName": "NM Remote Sleep Indication",
+        "definition": "远端休眠指示是协调输入之一，不应单独替代本地网络释放、定时器与其他通道条件。取消指示也需参与状态判断。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR Network Management Interface R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_NetworkManagementInterface.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch11-039"
+    ],
+    "tags": [
+      "Remote Sleep Indication",
+      "ADCU",
+      "基础扩展"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch11-039",
+    "chapterId": "ch11",
+    "subchapterId": "ch11-s2",
+    "knowledgePointIds": [
+      "NM vs Cyclic COM"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "NM vs Cyclic COM · Network Management / Cyclic Application Traffic",
+    "question": "为什么不能用“某周期业务报文停止”直接替代CAN NM状态判断？",
+    "options": [
+      {
+        "id": "A",
+        "text": "NM一定使用与业务帧完全相同的CAN ID"
+      },
+      {
+        "id": "B",
+        "text": "业务发送开关与NM状态机有不同控制路径，需同时查看NM和本地请求证据"
+      },
+      {
+        "id": "C",
+        "text": "任何无帧窗口都证明节点物理断电"
+      },
+      {
+        "id": "D",
+        "text": "CAN只允许一种周期报文"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "业务流停止并不能证明NM已释放或总线已经休眠；反之NM不发帧也不能证明所有业务通信都关闭。",
+    "optionExplanations": {
+      "A": "NM与业务标识由通信配置定义，不必相同。",
+      "B": "业务流停止并不能证明NM已释放或总线已经休眠；反之NM不发帧也不能证明所有业务通信都关闭。",
+      "C": "静默可能来自状态、调度、过滤或测量因素。",
+      "D": "CAN上可以存在多种周期和事件报文。"
+    },
+    "engineeringContext": "定位ADCU静态电流过高时，避免只盯一条心跳报文。",
+    "commonMistakes": [
+      "将“NM一定使用与业务帧完全相同的CAN ID”当作答案：NM与业务标识由通信配置定义，不必相同。"
+    ],
+    "terminology": [
+      {
+        "term": "NM vs Cyclic COM",
+        "fullName": "Network Management / Cyclic Application Traffic",
+        "definition": "业务流停止并不能证明NM已释放或总线已经休眠；反之NM不发帧也不能证明所有业务通信都关闭。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR CAN Network Management R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_CANNetworkManagement.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch11-040"
+    ],
+    "tags": [
+      "NM vs Cyclic COM",
+      "ADCU",
+      "接口分析"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch11-040",
+    "chapterId": "ch11",
+    "subchapterId": "ch11-s2",
+    "knowledgePointIds": [
+      "Passive NM Configuration"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Passive NM Configuration · CAN NM Passive Mode Configuration",
+    "question": "被配置为被动NM行为的节点，最不应作哪种推断？",
+    "options": [
+      {
+        "id": "A",
+        "text": "它可以观察到对端NM活动"
+      },
+      {
+        "id": "B",
+        "text": "应核查其具体支持功能与配置约束"
+      },
+      {
+        "id": "C",
+        "text": "因收到NM并进入网络，就断言它产生了本地用户主动请求"
+      },
+      {
+        "id": "D",
+        "text": "应将收帧记录与本地用户请求日志区分"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "主动/被动角色与本地请求生命周期必须分开识别。配置支持哪些API、是否发送NM由适用模块规范与生成配置决定。",
+    "optionExplanations": {
+      "A": "观察网络活动与本地主动申请不同。",
+      "B": "被动配置确实有与主动配置不同的能力约束。",
+      "C": "主动/被动角色与本地请求生命周期必须分开识别。配置支持哪些API、是否发送NM由适用模块规范与生成配置决定。",
+      "D": "分开两种证据有助于定位唤醒来源。"
+    },
+    "engineeringContext": "通过网关trace分析保持网络的真正请求者。",
+    "commonMistakes": [
+      "将“它可以观察到对端NM活动”当作答案：观察网络活动与本地主动申请不同。"
+    ],
+    "terminology": [
+      {
+        "term": "Passive NM Configuration",
+        "fullName": "CAN NM Passive Mode Configuration",
+        "definition": "主动/被动角色与本地请求生命周期必须分开识别。配置支持哪些API、是否发送NM由适用模块规范与生成配置决定。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR CAN Network Management R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_CANNetworkManagement.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch11-041"
+    ],
+    "tags": [
+      "Passive NM Configuration",
+      "ADCU",
+      "接口分析"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch11-041",
+    "chapterId": "ch11",
+    "subchapterId": "ch11-s2",
+    "knowledgePointIds": [
+      "Configurable NM Layout"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Configurable NM Layout · CAN NM PDU Layout Configuration",
+    "question": "面对未知项目NM payload，为什么不能直接假定第0字节必为Node ID、第1字节必为CBV？",
+    "options": [
+      {
+        "id": "A",
+        "text": "所有项目均不允许Node ID"
+      },
+      {
+        "id": "B",
+        "text": "NM payload必然是UDS响应"
+      },
+      {
+        "id": "C",
+        "text": "只要CAN DLC相同，布局必定相同"
+      },
+      {
+        "id": "D",
+        "text": "字段存在性和位置须由项目NM配置确认"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "NM解析应依配置描述Node Identifier、CBV和User Data的位置。凭常见布局硬套可能把数据当成控制位，造成错误唤醒归因。",
+    "optionExplanations": {
+      "A": "是否启用不能一概而论。",
+      "B": "NM与UDS是不同协议。",
+      "C": "长度相同不说明字段语义相同。",
+      "D": "NM解析应依配置描述Node Identifier、CBV和User Data的位置。凭常见布局硬套可能把数据当成控制位，造成错误唤醒归因。"
+    },
+    "engineeringContext": "接手客户CAN trace时先索取匹配基线的NM报文定义。",
+    "commonMistakes": [
+      "将“所有项目均不允许Node ID”当作答案：是否启用不能一概而论。"
+    ],
+    "terminology": [
+      {
+        "term": "Configurable NM Layout",
+        "fullName": "CAN NM PDU Layout Configuration",
+        "definition": "NM解析应依配置描述Node Identifier、CBV和User Data的位置。凭常见布局硬套可能把数据当成控制位，造成错误唤醒归因。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR CAN Network Management R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_CANNetworkManagement.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch11-042"
+    ],
+    "tags": [
+      "Configurable NM Layout",
+      "ADCU",
+      "接口分析"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch11-042",
+    "chapterId": "ch11",
+    "subchapterId": "ch11-s2",
+    "knowledgePointIds": [
+      "Wakeup Source vs NM Request"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Wakeup Source vs NM Request · Wakeup Detection and Network Request Ownership",
+    "question": "CAN收发器报告唤醒事件与应用保持Network Request之间的关系，哪项准确？",
+    "options": [
+      {
+        "id": "A",
+        "text": "它们是不同阶段/来源的证据，需验证状态机如何衔接"
+      },
+      {
+        "id": "B",
+        "text": "二者必然由同一个软件用户拥有"
+      },
+      {
+        "id": "C",
+        "text": "唤醒事件自动保证永不释放网络"
+      },
+      {
+        "id": "D",
+        "text": "应用请求必然说明硬件刚发生毛刺"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "唤醒检测、验证、网络启动和用户请求是不同事件链。记录拥有者和时序才能避免把间接加入网络误认为主动保活。",
+    "optionExplanations": {
+      "A": "唤醒检测、验证、网络启动和用户请求是不同事件链。记录拥有者和时序才能避免把间接加入网络误认为主动保活。",
+      "B": "硬件检测和应用请求的拥有者可以不同。",
+      "C": "释放行为需由请求生命周期设计决定。",
+      "D": "请求也可来自正常业务，不代表硬件扰动。"
+    },
+    "engineeringContext": "分析异常唤醒时建立收发器→EcuM→ComM/NM→应用的证据链。",
+    "commonMistakes": [
+      "将“二者必然由同一个软件用户拥有”当作答案：硬件检测和应用请求的拥有者可以不同。"
+    ],
+    "terminology": [
+      {
+        "term": "Wakeup Source vs NM Request",
+        "fullName": "Wakeup Detection and Network Request Ownership",
+        "definition": "唤醒检测、验证、网络启动和用户请求是不同事件链。记录拥有者和时序才能避免把间接加入网络误认为主动保活。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR CAN Network Management R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_CANNetworkManagement.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch11-043"
+    ],
+    "tags": [
+      "Wakeup Source vs NM Request",
+      "ADCU",
+      "接口分析"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch11-043",
+    "chapterId": "ch11",
+    "subchapterId": "ch11-s2",
+    "knowledgePointIds": [
+      "Ready Sleep Local Meaning"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Ready Sleep Local Meaning · NM Ready Sleep Local State",
+    "question": "一个节点处于Ready Sleep，另一节点仍有主动请求，此时本节点可否仅据本地ready就要求全网立即休眠？",
+    "options": [
+      {
+        "id": "A",
+        "text": "可以，本地ready就是所有节点的全局原子状态"
+      },
+      {
+        "id": "B",
+        "text": "不可以；本地释放不等于其他参与者都已满足休眠条件"
+      },
+      {
+        "id": "C",
+        "text": "可以，Ready Sleep会自动切断其他节点供电"
+      },
+      {
+        "id": "D",
+        "text": "只能靠清除所有DTC才能协调"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Ready Sleep反映本地NM状态；继续接收对端NM、定时器和新请求仍可能阻止休眠或触发状态变化。",
+    "optionExplanations": {
+      "A": "分布式NM不能把单节点状态直接当全局快照。",
+      "B": "Ready Sleep反映本地NM状态；继续接收对端NM、定时器和新请求仍可能阻止休眠或触发状态变化。",
+      "C": "NM状态不具备任意切断别的ECU电源的通用能力。",
+      "D": "诊断清码不是休眠协作的一般条件。"
+    },
+    "engineeringContext": "制定休眠测试预置时确保所有相关请求拥有者都按要求释放。",
+    "commonMistakes": [
+      "将“可以，本地ready就是所有节点的全局原子状态”当作答案：分布式NM不能把单节点状态直接当全局快照。"
+    ],
+    "terminology": [
+      {
+        "term": "Ready Sleep Local Meaning",
+        "fullName": "NM Ready Sleep Local State",
+        "definition": "Ready Sleep反映本地NM状态；继续接收对端NM、定时器和新请求仍可能阻止休眠或触发状态变化。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR CAN Network Management R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_CANNetworkManagement.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch11-044"
+    ],
+    "tags": [
+      "Ready Sleep Local Meaning",
+      "ADCU",
+      "接口分析"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch11-044",
+    "chapterId": "ch11",
+    "subchapterId": "ch11-s2",
+    "knowledgePointIds": [
+      "Coordination Scope"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Coordination Scope · NM Coordination Cluster Scope",
+    "question": "网关协调簇A的休眠条件未满足，能否不看配置就断言所有其他独立簇也必须被保活？",
+    "options": [
+      {
+        "id": "A",
+        "text": "能，所有总线在标准中必定属于同一簇"
+      },
+      {
+        "id": "B",
+        "text": "能，因为网关没有任何通道独立性"
+      },
+      {
+        "id": "C",
+        "text": "不能；应按配置的协调范围和依赖关系判断"
+      },
+      {
+        "id": "D",
+        "text": "只要总线速率相同就必须一起保活"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "NM Coordinator可配置独立协调簇。错误扩大依赖会增加功耗；错误切断依赖又可能中断业务，必须有系统级关系定义。",
+    "optionExplanations": {
+      "A": "AUTOSAR允许配置不同协调关系。",
+      "B": "硬件连接并不自动决定所有软件协调关系。",
+      "C": "NM Coordinator可配置独立协调簇。错误扩大依赖会增加功耗；错误切断依赖又可能中断业务，必须有系统级关系定义。",
+      "D": "速率相同不是协调簇划分依据。"
+    },
+    "engineeringContext": "网关PN与多总线休眠方案评审时画清协调边界。",
+    "commonMistakes": [
+      "将“能，所有总线在标准中必定属于同一簇”当作答案：AUTOSAR允许配置不同协调关系。"
+    ],
+    "terminology": [
+      {
+        "term": "Coordination Scope",
+        "fullName": "NM Coordination Cluster Scope",
+        "definition": "NM Coordinator可配置独立协调簇。错误扩大依赖会增加功耗；错误切断依赖又可能中断业务，必须有系统级关系定义。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR Network Management Interface R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_NetworkManagementInterface.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch11-045"
+    ],
+    "tags": [
+      "Coordination Scope",
+      "ADCU",
+      "接口分析"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch11-045",
+    "chapterId": "ch11",
+    "subchapterId": "ch11-s2",
+    "knowledgePointIds": [
+      "PNC Mapping Consistency"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "PNC Mapping Consistency · Partial Network Cluster Mapping Consistency",
+    "question": "两个ECU对同一PN位使用不同的功能映射，最直接的风险是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "自动提升双方CAN FD速率"
+      },
+      {
+        "id": "B",
+        "text": "UDS所有响应SID加错0x40"
+      },
+      {
+        "id": "C",
+        "text": "所有帧CRC必然报错"
+      },
+      {
+        "id": "D",
+        "text": "请求会被双方解释为不同功能簇，导致误唤醒或应醒不醒"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "语义配置不一致不会必然被链路CRC发现。需要按同一系统基线生成PN映射并做端到端功能唤醒测试。",
+    "optionExplanations": {
+      "A": "PN位语义不修改物理速率。",
+      "B": "这属于不同协议编码问题。",
+      "C": "位流可完全正确而语义映射错误。",
+      "D": "语义配置不一致不会必然被链路CRC发现。需要按同一系统基线生成PN映射并做端到端功能唤醒测试。"
+    },
+    "engineeringContext": "复用客户PN配置时比较位映射、参与节点和通道范围。",
+    "commonMistakes": [
+      "将“自动提升双方CAN FD速率”当作答案：PN位语义不修改物理速率。"
+    ],
+    "terminology": [
+      {
+        "term": "PNC Mapping Consistency",
+        "fullName": "Partial Network Cluster Mapping Consistency",
+        "definition": "语义配置不一致不会必然被链路CRC发现。需要按同一系统基线生成PN映射并做端到端功能唤醒测试。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR Network Management Interface R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_NetworkManagementInterface.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch11-046"
+    ],
+    "tags": [
+      "PNC Mapping Consistency",
+      "ADCU",
+      "接口分析"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch11-046",
+    "chapterId": "ch11",
+    "subchapterId": "ch11-s2",
+    "knowledgePointIds": [
+      "NM CAN ID Assignment"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "NM CAN ID Assignment · CAN NM Message Identifier Assignment",
+    "question": "可否把某个项目的NM CAN ID当成所有OEM统一强制值？",
+    "options": [
+      {
+        "id": "A",
+        "text": "不可以，具体CAN ID和消息布局应由该项目通信配置确定"
+      },
+      {
+        "id": "B",
+        "text": "可以，NM缩写天然编码了唯一CAN ID"
+      },
+      {
+        "id": "C",
+        "text": "只要使用11-bit CAN，ID就只能为0x7DF"
+      },
+      {
+        "id": "D",
+        "text": "只能用VLAN ID决定NM CAN ID"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "协议机制和项目通信配置需要分开。参考trace里的ID只有在对应配置基线下才有语义，不能用教学ID代替客户矩阵。",
+    "optionExplanations": {
+      "A": "协议机制和项目通信配置需要分开。参考trace里的ID只有在对应配置基线下才有语义，不能用教学ID代替客户矩阵。",
+      "B": "协议名称不定义全行业唯一项目报文ID。",
+      "C": "0x7DF在特定诊断语境常见，不是通用NM强制ID。",
+      "D": "VLAN和CAN标识属于不同网络命名空间。"
+    },
+    "engineeringContext": "为多个OEM项目维护独立通信配置和诊断/NM解析规则。",
+    "commonMistakes": [
+      "将“可以，NM缩写天然编码了唯一CAN ID”当作答案：协议名称不定义全行业唯一项目报文ID。"
+    ],
+    "terminology": [
+      {
+        "term": "NM CAN ID Assignment",
+        "fullName": "CAN NM Message Identifier Assignment",
+        "definition": "协议机制和项目通信配置需要分开。参考trace里的ID只有在对应配置基线下才有语义，不能用教学ID代替客户矩阵。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR CAN Network Management R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_CANNetworkManagement.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch11-047"
+    ],
+    "tags": [
+      "NM CAN ID Assignment",
+      "ADCU",
+      "接口分析"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch11-047",
+    "chapterId": "ch11",
+    "subchapterId": "ch11-s2",
+    "knowledgePointIds": [
+      "NM Silence vs Power Cut"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "NM Silence vs Power Cut · Network Silence and ECU Supply State",
+    "question": "观察到NM停止发送后，若想证明ECU进入低功耗，还需要哪类证据？",
+    "options": [
+      {
+        "id": "A",
+        "text": "只要CAN抓包窗口为空即可"
+      },
+      {
+        "id": "B",
+        "text": "相应电源状态、唤醒配置及实际电流/电源轨测量"
+      },
+      {
+        "id": "C",
+        "text": "只检查软件版本字符串"
+      },
+      {
+        "id": "D",
+        "text": "只确认默认诊断会话"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "通信静默是一个观察维度，低功耗需要按项目验收条件测量。异常任务、外设或电源域仍可能使电流偏高。",
+    "optionExplanations": {
+      "A": "测量可能遗漏流量，也不能覆盖其他电源负载。",
+      "B": "通信静默是一个观察维度，低功耗需要按项目验收条件测量。异常任务、外设或电源域仍可能使电流偏高。",
+      "C": "版本字符串不证明实际功耗状态。",
+      "D": "诊断会话与硬件睡眠并无等价关系。"
+    },
+    "engineeringContext": "把NM时间线与电流曲线关联，定位“网络已静默但暗电流高”的问题。",
+    "commonMistakes": [
+      "将“只要CAN抓包窗口为空即可”当作答案：测量可能遗漏流量，也不能覆盖其他电源负载。"
+    ],
+    "terminology": [
+      {
+        "term": "NM Silence vs Power Cut",
+        "fullName": "Network Silence and ECU Supply State",
+        "definition": "通信静默是一个观察维度，低功耗需要按项目验收条件测量。异常任务、外设或电源域仍可能使电流偏高。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR CAN Network Management R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_CANNetworkManagement.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch11-048"
+    ],
+    "tags": [
+      "NM Silence vs Power Cut",
+      "ADCU",
+      "接口分析"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch11-048",
+    "chapterId": "ch11",
+    "subchapterId": "ch11-s3",
+    "knowledgePointIds": [
+      "PNC Bitmap Population"
+    ],
+    "type": "calculation",
+    "difficulty": 3,
+    "title": "PNC Bitmap Population · Partial Network Cluster Request Bit Count",
+    "question": "教学PN位图为05 80，两字节均按bit0为LSB解释，每个置1位代表一个被请求簇。不考虑过滤，共有多少个簇被请求？",
+    "options": [],
+    "correctAnswers": [
+      "3"
+    ],
+    "explanation": "0x05置位bit0和bit2，0x80置位bit7，共3位。具体簇名称与跨字节编号需查项目映射，本题只计算置位数。",
+    "optionExplanations": {},
+    "engineeringContext": "检查PN请求日志的置位计数和原始payload是否一致。",
+    "commonMistakes": [
+      "把0x0580的十进制数当作请求簇数量，或把字节数当簇数量。"
+    ],
+    "terminology": [
+      {
+        "term": "PNC Bitmap Population",
+        "fullName": "Partial Network Cluster Request Bit Count",
+        "definition": "0x05置位bit0和bit2，0x80置位bit7，共3位。具体簇名称与跨字节编号需查项目映射，本题只计算置位数。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR CAN Network Management R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_CANNetworkManagement.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch11-049"
+    ],
+    "tags": [
+      "PNC Bitmap Population",
+      "ADCU",
+      "接口分析"
+    ],
+    "estimatedTime": 150,
+    "version": "1.1.0",
+    "verificationStatus": "verified",
+    "numericAnswer": 3,
+    "tolerance": 1e-06,
+    "calculationFormula": "popcount(0x05)+popcount(0x80)=2+1=3"
+  },
+  {
+    "id": "ch11-049",
+    "chapterId": "ch11",
+    "subchapterId": "ch11-s3",
+    "knowledgePointIds": [
+      "Coordinator Remote-cancel Race"
+    ],
+    "type": "troubleshooting",
+    "difficulty": 4,
+    "title": "Coordinator Remote-cancel Race · NM Remote Sleep Cancellation Race",
+    "question": "网关已收到远端ready并启动协调等待，随后一个通道收到RemoteSleepCancellation。教学设计仍按旧ready快照关网，应如何修正与验证？",
+    "options": [],
+    "correctAnswers": [
+      "把取消事件纳入实时协调状态，重新核查相关通道请求和准备条件，取消或调整待执行shutdown；用取消发生在各窗口边界的测试验证不会使用过期ready。"
+    ],
+    "explanation": "协调状态具有时间有效性。等待开始时的ready快照不能覆盖之后的新请求或取消事件，最终关网动作必须满足当前条件。",
+    "optionExplanations": {},
+    "engineeringContext": "多网络网关在即将休眠时对端重新请求通信的竞态验证。",
+    "commonMistakes": [
+      "只延长等待时间而不撤销过期状态，认为更长延时可以消除竞态。"
+    ],
+    "terminology": [
+      {
+        "term": "Coordinator Remote-cancel Race",
+        "fullName": "NM Remote Sleep Cancellation Race",
+        "definition": "协调状态具有时间有效性。等待开始时的ready快照不能覆盖之后的新请求或取消事件，最终关网动作必须满足当前条件。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR Network Management Interface R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_NetworkManagementInterface.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch11-050"
+    ],
+    "tags": [
+      "Coordinator Remote-cancel Race",
+      "ADCU",
+      "接口分析"
+    ],
+    "estimatedTime": 150,
+    "version": "1.1.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "识别过期ready导致的竞态",
+      "处理取消事件与待执行动作",
+      "最终动作前检查当前条件",
+      "覆盖等待前/中/临界点的请求与取消测试"
+    ]
+  },
+  {
+    "id": "ch11-050",
+    "chapterId": "ch11",
+    "subchapterId": "ch11-s3",
+    "knowledgePointIds": [
+      "PNC Cross-channel Wake"
+    ],
+    "type": "scenario",
+    "difficulty": 4,
+    "title": "PNC Cross-channel Wake · Partial Network Cluster Cross-channel Dependency",
+    "question": "PNC功能同时依赖CAN传感器和Ethernet服务，但配置只唤醒CAN通道。功能偶发无数据，如何分析？",
+    "options": [],
+    "correctAnswers": [
+      "画出PNC到节点、通道和服务的依赖；核查Ethernet电源、链路、IP/SD和服务启动前提；补齐所需请求与释放拥有者，并验证部分唤醒和失败回退。"
+    ],
+    "explanation": "PNC是功能依赖分组而非只有CAN位图。通信可用还受不同网络启动时间与服务生命周期影响，不能只以CAN NM活跃证明功能ready。",
+    "optionExplanations": {},
+    "engineeringContext": "ADCU按需启用融合功能时协调跨CAN/Ethernet依赖。",
+    "commonMistakes": [
+      "看到CAN请求位正确就把所有后续无数据归为传感器硬件故障。"
+    ],
+    "terminology": [
+      {
+        "term": "PNC Cross-channel Wake",
+        "fullName": "Partial Network Cluster Cross-channel Dependency",
+        "definition": "PNC是功能依赖分组而非只有CAN位图。通信可用还受不同网络启动时间与服务生命周期影响，不能只以CAN NM活跃证明功能ready。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR Network Management Interface R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_NetworkManagementInterface.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch11-026"
+    ],
+    "tags": [
+      "PNC Cross-channel Wake",
+      "ADCU",
+      "接口分析"
+    ],
+    "estimatedTime": 150,
+    "version": "1.1.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "列出端到端功能依赖",
+      "分别验证网络与服务就绪",
+      "明确请求/释放拥有者和异常回退",
+      "测试任一通道失败及释放后的功耗"
+    ]
+  }
+]

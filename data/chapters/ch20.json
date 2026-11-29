@@ -1,0 +1,3169 @@
+[
+  {
+    "id": "ch20-001",
+    "chapterId": "ch20",
+    "subchapterId": "ch20-s1",
+    "knowledgePointIds": [
+      "Test Levels"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Test Levels",
+    "question": "关于单元、集成和系统测试，哪个理解正确？",
+    "options": [
+      {
+        "id": "A",
+        "text": "它们关注不同边界和组合行为，彼此不能完全替代"
+      },
+      {
+        "id": "B",
+        "text": "单元测试全部通过就无需集成测试"
+      },
+      {
+        "id": "C",
+        "text": "系统启动一次就覆盖所有单元边界"
+      },
+      {
+        "id": "D",
+        "text": "测试层级只取决于测试脚本文件大小"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "按被测对象和验证基础区分层级，并选择适当环境和证据。高层测试会覆盖部分低层行为，但不能自动证明所有细节已验证。",
+    "optionExplanations": {
+      "A": "局部行为正确并不保证接口组合和整机要求正确。",
+      "B": "接口、时序和配置缺陷仍可能存在。",
+      "C": "启动演示无法充分覆盖局部极端输入。",
+      "D": "边界与目的才是关键。"
+    },
+    "engineeringContext": "状态函数单元通过后，AP/FSI 并发请求仍需集成验证。",
+    "commonMistakes": [
+      "把高层演示当作所有底层错误处理测试的替代。"
+    ],
+    "terminology": [
+      {
+        "term": "Test Levels",
+        "fullName": "Unit, Integration and System Verification",
+        "definition": "按被测对象和验证基础区分层级，并选择适当环境和证据。"
+      }
+    ],
+    "references": [
+      {
+        "title": "NASA Systems Engineering Handbook: Product Realization",
+        "url": "https://www.nasa.gov/reference/5-0-product-realization/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch20-002"
+    ],
+    "tags": [
+      "Test Levels",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch20-002",
+    "chapterId": "ch20",
+    "subchapterId": "ch20-s1",
+    "knowledgePointIds": [
+      "Regression Test"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Regression Test",
+    "question": "回归测试的核心目的是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "只验证刚新增的一个按钮"
+      },
+      {
+        "id": "B",
+        "text": "只在项目第一天运行一次"
+      },
+      {
+        "id": "C",
+        "text": "要求每个变更永远运行世界上所有测试"
+      },
+      {
+        "id": "D",
+        "text": "检查变更是否使既有相关行为退化"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "回归关注原有能力是否仍满足约定，并结合本次修复验证。需要受控版本、环境、输入与可比较结果。",
+    "optionExplanations": {
+      "A": "新增功能验证不等于完整回归目的。",
+      "B": "回归通常伴随变更和集成。",
+      "C": "范围应有策略和适用性依据。",
+      "D": "应按影响和风险选择范围。"
+    },
+    "engineeringContext": "调整 Ethernet 驱动可能影响诊断和 SOME/IP 数据，需要跨功能回归。",
+    "commonMistakes": [
+      "只证明新 bug 不再出现，忽略旧功能副作用。"
+    ],
+    "terminology": [
+      {
+        "term": "Regression Test",
+        "fullName": "Regression Test",
+        "definition": "回归关注原有能力是否仍满足约定，并结合本次修复验证。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Automotive SPICE PRM/PAM 4.0 (2023-11-29)",
+        "url": "https://vda-qmc.de/wp-content/uploads/2023/12/Automotive-SPICE-PAM-v40.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch20-003"
+    ],
+    "tags": [
+      "Regression Test",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch20-003",
+    "chapterId": "ch20",
+    "subchapterId": "ch20-s1",
+    "knowledgePointIds": [
+      "Smoke vs Sanity"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Smoke vs Sanity",
+    "question": "Smoke/Sanity 的叫法在组织间可能不同。最稳妥做法是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "只凭名字就宣称完整验证通过"
+      },
+      {
+        "id": "B",
+        "text": "Smoke 意味着必须让硬件冒烟"
+      },
+      {
+        "id": "C",
+        "text": "先定义本项目目的、范围和准入判据，再据此执行"
+      },
+      {
+        "id": "D",
+        "text": "假设存在唯一强制行业用例列表"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "常见 smoke 用于快速检查构建是否具备进一步测试基础，sanity 常用于针对性合理性检查；应明确本项目定义，不能用它们替代完整验证。",
+    "optionExplanations": {
+      "A": "短测试名称不能证明覆盖。",
+      "B": "它通常指基本可用性检查的比喻用法。",
+      "C": "避免术语相同但覆盖理解不同。",
+      "D": "这些常用术语不自动形成统一项目覆盖。"
+    },
+    "engineeringContext": "刷入新版本后先检查上电、日志、诊断和基本通信可作为项目 smoke 集合。",
+    "commonMistakes": [
+      "烟测通过就允许跳过安全与异常分支验证。"
+    ],
+    "terminology": [
+      {
+        "term": "Smoke vs Sanity",
+        "fullName": "Smoke Test and Sanity Test",
+        "definition": "常见 smoke 用于快速检查构建是否具备进一步测试基础，sanity 常用于针对性合理性检查；应明确本项目定义，不能用它们替代完整验证。"
+      }
+    ],
+    "references": [
+      {
+        "title": "NASA Systems Engineering Handbook: Product Realization",
+        "url": "https://www.nasa.gov/reference/5-0-product-realization/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch20-004"
+    ],
+    "tags": [
+      "Smoke vs Sanity",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch20-004",
+    "chapterId": "ch20",
+    "subchapterId": "ch20-s1",
+    "knowledgePointIds": [
+      "Boundary Value Analysis"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Boundary Value Analysis",
+    "question": "教学整数温度输入范围为 -40…125（含端点），哪组最体现边界值分析？",
+    "options": [
+      {
+        "id": "A",
+        "text": "只检查变量名是否包含 temp"
+      },
+      {
+        "id": "B",
+        "text": "-41、-40、-39、124、125、126"
+      },
+      {
+        "id": "C",
+        "text": "只重复测试 25 共 1000 次"
+      },
+      {
+        "id": "D",
+        "text": "随机选 10、20、30"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "边界测试关注有效/无效分区交界的 off-by-one 等错误。还应结合类型范围、缩放、无效编码和前置条件，题设值仅是教学输入范围。",
+    "optionExplanations": {
+      "A": "命名不是行为输入测试。",
+      "B": "覆盖两端及相邻内外值。",
+      "C": "重复中间值不能覆盖边界。",
+      "D": "没有针对上下界。"
+    },
+    "engineeringContext": "温度阈值比较中 < 与 <= 差异常在边界暴露。",
+    "commonMistakes": [
+      "只测阈值正中而不测两侧相邻值。"
+    ],
+    "terminology": [
+      {
+        "term": "Boundary Value Analysis",
+        "fullName": "Boundary Value Analysis",
+        "definition": "边界测试关注有效/无效分区交界的 off-by-one 等错误。"
+      }
+    ],
+    "references": [
+      {
+        "title": "NASA Systems Engineering Handbook: Product Realization",
+        "url": "https://www.nasa.gov/reference/5-0-product-realization/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch20-005"
+    ],
+    "tags": [
+      "Boundary Value Analysis",
+      "ADCU",
+      "教学假设"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch20-005",
+    "chapterId": "ch20",
+    "subchapterId": "ch20-s1",
+    "knowledgePointIds": [
+      "Equivalence Partitioning"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Equivalence Partitioning",
+    "question": "对仅接受整数 0…255 的教学字段，哪种划分最合理？",
+    "options": [
+      {
+        "id": "A",
+        "text": "小于 0、0…255、大于 255，并另考虑输入格式/类型"
+      },
+      {
+        "id": "B",
+        "text": "只分偶数/奇数且不考虑范围"
+      },
+      {
+        "id": "C",
+        "text": "把每个可能数字都叫一个等价类"
+      },
+      {
+        "id": "D",
+        "text": "只测试 0，其他都推断通过"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "等价类代表预期被相似处理的一组输入，需要依据需求而非任意切分。与边界值分析结合能更高效发现错误。",
+    "optionExplanations": {
+      "A": "依据预期处理差异划分有效与无效类。",
+      "B": "若行为与奇偶无关，不能覆盖主要有效性规则。",
+      "C": "这失去等价分区减少冗余的目的。",
+      "D": "上界和无效分区尚未覆盖。"
+    },
+    "engineeringContext": "诊断长度字段还可能有保留值、特殊值，应单独考虑。",
+    "commonMistakes": [
+      "认为一个有效输入通过就覆盖全部无效输入。"
+    ],
+    "terminology": [
+      {
+        "term": "Equivalence Partitioning",
+        "fullName": "Equivalence Partitioning",
+        "definition": "等价类代表预期被相似处理的一组输入，需要依据需求而非任意切分。"
+      }
+    ],
+    "references": [
+      {
+        "title": "NASA Systems Engineering Handbook: Product Realization",
+        "url": "https://www.nasa.gov/reference/5-0-product-realization/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch20-006"
+    ],
+    "tags": [
+      "Equivalence Partitioning",
+      "ADCU",
+      "教学假设"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch20-006",
+    "chapterId": "ch20",
+    "subchapterId": "ch20-s1",
+    "knowledgePointIds": [
+      "Fault Injection"
+    ],
+    "type": "single",
+    "difficulty": 3,
+    "title": "Fault Injection",
+    "question": "错误注入试验的合理原则是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "任意破坏任何函数返回值且无需检查可注入性"
+      },
+      {
+        "id": "B",
+        "text": "只要系统重启就认为所有保护通过"
+      },
+      {
+        "id": "C",
+        "text": "注入结束后无需恢复环境"
+      },
+      {
+        "id": "D",
+        "text": "明确注入点/故障模型、预期反应、证据与恢复方法"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Linux 文档明确部分函数级错误注入需要可注入标记和适用性检查。系统工程同样需控制范围、隔离故障和验证恢复。",
+    "optionExplanations": {
+      "A": "可能导致不受控崩溃，结果也难解释。",
+      "B": "重启是否是期望反应及时间必须验证。",
+      "C": "残余故障会污染后续测试。",
+      "D": "注入必须能解释覆盖了什么。"
+    },
+    "engineeringContext": "注入存储分配失败用于检查错误返回清理，不代表覆盖了断电损坏。",
+    "commonMistakes": [
+      "把任何异常现象都算作成功检出。"
+    ],
+    "terminology": [
+      {
+        "term": "Fault Injection",
+        "fullName": "Fault Injection",
+        "definition": "Linux 文档明确部分函数级错误注入需要可注入标记和适用性检查。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux fault injection infrastructure",
+        "url": "https://www.kernel.org/doc/html/latest/fault-injection/fault-injection.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch20-007"
+    ],
+    "tags": [
+      "Fault Injection",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch20-007",
+    "chapterId": "ch20",
+    "subchapterId": "ch20-s1",
+    "knowledgePointIds": [
+      "SIL / HIL"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "SIL / HIL",
+    "question": "SIL 与 HIL 的典型区别是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "SIL 只能检查注释"
+      },
+      {
+        "id": "B",
+        "text": "有真实硬件就不需要校准模型"
+      },
+      {
+        "id": "C",
+        "text": "SIL 常在软件仿真环境验证，HIL 通常包含真实被测控制硬件与仿真环境"
+      },
+      {
+        "id": "D",
+        "text": "HIL 自动与实车完全等价"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "选择环境应匹配测试目的，记录无法覆盖的物理细节和模型假设。HIL 的重复性有价值，但并不消除实车验证需求。",
+    "optionExplanations": {
+      "A": "软件闭环可执行实际逻辑。",
+      "B": "仿真环境正确性仍影响结论。",
+      "C": "具体边界和保真度需声明。",
+      "D": "传感、网络、供电和时序模型都有限制。"
+    },
+    "engineeringContext": "HIL 可稳定注入网络丢包，真实 PHY 电气干扰仍可能需要专门台架。",
+    "commonMistakes": [
+      "把仿真结果无条件推广到所有真实物理工况。"
+    ],
+    "terminology": [
+      {
+        "term": "SIL / HIL",
+        "fullName": "Software-in-the-Loop / Hardware-in-the-Loop",
+        "definition": "选择环境应匹配测试目的，记录无法覆盖的物理细节和模型假设。"
+      }
+    ],
+    "references": [
+      {
+        "title": "NASA Systems Engineering Handbook: Product Realization",
+        "url": "https://www.nasa.gov/reference/5-0-product-realization/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch20-008"
+    ],
+    "tags": [
+      "SIL / HIL",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch20-008",
+    "chapterId": "ch20",
+    "subchapterId": "ch20-s1",
+    "knowledgePointIds": [
+      "Expected vs Actual"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Expected vs Actual",
+    "question": "自动化测试的 Expected Result 应主要来自哪里？",
+    "options": [
+      {
+        "id": "A",
+        "text": "只写“没有崩溃”覆盖所有业务要求"
+      },
+      {
+        "id": "B",
+        "text": "受控需求、接口合同或独立可信模型"
+      },
+      {
+        "id": "C",
+        "text": "直接复制当前实现每次输出"
+      },
+      {
+        "id": "D",
+        "text": "测试运行后随意调整为刚看到的结果"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "明确预期、容差和观察点，实际结果则保留原始证据。对复杂数值/协议可用独立实现交叉核验，而非镜像同一错误逻辑。",
+    "optionExplanations": {
+      "A": "不崩溃不足以证明功能与时序正确。",
+      "B": "判据应独立于被测代码以避免同错。",
+      "C": "这样实现错误也会被当成正确。",
+      "D": "这破坏验证意义。"
+    },
+    "engineeringContext": "DBC 解码测试可用已知物理量与手算位图交叉检查。",
+    "commonMistakes": [
+      "把快照测试更新按钮当成确认所有变化合理。"
+    ],
+    "terminology": [
+      {
+        "term": "Expected vs Actual",
+        "fullName": "Expected Result and Actual Result",
+        "definition": "明确预期、容差和观察点，实际结果则保留原始证据。"
+      }
+    ],
+    "references": [
+      {
+        "title": "NASA Systems Engineering Handbook: Product Realization",
+        "url": "https://www.nasa.gov/reference/5-0-product-realization/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch20-009"
+    ],
+    "tags": [
+      "Expected vs Actual",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch20-009",
+    "chapterId": "ch20",
+    "subchapterId": "ch20-s1",
+    "knowledgePointIds": [
+      "Time Correlation"
+    ],
+    "type": "single",
+    "difficulty": 3,
+    "title": "Time Correlation",
+    "question": "CAN trace、UART log 和 Ethernet pcap 要建立因果时间线，首要注意什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "各采集源的时基、偏移、漂移和缓冲延迟"
+      },
+      {
+        "id": "B",
+        "text": "只按文件名排序"
+      },
+      {
+        "id": "C",
+        "text": "假设不同设备的时钟天然相同"
+      },
+      {
+        "id": "D",
+        "text": "最后写入磁盘的日志一定最后发生"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "应使用共同触发、同步时钟或可识别关联事件估计时间关系，区分发生时间、采集时间和落盘时间，并记录不确定度。",
+    "optionExplanations": {
+      "A": "未对齐时间不能直接按显示时间推断先后。",
+      "B": "文件名不代表事件时间。",
+      "C": "设备时钟可有偏移、重置和漂移。",
+      "D": "缓冲与线程调度会改变写入顺序。"
+    },
+    "engineeringContext": "电源掉电会使 UART 缓冲丢失，最后日志可能远早于实际故障。",
+    "commonMistakes": [
+      "以日志最后一行直接宣布根因发生点。"
+    ],
+    "terminology": [
+      {
+        "term": "Time Correlation",
+        "fullName": "Cross-domain Time Correlation",
+        "definition": "应使用共同触发、同步时钟或可识别关联事件估计时间关系，区分发生时间、采集时间和落盘时间，并记录不确定度。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux kernel debugging advice",
+        "url": "https://kernel.org/doc/html/latest/process/debugging/index.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch20-010"
+    ],
+    "tags": [
+      "Time Correlation",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch20-010",
+    "chapterId": "ch20",
+    "subchapterId": "ch20-s2",
+    "knowledgePointIds": [
+      "Packet Capture Vantage Point"
+    ],
+    "type": "single",
+    "difficulty": 4,
+    "title": "Packet Capture Vantage Point",
+    "question": "ADCU 主机抓包未见某帧，能立即断言源端未发送吗？",
+    "options": [
+      {
+        "id": "A",
+        "text": "能，任何抓包都看得到整个网络所有帧"
+      },
+      {
+        "id": "B",
+        "text": "只要 ping 通就证明所有 UDP 组播正常"
+      },
+      {
+        "id": "C",
+        "text": "只需更改显示颜色"
+      },
+      {
+        "id": "D",
+        "text": "不能；需检查抓包位置、过滤、卸载和中间路径"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "在源端、交换机镜像点和目的端比较，确认镜像方向、VLAN、采集丢包和过滤规则。抓不到只能先说明该观察点没有记录到。",
+    "optionExplanations": {
+      "A": "交换网络并非全网广播观察。",
+      "B": "不同协议/地址路径可能不同。",
+      "C": "这不改变证据覆盖范围。",
+      "D": "数据可能在源端之后、抓包点之前丢失。"
+    },
+    "engineeringContext": "SOME/IP 组播可能被 VLAN 或组播配置阻断，而单播 ping 仍正常。",
+    "commonMistakes": [
+      "把局部负面观测当成源端行为的直接证据。"
+    ],
+    "terminology": [
+      {
+        "term": "Packet Capture Vantage Point",
+        "fullName": "Packet Capture Vantage Point",
+        "definition": "在源端、交换机镜像点和目的端比较，确认镜像方向、VLAN、采集丢包和过滤规则。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux kernel debugging advice",
+        "url": "https://kernel.org/doc/html/latest/process/debugging/index.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch20-011"
+    ],
+    "tags": [
+      "Packet Capture Vantage Point",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch20-011",
+    "chapterId": "ch20",
+    "subchapterId": "ch20-s2",
+    "knowledgePointIds": [
+      "Hypothesis-driven Debugging"
+    ],
+    "type": "single",
+    "difficulty": 3,
+    "title": "Hypothesis-driven Debugging",
+    "question": "哪种排查方式最符合假设驱动调试？",
+    "options": [
+      {
+        "id": "A",
+        "text": "只寻找支持最初猜测的日志"
+      },
+      {
+        "id": "B",
+        "text": "一直重复相同试验而不记录环境"
+      },
+      {
+        "id": "C",
+        "text": "列可区分假设，设计最小实验并按证据更新判断"
+      },
+      {
+        "id": "D",
+        "text": "同时换驱动、电源、线束后仅看能否恢复"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "调试要从症状和事实出发，区分假设与结论。控制变量、保留反证、缩小首次偏差位置比不断试补丁更能形成可靠根因。",
+    "optionExplanations": {
+      "A": "确认偏见会漏掉反证。",
+      "B": "缺少可复现证据和知识积累。",
+      "C": "每个实验应能排除或支持具体原因。",
+      "D": "多变量变化让因果关系难以区分。"
+    },
+    "engineeringContext": "网络无法休眠可先区分本节点持续请求、对端 NM 维持、硬件唤醒等路径。",
+    "commonMistakes": [
+      "把“换件后好了”直接等同坏件根因成立。"
+    ],
+    "terminology": [
+      {
+        "term": "Hypothesis-driven Debugging",
+        "fullName": "Hypothesis-driven Debugging",
+        "definition": "调试要从症状和事实出发，区分假设与结论。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux kernel debugging advice",
+        "url": "https://kernel.org/doc/html/latest/process/debugging/index.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch20-012"
+    ],
+    "tags": [
+      "Hypothesis-driven Debugging",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch20-012",
+    "chapterId": "ch20",
+    "subchapterId": "ch20-s2",
+    "knowledgePointIds": [
+      "Severity vs Priority"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Severity vs Priority",
+    "question": "严重度与优先级的关系，哪项正确？",
+    "options": [
+      {
+        "id": "A",
+        "text": "严重度只取决于提出问题者职级"
+      },
+      {
+        "id": "B",
+        "text": "严重度描述影响，优先级描述处理顺序，二者相关但不相同"
+      },
+      {
+        "id": "C",
+        "text": "优先级低就说明绝无安全影响"
+      },
+      {
+        "id": "D",
+        "text": "两者必须永远为同一数字"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "需为本项目定义分级规则和升级路径。安全/法规问题应按相应流程处理，不能通过改优先级隐藏影响。",
+    "optionExplanations": {
+      "A": "应依据实际影响和定义判定。",
+      "B": "项目可结合频率、交付风险和可用替代方案排期。",
+      "C": "处理顺序不能改变技术影响事实。",
+      "D": "需要保留独立语义。"
+    },
+    "engineeringContext": "低频但会损坏数据的刷写断电问题可能严重度高，即使复现成本很高。",
+    "commonMistakes": [
+      "把“暂不排期”写成“问题不严重”。"
+    ],
+    "terminology": [
+      {
+        "term": "Severity vs Priority",
+        "fullName": "Bug Severity and Priority",
+        "definition": "需为本项目定义分级规则和升级路径。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Automotive SPICE PRM/PAM 4.0 (2023-11-29)",
+        "url": "https://vda-qmc.de/wp-content/uploads/2023/12/Automotive-SPICE-PAM-v40.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch20-013"
+    ],
+    "tags": [
+      "Severity vs Priority",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch20-013",
+    "chapterId": "ch20",
+    "subchapterId": "ch20-s2",
+    "knowledgePointIds": [
+      "Debug Logging Perturbation"
+    ],
+    "type": "single",
+    "difficulty": 4,
+    "title": "Debug Logging Perturbation",
+    "question": "加大量 printf/printk 后竞态不再出现，最合理的解释与下一步是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "观测可能改变调度/时序，应采用更低扰动追踪并保留对照"
+      },
+      {
+        "id": "B",
+        "text": "证明问题已被日志永久修复"
+      },
+      {
+        "id": "C",
+        "text": "说明最初缺陷一定是虚构"
+      },
+      {
+        "id": "D",
+        "text": "继续无限增加日志就能证明无竞态"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "调试工具本身属于系统的一部分，可能改变时序、缓存、I/O 和负载。Linux 文档建议按问题选择 trace 等更适合手段并分析代价。",
+    "optionExplanations": {
+      "A": "日志会改变执行时间和竞争窗口。",
+      "B": "消失不代表根因被消除。",
+      "C": "时序相关故障可能因探针而变化。",
+      "D": "扰动更大可能进一步掩盖。"
+    },
+    "engineeringContext": "高频通信路径同步串口打印可能让超时问题改变甚至产生新问题。",
+    "commonMistakes": [
+      "将 instrumented 版本的未复现直接推广到量产版本。"
+    ],
+    "terminology": [
+      {
+        "term": "Debug Logging Perturbation",
+        "fullName": "Debug Instrumentation Perturbation",
+        "definition": "调试工具本身属于系统的一部分，可能改变时序、缓存、I/O 和负载。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux kernel debugging advice",
+        "url": "https://kernel.org/doc/html/latest/process/debugging/index.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch20-014"
+    ],
+    "tags": [
+      "Debug Logging Perturbation",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch20-014",
+    "chapterId": "ch20",
+    "subchapterId": "ch20-s2",
+    "knowledgePointIds": [
+      "Issue Closure Evidence"
+    ],
+    "type": "multiple",
+    "difficulty": 3,
+    "title": "Issue Closure Evidence",
+    "question": "哪组证据更适合支持缺陷关闭？（多选）",
+    "options": [
+      {
+        "id": "A",
+        "text": "相关回归、残余限制及受影响方接受状态"
+      },
+      {
+        "id": "B",
+        "text": "只写“我这里正常”"
+      },
+      {
+        "id": "C",
+        "text": "删掉失败日志以减少附件"
+      },
+      {
+        "id": "D",
+        "text": "明确复现步骤、受影响/修复版本、根因与修复验证结果"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "D"
+    ],
+    "explanation": "关闭需符合项目准则并可审查。解决症状、代码提交、验证通过和用户接受是不同状态，应有明确关联。",
+    "optionExplanations": {
+      "A": "避免修复副作用和未交付状态被忽略。",
+      "B": "环境不明确且缺少可复现对照。",
+      "C": "这破坏问题历史证据。",
+      "D": "便于证明问题被理解并在目标版本解决。"
+    },
+    "engineeringContext": "现场问题无法直接复现时，需记录间接证据、限制和风险，不能伪造确定性。",
+    "commonMistakes": [
+      "没有再次看到问题就认定根因必然正确。"
+    ],
+    "terminology": [
+      {
+        "term": "Issue Closure Evidence",
+        "fullName": "Issue Closure Evidence",
+        "definition": "关闭需符合项目准则并可审查。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Automotive SPICE PRM/PAM 4.0 (2023-11-29)",
+        "url": "https://vda-qmc.de/wp-content/uploads/2023/12/Automotive-SPICE-PAM-v40.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch20-015"
+    ],
+    "tags": [
+      "Issue Closure Evidence",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch20-015",
+    "chapterId": "ch20",
+    "subchapterId": "ch20-s2",
+    "knowledgePointIds": [
+      "Test Pass Rate"
+    ],
+    "type": "calculation",
+    "difficulty": 3,
+    "title": "Test Pass Rate",
+    "question": "教学报表：100 个计划用例，80 个通过，10 个失败，10 个阻塞。若按所有计划用例计算通过率，结果是多少百分数？",
+    "options": [],
+    "correctAnswers": [
+      "80"
+    ],
+    "explanation": "80/100×100%=80%。若仅以已执行 90 个为分母则约 88.89%，但那是不同口径。阻塞不能静默从计划分母删去。",
+    "optionExplanations": {},
+    "engineeringContext": "测试报告应同时披露计划、执行、通过、失败和阻塞，避免百分比误导。",
+    "commonMistakes": [
+      "不声明分母导致不同团队“通过率”无法比较。"
+    ],
+    "terminology": [
+      {
+        "term": "Test Pass Rate",
+        "fullName": "Test Pass Rate",
+        "definition": "80/100×100%=80%。"
+      }
+    ],
+    "references": [
+      {
+        "title": "NASA Systems Engineering Handbook: Product Realization",
+        "url": "https://www.nasa.gov/reference/5-0-product-realization/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch20-016"
+    ],
+    "tags": [
+      "Test Pass Rate",
+      "ADCU",
+      "教学假设"
+    ],
+    "estimatedTime": 180,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "numericAnswer": 80,
+    "tolerance": 0.001,
+    "calculationFormula": "pass_rate_planned = passed / planned × 100%"
+  },
+  {
+    "id": "ch20-016",
+    "chapterId": "ch20",
+    "subchapterId": "ch20-s2",
+    "knowledgePointIds": [
+      "Trace Timestamp Offset"
+    ],
+    "type": "calculation",
+    "difficulty": 3,
+    "title": "Trace Timestamp Offset",
+    "question": "教学同步点：日志时钟读 10.000 s 时，参考抓包时钟读 12.500 s，假设无漂移。日志事件 11.200 s 对应参考时钟多少秒？",
+    "options": [],
+    "correctAnswers": [
+      "13.7"
+    ],
+    "explanation": "偏移=2.500 s；事件参考时间=11.200+2.500=13.700 s。真实长时间采集还需估计漂移、重置和同步误差，不能只用一个固定偏移保证全部时刻准确。",
+    "optionExplanations": {},
+    "engineeringContext": "跨 UART、CAN 和 Ethernet 的时间线应说明校正模型。",
+    "commonMistakes": [
+      "错误减去偏移，或忽略长时间漂移。"
+    ],
+    "terminology": [
+      {
+        "term": "Trace Timestamp Offset",
+        "fullName": "Timestamp Offset Correction",
+        "definition": "偏移=2.500 s；事件参考时间=11.200+2.500=13.700 s。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux kernel debugging advice",
+        "url": "https://kernel.org/doc/html/latest/process/debugging/index.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch20-017"
+    ],
+    "tags": [
+      "Trace Timestamp Offset",
+      "ADCU",
+      "教学假设"
+    ],
+    "estimatedTime": 180,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "numericAnswer": 13.7,
+    "tolerance": 0.001,
+    "calculationFormula": "t_reference = t_log + (12.500 - 10.000)"
+  },
+  {
+    "id": "ch20-017",
+    "chapterId": "ch20",
+    "subchapterId": "ch20-s2",
+    "knowledgePointIds": [
+      "Sleep Failure Root Cause"
+    ],
+    "type": "troubleshooting",
+    "difficulty": 4,
+    "title": "Sleep Failure Root Cause",
+    "question": "教学 ADCU 关机后暗电流过高。给出从整车请求到芯片电源域的排查路径。",
+    "options": [],
+    "correctAnswers": [
+      "先确认计量位置、等待时间和预期状态；查网络是否仍请求/周期唤醒、刷写/诊断抑制和 after-run；查 AP/FSI 状态及 ACK/Ready；对照 PMIC 使能、GPIO、时钟和各 rail；分支隔离外设反灌电与周期尖峰。同步电流波形和状态日志找首次不符。"
+    ],
+    "explanation": "先确认计量位置、等待时间和预期状态；查网络是否仍请求/周期唤醒、刷写/诊断抑制和 after-run；查 AP/FSI 状态及 ACK/Ready；对照 PMIC 使能、GPIO、时钟和各 rail；分支隔离外设反灌电与周期尖峰。同步电流波形和状态日志找首次不符。",
+    "optionExplanations": {},
+    "engineeringContext": "总电流高可能由未睡、反复唤醒、局部 rail 保留或外设反灌等不同机制导致。",
+    "commonMistakes": [
+      "只看软件打印 Sleep 就认定硬件必然进入低功耗。"
+    ],
+    "terminology": [
+      {
+        "term": "Sleep Failure Root Cause",
+        "fullName": "Sleep Failure Root Cause Analysis",
+        "definition": "先确认计量位置、等待时间和预期状态；查网络是否仍请求/周期唤醒、刷写/诊断抑制和 after-run；查 AP/FSI 状态及 ACK/Ready；对照 PMIC 使能、GPIO、时钟和各 rail；分支隔离外设反灌电与周期尖峰。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux kernel debugging advice",
+        "url": "https://kernel.org/doc/html/latest/process/debugging/index.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch20-018"
+    ],
+    "tags": [
+      "Sleep Failure Root Cause",
+      "ADCU",
+      "教学假设"
+    ],
+    "estimatedTime": 180,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "先定义测量和状态",
+      "覆盖请求/状态机/电源轨",
+      "证据驱动隔离反灌/唤醒"
+    ]
+  },
+  {
+    "id": "ch20-018",
+    "chapterId": "ch20",
+    "subchapterId": "ch20-s3",
+    "knowledgePointIds": [
+      "CAN Bus-off Debugging"
+    ],
+    "type": "troubleshooting",
+    "difficulty": 4,
+    "title": "CAN Bus-off Debugging",
+    "question": "CAN 节点反复 Bus-off，软件恢复后又立刻掉线。应保留哪些证据并分哪些层级排查？",
+    "options": [],
+    "correctAnswers": [
+      "保留 TEC/REC、错误事件、收发状态和恢复策略日志；查位率/采样点、终端/拓扑、线束/地与示波器波形；查对端 ACK、节点供电及收发器模式；再评估控制器和驱动配置。恢复是结果处理，物理或配置根因未消除会再次触发。"
+    ],
+    "explanation": "保留 TEC/REC、错误事件、收发状态和恢复策略日志；查位率/采样点、终端/拓扑、线束/地与示波器波形；查对端 ACK、节点供电及收发器模式；再评估控制器和驱动配置。恢复是结果处理，物理或配置根因未消除会再次触发。",
+    "optionExplanations": {},
+    "engineeringContext": "静态量得总线电阻正常也不能排除动态波形和地偏移问题。",
+    "commonMistakes": [
+      "无条件缩短 Bus-off 恢复延时当作根因修复。"
+    ],
+    "terminology": [
+      {
+        "term": "CAN Bus-off Debugging",
+        "fullName": "CAN Bus-off Debugging",
+        "definition": "保留 TEC/REC、错误事件、收发状态和恢复策略日志；查位率/采样点、终端/拓扑、线束/地与示波器波形；查对端 ACK、节点供电及收发器模式；再评估控制器和驱动配置。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux kernel debugging advice",
+        "url": "https://kernel.org/doc/html/latest/process/debugging/index.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch20-019"
+    ],
+    "tags": [
+      "CAN Bus-off Debugging",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 180,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "错误计数与 trace",
+      "物理/时序/节点状态",
+      "区分恢复策略和根因"
+    ]
+  },
+  {
+    "id": "ch20-019",
+    "chapterId": "ch20",
+    "subchapterId": "ch20-s3",
+    "knowledgePointIds": [
+      "Flashing Failure Evidence"
+    ],
+    "type": "troubleshooting",
+    "difficulty": 4,
+    "title": "Flashing Failure Evidence",
+    "question": "DoIP 刷写在 TransferData 中断。TCP ACK 正常是否证明 Flash 数据已正确写入？如何分层取证？",
+    "options": [],
+    "correctAnswers": [
+      "不能。TCP ACK 仅说明传输层数据确认；还需区分 DoIP 诊断消息 ACK/NACK、UDS 0x36 响应/NRC 与块序号、Flash 驱动返回/校验、供电和空间/权限状态。按同一时间线关联请求、层级响应和目标日志，再定位首次失败层。"
+    ],
+    "explanation": "不能。TCP ACK 仅说明传输层数据确认；还需区分 DoIP 诊断消息 ACK/NACK、UDS 0x36 响应/NRC 与块序号、Flash 驱动返回/校验、供电和空间/权限状态。按同一时间线关联请求、层级响应和目标日志，再定位首次失败层。",
+    "optionExplanations": {},
+    "engineeringContext": "网络没有丢包仍可能因编程条件失效、Flash 擦写错误或业务计数问题失败。",
+    "commonMistakes": [
+      "以 TCP ACK 代替镜像正确写入或可信启动的证明。"
+    ],
+    "terminology": [
+      {
+        "term": "Flashing Failure Evidence",
+        "fullName": "Flashing Failure Evidence",
+        "definition": "不能。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux kernel debugging advice",
+        "url": "https://kernel.org/doc/html/latest/process/debugging/index.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch20-020"
+    ],
+    "tags": [
+      "Flashing Failure Evidence",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 180,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "区分三个确认层",
+      "检查块序/UDS/存储证据",
+      "结合供电和时序"
+    ]
+  },
+  {
+    "id": "ch20-020",
+    "chapterId": "ch20",
+    "subchapterId": "ch20-s3",
+    "knowledgePointIds": [
+      "Race Condition Code"
+    ],
+    "type": "code",
+    "difficulty": 3,
+    "title": "Race Condition Code",
+    "question": "两个线程调用以下教学函数，为什么最后 counter 可能不是 2000？给出改进方向。",
+    "options": [],
+    "correctAnswers": [
+      "按 C11 多线程语义，对普通共享 int 的未同步冲突访问构成 data race，行为未定义，不能保证任何特定最终值。读、加、写交错造成丢失更新只是帮助理解风险的教学示例，并非标准保证的唯一表现。使用正确原子操作或锁，验证生命周期/内存序，不要只加 volatile。"
+    ],
+    "explanation": "按 C11 多线程语义，对普通共享 int 的未同步冲突访问构成 data race，行为未定义，不能保证任何特定最终值。读、加、写交错造成丢失更新只是帮助理解风险的教学示例，并非标准保证的唯一表现。使用正确原子操作或锁，验证生命周期/内存序，不要只加 volatile。",
+    "optionExplanations": {},
+    "engineeringContext": "双核 AP/FSI 共享数据还需考虑平台 IPC、缓存和一致性规则。",
+    "commonMistakes": [
+      "把 volatile 当成互斥锁或原子性保证。"
+    ],
+    "terminology": [
+      {
+        "term": "Race Condition Code",
+        "fullName": "Race Condition",
+        "definition": "按 C11 多线程语义，对普通共享 int 的未同步冲突访问构成 data race，行为未定义，不能保证任何特定最终值。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux kernel debugging advice",
+        "url": "https://kernel.org/doc/html/latest/process/debugging/index.html"
+      },
+      {
+        "title": "WG14 N1570 C11 committee draft: multi-threaded executions",
+        "url": "https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch20-021"
+    ],
+    "tags": [
+      "Race Condition Code",
+      "ADCU",
+      "教学假设"
+    ],
+    "estimatedTime": 180,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "解释读改写竞争",
+      "正确同步方案",
+      "指出 volatile 不足"
+    ],
+    "codeBlock": "int counter = 0;\nvoid worker(void) {\n  for (int i = 0; i < 1000; ++i) counter++;\n}\n// Two concurrent threads run worker().",
+    "language": "c"
+  },
+  {
+    "id": "ch20-021",
+    "chapterId": "ch20",
+    "subchapterId": "ch20-s3",
+    "knowledgePointIds": [
+      "Reproduction Steps"
+    ],
+    "type": "short",
+    "difficulty": 2,
+    "title": "Reproduction Steps",
+    "question": "现场报告只写“偶尔断网”。请把它扩展成可行动的缺陷信息清单。",
+    "options": [],
+    "correctAnswers": [
+      "记录硬件/软件/配置版本、网络拓扑、初始电源状态、操作/刺激序列、发生频率、时间点、期望与实际、日志/pcap/PHY 状态及采集位置；说明是否可恢复、与负载/温度/唤醒关系及已尝试变量。未知项明确标注，不补造。"
+    ],
+    "explanation": "记录硬件/软件/配置版本、网络拓扑、初始电源状态、操作/刺激序列、发生频率、时间点、期望与实际、日志/pcap/PHY 状态及采集位置；说明是否可恢复、与负载/温度/唤醒关系及已尝试变量。未知项明确标注，不补造。",
+    "optionExplanations": {},
+    "engineeringContext": "不同 VLAN 配置或 PHY 固件足以使同一现象只在某个变体出现。",
+    "commonMistakes": [
+      "反复要求“再复现一次”却不改进采集证据。"
+    ],
+    "terminology": [
+      {
+        "term": "Reproduction Steps",
+        "fullName": "Reproduction Steps",
+        "definition": "记录硬件/软件/配置版本、网络拓扑、初始电源状态、操作/刺激序列、发生频率、时间点、期望与实际、日志/pcap/PHY 状态及采集位置；说明是否可恢复、与负载/温度/唤醒关系及已尝试变量。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux kernel debugging advice",
+        "url": "https://kernel.org/doc/html/latest/process/debugging/index.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch20-022"
+    ],
+    "tags": [
+      "Reproduction Steps",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 180,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "环境与版本完整",
+      "步骤/频率/期望实际",
+      "有定位证据及未知项"
+    ]
+  },
+  {
+    "id": "ch20-022",
+    "chapterId": "ch20",
+    "subchapterId": "ch20-s3",
+    "knowledgePointIds": [
+      "Core Dump Analysis"
+    ],
+    "type": "scenario",
+    "difficulty": 4,
+    "title": "Core Dump Analysis",
+    "question": "拿到一次崩溃 core dump，为什么必须匹配可执行文件与符号版本？还需要什么上下文？",
+    "options": [],
+    "correctAnswers": [
+      "地址到函数/行号映射依赖准确构建和加载布局，不匹配符号可能给出误导栈。需匹配二进制、符号、库/模块、架构与配置，检查寄存器、栈、线程和相关内存，并结合触发日志/环境。调用栈是线索，内存破坏也可能让它失真。"
+    ],
+    "explanation": "地址到函数/行号映射依赖准确构建和加载布局，不匹配符号可能给出误导栈。需匹配二进制、符号、库/模块、架构与配置，检查寄存器、栈、线程和相关内存，并结合触发日志/环境。调用栈是线索，内存破坏也可能让它失真。",
+    "optionExplanations": {},
+    "engineeringContext": "同一版本名下重编译不同二进制会破坏调试对应关系。",
+    "commonMistakes": [
+      "用“差不多”的 ELF 解码后直接宣布某函数是根因。"
+    ],
+    "terminology": [
+      {
+        "term": "Core Dump Analysis",
+        "fullName": "Core Dump Analysis",
+        "definition": "地址到函数/行号映射依赖准确构建和加载布局，不匹配符号可能给出误导栈。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux kernel debugging advice",
+        "url": "https://kernel.org/doc/html/latest/process/debugging/index.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch20-023"
+    ],
+    "tags": [
+      "Core Dump Analysis",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 180,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "版本/符号匹配",
+      "寄存器线程等上下文",
+      "栈可靠性与关联证据"
+    ]
+  },
+  {
+    "id": "ch20-023",
+    "chapterId": "ch20",
+    "subchapterId": "ch20-s3",
+    "knowledgePointIds": [
+      "Fault Injection Recovery"
+    ],
+    "type": "scenario",
+    "difficulty": 4,
+    "title": "Fault Injection Recovery",
+    "question": "注入一次网络丢包后系统按期降级。为什么还要验证恢复和重复注入？",
+    "options": [],
+    "correctAnswers": [
+      "初次检出并不证明故障消失后的状态恢复、资源清理、计时器复位和诊断历史处理正确；重复注入可暴露计数饱和、泄漏、重入和状态遗留。按项目定义验证稳定恢复窗口与合法功能可用，不应只确认告警置位。"
+    ],
+    "explanation": "初次检出并不证明故障消失后的状态恢复、资源清理、计时器复位和诊断历史处理正确；重复注入可暴露计数饱和、泄漏、重入和状态遗留。按项目定义验证稳定恢复窗口与合法功能可用，不应只确认告警置位。",
+    "optionExplanations": {},
+    "engineeringContext": "第一次掉线可恢复，第二次无法重订阅，常见于服务发现/连接状态清理缺口。",
+    "commonMistakes": [
+      "每轮测试前重启设备掩盖运行中恢复缺陷。"
+    ],
+    "terminology": [
+      {
+        "term": "Fault Injection Recovery",
+        "fullName": "Fault Injection Recovery Verification",
+        "definition": "初次检出并不证明故障消失后的状态恢复、资源清理、计时器复位和诊断历史处理正确；重复注入可暴露计数饱和、泄漏、重入和状态遗留。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux fault injection infrastructure",
+        "url": "https://www.kernel.org/doc/html/latest/fault-injection/fault-injection.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch20-024"
+    ],
+    "tags": [
+      "Fault Injection Recovery",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 180,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "检出/恢复不同路径",
+      "重复注入和资源状态",
+      "项目恢复判据"
+    ]
+  },
+  {
+    "id": "ch20-024",
+    "chapterId": "ch20",
+    "subchapterId": "ch20-s3",
+    "knowledgePointIds": [
+      "Independent Test Oracle"
+    ],
+    "type": "short",
+    "difficulty": 3,
+    "title": "Independent Test Oracle",
+    "question": "CAN FD DLC 解码器和测试都直接复制同一张手写映射表，会有什么质量风险？应如何交叉验证？",
+    "options": [],
+    "correctAnswers": [
+      "同一抄写错误可能让实现与测试一致而都错误。应以可信规范/原厂资料独立建立边界断言和已知向量，明确 Classical CAN 与 CAN FD 区别，覆盖 DLC 0…15、非法输入和逆映射策略，并记录来源。"
+    ],
+    "explanation": "同一抄写错误可能让实现与测试一致而都错误。应以可信规范/原厂资料独立建立边界断言和已知向量，明确 Classical CAN 与 CAN FD 区别，覆盖 DLC 0…15、非法输入和逆映射策略，并记录来源。",
+    "optionExplanations": {},
+    "engineeringContext": "DLC 9…15 的非线性长度最容易因线性假设或表格错位出错。",
+    "commonMistakes": [
+      "单纯让测试覆盖每一行代码就认为映射事实正确。"
+    ],
+    "terminology": [
+      {
+        "term": "Independent Test Oracle",
+        "fullName": "Independent Test Oracle",
+        "definition": "同一抄写错误可能让实现与测试一致而都错误。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux kernel debugging advice",
+        "url": "https://kernel.org/doc/html/latest/process/debugging/index.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch20-025"
+    ],
+    "tags": [
+      "Independent Test Oracle",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 180,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "指出共同错误源",
+      "可信独立向量",
+      "边界及协议区别"
+    ]
+  },
+  {
+    "id": "ch20-025",
+    "chapterId": "ch20",
+    "subchapterId": "ch20-s3",
+    "knowledgePointIds": [
+      "Stress Test Limits"
+    ],
+    "type": "requirement",
+    "difficulty": 4,
+    "title": "Stress Test Limits",
+    "question": "需求“以任意高负载连续运行，不能丢任何帧”如何改成可验证且有工程意义的要求？",
+    "options": [],
+    "correctAnswers": [
+      "定义协议、报文集合/大小、速率与突发分布、持续时间、系统并发负载、环境及接收路径，给出丢失/时延/恢复准则和测量方法；规定超出能力边界时的限流/降级策略。有限系统无法对无限输入作无损保证。"
+    ],
+    "explanation": "定义协议、报文集合/大小、速率与突发分布、持续时间、系统并发负载、环境及接收路径，给出丢失/时延/恢复准则和测量方法；规定超出能力边界时的限流/降级策略。有限系统无法对无限输入作无损保证。",
+    "optionExplanations": {},
+    "engineeringContext": "Ethernet 接口线速不代表应用层可在任意帧率/大小下无损处理。",
+    "commonMistakes": [
+      "用带宽一个数字描述全部吞吐和实时性需求。"
+    ],
+    "terminology": [
+      {
+        "term": "Stress Test Limits",
+        "fullName": "Stress Test and Acceptance Envelope",
+        "definition": "定义协议、报文集合/大小、速率与突发分布、持续时间、系统并发负载、环境及接收路径，给出丢失/时延/恢复准则和测量方法；规定超出能力边界时的限流/降级策略。"
+      }
+    ],
+    "references": [
+      {
+        "title": "NASA Systems Engineering Handbook: Product Realization",
+        "url": "https://www.nasa.gov/reference/5-0-product-realization/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch20-001"
+    ],
+    "tags": [
+      "Stress Test Limits",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 180,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "有界负载和环境",
+      "清晰丢失/时延判据",
+      "超载行为与测量"
+    ]
+  },
+  {
+    "id": "ch20-026",
+    "chapterId": "ch20",
+    "subchapterId": "ch20-s1",
+    "knowledgePointIds": [
+      "DUT Abbreviation"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "DUT Abbreviation",
+    "question": "DUT 在汽车电子台架测试中通常指什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "Data Upload Timer，数据上传计时器"
+      },
+      {
+        "id": "B",
+        "text": "Diagnostic Update Tool，诊断升级工具"
+      },
+      {
+        "id": "C",
+        "text": "Digital Unit Temperature，数字温度单位"
+      },
+      {
+        "id": "D",
+        "text": "Device Under Test，被测设备"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "DUT 标识当前测试针对的设备边界；它可能是某个 ECU、板卡或约定对象，需在计划中明确。",
+    "optionExplanations": {
+      "A": "计时器可以是测试对象的组成部分，但不是此处缩写含义。",
+      "B": "测试工具与被测设备需区分。",
+      "C": "DUT 不是温度单位。",
+      "D": "DUT 标识当前测试针对的设备边界；它可能是某个 ECU、板卡或约定对象，需在计划中明确。"
+    },
+    "engineeringContext": "同一 HIL 台架可测试不同 ADCU 变型，DUT 的硬件、软件和配置标识都应记录。",
+    "commonMistakes": [
+      "误把“Data Upload Timer，数据上传计时器”用于本概念：计时器可以是测试对象的组成部分，但不是此处缩写含义。"
+    ],
+    "terminology": [
+      {
+        "term": "DUT Abbreviation",
+        "fullName": "Device Under Test",
+        "definition": "DUT 标识当前测试针对的设备边界；它可能是某个 ECU、板卡或约定对象，需在计划中明确。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux kernel debugging advice",
+        "url": "https://kernel.org/doc/html/latest/process/debugging/index.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch20-027"
+    ],
+    "tags": [
+      "DUT Abbreviation",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch20-027",
+    "chapterId": "ch20",
+    "subchapterId": "ch20-s1",
+    "knowledgePointIds": [
+      "SUT Abbreviation"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "SUT Abbreviation",
+    "question": "SUT 的英文全称是什么，为什么需明确其边界？",
+    "options": [
+      {
+        "id": "A",
+        "text": "Software Upload Terminal，仅软件上传终端"
+      },
+      {
+        "id": "B",
+        "text": "Safety Unit Timeout，仅安全单元超时"
+      },
+      {
+        "id": "C",
+        "text": "System Under Test，用来明确本次验证的系统范围"
+      },
+      {
+        "id": "D",
+        "text": "Signal Update Timestamp，信号更新时间戳"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "SUT 的边界决定哪些是真实实现、哪些是模拟环境以及能支持哪些结论；DUT/SUT 的具体使用应遵循测试文档约定。",
+    "optionExplanations": {
+      "A": "不对应通常测试缩写。",
+      "B": "超时是可能的测试行为，不是被测系统。",
+      "C": "SUT 的边界决定哪些是真实实现、哪些是模拟环境以及能支持哪些结论；DUT/SUT 的具体使用应遵循测试文档约定。",
+      "D": "时间戳是测量对象，不是 SUT 的系统边界。"
+    },
+    "engineeringContext": "只实测 ADCU、模拟其传感器与执行器时，应限制结论到该测试边界，不能声称实车闭环已验证。",
+    "commonMistakes": [
+      "误把“Signal Update Timestamp，信号更新时间戳”用于本概念：时间戳是测量对象，不是 SUT 的系统边界。"
+    ],
+    "terminology": [
+      {
+        "term": "SUT Abbreviation",
+        "fullName": "System Under Test",
+        "definition": "SUT 的边界决定哪些是真实实现、哪些是模拟环境以及能支持哪些结论；DUT/SUT 的具体使用应遵循测试文档约定。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux kernel debugging advice",
+        "url": "https://kernel.org/doc/html/latest/process/debugging/index.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch20-028"
+    ],
+    "tags": [
+      "SUT Abbreviation",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch20-028",
+    "chapterId": "ch20",
+    "subchapterId": "ch20-s1",
+    "knowledgePointIds": [
+      "Test Bench Meaning"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Test Bench Meaning",
+    "question": "Test Bench 最接近以下哪种概念？",
+    "options": [
+      {
+        "id": "A",
+        "text": "只指测试人员的绩效表"
+      },
+      {
+        "id": "B",
+        "text": "为刺激、观测和控制被测对象而建立的测试环境"
+      },
+      {
+        "id": "C",
+        "text": "仅指放置电脑的木桌"
+      },
+      {
+        "id": "D",
+        "text": "只指最终产品全部源代码"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "测试台架包含相关电源、通信、负载、模拟、测量与自动化等资源，具体构成随测试目标变化。",
+    "optionExplanations": {
+      "A": "人员管理记录不定义台架。",
+      "B": "测试台架包含相关电源、通信、负载、模拟、测量与自动化等资源，具体构成随测试目标变化。",
+      "C": "工程台架强调功能环境，而非家具。",
+      "D": "源代码不是完整刺激/测量环境。"
+    },
+    "engineeringContext": "验证下电电流需要电源和测量链路，单独发一个 sleep 命令不能组成完整电流验收环境。",
+    "commonMistakes": [
+      "误把“仅指放置电脑的木桌”用于本概念：工程台架强调功能环境，而非家具。"
+    ],
+    "terminology": [
+      {
+        "term": "Test Bench Meaning",
+        "fullName": "Test Bench",
+        "definition": "测试台架包含相关电源、通信、负载、模拟、测量与自动化等资源，具体构成随测试目标变化。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux kernel debugging advice",
+        "url": "https://kernel.org/doc/html/latest/process/debugging/index.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch20-029"
+    ],
+    "tags": [
+      "Test Bench Meaning",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch20-029",
+    "chapterId": "ch20",
+    "subchapterId": "ch20-s1",
+    "knowledgePointIds": [
+      "MIL Abbreviation"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "MIL Abbreviation",
+    "question": "MIL 的英文展开及主要测试对象是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "Model-in-the-Loop，模型在环，围绕相应模型进行闭环测试"
+      },
+      {
+        "id": "B",
+        "text": "Memory-in-Log，把内存记录到日志"
+      },
+      {
+        "id": "C",
+        "text": "Motor-in-Lock，电机锁定测试"
+      },
+      {
+        "id": "D",
+        "text": "Manual Integration List，人工集成清单"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "MIL 用模型表达受测功能或环境的相关部分；通过模型测试的结论受模型正确性和保真范围限制。",
+    "optionExplanations": {
+      "A": "MIL 用模型表达受测功能或环境的相关部分；通过模型测试的结论受模型正确性和保真范围限制。",
+      "B": "这不是在环测试层次。",
+      "C": "不对应通用 MIL 术语。",
+      "D": "清单不是模型在环环境。"
+    },
+    "engineeringContext": "电源状态控制先在模型中验证路径，再逐步验证实际软件和硬件时，需要保持模型假设可追踪。",
+    "commonMistakes": [
+      "误把“Memory-in-Log，把内存记录到日志”用于本概念：这不是在环测试层次。"
+    ],
+    "terminology": [
+      {
+        "term": "MIL Abbreviation",
+        "fullName": "Model-in-the-Loop",
+        "definition": "MIL 用模型表达受测功能或环境的相关部分；通过模型测试的结论受模型正确性和保真范围限制。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux KUnit unit testing documentation",
+        "url": "https://www.kernel.org/doc/html/latest/dev-tools/kunit/index.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch20-030"
+    ],
+    "tags": [
+      "MIL Abbreviation",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch20-030",
+    "chapterId": "ch20",
+    "subchapterId": "ch20-s1",
+    "knowledgePointIds": [
+      "Test Stub"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Test Stub",
+    "question": "测试中的 stub 通常用于什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "自动证明真实硬件所有时序均正确"
+      },
+      {
+        "id": "B",
+        "text": "强制测试永远返回成功"
+      },
+      {
+        "id": "C",
+        "text": "生成量产固件签名私钥"
+      },
+      {
+        "id": "D",
+        "text": "替代依赖接口并返回预设响应或行为，以隔离被测单元"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Stub 控制依赖行为，让单元测试可重复地覆盖指定条件；其模拟范围应清晰，避免掩盖集成风险。",
+    "optionExplanations": {
+      "A": "替身不能无条件代表真实设备。",
+      "B": "可以构造成功和失败等输入，不是只为通过。",
+      "C": "这不属于测试桩职责。",
+      "D": "Stub 控制依赖行为，让单元测试可重复地覆盖指定条件；其模拟范围应清晰，避免掩盖集成风险。"
+    },
+    "engineeringContext": "测试关机服务时，可让存储接口返回 busy、success 或 error，覆盖不同分支而无需真实 Flash 每次写入。",
+    "commonMistakes": [
+      "误把“自动证明真实硬件所有时序均正确”用于本概念：替身不能无条件代表真实设备。"
+    ],
+    "terminology": [
+      {
+        "term": "Test Stub",
+        "fullName": "Test Stub",
+        "definition": "Stub 控制依赖行为，让单元测试可重复地覆盖指定条件；其模拟范围应清晰，避免掩盖集成风险。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux KUnit unit testing documentation",
+        "url": "https://www.kernel.org/doc/html/latest/dev-tools/kunit/index.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch20-031"
+    ],
+    "tags": [
+      "Test Stub",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch20-031",
+    "chapterId": "ch20",
+    "subchapterId": "ch20-s1",
+    "knowledgePointIds": [
+      "Test Mock"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Test Mock",
+    "question": "带交互期望的 mock 主要帮助验证什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "保证真实总线一定收到了相同电气波形"
+      },
+      {
+        "id": "B",
+        "text": "证明所有代码分支都已覆盖"
+      },
+      {
+        "id": "C",
+        "text": "被测代码是否以期望参数、次数或顺序调用依赖接口"
+      },
+      {
+        "id": "D",
+        "text": "只要出现 mock 就不需检查任何返回结果"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Mock 常用于设置并检查调用期望；与 stub 等替身的术语边界可随框架约定变化，应关注实际验证内容。",
+    "optionExplanations": {
+      "A": "mock 只能验证其模拟边界内的交互。",
+      "B": "交互断言不天然等于全分支覆盖。",
+      "C": "Mock 常用于设置并检查调用期望；与 stub 等替身的术语边界可随框架约定变化，应关注实际验证内容。",
+      "D": "交互验证不能替代所有结果检查。"
+    },
+    "engineeringContext": "当 ShutdownReady 必须在 PowerHold 释放前发送时，可用交互断言辅助验证软件调用顺序。",
+    "commonMistakes": [
+      "误把“只要出现 mock 就不需检查任何返回结果”用于本概念：交互验证不能替代所有结果检查。"
+    ],
+    "terminology": [
+      {
+        "term": "Test Mock",
+        "fullName": "Test Mock",
+        "definition": "Mock 常用于设置并检查调用期望；与 stub 等替身的术语边界可随框架约定变化，应关注实际验证内容。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux KUnit unit testing documentation",
+        "url": "https://www.kernel.org/doc/html/latest/dev-tools/kunit/index.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch20-032"
+    ],
+    "tags": [
+      "Test Mock",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch20-032",
+    "chapterId": "ch20",
+    "subchapterId": "ch20-s1",
+    "knowledgePointIds": [
+      "Test Fixture"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Test Fixture",
+    "question": "Test Fixture 通常负责提供什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "强制所有测试共享不重置的状态"
+      },
+      {
+        "id": "B",
+        "text": "测试需要的初始环境、对象与清理安排"
+      },
+      {
+        "id": "C",
+        "text": "只决定报告文件的字体"
+      },
+      {
+        "id": "D",
+        "text": "只保存生产车辆 VIN 并公开"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Fixture 让测试在明确前提下执行，并在结束后释放或重置资源；缺少清理可能让后续测试受前序状态影响。",
+    "optionExplanations": {
+      "A": "可靠 fixture 往往恰需隔离与清理。",
+      "B": "Fixture 让测试在明确前提下执行，并在结束后释放或重置资源；缺少清理可能让后续测试受前序状态影响。",
+      "C": "报告排版不是测试夹具的核心职责。",
+      "D": "测试环境配置不应被误解为公开数据集合。"
+    },
+    "engineeringContext": "使用模拟 CAN 接口或临时数据库时，应在每例前后定义创建和清理行为。",
+    "commonMistakes": [
+      "误把“只决定报告文件的字体”用于本概念：报告排版不是测试夹具的核心职责。"
+    ],
+    "terminology": [
+      {
+        "term": "Test Fixture",
+        "fullName": "Test Fixture",
+        "definition": "Fixture 让测试在明确前提下执行，并在结束后释放或重置资源；缺少清理可能让后续测试受前序状态影响。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux KUnit unit testing documentation",
+        "url": "https://www.kernel.org/doc/html/latest/dev-tools/kunit/index.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch20-033"
+    ],
+    "tags": [
+      "Test Fixture",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch20-033",
+    "chapterId": "ch20",
+    "subchapterId": "ch20-s1",
+    "knowledgePointIds": [
+      "Test Case Structure"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Test Case Structure",
+    "question": "一个可执行 Test Case 的基础结构应包含什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "前置条件、输入/步骤、期望结果及必要的后处理"
+      },
+      {
+        "id": "B",
+        "text": "只有一句“功能正常”"
+      },
+      {
+        "id": "C",
+        "text": "只列需求编号且不描述观察方式"
+      },
+      {
+        "id": "D",
+        "text": "仅给出测试人员姓名"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "用例需要明确起点、刺激和判据，才能由不同执行者复现，并把实际结果与预期比较。",
+    "optionExplanations": {
+      "A": "用例需要明确起点、刺激和判据，才能由不同执行者复现，并把实际结果与预期比较。",
+      "B": "缺少刺激和判定方式，无法一致执行。",
+      "C": "追踪编号有用，但不足以执行和判定。",
+      "D": "人员信息不是测试逻辑。"
+    },
+    "engineeringContext": "验证唤醒时，应明确初始睡眠状态、唤醒源、电压和测量接口，而不是只点击 Wake。",
+    "commonMistakes": [
+      "误把“只有一句“功能正常””用于本概念：缺少刺激和判定方式，无法一致执行。"
+    ],
+    "terminology": [
+      {
+        "term": "Test Case Structure",
+        "fullName": "Test Case",
+        "definition": "用例需要明确起点、刺激和判据，才能由不同执行者复现，并把实际结果与预期比较。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux KUnit unit testing documentation",
+        "url": "https://www.kernel.org/doc/html/latest/dev-tools/kunit/index.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch20-034"
+    ],
+    "tags": [
+      "Test Case Structure",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch20-034",
+    "chapterId": "ch20",
+    "subchapterId": "ch20-s1",
+    "knowledgePointIds": [
+      "Test Step Meaning"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Test Step Meaning",
+    "question": "Test Step 在测试规程中主要表示什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "整个项目永远唯一的验收结论"
+      },
+      {
+        "id": "B",
+        "text": "任意一条与用例无关的聊天消息"
+      },
+      {
+        "id": "C",
+        "text": "固件中某个随机机器周期"
+      },
+      {
+        "id": "D",
+        "text": "执行某一具体操作或观察的步骤"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "步骤需给出足够明确的操作对象、参数、时机与必要观察；过于隐含会造成不同人员执行不一致。",
+    "optionExplanations": {
+      "A": "单步不等于全部项目结论。",
+      "B": "步骤应与测试目标及顺序相连。",
+      "C": "执行步骤不必对应单个机器周期。",
+      "D": "步骤需给出足够明确的操作对象、参数、时机与必要观察；过于隐含会造成不同人员执行不一致。"
+    },
+    "engineeringContext": "“把电压降到 6 V 并保持 500 ms”比“制造低压”更易复现，但数值必须来自题设或项目要求。",
+    "commonMistakes": [
+      "误把“整个项目永远唯一的验收结论”用于本概念：单步不等于全部项目结论。"
+    ],
+    "terminology": [
+      {
+        "term": "Test Step Meaning",
+        "fullName": "Test Step",
+        "definition": "步骤需给出足够明确的操作对象、参数、时机与必要观察；过于隐含会造成不同人员执行不一致。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux KUnit unit testing documentation",
+        "url": "https://www.kernel.org/doc/html/latest/dev-tools/kunit/index.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch20-035"
+    ],
+    "tags": [
+      "Test Step Meaning",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch20-035",
+    "chapterId": "ch20",
+    "subchapterId": "ch20-s1",
+    "knowledgePointIds": [
+      "Branch Coverage Meaning"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Branch Coverage Meaning",
+    "question": "Branch Coverage 更直接统计什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "产品全部需求的客户接受率"
+      },
+      {
+        "id": "B",
+        "text": "日志文件中英文单词的数量"
+      },
+      {
+        "id": "C",
+        "text": "程序判定分支结果是否被执行过"
+      },
+      {
+        "id": "D",
+        "text": "已通过测试用例占所有计划用例的比例"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "分支覆盖关注控制流的执行证据；100% 分支覆盖也不证明所有路径、数据组合或需求都正确。",
+    "optionExplanations": {
+      "A": "需求验证覆盖与代码覆盖不同。",
+      "B": "与控制流执行无关。",
+      "C": "分支覆盖关注控制流的执行证据；100% 分支覆盖也不证明所有路径、数据组合或需求都正确。",
+      "D": "这是用例通过率，不是代码分支覆盖。"
+    },
+    "engineeringContext": "诊断权限条件包含多种判断结果时，应把代码覆盖结果与业务条件覆盖一起分析。",
+    "commonMistakes": [
+      "误把“已通过测试用例占所有计划用例的比例”用于本概念：这是用例通过率，不是代码分支覆盖。"
+    ],
+    "terminology": [
+      {
+        "term": "Branch Coverage Meaning",
+        "fullName": "Branch Coverage",
+        "definition": "分支覆盖关注控制流的执行证据；100% 分支覆盖也不证明所有路径、数据组合或需求都正确。"
+      }
+    ],
+    "references": [
+      {
+        "title": "GCC gcov test coverage documentation",
+        "url": "https://gcc.gnu.org/onlinedocs/gcc/Gcov.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch20-036"
+    ],
+    "tags": [
+      "Branch Coverage Meaning",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch20-036",
+    "chapterId": "ch20",
+    "subchapterId": "ch20-s1",
+    "knowledgePointIds": [
+      "Test Log"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Test Log",
+    "question": "测试执行日志最重要的作用之一是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "只记录通过结果即可解释失败"
+      },
+      {
+        "id": "B",
+        "text": "保存实际执行过程、时标与观测结果，支持复盘和结论追溯"
+      },
+      {
+        "id": "C",
+        "text": "替代所有明确的期望结果"
+      },
+      {
+        "id": "D",
+        "text": "只要文件很大就代表证据充分"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "日志应连接版本、刺激和观察；可追溯的关键事件比无目的高频打印更有价值，也应考虑记录本身的时序扰动。",
+    "optionExplanations": {
+      "A": "失败路径信息往往正是根因分析所需。",
+      "B": "日志应连接版本、刺激和观察；可追溯的关键事件比无目的高频打印更有价值，也应考虑记录本身的时序扰动。",
+      "C": "实际记录仍需与预期判据比较。",
+      "D": "大量无关日志可能缺少关键事件。"
+    },
+    "engineeringContext": "ADCU 唤醒测试要能定位电源边沿、boot 阶段和通信恢复，而不仅保留最终成功标志。",
+    "commonMistakes": [
+      "误把“替代所有明确的期望结果”用于本概念：实际记录仍需与预期判据比较。"
+    ],
+    "terminology": [
+      {
+        "term": "Test Log",
+        "fullName": "Test Execution Log",
+        "definition": "日志应连接版本、刺激和观察；可追溯的关键事件比无目的高频打印更有价值，也应考虑记录本身的时序扰动。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux kernel debugging advice",
+        "url": "https://kernel.org/doc/html/latest/process/debugging/index.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch20-037"
+    ],
+    "tags": [
+      "Test Log",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch20-037",
+    "chapterId": "ch20",
+    "subchapterId": "ch20-s1",
+    "knowledgePointIds": [
+      "Five Whys"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Five Whys",
+    "question": "5 Whys 的主要用途是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "通过连续追问原因，逐步从症状追到可验证的深层原因"
+      },
+      {
+        "id": "B",
+        "text": "必须无证据地凑够恰好五条猜测"
+      },
+      {
+        "id": "C",
+        "text": "同一个问题重复发五次邮件"
+      },
+      {
+        "id": "D",
+        "text": "自动把最后一条答案判定为唯一根因"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "5 Whys 是辅助分析方法，不应把未经验证的假说写成事实；复杂系统还可能有多个促成因素。",
+    "optionExplanations": {
+      "A": "5 Whys 是辅助分析方法，不应把未经验证的假说写成事实；复杂系统还可能有多个促成因素。",
+      "B": "次数不是目的，每条因果关系都需证据。",
+      "C": "重复沟通不等于因果分析。",
+      "D": "仍需验证因果和修复有效性。"
+    },
+    "engineeringContext": "“不能休眠→仍有网络请求”之后，应继续验证请求拥有者、未释放原因及对应状态/变更证据。",
+    "commonMistakes": [
+      "误把“必须无证据地凑够恰好五条猜测”用于本概念：次数不是目的，每条因果关系都需证据。"
+    ],
+    "terminology": [
+      {
+        "term": "Five Whys",
+        "fullName": "Five Whys Root-cause Technique",
+        "definition": "5 Whys 是辅助分析方法，不应把未经验证的假说写成事实；复杂系统还可能有多个促成因素。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux kernel debugging advice",
+        "url": "https://kernel.org/doc/html/latest/process/debugging/index.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch20-038"
+    ],
+    "tags": [
+      "Five Whys",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch20-038",
+    "chapterId": "ch20",
+    "subchapterId": "ch20-s1",
+    "knowledgePointIds": [
+      "Fishbone Diagram"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Fishbone Diagram",
+    "question": "鱼骨图主要帮助做什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "直接证明每条分支都是真实根因"
+      },
+      {
+        "id": "B",
+        "text": "代替电气测量的自动算法"
+      },
+      {
+        "id": "C",
+        "text": "规定所有问题只来自代码"
+      },
+      {
+        "id": "D",
+        "text": "按类别组织可能影响结果的原因，帮助系统化排查"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "鱼骨图帮助避免只盯单一模块，但不能把图画完整等同于根因已关闭。",
+    "optionExplanations": {
+      "A": "鱼骨图通常先组织候选，仍需证据验证。",
+      "B": "它不能自行测量电压、总线或电流。",
+      "C": "候选原因可涉及人、机、料、法、环境等不同维度。",
+      "D": "鱼骨图帮助避免只盯单一模块，但不能把图画完整等同于根因已关闭。"
+    },
+    "engineeringContext": "刷写失败可同时梳理供电、网络、包版本、工具和操作步骤，再按证据优先验证。",
+    "commonMistakes": [
+      "误把“直接证明每条分支都是真实根因”用于本概念：鱼骨图通常先组织候选，仍需证据验证。"
+    ],
+    "terminology": [
+      {
+        "term": "Fishbone Diagram",
+        "fullName": "Cause-and-effect / Fishbone Diagram",
+        "definition": "鱼骨图帮助避免只盯单一模块，但不能把图画完整等同于根因已关闭。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux kernel debugging advice",
+        "url": "https://kernel.org/doc/html/latest/process/debugging/index.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch20-039"
+    ],
+    "tags": [
+      "Fishbone Diagram",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch20-039",
+    "chapterId": "ch20",
+    "subchapterId": "ch20-s1",
+    "knowledgePointIds": [
+      "Workaround Meaning"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Workaround Meaning",
+    "question": "缺陷处理中 Workaround 最准确地表示什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "无需验证任何副作用的自由修改"
+      },
+      {
+        "id": "B",
+        "text": "让问题单永久无条件关闭"
+      },
+      {
+        "id": "C",
+        "text": "在根因修复前减轻影响或绕过问题的临时处置"
+      },
+      {
+        "id": "D",
+        "text": "已完整消除根因的永久修复"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Workaround 应说明适用条件、限制、风险和退出条件，避免临时措施无记录地固化为量产行为。",
+    "optionExplanations": {
+      "A": "绕过措施也需要限制与验证。",
+      "B": "采用 workaround 不自动证明问题已解决。",
+      "C": "Workaround 应说明适用条件、限制、风险和退出条件，避免临时措施无记录地固化为量产行为。",
+      "D": "临时处置与根因修复要区分。"
+    },
+    "engineeringContext": "诊断工具暂时限制并发请求可缓解资源耗尽，但仍需跟踪 ECU 端资源管理缺陷。",
+    "commonMistakes": [
+      "误把“已完整消除根因的永久修复”用于本概念：临时处置与根因修复要区分。"
+    ],
+    "terminology": [
+      {
+        "term": "Workaround Meaning",
+        "fullName": "Workaround",
+        "definition": "Workaround 应说明适用条件、限制、风险和退出条件，避免临时措施无记录地固化为量产行为。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux kernel debugging advice",
+        "url": "https://kernel.org/doc/html/latest/process/debugging/index.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch20-040"
+    ],
+    "tags": [
+      "Workaround Meaning",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch20-040",
+    "chapterId": "ch20",
+    "subchapterId": "ch20-s2",
+    "knowledgePointIds": [
+      "Flaky Test vs Product Intermittency"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Flaky Test vs Product Intermittency",
+    "question": "同一测试有时通过有时失败，为什么不能立刻将其归为“测试不稳定”并忽略？",
+    "options": [
+      {
+        "id": "A",
+        "text": "删掉失败样本后统计就是客观通过率"
+      },
+      {
+        "id": "B",
+        "text": "不确定性可能来自台架、测试软件或产品本身，需要证据区分"
+      },
+      {
+        "id": "C",
+        "text": "重复三次通过就证明产品永远正确"
+      },
+      {
+        "id": "D",
+        "text": "任何偶发失败都必然是测量仪器坏了"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "应固定输入、版本和环境，采集失败与成功对照，并分析时间、并发、资源与测量链路。Flaky 标签不是忽略失败的理由。",
+    "optionExplanations": {
+      "A": "选择性删除掩盖真实问题。",
+      "B": "应固定输入、版本和环境，采集失败与成功对照，并分析时间、并发、资源与测量链路。Flaky 标签不是忽略失败的理由。",
+      "C": "有限成功样本不能排除间歇性产品故障。",
+      "D": "不能未经对照就归因。"
+    },
+    "engineeringContext": "睡眠测试偶发失败可能由定时器竞争，也可能由台架唤醒源未关闭。",
+    "commonMistakes": [
+      "误把“重复三次通过就证明产品永远正确”用于本概念：有限成功样本不能排除间歇性产品故障。"
+    ],
+    "terminology": [
+      {
+        "term": "Flaky Test vs Product Intermittency",
+        "fullName": "Flaky Test and Intermittent Product Failure",
+        "definition": "应固定输入、版本和环境，采集失败与成功对照，并分析时间、并发、资源与测量链路。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux kernel debugging advice",
+        "url": "https://kernel.org/doc/html/latest/process/debugging/index.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch20-041"
+    ],
+    "tags": [
+      "Flaky Test vs Product Intermittency",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 90,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch20-041",
+    "chapterId": "ch20",
+    "subchapterId": "ch20-s2",
+    "knowledgePointIds": [
+      "Monotonic vs Wall Clock"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Monotonic vs Wall Clock",
+    "question": "计算同机任务执行间隔时，为什么通常优先使用适当的单调时钟？",
+    "options": [
+      {
+        "id": "A",
+        "text": "它避免把人为或同步服务对日历时间的跳变直接算成执行时长"
+      },
+      {
+        "id": "B",
+        "text": "单调时钟自动保证不同 ECU 的时标已同步"
+      },
+      {
+        "id": "C",
+        "text": "单调时钟精度一定无限高"
+      },
+      {
+        "id": "D",
+        "text": "墙上时间永远不会被调整"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "持续时间与日历时间的用途不同。还应核对所用单调时钟在 suspend 等状态下是否继续计时，不能仅看名字。",
+    "optionExplanations": {
+      "A": "持续时间与日历时间的用途不同。还应核对所用单调时钟在 suspend 等状态下是否继续计时，不能仅看名字。",
+      "B": "跨设备对齐仍需同步或偏移分析。",
+      "C": "精度和分辨率仍由平台实现决定。",
+      "D": "校时或人工设置可能改变日历时间。"
+    },
+    "engineeringContext": "Linux AP 的超时分析应注明使用的时钟基准，避免 NTP 校时后出现伪负耗时。",
+    "commonMistakes": [
+      "误把“单调时钟自动保证不同 ECU 的时标已同步”用于本概念：跨设备对齐仍需同步或偏移分析。"
+    ],
+    "terminology": [
+      {
+        "term": "Monotonic vs Wall Clock",
+        "fullName": "Monotonic Time and Wall-clock Time",
+        "definition": "持续时间与日历时间的用途不同。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux kernel debugging advice",
+        "url": "https://kernel.org/doc/html/latest/process/debugging/index.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch20-042"
+    ],
+    "tags": [
+      "Monotonic vs Wall Clock",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 90,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch20-042",
+    "chapterId": "ch20",
+    "subchapterId": "ch20-s2",
+    "knowledgePointIds": [
+      "Test Double Boundary"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Test Double Boundary",
+    "question": "单元测试把存储接口 stub 为“立即成功”，为什么还需要真实存储集成验证？",
+    "options": [
+      {
+        "id": "A",
+        "text": "因为所有单元测试都没有任何价值"
+      },
+      {
+        "id": "B",
+        "text": "立即成功已涵盖真实设备所有失败模式"
+      },
+      {
+        "id": "C",
+        "text": "只需在 stub 注释中写“仿真真实”"
+      },
+      {
+        "id": "D",
+        "text": "stub 没有覆盖实际延迟、掉电、空间与驱动错误等边界"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "替身用于隔离目标逻辑，集成验证用于检查真实依赖契约；两者证据相互补充。",
+    "optionExplanations": {
+      "A": "单元测试有价值，但证据范围有限。",
+      "B": "成功替身不代表失败与时序行为。",
+      "C": "描述不能扩大实际模型保真度。",
+      "D": "替身用于隔离目标逻辑，集成验证用于检查真实依赖契约；两者证据相互补充。"
+    },
+    "engineeringContext": "关机保存逻辑在 stub 环境通过后，还需验证 NVM busy、写入上界和供电中断恢复。",
+    "commonMistakes": [
+      "误把“因为所有单元测试都没有任何价值”用于本概念：单元测试有价值，但证据范围有限。"
+    ],
+    "terminology": [
+      {
+        "term": "Test Double Boundary",
+        "fullName": "Test-double Model Boundary",
+        "definition": "替身用于隔离目标逻辑，集成验证用于检查真实依赖契约；两者证据相互补充。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux KUnit unit testing documentation",
+        "url": "https://www.kernel.org/doc/html/latest/dev-tools/kunit/index.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch20-043"
+    ],
+    "tags": [
+      "Test Double Boundary",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 90,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch20-043",
+    "chapterId": "ch20",
+    "subchapterId": "ch20-s2",
+    "knowledgePointIds": [
+      "HIL Stimulus Fidelity"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "HIL Stimulus Fidelity",
+    "question": "HIL 把所有未更新的传感器信号始终保持为有效旧值，可能漏掉哪类问题？",
+    "options": [
+      {
+        "id": "A",
+        "text": "必然完整覆盖所有总线故障"
+      },
+      {
+        "id": "B",
+        "text": "无需检查模型边界，因为 HIL 等于实车"
+      },
+      {
+        "id": "C",
+        "text": "数据超龄、丢失和有效性转换相关的接收端反应"
+      },
+      {
+        "id": "D",
+        "text": "只会改变报告的章节编号"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "在环验证需明确模型如何表示 stale、invalid、timeout 与恢复，不能只输出一串看似合理的数字。",
+    "optionExplanations": {
+      "A": "保持旧值无法代表所有通信失效。",
+      "B": "HIL 的能力依赖建模和接口实现。",
+      "C": "在环验证需明确模型如何表示 stale、invalid、timeout 与恢复，不能只输出一串看似合理的数字。",
+      "D": "刺激模型会改变系统看到的运行条件。"
+    },
+    "engineeringContext": "验证 ADCU 传感器断连时，应确认真实接口上的更新确实停止且有效性/超龄逻辑被触发。",
+    "commonMistakes": [
+      "误把“只会改变报告的章节编号”用于本概念：刺激模型会改变系统看到的运行条件。"
+    ],
+    "terminology": [
+      {
+        "term": "HIL Stimulus Fidelity",
+        "fullName": "HIL Stimulus Fidelity",
+        "definition": "在环验证需明确模型如何表示 stale、invalid、timeout 与恢复，不能只输出一串看似合理的数字。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux kernel debugging advice",
+        "url": "https://kernel.org/doc/html/latest/process/debugging/index.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch20-044"
+    ],
+    "tags": [
+      "HIL Stimulus Fidelity",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 90,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch20-044",
+    "chapterId": "ch20",
+    "subchapterId": "ch20-s2",
+    "knowledgePointIds": [
+      "Load vs Endurance Test"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Load vs Endurance Test",
+    "question": "在额定负载下连续运行数日，更直接针对什么测试目标？",
+    "options": [
+      {
+        "id": "A",
+        "text": "自动证明所有边界值都已覆盖"
+      },
+      {
+        "id": "B",
+        "text": "长时间稳定性、资源累积或退化等耐久/持续运行特性"
+      },
+      {
+        "id": "C",
+        "text": "只验证超出规格极限后的崩溃点"
+      },
+      {
+        "id": "D",
+        "text": "只验证某条语句语法正确"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "负载水平、持续时间和观察指标是不同维度；应明确资源泄漏、错误累积、恢复和数据一致性等验收目标。",
+    "optionExplanations": {
+      "A": "持续时间长不等于输入边界覆盖完整。",
+      "B": "负载水平、持续时间和观察指标是不同维度；应明确资源泄漏、错误累积、恢复和数据一致性等验收目标。",
+      "C": "那更接近压力或极限探索，目标不同。",
+      "D": "编译检查不代表长期运行。"
+    },
+    "engineeringContext": "ADCU 长稳测试可观察堆增长、日志空间和通信计数异常，但不替代专门的低压边界试验。",
+    "commonMistakes": [
+      "误把“只验证超出规格极限后的崩溃点”用于本概念：那更接近压力或极限探索，目标不同。"
+    ],
+    "terminology": [
+      {
+        "term": "Load vs Endurance Test",
+        "fullName": "Load and Endurance Testing",
+        "definition": "负载水平、持续时间和观察指标是不同维度；应明确资源泄漏、错误累积、恢复和数据一致性等验收目标。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux kernel debugging advice",
+        "url": "https://kernel.org/doc/html/latest/process/debugging/index.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch20-045"
+    ],
+    "tags": [
+      "Load vs Endurance Test",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 90,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch20-045",
+    "chapterId": "ch20",
+    "subchapterId": "ch20-s2",
+    "knowledgePointIds": [
+      "Negative Test Control"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Negative Test Control",
+    "question": "验证某故障注入用例时，保留同条件但不注入故障的对照，主要有何价值？",
+    "options": [
+      {
+        "id": "A",
+        "text": "帮助区分注入效果与环境本身已有的异常"
+      },
+      {
+        "id": "B",
+        "text": "使故障注入不再需要测量实际刺激"
+      },
+      {
+        "id": "C",
+        "text": "保证因果关系无需重复验证"
+      },
+      {
+        "id": "D",
+        "text": "只是为了把测试数量翻倍"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "对照试验保持关键条件一致，只改变待验证因素，可以减少将背景异常误判为注入反应的风险。",
+    "optionExplanations": {
+      "A": "对照试验保持关键条件一致，只改变待验证因素，可以减少将背景异常误判为注入反应的风险。",
+      "B": "仍需确认注入真实到达目标。",
+      "C": "对照提高证据质量，但不自动完成全部证明。",
+      "D": "其目的不是凑用例数量。"
+    },
+    "engineeringContext": "HIL 本身丢帧时，ECU 的超时反应可能与计划注入无关；无注入对照有助于辨别。",
+    "commonMistakes": [
+      "误把“使故障注入不再需要测量实际刺激”用于本概念：仍需确认注入真实到达目标。"
+    ],
+    "terminology": [
+      {
+        "term": "Negative Test Control",
+        "fullName": "Negative Control in Testing",
+        "definition": "对照试验保持关键条件一致，只改变待验证因素，可以减少将背景异常误判为注入反应的风险。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux fault injection infrastructure",
+        "url": "https://www.kernel.org/doc/html/latest/fault-injection/fault-injection.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch20-046"
+    ],
+    "tags": [
+      "Negative Test Control",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 90,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch20-046",
+    "chapterId": "ch20",
+    "subchapterId": "ch20-s2",
+    "knowledgePointIds": [
+      "UART Log Loss Evidence"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "UART Log Loss Evidence",
+    "question": "UART 日志缺少“收到唤醒请求”，为什么不能直接断定请求未到达？",
+    "options": [
+      {
+        "id": "A",
+        "text": "只要没有文本就必然没有执行"
+      },
+      {
+        "id": "B",
+        "text": "把串口波特率写进问题标题即可证明"
+      },
+      {
+        "id": "C",
+        "text": "必须先关闭全部其他证据采集"
+      },
+      {
+        "id": "D",
+        "text": "日志可能被过滤、丢弃或阻塞，需要结合其他观测接口确认"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "缺少证据与证据表明未发生不同。应检查日志缓冲、级别、丢失计数及时间范围，并与信号、trace 或计数器交叉验证。",
+    "optionExplanations": {
+      "A": "可观测链路本身可能不完整。",
+      "B": "参数记录有用，但不能替代实际数据完整性检查。",
+      "C": "多源对齐证据往往更有帮助。",
+      "D": "缺少证据与证据表明未发生不同。应检查日志缓冲、级别、丢失计数及时间范围，并与信号、trace 或计数器交叉验证。"
+    },
+    "engineeringContext": "启动高负载时日志缓冲可能溢出，分析唤醒路径需保留电源/总线和关键状态观测。",
+    "commonMistakes": [
+      "误把“只要没有文本就必然没有执行”用于本概念：可观测链路本身可能不完整。"
+    ],
+    "terminology": [
+      {
+        "term": "UART Log Loss Evidence",
+        "fullName": "UART Log Loss and Observation Limits",
+        "definition": "缺少证据与证据表明未发生不同。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux kernel debugging advice",
+        "url": "https://kernel.org/doc/html/latest/process/debugging/index.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch20-047"
+    ],
+    "tags": [
+      "UART Log Loss Evidence",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 90,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch20-047",
+    "chapterId": "ch20",
+    "subchapterId": "ch20-s2",
+    "knowledgePointIds": [
+      "Test Configuration Provenance"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Test Configuration Provenance",
+    "question": "相同脚本名和测试报告编号，为什么仍需记录台架、模型和标定版本？",
+    "options": [
+      {
+        "id": "A",
+        "text": "只记录测试人员年龄即可"
+      },
+      {
+        "id": "B",
+        "text": "配置版本只与采购部门相关"
+      },
+      {
+        "id": "C",
+        "text": "这些配置会改变刺激与判据，决定结果能否复现及适用于哪个产品"
+      },
+      {
+        "id": "D",
+        "text": "脚本名字相同就必然所有输入相同"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "测试证据应绑定实际执行输入和环境，尤其是 HIL 模型、网络数据库、软件和硬件组合。",
+    "optionExplanations": {
+      "A": "个人信息不能代替配置溯源。",
+      "B": "工程结果解释同样依赖配置。",
+      "C": "测试证据应绑定实际执行输入和环境，尤其是 HIL 模型、网络数据库、软件和硬件组合。",
+      "D": "文件名不唯一标识内容与运行环境。"
+    },
+    "engineeringContext": "测试模型更新了唤醒过滤逻辑后，同一用例的通过结果不能不加分析地替代旧环境结果。",
+    "commonMistakes": [
+      "误把“脚本名字相同就必然所有输入相同”用于本概念：文件名不唯一标识内容与运行环境。"
+    ],
+    "terminology": [
+      {
+        "term": "Test Configuration Provenance",
+        "fullName": "Test Configuration Provenance",
+        "definition": "测试证据应绑定实际执行输入和环境，尤其是 HIL 模型、网络数据库、软件和硬件组合。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux kernel debugging advice",
+        "url": "https://kernel.org/doc/html/latest/process/debugging/index.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch20-048"
+    ],
+    "tags": [
+      "Test Configuration Provenance",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 90,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch20-048",
+    "chapterId": "ch20",
+    "subchapterId": "ch20-s3",
+    "knowledgePointIds": [
+      "Branch Coverage Calculation"
+    ],
+    "type": "calculation",
+    "difficulty": 3,
+    "title": "Branch Coverage Calculation",
+    "question": "教学覆盖统计：被测函数有 8 个需要统计的分支结果，测试实际执行了其中 5 个不同结果。按已执行分支结果数/总分支结果数计算，覆盖率是多少百分比？",
+    "options": [],
+    "correctAnswers": [
+      "62.5"
+    ],
+    "explanation": "5 个不同已执行结果除以 8 个需要统计的结果，得到 62.5%。重复执行同一分支不应重复增加覆盖元素数。",
+    "optionExplanations": {},
+    "engineeringContext": "覆盖工具报告必须看统计定义；分支覆盖与用例通过率、需求覆盖率不是同一个分母。",
+    "commonMistakes": [
+      "把执行总次数而非不同分支结果数当作分子，或把 5 次通过等同于覆盖 5 个需求。"
+    ],
+    "terminology": [
+      {
+        "term": "Branch Coverage Calculation",
+        "fullName": "Executed Branch Outcomes Coverage",
+        "definition": "5 个不同已执行结果除以 8 个需要统计的结果，得到 62.5%。"
+      }
+    ],
+    "references": [
+      {
+        "title": "GCC gcov test coverage documentation",
+        "url": "https://gcc.gnu.org/onlinedocs/gcc/Gcov.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch20-049"
+    ],
+    "tags": [
+      "Branch Coverage Calculation",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 150,
+    "version": "1.1.0",
+    "verificationStatus": "verified",
+    "numericAnswer": 62.5,
+    "tolerance": 1e-09,
+    "calculationFormula": "C_b=\\frac{5}{8}\\times100\\%=62.5\\%"
+  },
+  {
+    "id": "ch20-049",
+    "chapterId": "ch20",
+    "subchapterId": "ch20-s3",
+    "knowledgePointIds": [
+      "Order-dependent Test State Leakage"
+    ],
+    "type": "code",
+    "difficulty": 3,
+    "title": "Order-dependent Test State Leakage",
+    "question": "教学伪代码中两个测试单独运行都通过，但顺序运行第二个失败。定位共享状态并提出测试隔离修正。",
+    "options": [],
+    "correctAnswers": [
+      "test_A 把全局 wake_flag 改为 true 后未清理，导致 test_B 的起始前提不再成立；用 fixture 在每例前初始化状态，并在结束后清理所拥有的资源；必要时把状态封装到独立对象实例；补充顺序变化和重复执行测试，不能只固定执行顺序掩盖依赖"
+    ],
+    "explanation": "test_A 把全局 wake_flag 改为 true 后未清理，导致 test_B 的起始前提不再成立；用 fixture 在每例前初始化状态，并在结束后清理所拥有的资源；必要时把状态封装到独立对象实例；补充顺序变化和重复执行测试，不能只固定执行顺序掩盖依赖",
+    "optionExplanations": {},
+    "engineeringContext": "测试自身的状态污染可能造成误报或漏报，应与产品的跨周期状态需求区分。",
+    "commonMistakes": [
+      "为使报告变绿只将 test_B 永久放到第一位。"
+    ],
+    "terminology": [
+      {
+        "term": "Order-dependent Test State Leakage",
+        "fullName": "Test Isolation and Shared-state Leakage",
+        "definition": "test_A 把全局 wake_flag 改为 true 后未清理，导致 test_B 的起始前提不再成立；用 fixture 在每例前初始化状态，并在结束后清理所拥有的资源；必要时把状态封装到独立对象实例；补充顺序变化和重复执行测试，不能只固定执行顺序掩盖依赖。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux KUnit unit testing documentation",
+        "url": "https://www.kernel.org/doc/html/latest/dev-tools/kunit/index.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch20-050"
+    ],
+    "tags": [
+      "Order-dependent Test State Leakage",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 240,
+    "version": "1.1.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "test_A 把全局 wake_flag 改为 true 后未清理，导致 test_B 的起始前提不再成立",
+      "用 fixture 在每例前初始化状态，并在结束后清理所拥有的资源",
+      "必要时把状态封装到独立对象实例",
+      "补充顺序变化和重复执行测试，不能只固定执行顺序掩盖依赖"
+    ],
+    "codeBlock": "bool wake_flag = false;\nvoid test_A(void) { wake_flag = true; assert(can_wake()); }\nvoid test_B(void) { assert(wake_flag == false); }",
+    "language": "c"
+  },
+  {
+    "id": "ch20-050",
+    "chapterId": "ch20",
+    "subchapterId": "ch20-s3",
+    "knowledgePointIds": [
+      "Fault Injection Delivery Evidence"
+    ],
+    "type": "troubleshooting",
+    "difficulty": 4,
+    "title": "Fault Injection Delivery Evidence",
+    "question": "台架报告称已注入 CAN 断线，但 ECU 继续收报且没有超时。为什么不能立即判 ECU 超时监控失效，应补哪些证据？",
+    "options": [],
+    "correctAnswers": [
+      "确认注入点、物理/逻辑通道与目标 ECU 是否一致，排除冗余路径或 restbus 仍发报；用目标侧 trace/计数器验证刺激确实到达且最后有效报文时间明确；对照需求定义的 timeout、数据有效性与反应时间观察；只有建立真实输入丢失到无反应的证据链后，才进一步定位 ECU 监控缺陷"
+    ],
+    "explanation": "确认注入点、物理/逻辑通道与目标 ECU 是否一致，排除冗余路径或 restbus 仍发报；用目标侧 trace/计数器验证刺激确实到达且最后有效报文时间明确；对照需求定义的 timeout、数据有效性与反应时间观察；只有建立真实输入丢失到无反应的证据链后，才进一步定位 ECU 监控缺陷",
+    "optionExplanations": {},
+    "engineeringContext": "故障注入命令返回成功只证明工具接受操作，不必然证明被测接口出现了预期故障。",
+    "commonMistakes": [
+      "把测试工具的“注入成功”提示直接当成被测设备已遭受目标故障的证据。"
+    ],
+    "terminology": [
+      {
+        "term": "Fault Injection Delivery Evidence",
+        "fullName": "Fault Injection Delivery and Observation",
+        "definition": "确认注入点、物理/逻辑通道与目标 ECU 是否一致，排除冗余路径或 restbus 仍发报；用目标侧 trace/计数器验证刺激确实到达且最后有效报文时间明确；对照需求定义的 timeout、数据有效性与反应时间观察；只有建立真实输入丢失到无反应的证据链后，才进一步定位 ECU 监控缺陷。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux fault injection infrastructure",
+        "url": "https://www.kernel.org/doc/html/latest/fault-injection/fault-injection.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch20-026"
+    ],
+    "tags": [
+      "Fault Injection Delivery Evidence",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 240,
+    "version": "1.1.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "确认注入点、物理/逻辑通道与目标 ECU 是否一致，排除冗余路径或 restbus 仍发报",
+      "用目标侧 trace/计数器验证刺激确实到达且最后有效报文时间明确",
+      "对照需求定义的 timeout、数据有效性与反应时间观察",
+      "只有建立真实输入丢失到无反应的证据链后，才进一步定位 ECU 监控缺陷"
+    ]
+  }
+]

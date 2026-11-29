@@ -1,0 +1,3163 @@
+[
+  {
+    "id": "ch17-001",
+    "chapterId": "ch17",
+    "subchapterId": "ch17-s1",
+    "knowledgePointIds": [
+      "CIA"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "CIA",
+    "question": "以下哪项最直接损害可用性 Availability？",
+    "options": [
+      {
+        "id": "A",
+        "text": "大量无效请求使合法诊断请求无法及时处理"
+      },
+      {
+        "id": "B",
+        "text": "对合法接收者隐藏保密数据"
+      },
+      {
+        "id": "C",
+        "text": "正常校验通过的消息被按时处理"
+      },
+      {
+        "id": "D",
+        "text": "只修改界面配色且不影响业务"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "CIA 分别关注保密性、完整性与可用性。工程威胁分析要说明受影响资产和安全属性，而不是笼统写“网络不安全”。",
+    "optionExplanations": {
+      "A": "即使数据未泄漏/被改写，服务也可能被耗尽。",
+      "B": "授权策略不等于可用性攻击。",
+      "C": "这是可用性正常的表现。",
+      "D": "配色本身没有体现服务无法获得。"
+    },
+    "engineeringContext": "ADCU 诊断服务需限制异常负载，保证关键业务调度预算。",
+    "commonMistakes": [
+      "认为只要通信加密，拒绝服务风险就自然消失。"
+    ],
+    "terminology": [
+      {
+        "term": "CIA",
+        "fullName": "Confidentiality, Integrity, Availability",
+        "definition": "CIA 分别关注保密性、完整性与可用性。"
+      }
+    ],
+    "references": [
+      {
+        "title": "NIST glossary: availability",
+        "url": "https://csrc.nist.gov/glossary/term/availability"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch17-002"
+    ],
+    "tags": [
+      "CIA",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch17-002",
+    "chapterId": "ch17",
+    "subchapterId": "ch17-s1",
+    "knowledgePointIds": [
+      "Asset"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Asset",
+    "question": "TARA 中什么更适合作为资产描述？",
+    "options": [
+      {
+        "id": "A",
+        "text": "仅列一个 IP 地址且不说明价值"
+      },
+      {
+        "id": "B",
+        "text": "一个已经完成的漏洞利用脚本"
+      },
+      {
+        "id": "C",
+        "text": "只列公司人员考勤表"
+      },
+      {
+        "id": "D",
+        "text": "需要保护的控制指令完整性或诊断密钥保密性"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "资产识别为损害场景和威胁分析建立边界。硬件、数据、功能和相关属性均可纳入，具体清单需由项目上下文决定。",
+    "optionExplanations": {
+      "A": "接口地址可帮助建模，但不充分表达资产及损害。",
+      "B": "它更接近攻击手段，不等于被保护资产。",
+      "C": "与题述 ADCU 控制/诊断边界无直接联系。",
+      "D": "资产应结合价值及需保护属性识别。"
+    },
+    "engineeringContext": "控制输出的完整性和更新授权密钥是不同资产，损害路径和控制措施也不同。",
+    "commonMistakes": [
+      "把“设备”两个字作为所有资产的完整定义。"
+    ],
+    "terminology": [
+      {
+        "term": "Asset",
+        "fullName": "Cybersecurity Asset",
+        "definition": "资产识别为损害场景和威胁分析建立边界。"
+      }
+    ],
+    "references": [
+      {
+        "title": "ISO/SAE 21434:2021 scope",
+        "url": "https://www.iso.org/standard/70918.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch17-003"
+    ],
+    "tags": [
+      "Asset",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch17-003",
+    "chapterId": "ch17",
+    "subchapterId": "ch17-s1",
+    "knowledgePointIds": [
+      "Threat vs Vulnerability"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Threat vs Vulnerability",
+    "question": "“暴露的诊断服务缺少授权检查，攻击者可修改配置”中，缺少授权检查属于什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "业务配置一定无关紧要"
+      },
+      {
+        "id": "B",
+        "text": "物理层 CRC"
+      },
+      {
+        "id": "C",
+        "text": "Vulnerability：可被利用的弱点"
+      },
+      {
+        "id": "D",
+        "text": "安全目标已经达成"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "威胁是可能造成损害的情形或行为；漏洞是可利用弱点。分析时还要描述攻击路径、可行性、损害及风险处理。",
+    "optionExplanations": {
+      "A": "配置可能影响控制与安全行为。",
+      "B": "CRC 是错误检测机制，不是授权弱点的分类。",
+      "C": "攻击者/攻击行为与系统弱点需区分。",
+      "D": "弱点存在不能证明安全目标达成。"
+    },
+    "engineeringContext": "诊断业务能正常响应不意味着其权限检查正确。",
+    "commonMistakes": [
+      "把每个缺陷都叫“攻击”，忽略威胁与弱点的关系。"
+    ],
+    "terminology": [
+      {
+        "term": "Threat vs Vulnerability",
+        "fullName": "Threat and Vulnerability",
+        "definition": "威胁是可能造成损害的情形或行为；漏洞是可利用弱点。"
+      }
+    ],
+    "references": [
+      {
+        "title": "ISO/SAE 21434:2021 scope",
+        "url": "https://www.iso.org/standard/70918.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch17-004"
+    ],
+    "tags": [
+      "Threat vs Vulnerability",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch17-004",
+    "chapterId": "ch17",
+    "subchapterId": "ch17-s1",
+    "knowledgePointIds": [
+      "Attack Surface"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Attack Surface",
+    "question": "减少攻击面的一项直接措施是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "将缺省密码写进用户手册即可"
+      },
+      {
+        "id": "B",
+        "text": "关闭量产不需要的调试服务并验证访问策略"
+      },
+      {
+        "id": "C",
+        "text": "仅隐藏服务名称但仍允许无鉴权访问"
+      },
+      {
+        "id": "D",
+        "text": "把所有 ECU 接入无隔离公共网络"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "攻击面包含外部接口、服务、调试口及信任边界。降低暴露需与维护需求平衡，并检查生产配置而非只检查开发配置。",
+    "optionExplanations": {
+      "A": "公开固定口令不能提供有效授权保护。",
+      "B": "减少外部可达且不必要的入口。",
+      "C": "隐藏不是可靠访问控制。",
+      "D": "这通常增加可达入口和传播路径。"
+    },
+    "engineeringContext": "ADCU 开发镜像的 SSH/JTAG 策略不可未经评估照搬量产。",
+    "commonMistakes": [
+      "仅修改端口号便宣称服务已安全隔离。"
+    ],
+    "terminology": [
+      {
+        "term": "Attack Surface",
+        "fullName": "Attack Surface",
+        "definition": "攻击面包含外部接口、服务、调试口及信任边界。"
+      }
+    ],
+    "references": [
+      {
+        "title": "NIST SP 800-193 Platform Firmware Resiliency",
+        "url": "https://csrc.nist.gov/pubs/sp/800/193/final"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch17-005"
+    ],
+    "tags": [
+      "Attack Surface",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch17-005",
+    "chapterId": "ch17",
+    "subchapterId": "ch17-s1",
+    "knowledgePointIds": [
+      "Secure Boot"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Secure Boot",
+    "question": "Secure Boot 与“Flash 写入成功”的区别是？",
+    "options": [
+      {
+        "id": "A",
+        "text": "前者建立启动镜像授权/完整性验证，后者只说明写入操作完成"
+      },
+      {
+        "id": "B",
+        "text": "写入成功就一定通过签名认证"
+      },
+      {
+        "id": "C",
+        "text": "Secure Boot 只测量电源电压"
+      },
+      {
+        "id": "D",
+        "text": "Secure Boot 保证应用没有任何逻辑 bug"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "可信启动必须依赖受保护信任根和正确验证策略。还需考虑密钥生命周期、回滚防护及恢复，不能用“能启动”证明授权链完整。",
+    "optionExplanations": {
+      "A": "数据写入与被信任执行属于不同验证阶段。",
+      "B": "未经授权的镜像也可能被写入存储。",
+      "C": "启动信任验证不是单纯供电监测。",
+      "D": "签名只能证明授权来源/完整性，不证明软件功能无缺陷。"
+    },
+    "engineeringContext": "DoIP 下载完成后，下一次启动仍可能因签名或版本策略而拒绝镜像。",
+    "commonMistakes": [
+      "把 CRC 校验通过当作来源可信。"
+    ],
+    "terminology": [
+      {
+        "term": "Secure Boot",
+        "fullName": "Secure Boot",
+        "definition": "可信启动必须依赖受保护信任根和正确验证策略。"
+      }
+    ],
+    "references": [
+      {
+        "title": "NIST SP 800-193 Platform Firmware Resiliency",
+        "url": "https://csrc.nist.gov/pubs/sp/800/193/final"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch17-006"
+    ],
+    "tags": [
+      "Secure Boot",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch17-006",
+    "chapterId": "ch17",
+    "subchapterId": "ch17-s1",
+    "knowledgePointIds": [
+      "Hash"
+    ],
+    "type": "single",
+    "difficulty": 3,
+    "title": "Hash",
+    "question": "将升级包的 SHA-256 值随包明文发送，能单独阻止有能力同时替换包和哈希的攻击者吗？",
+    "options": [
+      {
+        "id": "A",
+        "text": "能，因为哈希长度足够长"
+      },
+      {
+        "id": "B",
+        "text": "能，因为哈希就是数字签名"
+      },
+      {
+        "id": "C",
+        "text": "不能，所以哈希对数据完整性完全无用"
+      },
+      {
+        "id": "D",
+        "text": "不能；需要可信认证机制绑定包与授权来源"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "密码学哈希提供摘要和抗篡改构建基础；安全更新需用数字签名或适当认证机制保护摘要和相关元数据的可信性。",
+    "optionExplanations": {
+      "A": "长度不解决哈希值来源不可信的问题。",
+      "B": "哈希与签名不是同一个机制。",
+      "C": "哈希仍可用于可信对照或签名构建，不能全盘否定。",
+      "D": "无密钥哈希本身不证明来源，攻击者可重算。"
+    },
+    "engineeringContext": "下载服务器若只存可一起改写的包与摘要，传输攻击者可能替换二者。",
+    "commonMistakes": [
+      "把无密钥摘要当成授权证明。"
+    ],
+    "terminology": [
+      {
+        "term": "Hash",
+        "fullName": "Cryptographic Hash",
+        "definition": "密码学哈希提供摘要和抗篡改构建基础；安全更新需用数字签名或适当认证机制保护摘要和相关元数据的可信性。"
+      }
+    ],
+    "references": [
+      {
+        "title": "NIST SP 800-193 Platform Firmware Resiliency",
+        "url": "https://csrc.nist.gov/pubs/sp/800/193/final"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch17-007"
+    ],
+    "tags": [
+      "Hash",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch17-007",
+    "chapterId": "ch17",
+    "subchapterId": "ch17-s1",
+    "knowledgePointIds": [
+      "Digital Signature"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Digital Signature",
+    "question": "常见非对称数字签名中，签名与验证密钥如何分工？",
+    "options": [
+      {
+        "id": "A",
+        "text": "把私钥放进每个升级包便于验证"
+      },
+      {
+        "id": "B",
+        "text": "签名就是把文件改成不可读格式"
+      },
+      {
+        "id": "C",
+        "text": "私钥签名，公钥验证"
+      },
+      {
+        "id": "D",
+        "text": "公钥签名，所有人持私钥验证"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "签名用于验证数据完整性与授权签名者相关性；身份可信还依赖公钥绑定、证书或信任根管理。签名不等同加密。",
+    "optionExplanations": {
+      "A": "泄露私钥会破坏授权信任。",
+      "B": "签名并不自动提供文件保密性。",
+      "C": "公钥可分发用于验证，签名私钥必须保护。",
+      "D": "这颠倒了常见签名密钥角色。"
+    },
+    "engineeringContext": "量产 ECU 需要可信验证密钥，离线签名私钥通常不应嵌入可公开升级包。",
+    "commonMistakes": [
+      "认为签名后的固件内容一定不能被读取。"
+    ],
+    "terminology": [
+      {
+        "term": "Digital Signature",
+        "fullName": "Digital Signature",
+        "definition": "签名用于验证数据完整性与授权签名者相关性；身份可信还依赖公钥绑定、证书或信任根管理。"
+      }
+    ],
+    "references": [
+      {
+        "title": "NIST glossary: digital signature",
+        "url": "https://csrc.nist.gov/glossary/term/digital_signature"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch17-008"
+    ],
+    "tags": [
+      "Digital Signature",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch17-008",
+    "chapterId": "ch17",
+    "subchapterId": "ch17-s1",
+    "knowledgePointIds": [
+      "MAC"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "MAC",
+    "question": "关于 MAC（消息认证码），正确的是？",
+    "options": [
+      {
+        "id": "A",
+        "text": "有效 MAC 必然证明消息是最新的"
+      },
+      {
+        "id": "B",
+        "text": "通常由共享秘密密钥与消息计算，用于认证/完整性"
+      },
+      {
+        "id": "C",
+        "text": "这里 MAC 只能指 Ethernet 地址"
+      },
+      {
+        "id": "D",
+        "text": "不需要任何密钥就能认证发送者"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "消息认证码与网络 MAC 地址不同。认证消息还要考虑新鲜度、上下文绑定、密钥分发和更新，不应把算法名当成完整安全方案。",
+    "optionExplanations": {
+      "A": "若未绑定/检查新鲜度，旧有效消息仍可能被重放。",
+      "B": "验证方也持有相应秘密，密钥管理至关重要。",
+      "C": "缩写在不同上下文有不同全称。",
+      "D": "无密钥校验通常不能提供这种认证保证。"
+    },
+    "engineeringContext": "SecOC 需要认证与新鲜度共同检查才能防止部分重放攻击。",
+    "commonMistakes": [
+      "只验证 tag 正确就无条件接受历史报文。"
+    ],
+    "terminology": [
+      {
+        "term": "MAC",
+        "fullName": "Message Authentication Code",
+        "definition": "消息认证码与网络 MAC 地址不同。"
+      }
+    ],
+    "references": [
+      {
+        "title": "NIST glossary: message authentication code",
+        "url": "https://csrc.nist.gov/glossary/term/message_authentication_code"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch17-009"
+    ],
+    "tags": [
+      "MAC",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch17-009",
+    "chapterId": "ch17",
+    "subchapterId": "ch17-s1",
+    "knowledgePointIds": [
+      "SecOC"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "SecOC",
+    "question": "AUTOSAR SecOC 的主要保护目标是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "对受保护 PDU 验证真实性与新鲜度"
+      },
+      {
+        "id": "B",
+        "text": "默认加密车内所有业务数据"
+      },
+      {
+        "id": "C",
+        "text": "自动生成整车所有密钥生命周期策略"
+      },
+      {
+        "id": "D",
+        "text": "代替物理 CAN 终端电阻"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "SecOC 通过认证信息及新鲜度处理保护指定通信链。数据标识、载荷、完整新鲜度及截断长度等取决于配置和采用版本。",
+    "optionExplanations": {
+      "A": "这针对未授权修改与重放等风险。",
+      "B": "SecOC 不应被简单宣传为所有数据的保密加密。",
+      "C": "协议机制不等于完整项目密钥管理。",
+      "D": "安全协议无法替代总线物理设计。"
+    },
+    "engineeringContext": "抓包看到明文载荷并不必然说明 SecOC 未工作，它主要提供认证/完整性和防重放机制。",
+    "commonMistakes": [
+      "把保密性与消息认证混为一谈。"
+    ],
+    "terminology": [
+      {
+        "term": "SecOC",
+        "fullName": "Secure Onboard Communication",
+        "definition": "SecOC 通过认证信息及新鲜度处理保护指定通信链。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR FO R22-11 SecOC Protocol",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/FO/AUTOSAR_PRS_SecOcProtocol.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch17-010"
+    ],
+    "tags": [
+      "SecOC",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch17-010",
+    "chapterId": "ch17",
+    "subchapterId": "ch17-s2",
+    "knowledgePointIds": [
+      "Freshness Value"
+    ],
+    "type": "single",
+    "difficulty": 3,
+    "title": "Freshness Value",
+    "question": "有效旧报文被再次发送时，防止被当作新数据接受的关键机制是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "只保留原来的有效 MAC，不记录任何历史"
+      },
+      {
+        "id": "B",
+        "text": "只校验 CAN CRC"
+      },
+      {
+        "id": "C",
+        "text": "增加界面刷新频率"
+      },
+      {
+        "id": "D",
+        "text": "把受认证的新鲜度与接收侧状态/窗口一起校验"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "新鲜度可用计数器或时间戳构造，但重启同步、丢帧和回绕必须设计。仅在载荷里放一个可被改写的计数器也不够。",
+    "optionExplanations": {
+      "A": "旧报文的 MAC 仍可能有效。",
+      "B": "攻击者可重放一帧物理格式正确的消息。",
+      "C": "UI 刷新不改变接收安全判据。",
+      "D": "计数或时间必须参与认证及有效性判断。"
+    },
+    "engineeringContext": "掉电后计数状态回退可能造成拒收或扩大重放窗口，需定义恢复策略。",
+    "commonMistakes": [
+      "Freshness 字段出现就认定防重放已成立。"
+    ],
+    "terminology": [
+      {
+        "term": "Freshness Value",
+        "fullName": "Freshness Value",
+        "definition": "新鲜度可用计数器或时间戳构造，但重启同步、丢帧和回绕必须设计。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR FO R22-11 SecOC Protocol",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/FO/AUTOSAR_PRS_SecOcProtocol.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch17-011"
+    ],
+    "tags": [
+      "Freshness Value",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch17-011",
+    "chapterId": "ch17",
+    "subchapterId": "ch17-s2",
+    "knowledgePointIds": [
+      "TLS"
+    ],
+    "type": "single",
+    "difficulty": 3,
+    "title": "TLS",
+    "question": "TLS 保护升级下载通道后，为什么通常仍需要升级镜像签名验证？",
+    "options": [
+      {
+        "id": "A",
+        "text": "有 TLS 就可允许任意来源镜像执行"
+      },
+      {
+        "id": "B",
+        "text": "签名能替代所有网络可用性控制"
+      },
+      {
+        "id": "C",
+        "text": "通道安全与端到端制品授权/持久完整性是不同边界"
+      },
+      {
+        "id": "D",
+        "text": "TLS 完全不涉及任何加密"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "TLS 保护连接双方之间的传输；可信更新还应验证镜像来源、目标、版本和授权。保护层互补，不能相互偷换。",
+    "optionExplanations": {
+      "A": "通道对端身份不替代设备镜像授权策略。",
+      "B": "制品签名不能防止所有网络阻断。",
+      "C": "镜像在转存、缓存和离线传递后仍需验证。",
+      "D": "TLS 的目的包含安全通道保护。"
+    },
+    "engineeringContext": "云到 T-Box 的 TLS 不自动证明 T-Box 之后缓存/转发的镜像满足 ADCU 启动授权。",
+    "commonMistakes": [
+      "以 HTTPS 下载成功代替设备端镜像认证。"
+    ],
+    "terminology": [
+      {
+        "term": "TLS",
+        "fullName": "Transport Layer Security",
+        "definition": "TLS 保护连接双方之间的传输；可信更新还应验证镜像来源、目标、版本和授权。"
+      }
+    ],
+    "references": [
+      {
+        "title": "IETF RFC 8446 TLS 1.3",
+        "url": "https://www.rfc-editor.org/rfc/rfc8446"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch17-012"
+    ],
+    "tags": [
+      "TLS",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch17-012",
+    "chapterId": "ch17",
+    "subchapterId": "ch17-s2",
+    "knowledgePointIds": [
+      "HSM / TEE"
+    ],
+    "type": "single",
+    "difficulty": 3,
+    "title": "HSM / TEE",
+    "question": "关于 HSM 与 TEE，最准确的结论是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "只要名字含 Secure 就无需威胁分析"
+      },
+      {
+        "id": "B",
+        "text": "两者可支持隔离/保护敏感操作，但能力与边界依平台实现"
+      },
+      {
+        "id": "C",
+        "text": "任何 HSM 都自动修复所有应用漏洞"
+      },
+      {
+        "id": "D",
+        "text": "TEE 保证整个操作系统无缺陷"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "应说明密钥能否导出、谁可调用操作、访问权限、启动信任和攻击模型。HSM/TEE 不是无条件的“系统安全开关”。",
+    "optionExplanations": {
+      "A": "名称不能替代资产、边界和假设评审。",
+      "B": "需查具体硬件和信任模型。",
+      "C": "受保护密码操作不能纠正任意业务缺陷。",
+      "D": "TEE 的边界并不覆盖所有软件行为。"
+    },
+    "engineeringContext": "诊断进程即使不能读取私钥，也可能被错误授权调用签名操作，接口权限仍是重点。",
+    "commonMistakes": [
+      "只检查私钥不可读，忽略敏感操作可被滥用。"
+    ],
+    "terminology": [
+      {
+        "term": "HSM / TEE",
+        "fullName": "Hardware Security Module / Trusted Execution Environment",
+        "definition": "应说明密钥能否导出、谁可调用操作、访问权限、启动信任和攻击模型。"
+      }
+    ],
+    "references": [
+      {
+        "title": "NIST SP 800-193 Platform Firmware Resiliency",
+        "url": "https://csrc.nist.gov/pubs/sp/800/193/final"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch17-013"
+    ],
+    "tags": [
+      "HSM / TEE",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch17-013",
+    "chapterId": "ch17",
+    "subchapterId": "ch17-s2",
+    "knowledgePointIds": [
+      "UN R155 / R156"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "UN R155 / R156",
+    "question": "UN R155 与 UN R156 的主题匹配是？",
+    "options": [
+      {
+        "id": "A",
+        "text": "R155 涉及车辆网络安全及 CSMS；R156 涉及软件更新及 SUMS"
+      },
+      {
+        "id": "B",
+        "text": "R155 定义 CAN 仲裁，R156 定义 Ethernet VLAN"
+      },
+      {
+        "id": "C",
+        "text": "两者只规定编译器优化等级"
+      },
+      {
+        "id": "D",
+        "text": "遵循某密码算法就自动满足全部管理体系要求"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "本题只比较官方公布主题，不给出具体市场的法律适用结论。网络安全管理与软件更新管理都需要全生命周期活动和证据。",
+    "optionExplanations": {
+      "A": "两者主题不同，适用范围/生效要求应按具体法规版本及市场确认。",
+      "B": "这些不是法规主题。",
+      "C": "监管体系不等于编译参数。",
+      "D": "技术措施不能替代完整组织流程与证据。"
+    },
+    "engineeringContext": "需求引用法规时，应记录采用版本、车辆类型、市场和责任分工。",
+    "commonMistakes": [
+      "把标准/法规名当作无需展开的单条技术要求。"
+    ],
+    "terminology": [
+      {
+        "term": "UN R155 / R156",
+        "fullName": "Cybersecurity / Software Update Management Systems",
+        "definition": "本题只比较官方公布主题，不给出具体市场的法律适用结论。"
+      }
+    ],
+    "references": [
+      {
+        "title": "UK VCA: UN R155 and R156 overview",
+        "url": "https://www.vehicle-certification-agency.gov.uk/connected-and-automated-vehicles/cyber-security-and-software-updating/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch17-014"
+    ],
+    "tags": [
+      "UN R155 / R156",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch17-014",
+    "chapterId": "ch17",
+    "subchapterId": "ch17-s2",
+    "knowledgePointIds": [
+      "Secure Diagnostic Access"
+    ],
+    "type": "multiple",
+    "difficulty": 3,
+    "title": "Secure Diagnostic Access",
+    "question": "设计诊断授权时，哪些原则合理？（多选）",
+    "options": [
+      {
+        "id": "A",
+        "text": "限制失败尝试并保护凭据和安全日志"
+      },
+      {
+        "id": "B",
+        "text": "所有车辆共用公开固定解锁密钥"
+      },
+      {
+        "id": "C",
+        "text": "只要进入编程会话就允许任意写入"
+      },
+      {
+        "id": "D",
+        "text": "按服务/会话/角色及风险定义最小权限"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "D"
+    ],
+    "explanation": "诊断安全不仅是 seed/key 算法，还涉及身份、授权、重放、限速、生命周期和维修恢复。安全访问具体条件由项目规范定义。",
+    "optionExplanations": {
+      "A": "可降低暴力尝试及凭据泄漏风险。",
+      "B": "一处泄漏可能影响整个车队。",
+      "C": "会话不是所有操作的授权证明。",
+      "D": "不同行为不应无条件共享最高权限。"
+    },
+    "engineeringContext": "DoIP 服务对外可达时，应同时考虑网关隔离和应用级授权。",
+    "commonMistakes": [
+      "把进入 Programming Session 等同经过身份认证。"
+    ],
+    "terminology": [
+      {
+        "term": "Secure Diagnostic Access",
+        "fullName": "Secure Diagnostic Access",
+        "definition": "诊断安全不仅是 seed/key 算法，还涉及身份、授权、重放、限速、生命周期和维修恢复。"
+      }
+    ],
+    "references": [
+      {
+        "title": "ISO/SAE 21434:2021 scope",
+        "url": "https://www.iso.org/standard/70918.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch17-015"
+    ],
+    "tags": [
+      "Secure Diagnostic Access",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch17-015",
+    "chapterId": "ch17",
+    "subchapterId": "ch17-s2",
+    "knowledgePointIds": [
+      "MAC Guess Probability"
+    ],
+    "type": "calculation",
+    "difficulty": 3,
+    "title": "MAC Guess Probability",
+    "question": "教学理想模型：tag 为均匀 16 bit，攻击者单次盲猜成功概率的分母是多少？以“1/N”的 N 作答，忽略协议限制。",
+    "options": [],
+    "correctAnswers": [
+      "65536"
+    ],
+    "explanation": "2^16=65536，单次盲猜概率为 1/65536。此理想模型不包含尝试次数、密钥泄漏、实现缺陷和速率限制；不可据此独立选定量产 tag 长度。",
+    "optionExplanations": {},
+    "engineeringContext": "截断 MAC 节省带宽，却需要风险分析、限速和消息频率评估。",
+    "commonMistakes": [
+      "仅看一次盲猜概率而忽略大量重复尝试。"
+    ],
+    "terminology": [
+      {
+        "term": "MAC Guess Probability",
+        "fullName": "Message Authentication Code Guess Probability",
+        "definition": "2^16=65536，单次盲猜概率为 1/65536。"
+      }
+    ],
+    "references": [
+      {
+        "title": "NIST glossary: message authentication code",
+        "url": "https://csrc.nist.gov/glossary/term/message_authentication_code"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch17-016"
+    ],
+    "tags": [
+      "MAC Guess Probability",
+      "ADCU",
+      "教学假设"
+    ],
+    "estimatedTime": 180,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "numericAnswer": 65536,
+    "tolerance": 0.001,
+    "calculationFormula": "p = 1 / 2^t, t = 16"
+  },
+  {
+    "id": "ch17-016",
+    "chapterId": "ch17",
+    "subchapterId": "ch17-s2",
+    "knowledgePointIds": [
+      "Replay after Reset"
+    ],
+    "type": "scenario",
+    "difficulty": 4,
+    "title": "Replay after Reset",
+    "question": "SecOC 接收 ECU 重启后丢失新鲜度状态，如何避免既误拒合法消息又接受旧重放？",
+    "options": [],
+    "correctAnswers": [
+      "需定义受认证的重新同步/初始化、持久化或单调状态来源、允许窗口和失步恢复，并验证掉电回退、计数回绕、丢包和攻击注入。具体策略按系统新鲜度管理方案设计；不能为了恢复通信无条件接受任意首帧。"
+    ],
+    "explanation": "需定义受认证的重新同步/初始化、持久化或单调状态来源、允许窗口和失步恢复，并验证掉电回退、计数回绕、丢包和攻击注入。具体策略按系统新鲜度管理方案设计；不能为了恢复通信无条件接受任意首帧。",
+    "optionExplanations": {},
+    "engineeringContext": "低功耗唤醒路径也会影响新鲜度上下文，需与安全和电源管理联合评审。",
+    "commonMistakes": [
+      "重启后暂时关闭认证直到网络恢复。"
+    ],
+    "terminology": [
+      {
+        "term": "Replay after Reset",
+        "fullName": "Replay after Reset",
+        "definition": "需定义受认证的重新同步/初始化、持久化或单调状态来源、允许窗口和失步恢复，并验证掉电回退、计数回绕、丢包和攻击注入。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR FO R22-11 SecOC Protocol",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/FO/AUTOSAR_PRS_SecOcProtocol.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch17-017"
+    ],
+    "tags": [
+      "Replay after Reset",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 180,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "识别状态丢失风险",
+      "同步必须有可信依据",
+      "覆盖重启/回绕/攻击"
+    ]
+  },
+  {
+    "id": "ch17-017",
+    "chapterId": "ch17",
+    "subchapterId": "ch17-s2",
+    "knowledgePointIds": [
+      "Secure Boot Chain"
+    ],
+    "type": "short",
+    "difficulty": 3,
+    "title": "Secure Boot Chain",
+    "question": "用 BootROM→Bootloader→OS 举例解释 Chain of Trust，并说明起点为何必须受保护。",
+    "options": [],
+    "correctAnswers": [
+      "每个受信阶段按已建立的密钥/策略验证下一阶段，验证成功才转交执行。起点或根公钥若可被攻击者任意替换，后续检查可能全部由恶意代码伪造。还需考虑配置、版本、恢复路径及失败反应。"
+    ],
+    "explanation": "每个受信阶段按已建立的密钥/策略验证下一阶段，验证成功才转交执行。起点或根公钥若可被攻击者任意替换，后续检查可能全部由恶意代码伪造。还需考虑配置、版本、恢复路径及失败反应。",
+    "optionExplanations": {},
+    "engineeringContext": "只给 OS 镜像加签而保留可任意修改的一级 bootloader，可能无法建立完整信任链。",
+    "commonMistakes": [
+      "启动日志出现“verified”就认为验证过程不可绕过。"
+    ],
+    "terminology": [
+      {
+        "term": "Secure Boot Chain",
+        "fullName": "Chain of Trust",
+        "definition": "每个受信阶段按已建立的密钥/策略验证下一阶段，验证成功才转交执行。"
+      }
+    ],
+    "references": [
+      {
+        "title": "NIST SP 800-193 Platform Firmware Resiliency",
+        "url": "https://csrc.nist.gov/pubs/sp/800/193/final"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch17-018"
+    ],
+    "tags": [
+      "Secure Boot Chain",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 180,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "逐级验证再执行",
+      "解释可信起点",
+      "覆盖失败/恢复"
+    ]
+  },
+  {
+    "id": "ch17-018",
+    "chapterId": "ch17",
+    "subchapterId": "ch17-s3",
+    "knowledgePointIds": [
+      "Key Lifecycle"
+    ],
+    "type": "short",
+    "difficulty": 4,
+    "title": "Key Lifecycle",
+    "question": "升级签名私钥泄漏后，为什么“重新生成一把密钥”还不构成完整修复？",
+    "options": [],
+    "correctAnswers": [
+      "还需识别受影响设备/制品、撤销或限制旧密钥、以可信路径发布新信任材料、处理无法联网设备、审计恶意签名可能性并验证回滚/恢复策略。若设备继续信任旧密钥，攻击者仍可签发被接受镜像。"
+    ],
+    "explanation": "还需识别受影响设备/制品、撤销或限制旧密钥、以可信路径发布新信任材料、处理无法联网设备、审计恶意签名可能性并验证回滚/恢复策略。若设备继续信任旧密钥，攻击者仍可签发被接受镜像。",
+    "optionExplanations": {},
+    "engineeringContext": "车队密钥轮换需兼顾长期离线车辆和维修刷写链路。",
+    "commonMistakes": [
+      "仅更新服务器私钥文件，忽略 ECU 信任列表。"
+    ],
+    "terminology": [
+      {
+        "term": "Key Lifecycle",
+        "fullName": "Cryptographic Key Lifecycle",
+        "definition": "还需识别受影响设备/制品、撤销或限制旧密钥、以可信路径发布新信任材料、处理无法联网设备、审计恶意签名可能性并验证回滚/恢复策略。"
+      }
+    ],
+    "references": [
+      {
+        "title": "NIST SP 800-193 Platform Firmware Resiliency",
+        "url": "https://csrc.nist.gov/pubs/sp/800/193/final"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch17-019"
+    ],
+    "tags": [
+      "Key Lifecycle",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 180,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "撤销旧信任",
+      "可信更新与设备覆盖",
+      "事件审计和恢复"
+    ]
+  },
+  {
+    "id": "ch17-019",
+    "chapterId": "ch17",
+    "subchapterId": "ch17-s3",
+    "knowledgePointIds": [
+      "Anti-rollback"
+    ],
+    "type": "scenario",
+    "difficulty": 4,
+    "title": "Anti-rollback",
+    "question": "旧固件有合法签名但存在已知漏洞，设备是否应只因为签名正确而接受？说明还需什么策略。",
+    "options": [],
+    "correctAnswers": [
+      "签名正确不代表版本仍被授权。需按项目定义验证安全版本/回滚策略、可信单调状态和兼容性，并提供受控恢复。功能 A/B 回退与安全反回滚需协调，不能把“允许恢复”变成任意降级入口。"
+    ],
+    "explanation": "签名正确不代表版本仍被授权。需按项目定义验证安全版本/回滚策略、可信单调状态和兼容性，并提供受控恢复。功能 A/B 回退与安全反回滚需协调，不能把“允许恢复”变成任意降级入口。",
+    "optionExplanations": {},
+    "engineeringContext": "A/B 更新失败时回退版本可能已不满足安全策略，需提前定义可接受基线。",
+    "commonMistakes": [
+      "把所有签过名的历史镜像永久视为安全。"
+    ],
+    "terminology": [
+      {
+        "term": "Anti-rollback",
+        "fullName": "Anti-rollback",
+        "definition": "签名正确不代表版本仍被授权。"
+      }
+    ],
+    "references": [
+      {
+        "title": "NIST SP 800-193 Platform Firmware Resiliency",
+        "url": "https://csrc.nist.gov/pubs/sp/800/193/final"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch17-020"
+    ],
+    "tags": [
+      "Anti-rollback",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 180,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "区分来源与版本授权",
+      "可信版本状态",
+      "协调恢复和兼容性"
+    ]
+  },
+  {
+    "id": "ch17-020",
+    "chapterId": "ch17",
+    "subchapterId": "ch17-s3",
+    "knowledgePointIds": [
+      "Threat Modeling Boundary"
+    ],
+    "type": "scenario",
+    "difficulty": 4,
+    "title": "Threat Modeling Boundary",
+    "question": "ADCU 经网关开放 DoIP 给维修工具。请画出文字信任边界并列出至少三类控制措施。",
+    "options": [],
+    "correctAnswers": [
+      "边界可分外部维修工具→车辆入口/网关→ADCU 网络服务→诊断业务→Flash/密钥资产。措施包括网络访问限制与速率控制、工具身份与分级授权、输入长度/状态校验、镜像认证和安全日志；每层说明失效后影响及验证方法。"
+    ],
+    "explanation": "边界可分外部维修工具→车辆入口/网关→ADCU 网络服务→诊断业务→Flash/密钥资产。措施包括网络访问限制与速率控制、工具身份与分级授权、输入长度/状态校验、镜像认证和安全日志；每层说明失效后影响及验证方法。",
+    "optionExplanations": {},
+    "engineeringContext": "网关允许路由不应自动意味着 ADCU 允许敏感服务执行。",
+    "commonMistakes": [
+      "只有一张网络拓扑而没有权限边界。"
+    ],
+    "terminology": [
+      {
+        "term": "Threat Modeling Boundary",
+        "fullName": "Threat Modeling Boundary",
+        "definition": "边界可分外部维修工具→车辆入口/网关→ADCU 网络服务→诊断业务→Flash/密钥资产。"
+      }
+    ],
+    "references": [
+      {
+        "title": "ISO/SAE 21434:2021 scope",
+        "url": "https://www.iso.org/standard/70918.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch17-021"
+    ],
+    "tags": [
+      "Threat Modeling Boundary",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 180,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "明确至少两层边界",
+      "措施映射到资产/威胁",
+      "包含验证和失败处理"
+    ]
+  },
+  {
+    "id": "ch17-021",
+    "chapterId": "ch17",
+    "subchapterId": "ch17-s3",
+    "knowledgePointIds": [
+      "Certificate Validation"
+    ],
+    "type": "troubleshooting",
+    "difficulty": 4,
+    "title": "Certificate Validation",
+    "question": "TLS 握手因证书校验失败而中断，为什么不应把“关闭证书验证”作为最终修复？给出证据检查项。",
+    "options": [],
+    "correctAnswers": [
+      "关闭校验会失去预期对端身份验证。应核对设备可信时间、证书有效期、主机名/身份、信任链、根证书和算法支持，以及吊销/策略要求；保存具体错误与链条信息，在明确威胁模型下修复配置。"
+    ],
+    "explanation": "关闭校验会失去预期对端身份验证。应核对设备可信时间、证书有效期、主机名/身份、信任链、根证书和算法支持，以及吊销/策略要求；保存具体错误与链条信息，在明确威胁模型下修复配置。",
+    "optionExplanations": {},
+    "engineeringContext": "长期离线车辆时间异常常造成证书问题，但不能简单通过跳过验证解决。",
+    "commonMistakes": [
+      "把握手能连上作为通信安全的唯一标准。"
+    ],
+    "terminology": [
+      {
+        "term": "Certificate Validation",
+        "fullName": "Public Key Certificate Validation",
+        "definition": "关闭校验会失去预期对端身份验证。"
+      }
+    ],
+    "references": [
+      {
+        "title": "IETF RFC 8446 TLS 1.3",
+        "url": "https://www.rfc-editor.org/rfc/rfc8446"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch17-022"
+    ],
+    "tags": [
+      "Certificate Validation",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 180,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "说明身份验证损失",
+      "核对时间/身份/链",
+      "修复具体原因"
+    ]
+  },
+  {
+    "id": "ch17-022",
+    "chapterId": "ch17",
+    "subchapterId": "ch17-s3",
+    "knowledgePointIds": [
+      "Security Logging"
+    ],
+    "type": "requirement",
+    "difficulty": 3,
+    "title": "Security Logging",
+    "question": "评审：“发生任何安全异常时，把所有明文密钥和完整请求写日志，便于定位。”",
+    "options": [],
+    "correctAnswers": [
+      "应记录有用事件元数据、结果、关联标识与受控脱敏证据，禁止无必要泄漏秘密/个人数据；定义日志访问权限、完整性、保留、容量和异常负载策略。日志系统也要避免被大量请求耗尽。具体字段依据事件响应需求评审。"
+    ],
+    "explanation": "应记录有用事件元数据、结果、关联标识与受控脱敏证据，禁止无必要泄漏秘密/个人数据；定义日志访问权限、完整性、保留、容量和异常负载策略。日志系统也要避免被大量请求耗尽。具体字段依据事件响应需求评审。",
+    "optionExplanations": {},
+    "engineeringContext": "维修包往往流经多个团队，调试方便不能成为泄漏车队凭据的原因。",
+    "commonMistakes": [
+      "只在 UI 隐藏密钥，却把完整值写入可下载日志。"
+    ],
+    "terminology": [
+      {
+        "term": "Security Logging",
+        "fullName": "Security Event Logging",
+        "definition": "应记录有用事件元数据、结果、关联标识与受控脱敏证据，禁止无必要泄漏秘密/个人数据；定义日志访问权限、完整性、保留、容量和异常负载策略。"
+      }
+    ],
+    "references": [
+      {
+        "title": "NIST SP 800-193 Platform Firmware Resiliency",
+        "url": "https://csrc.nist.gov/pubs/sp/800/193/final"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch17-023"
+    ],
+    "tags": [
+      "Security Logging",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 180,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "保护秘密与敏感数据",
+      "定义访问/完整性/容量",
+      "保留可关联证据"
+    ]
+  },
+  {
+    "id": "ch17-023",
+    "chapterId": "ch17",
+    "subchapterId": "ch17-s3",
+    "knowledgePointIds": [
+      "Security vs CRC"
+    ],
+    "type": "short",
+    "difficulty": 2,
+    "title": "Security vs CRC",
+    "question": "为什么 CAN CRC 与密码学消息认证不能互相替代？",
+    "options": [],
+    "correctAnswers": [
+      "CRC 面向意外传输错误检测，不含秘密授权依据，能构造报文的攻击者通常可重算；消息认证针对未经授权修改/伪造，但不能替代物理层错误处理，也需新鲜度和密钥管理。两者保护的威胁模型不同。"
+    ],
+    "explanation": "CRC 面向意外传输错误检测，不含秘密授权依据，能构造报文的攻击者通常可重算；消息认证针对未经授权修改/伪造，但不能替代物理层错误处理，也需新鲜度和密钥管理。两者保护的威胁模型不同。",
+    "optionExplanations": {},
+    "engineeringContext": "安全抓包分析要分别检查帧合法性、消息真实性与时效性。",
+    "commonMistakes": [
+      "CRC 正确就认为报文一定来自合法 ECU。"
+    ],
+    "terminology": [
+      {
+        "term": "Security vs CRC",
+        "fullName": "Cryptographic Authentication vs CRC",
+        "definition": "CRC 面向意外传输错误检测，不含秘密授权依据，能构造报文的攻击者通常可重算；消息认证针对未经授权修改/伪造，但不能替代物理层错误处理，也需新鲜度和密钥管理。"
+      }
+    ],
+    "references": [
+      {
+        "title": "NIST glossary: message authentication code",
+        "url": "https://csrc.nist.gov/glossary/term/message_authentication_code"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch17-024"
+    ],
+    "tags": [
+      "Security vs CRC",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 180,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "区分意外错误与主动攻击",
+      "解释无密钥可重算",
+      "说明保护互补"
+    ]
+  },
+  {
+    "id": "ch17-024",
+    "chapterId": "ch17",
+    "subchapterId": "ch17-s3",
+    "knowledgePointIds": [
+      "TARA Risk Treatment"
+    ],
+    "type": "short",
+    "difficulty": 4,
+    "title": "TARA Risk Treatment",
+    "question": "TARA 得出高风险威胁后，除了“使用加密”还应记录什么才能形成可追踪的工程闭环？",
+    "options": [],
+    "correctAnswers": [
+      "明确资产/损害场景、威胁和攻击路径、风险判断假设、处理决定及理由、具体安全目标/需求、责任与验证证据、残余风险和监控更新机制。加密只有在对应威胁与边界明确时才可能成为有效控制。"
+    ],
+    "explanation": "明确资产/损害场景、威胁和攻击路径、风险判断假设、处理决定及理由、具体安全目标/需求、责任与验证证据、残余风险和监控更新机制。加密只有在对应威胁与边界明确时才可能成为有效控制。",
+    "optionExplanations": {},
+    "engineeringContext": "拒绝服务风险未必能靠加密解决，应按攻击路径选择控制。",
+    "commonMistakes": [
+      "以一行“采用 AES”替代风险处理论证。"
+    ],
+    "terminology": [
+      {
+        "term": "TARA Risk Treatment",
+        "fullName": "Threat Analysis and Risk Assessment",
+        "definition": "明确资产/损害场景、威胁和攻击路径、风险判断假设、处理决定及理由、具体安全目标/需求、责任与验证证据、残余风险和监控更新机制。"
+      }
+    ],
+    "references": [
+      {
+        "title": "ISO/SAE 21434:2021 scope",
+        "url": "https://www.iso.org/standard/70918.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch17-025"
+    ],
+    "tags": [
+      "TARA Risk Treatment",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 180,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "完整风险上下文",
+      "需求分配与验证",
+      "残余风险和持续管理"
+    ]
+  },
+  {
+    "id": "ch17-025",
+    "chapterId": "ch17",
+    "subchapterId": "ch17-s3",
+    "knowledgePointIds": [
+      "Secure Update Failure Policy"
+    ],
+    "type": "requirement",
+    "difficulty": 4,
+    "title": "Secure Update Failure Policy",
+    "question": "需求“签名失败时为避免车辆不可用，继续执行新镜像”有什么问题？请给出可审查的替代方向。",
+    "options": [],
+    "correctAnswers": [
+      "这使认证失败路径绕过授权保护。应拒绝未通过验证的镜像，保留可信可启动版本或进入受保护恢复模式，记录失败并限制重试；可用性目标需通过可信恢复/A-B 方案实现，不能依赖执行不可信代码。"
+    ],
+    "explanation": "这使认证失败路径绕过授权保护。应拒绝未通过验证的镜像，保留可信可启动版本或进入受保护恢复模式，记录失败并限制重试；可用性目标需通过可信恢复/A-B 方案实现，不能依赖执行不可信代码。",
+    "optionExplanations": {},
+    "engineeringContext": "刷写成功但启动认证失败应提前设计回退及维修方案。",
+    "commonMistakes": [
+      "把安全验证只当作可随意忽略的提示。"
+    ],
+    "terminology": [
+      {
+        "term": "Secure Update Failure Policy",
+        "fullName": "Secure Update Failure Policy",
+        "definition": "这使认证失败路径绕过授权保护。"
+      }
+    ],
+    "references": [
+      {
+        "title": "NIST SP 800-193 Platform Firmware Resiliency",
+        "url": "https://csrc.nist.gov/pubs/sp/800/193/final"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch17-001"
+    ],
+    "tags": [
+      "Secure Update Failure Policy",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 180,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "指出授权绕过",
+      "可信保留/恢复路径",
+      "失败记录与验证"
+    ]
+  },
+  {
+    "id": "ch17-026",
+    "chapterId": "ch17",
+    "subchapterId": "ch17-s1",
+    "knowledgePointIds": [
+      "TARA Abbreviation"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "TARA Abbreviation",
+    "question": "汽车网络安全工程中的 TARA 通常展开为何？",
+    "options": [
+      {
+        "id": "A",
+        "text": "Timing Allocation and Resource Assignment，时序和资源分配"
+      },
+      {
+        "id": "B",
+        "text": "Test Automation and Result Archive，自动测试归档"
+      },
+      {
+        "id": "C",
+        "text": "Thermal Analysis and Recovery Algorithm，热分析恢复算法"
+      },
+      {
+        "id": "D",
+        "text": "Threat Analysis and Risk Assessment，威胁分析与风险评估"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "TARA 组织威胁与风险相关分析，需连接资产、损害场景、攻击路径及处理决策，不能只列安全功能清单。",
+    "optionExplanations": {
+      "A": "这属于性能/架构活动，不是网络安全 TARA。",
+      "B": "测试归档不构成威胁分析与风险评估。",
+      "C": "这不是汽车网络安全语境的缩写含义。",
+      "D": "TARA 组织威胁与风险相关分析，需连接资产、损害场景、攻击路径及处理决策，不能只列安全功能清单。"
+    },
+    "engineeringContext": "为 ADCU 诊断口制定访问控制前，先明确受保护资产和攻击场景，避免照搬与威胁无关的机制。",
+    "commonMistakes": [
+      "误把“Timing Allocation and Resource Assignment，时序和资源分配”用于本概念：这属于性能/架构活动，不是网络安全 TARA。"
+    ],
+    "terminology": [
+      {
+        "term": "TARA Abbreviation",
+        "fullName": "Threat Analysis and Risk Assessment",
+        "definition": "TARA 组织威胁与风险相关分析，需连接资产、损害场景、攻击路径及处理决策，不能只列安全功能清单。"
+      }
+    ],
+    "references": [
+      {
+        "title": "NIST SP 800-193: Platform Firmware Resiliency",
+        "url": "https://csrc.nist.gov/pubs/sp/800/193/final"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch17-027"
+    ],
+    "tags": [
+      "TARA Abbreviation",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch17-027",
+    "chapterId": "ch17",
+    "subchapterId": "ch17-s1",
+    "knowledgePointIds": [
+      "Symmetric Cryptography"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Symmetric Cryptography",
+    "question": "对称密码的基本密钥关系是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "加解密都不使用密钥"
+      },
+      {
+        "id": "B",
+        "text": "只要有两个通信端点就属于非对称密码"
+      },
+      {
+        "id": "C",
+        "text": "加密与解密使用相同的秘密密钥或可直接关联的秘密密钥"
+      },
+      {
+        "id": "D",
+        "text": "加密密钥必须全世界公开且不需保护"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "对称密码依赖通信方保护共享秘密；算法是否公开与密钥是否需要保密是两个问题。",
+    "optionExplanations": {
+      "A": "哈希等无密钥计算不能这样当成对称加密。",
+      "B": "通信端点数量不决定密钥类型。",
+      "C": "对称密码依赖通信方保护共享秘密；算法是否公开与密钥是否需要保密是两个问题。",
+      "D": "这不是对称密钥的保密模型。"
+    },
+    "engineeringContext": "设备批量生产使用共同秘密时，需要分析一台设备泄露对其他设备的影响及密钥分散策略。",
+    "commonMistakes": [
+      "误把“加密密钥必须全世界公开且不需保护”用于本概念：这不是对称密钥的保密模型。"
+    ],
+    "terminology": [
+      {
+        "term": "Symmetric Cryptography",
+        "fullName": "Symmetric-key Cryptography",
+        "definition": "对称密码依赖通信方保护共享秘密；算法是否公开与密钥是否需要保密是两个问题。"
+      }
+    ],
+    "references": [
+      {
+        "title": "NIST SP 800-57 Part 1 Rev.5: Key Management",
+        "url": "https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch17-028"
+    ],
+    "tags": [
+      "Symmetric Cryptography",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch17-028",
+    "chapterId": "ch17",
+    "subchapterId": "ch17-s1",
+    "knowledgePointIds": [
+      "Asymmetric Key Pair"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Asymmetric Key Pair",
+    "question": "非对称密码中的公钥与私钥有何基本关系？",
+    "options": [
+      {
+        "id": "A",
+        "text": "私钥只用于存储版本号"
+      },
+      {
+        "id": "B",
+        "text": "构成数学相关的密钥对，私钥需保护，公钥可按协议分发"
+      },
+      {
+        "id": "C",
+        "text": "两者必须是同一个字节串"
+      },
+      {
+        "id": "D",
+        "text": "公钥意味着可任意替换而无需验证来源"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "公私钥对使不同角色可执行配对操作，但具体用途由算法和协议决定。公钥可公开不等于任意公钥都可信。",
+    "optionExplanations": {
+      "A": "私钥参与签名、解密或密钥建立等适用操作。",
+      "B": "公私钥对使不同角色可执行配对操作，但具体用途由算法和协议决定。公钥可公开不等于任意公钥都可信。",
+      "C": "那不符合公私钥对的基本结构。",
+      "D": "公钥来源/绑定仍需要可信验证。"
+    },
+    "engineeringContext": "固件验签端保存可信公钥或其信任锚，签名私钥应在受控签名环境保护。",
+    "commonMistakes": [
+      "误把“两者必须是同一个字节串”用于本概念：那不符合公私钥对的基本结构。"
+    ],
+    "terminology": [
+      {
+        "term": "Asymmetric Key Pair",
+        "fullName": "Asymmetric Public and Private Key Pair",
+        "definition": "公私钥对使不同角色可执行配对操作，但具体用途由算法和协议决定。"
+      }
+    ],
+    "references": [
+      {
+        "title": "NIST SP 800-57 Part 1 Rev.5: Key Management",
+        "url": "https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch17-029"
+    ],
+    "tags": [
+      "Asymmetric Key Pair",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch17-029",
+    "chapterId": "ch17",
+    "subchapterId": "ch17-s1",
+    "knowledgePointIds": [
+      "Certificate Subject Binding"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Certificate Subject Binding",
+    "question": "公钥证书最主要提供哪种绑定信息？",
+    "options": [
+      {
+        "id": "A",
+        "text": "由签发者签名声明公钥与主体等属性的关联"
+      },
+      {
+        "id": "B",
+        "text": "直接公开主体的全部私钥"
+      },
+      {
+        "id": "C",
+        "text": "保证持有者运行的软件没有任何漏洞"
+      },
+      {
+        "id": "D",
+        "text": "替代全部访问授权规则"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "证书承载公钥、主体及适用属性等信息，并由签名支持验证；可信度依赖信任链及验证规则。",
+    "optionExplanations": {
+      "A": "证书承载公钥、主体及适用属性等信息，并由签名支持验证；可信度依赖信任链及验证规则。",
+      "B": "证书通常不应包含主体秘密私钥。",
+      "C": "身份证书不证明所有软件实现正确。",
+      "D": "认证身份后仍需决定允许哪些操作。"
+    },
+    "engineeringContext": "诊断测试仪证书可用于证明特定身份，但是否可刷写仍需额外授权策略。",
+    "commonMistakes": [
+      "误把“直接公开主体的全部私钥”用于本概念：证书通常不应包含主体秘密私钥。"
+    ],
+    "terminology": [
+      {
+        "term": "Certificate Subject Binding",
+        "fullName": "Public-key Certificate",
+        "definition": "证书承载公钥、主体及适用属性等信息，并由签名支持验证；可信度依赖信任链及验证规则。"
+      }
+    ],
+    "references": [
+      {
+        "title": "NIST CSRC Glossary: Public Key Infrastructure",
+        "url": "https://csrc.nist.gov/glossary/term/public_key_infrastructure"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch17-030"
+    ],
+    "tags": [
+      "Certificate Subject Binding",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch17-030",
+    "chapterId": "ch17",
+    "subchapterId": "ch17-s1",
+    "knowledgePointIds": [
+      "PKI Abbreviation"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "PKI Abbreviation",
+    "question": "PKI 的英文全称及基础作用是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "Private Kernel Interface，内核私有接口"
+      },
+      {
+        "id": "B",
+        "text": "Packet Key Identifier，仅报文密钥编号"
+      },
+      {
+        "id": "C",
+        "text": "Power Keep-alive Interrupt，电源保活中断"
+      },
+      {
+        "id": "D",
+        "text": "Public Key Infrastructure，支持公钥证书等信任管理的基础设施"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "PKI 包含围绕证书、公钥和相关策略的角色、流程与组件，不只是一个存放公钥的文件夹。",
+    "optionExplanations": {
+      "A": "这不是密码学中 PKI 的含义。",
+      "B": "编号只是可能的字段，不能代替信任基础设施。",
+      "C": "属于不同工程语境。",
+      "D": "PKI 包含围绕证书、公钥和相关策略的角色、流程与组件，不只是一个存放公钥的文件夹。"
+    },
+    "engineeringContext": "车队设备证书的申请、签发、更新和失效处理需要协同设计，不能只实现一次 TLS 握手。",
+    "commonMistakes": [
+      "误把“Private Kernel Interface，内核私有接口”用于本概念：这不是密码学中 PKI 的含义。"
+    ],
+    "terminology": [
+      {
+        "term": "PKI Abbreviation",
+        "fullName": "Public Key Infrastructure",
+        "definition": "PKI 包含围绕证书、公钥和相关策略的角色、流程与组件，不只是一个存放公钥的文件夹。"
+      }
+    ],
+    "references": [
+      {
+        "title": "NIST CSRC Glossary: Public Key Infrastructure",
+        "url": "https://csrc.nist.gov/glossary/term/public_key_infrastructure"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch17-031"
+    ],
+    "tags": [
+      "PKI Abbreviation",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch17-031",
+    "chapterId": "ch17",
+    "subchapterId": "ch17-s1",
+    "knowledgePointIds": [
+      "CA Role"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "CA Role",
+    "question": "PKI 中 CA 通常指什么角色？",
+    "options": [
+      {
+        "id": "A",
+        "text": "Cache Allocator，缓存分配器"
+      },
+      {
+        "id": "B",
+        "text": "Critical Alarm，最高级温度报警"
+      },
+      {
+        "id": "C",
+        "text": "Certificate Authority，按相应策略签发证书的机构或实体"
+      },
+      {
+        "id": "D",
+        "text": "CAN Arbitration，CAN 仲裁器"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "CA 的签名用于支持证书中声明的验证，但信任哪个 CA、接受哪些证书用途由系统信任策略定义。",
+    "optionExplanations": {
+      "A": "缓存分配不承担证书签发职责。",
+      "B": "报警等级不是 CA 的 PKI 含义。",
+      "C": "CA 的签名用于支持证书中声明的验证，但信任哪个 CA、接受哪些证书用途由系统信任策略定义。",
+      "D": "该含义不属于此处公钥基础设施语境。"
+    },
+    "engineeringContext": "ADCU 接受售后测试仪证书时，应明确可信根与中间证书，而不是信任任意自签证书。",
+    "commonMistakes": [
+      "误把“CAN Arbitration，CAN 仲裁器”用于本概念：该含义不属于此处公钥基础设施语境。"
+    ],
+    "terminology": [
+      {
+        "term": "CA Role",
+        "fullName": "Certificate Authority",
+        "definition": "CA 的签名用于支持证书中声明的验证，但信任哪个 CA、接受哪些证书用途由系统信任策略定义。"
+      }
+    ],
+    "references": [
+      {
+        "title": "NIST CSRC Glossary: Public Key Infrastructure",
+        "url": "https://csrc.nist.gov/glossary/term/public_key_infrastructure"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch17-032"
+    ],
+    "tags": [
+      "CA Role",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch17-032",
+    "chapterId": "ch17",
+    "subchapterId": "ch17-s1",
+    "knowledgePointIds": [
+      "Cryptoperiod"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Cryptoperiod",
+    "question": "Cryptoperiod 在密钥管理中通常表示什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "哈希输出的字节长度"
+      },
+      {
+        "id": "B",
+        "text": "某一密钥被授权用于规定用途的时间区间"
+      },
+      {
+        "id": "C",
+        "text": "CAN 报文两个 SOF 之间的固定周期"
+      },
+      {
+        "id": "D",
+        "text": "所有产品统一规定的一天"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "密钥具有授权使用期限和用途约束；密钥更换计划应考虑更新、撤销、设备可达性及兼容窗口。",
+    "optionExplanations": {
+      "A": "输出长度是算法参数，不是密钥使用时限。",
+      "B": "密钥具有授权使用期限和用途约束；密钥更换计划应考虑更新、撤销、设备可达性及兼容窗口。",
+      "C": "通信周期不是密钥使用期限。",
+      "D": "密钥类型、风险与策略不同，不能假定统一值。"
+    },
+    "engineeringContext": "车辆长期离线时的证书与密钥更新必须规划可恢复路径，不能等到失效后再临时处理。",
+    "commonMistakes": [
+      "误把“CAN 报文两个 SOF 之间的固定周期”用于本概念：通信周期不是密钥使用期限。"
+    ],
+    "terminology": [
+      {
+        "term": "Cryptoperiod",
+        "fullName": "Cryptoperiod",
+        "definition": "密钥具有授权使用期限和用途约束；密钥更换计划应考虑更新、撤销、设备可达性及兼容窗口。"
+      }
+    ],
+    "references": [
+      {
+        "title": "NIST CSRC Glossary: Cryptoperiod",
+        "url": "https://csrc.nist.gov/glossary/term/cryptoperiod"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch17-033"
+    ],
+    "tags": [
+      "Cryptoperiod",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch17-033",
+    "chapterId": "ch17",
+    "subchapterId": "ch17-s1",
+    "knowledgePointIds": [
+      "Nonce Meaning"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Nonce Meaning",
+    "question": "密码协议中 nonce 的核心要求应如何理解？",
+    "options": [
+      {
+        "id": "A",
+        "text": "在协议规定的作用范围内满足一次性/不重复等要求；是否还需不可预测由协议规定"
+      },
+      {
+        "id": "B",
+        "text": "任何 nonce 都必须是当前时间字符串"
+      },
+      {
+        "id": "C",
+        "text": "nonce 总是用于保存长期私钥"
+      },
+      {
+        "id": "D",
+        "text": "同一密钥下可以任意重复且与安全性无关"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Nonce 的具体要求依赖算法与协议；不能把“随机”“唯一”“秘密”三个性质视为天然等价。",
+    "optionExplanations": {
+      "A": "Nonce 的具体要求依赖算法与协议；不能把“随机”“唯一”“秘密”三个性质视为天然等价。",
+      "B": "时间戳只是可能的构造输入，不保证作用范围内满足要求。",
+      "C": "nonce 与长期秘密密钥是不同角色。",
+      "D": "许多协议中复用 nonce 会破坏安全假设。"
+    },
+    "engineeringContext": "安全诊断挑战值和加密模式初始化输入应分别核对协议要求，避免复位后重复序列。",
+    "commonMistakes": [
+      "误把“任何 nonce 都必须是当前时间字符串”用于本概念：时间戳只是可能的构造输入，不保证作用范围内满足要求。"
+    ],
+    "terminology": [
+      {
+        "term": "Nonce Meaning",
+        "fullName": "Number Used Once / Nonce",
+        "definition": "Nonce 的具体要求依赖算法与协议；不能把“随机”“唯一”“秘密”三个性质视为天然等价。"
+      }
+    ],
+    "references": [
+      {
+        "title": "NIST CSRC Glossary: Nonce",
+        "url": "https://csrc.nist.gov/glossary/term/nonce"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch17-034"
+    ],
+    "tags": [
+      "Nonce Meaning",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch17-034",
+    "chapterId": "ch17",
+    "subchapterId": "ch17-s1",
+    "knowledgePointIds": [
+      "CSPRNG Purpose"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "CSPRNG Purpose",
+    "question": "为密码挑战或密钥生成选择随机源时，CSPRNG 重点提供哪种性质？",
+    "options": [
+      {
+        "id": "A",
+        "text": "只要数字看起来分散就足够"
+      },
+      {
+        "id": "B",
+        "text": "每次开机固定用设备序号即可"
+      },
+      {
+        "id": "C",
+        "text": "保证所有生成值在无限使用中绝不碰撞"
+      },
+      {
+        "id": "D",
+        "text": "按密码学用途设计的不可预测性等安全性质，并依赖适当种子与实现"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "密码随机源需要考虑熵、初始化、状态保护和失效检测；普通仿真随机数或固定种子并不自动适用。",
+    "optionExplanations": {
+      "A": "统计外观不能证明攻击者无法预测。",
+      "B": "公开且固定的序号通常不提供所需不可预测性。",
+      "C": "随机生成不能提供这种无限集合保证。",
+      "D": "密码随机源需要考虑熵、初始化、状态保护和失效检测；普通仿真随机数或固定种子并不自动适用。"
+    },
+    "engineeringContext": "ADCU 量产代码若沿用开发用固定随机种子，应视为安全设计问题，而非只改日志中的 seed 名称。",
+    "commonMistakes": [
+      "误把“只要数字看起来分散就足够”用于本概念：统计外观不能证明攻击者无法预测。"
+    ],
+    "terminology": [
+      {
+        "term": "CSPRNG Purpose",
+        "fullName": "Cryptographically Secure Pseudorandom Number Generator",
+        "definition": "密码随机源需要考虑熵、初始化、状态保护和失效检测；普通仿真随机数或固定种子并不自动适用。"
+      }
+    ],
+    "references": [
+      {
+        "title": "NIST SP 800-57 Part 1 Rev.5: Key Management",
+        "url": "https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch17-035"
+    ],
+    "tags": [
+      "CSPRNG Purpose",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch17-035",
+    "chapterId": "ch17",
+    "subchapterId": "ch17-s1",
+    "knowledgePointIds": [
+      "Authentication vs Authorization"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Authentication vs Authorization",
+    "question": "Authentication 与 Authorization 最准确的区别是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "前者决定所有权限，后者只计算 CRC"
+      },
+      {
+        "id": "B",
+        "text": "有任意有效证书就应开放全部服务"
+      },
+      {
+        "id": "C",
+        "text": "前者验证身份或凭据，后者决定该主体可执行哪些操作"
+      },
+      {
+        "id": "D",
+        "text": "两者都仅表示数据加密"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "身份可信与操作被允许是两个不同判定。授权还需考虑角色、会话、车辆状态和服务范围等项目策略。",
+    "optionExplanations": {
+      "A": "权限控制不能这样被 CRC 代替。",
+      "B": "证书用途与角色权限仍需验证。",
+      "C": "身份可信与操作被允许是两个不同判定。授权还需考虑角色、会话、车辆状态和服务范围等项目策略。",
+      "D": "加密不天然等同身份验证或权限判定。"
+    },
+    "engineeringContext": "测试仪通过认证后，读取普通 DID 与修改安全参数仍可能采用不同授权条件。",
+    "commonMistakes": [
+      "误把“两者都仅表示数据加密”用于本概念：加密不天然等同身份验证或权限判定。"
+    ],
+    "terminology": [
+      {
+        "term": "Authentication vs Authorization",
+        "fullName": "Authentication and Authorization",
+        "definition": "身份可信与操作被允许是两个不同判定。"
+      }
+    ],
+    "references": [
+      {
+        "title": "NIST SP 800-57 Part 1 Rev.5: Key Management",
+        "url": "https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch17-036"
+    ],
+    "tags": [
+      "Authentication vs Authorization",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch17-036",
+    "chapterId": "ch17",
+    "subchapterId": "ch17-s1",
+    "knowledgePointIds": [
+      "Least Privilege"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Least Privilege",
+    "question": "最小权限原则要求怎样授予诊断或后台服务权限？",
+    "options": [
+      {
+        "id": "A",
+        "text": "所有模块必须共用一个超级用户凭据"
+      },
+      {
+        "id": "B",
+        "text": "只授予完成指定任务所需的最小权限和适当有效范围"
+      },
+      {
+        "id": "C",
+        "text": "为了维护方便给所有账号完整刷写权限"
+      },
+      {
+        "id": "D",
+        "text": "只要记录日志就可以取消所有权限限制"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "最小权限限制主体能够触达的资产与操作；权限还需在角色变化或会话结束时按策略撤销。",
+    "optionExplanations": {
+      "A": "共享高权限会削弱隔离与追责。",
+      "B": "最小权限限制主体能够触达的资产与操作；权限还需在角色变化或会话结束时按策略撤销。",
+      "C": "这扩大了不必要的攻击后果。",
+      "D": "日志不能替代操作前的权限控制。"
+    },
+    "engineeringContext": "仅用于读取温度日志的服务，不应同时拥有更改启动信任根或任意 Flash 写入的权限。",
+    "commonMistakes": [
+      "误把“为了维护方便给所有账号完整刷写权限”用于本概念：这扩大了不必要的攻击后果。"
+    ],
+    "terminology": [
+      {
+        "term": "Least Privilege",
+        "fullName": "Principle of Least Privilege",
+        "definition": "最小权限限制主体能够触达的资产与操作；权限还需在角色变化或会话结束时按策略撤销。"
+      }
+    ],
+    "references": [
+      {
+        "title": "NIST SP 800-193: Platform Firmware Resiliency",
+        "url": "https://csrc.nist.gov/pubs/sp/800/193/final"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch17-037"
+    ],
+    "tags": [
+      "Least Privilege",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch17-037",
+    "chapterId": "ch17",
+    "subchapterId": "ch17-s1",
+    "knowledgePointIds": [
+      "Denial of Service"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Denial of Service",
+    "question": "DoS 攻击主要针对哪种安全属性？",
+    "options": [
+      {
+        "id": "A",
+        "text": "Availability，可用性"
+      },
+      {
+        "id": "B",
+        "text": "只针对数据名称是否为英文"
+      },
+      {
+        "id": "C",
+        "text": "只影响机密性且绝不影响响应"
+      },
+      {
+        "id": "D",
+        "text": "等同于合法请求必然通过验签"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Denial of Service 通过耗尽、阻塞或干扰等方式降低合法服务可用性；不需要先成功窃取明文。",
+    "optionExplanations": {
+      "A": "Denial of Service 通过耗尽、阻塞或干扰等方式降低合法服务可用性；不需要先成功窃取明文。",
+      "B": "语言名称不是 CIA 属性。",
+      "C": "DoS 的主要效果是妨碍合法服务使用。",
+      "D": "请求合法性和资源耗尽是不同维度。"
+    },
+    "engineeringContext": "大量无效诊断连接即使都被拒绝，也可能耗尽连接槽或 CPU，因此还需资源限制与恢复设计。",
+    "commonMistakes": [
+      "误把“只针对数据名称是否为英文”用于本概念：语言名称不是 CIA 属性。"
+    ],
+    "terminology": [
+      {
+        "term": "Denial of Service",
+        "fullName": "Denial of Service",
+        "definition": "Denial of Service 通过耗尽、阻塞或干扰等方式降低合法服务可用性；不需要先成功窃取明文。"
+      }
+    ],
+    "references": [
+      {
+        "title": "NIST SP 800-193: Platform Firmware Resiliency",
+        "url": "https://csrc.nist.gov/pubs/sp/800/193/final"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch17-038"
+    ],
+    "tags": [
+      "Denial of Service",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch17-038",
+    "chapterId": "ch17",
+    "subchapterId": "ch17-s1",
+    "knowledgePointIds": [
+      "Plaintext and Ciphertext"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Plaintext and Ciphertext",
+    "question": "Plaintext 与 Ciphertext 的关系，哪项表述正确？",
+    "options": [
+      {
+        "id": "A",
+        "text": "明文一定是可读中文句子"
+      },
+      {
+        "id": "B",
+        "text": "密文就是可逆编码后的 Base64 文本"
+      },
+      {
+        "id": "C",
+        "text": "密文不需要任何算法参数即可由任何人还原"
+      },
+      {
+        "id": "D",
+        "text": "明文经适用加密算法和密钥处理后形成密文"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "明文不局限于自然语言；区分加密、编码、压缩与序列化，才能正确说明数据保护效果。",
+    "optionExplanations": {
+      "A": "待保护数据可以是任意二进制内容。",
+      "B": "编码不等于密码加密。",
+      "C": "这不符合加密保护目标。",
+      "D": "明文不局限于自然语言；区分加密、编码、压缩与序列化，才能正确说明数据保护效果。"
+    },
+    "engineeringContext": "CAN 日志转换成十六进制或 Base64 仅改变表示，并不能据此宣称客户数据已加密。",
+    "commonMistakes": [
+      "误把“明文一定是可读中文句子”用于本概念：待保护数据可以是任意二进制内容。"
+    ],
+    "terminology": [
+      {
+        "term": "Plaintext and Ciphertext",
+        "fullName": "Plaintext and Ciphertext",
+        "definition": "明文不局限于自然语言；区分加密、编码、压缩与序列化，才能正确说明数据保护效果。"
+      }
+    ],
+    "references": [
+      {
+        "title": "NIST SP 800-57 Part 1 Rev.5: Key Management",
+        "url": "https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch17-039"
+    ],
+    "tags": [
+      "Plaintext and Ciphertext",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch17-039",
+    "chapterId": "ch17",
+    "subchapterId": "ch17-s1",
+    "knowledgePointIds": [
+      "Key Compromise Meaning"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Key Compromise Meaning",
+    "question": "密钥被判定为 compromised，最接近哪种含义？",
+    "options": [
+      {
+        "id": "A",
+        "text": "算法名字公开导致全部密钥自动泄露"
+      },
+      {
+        "id": "B",
+        "text": "系统升级后编译时间发生变化"
+      },
+      {
+        "id": "C",
+        "text": "其保密性或预期安全使用条件已被破坏或受到可信怀疑"
+      },
+      {
+        "id": "D",
+        "text": "密钥文件被正常备份一次就必定泄露"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "密钥泄露需启动影响评估与处置，不应只删除本地日志就宣告问题结束；已签发内容和信任关系也可能受影响。",
+    "optionExplanations": {
+      "A": "算法可公开，密钥仍需保护。",
+      "B": "编译时间不是密钥泄露判断本身。",
+      "C": "密钥泄露需启动影响评估与处置，不应只删除本地日志就宣告问题结束；已签发内容和信任关系也可能受影响。",
+      "D": "授权备份与未授权暴露需要区别。"
+    },
+    "engineeringContext": "签名服务器访问异常时，应保留证据并评估受影响密钥、固件与设备范围。",
+    "commonMistakes": [
+      "误把“密钥文件被正常备份一次就必定泄露”用于本概念：授权备份与未授权暴露需要区别。"
+    ],
+    "terminology": [
+      {
+        "term": "Key Compromise Meaning",
+        "fullName": "Key Compromise",
+        "definition": "密钥泄露需启动影响评估与处置，不应只删除本地日志就宣告问题结束；已签发内容和信任关系也可能受影响。"
+      }
+    ],
+    "references": [
+      {
+        "title": "NIST SP 800-57 Part 1 Rev.5: Key Management",
+        "url": "https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch17-040"
+    ],
+    "tags": [
+      "Key Compromise Meaning",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch17-040",
+    "chapterId": "ch17",
+    "subchapterId": "ch17-s2",
+    "knowledgePointIds": [
+      "Key Separation by Purpose"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Key Separation by Purpose",
+    "question": "为什么不宜未经论证就让固件签名与一般诊断 MAC 共用同一密钥材料？",
+    "options": [
+      {
+        "id": "A",
+        "text": "因为增加文件名后缀就能实现密码隔离"
+      },
+      {
+        "id": "B",
+        "text": "用途、算法要求和暴露路径不同，共用会扩大影响并可能违反协议安全假设"
+      },
+      {
+        "id": "C",
+        "text": "因为所有密钥都必须每天更换相同次数"
+      },
+      {
+        "id": "D",
+        "text": "因为 MAC 与签名都不需要密钥"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "用途分离有助于限制泄露影响、管理权限和执行不同生命周期策略；应依据算法与系统设计配置独立密钥域。",
+    "optionExplanations": {
+      "A": "文件名不能提供密钥隔离。",
+      "B": "用途分离有助于限制泄露影响、管理权限和执行不同生命周期策略；应依据算法与系统设计配置独立密钥域。",
+      "C": "期限由风险和策略决定，并非统一次数。",
+      "D": "两者都涉及相应密钥，但角色不同。"
+    },
+    "engineeringContext": "售后诊断凭据泄露不应不经分析就同时暴露量产固件签名能力。",
+    "commonMistakes": [
+      "误把“因为所有密钥都必须每天更换相同次数”用于本概念：期限由风险和策略决定，并非统一次数。"
+    ],
+    "terminology": [
+      {
+        "term": "Key Separation by Purpose",
+        "fullName": "Key Separation",
+        "definition": "用途分离有助于限制泄露影响、管理权限和执行不同生命周期策略；应依据算法与系统设计配置独立密钥域。"
+      }
+    ],
+    "references": [
+      {
+        "title": "NIST SP 800-57 Part 1 Rev.5: Key Management",
+        "url": "https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch17-041"
+    ],
+    "tags": [
+      "Key Separation by Purpose",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 90,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch17-041",
+    "chapterId": "ch17",
+    "subchapterId": "ch17-s2",
+    "knowledgePointIds": [
+      "Public Key Authenticity"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Public Key Authenticity",
+    "question": "固件自带一把公钥且签名可由它验证，为什么仍不足以证明固件可信？",
+    "options": [
+      {
+        "id": "A",
+        "text": "攻击者也可能同时替换固件、公钥和签名，公钥必须连接可信根"
+      },
+      {
+        "id": "B",
+        "text": "公钥不能公开给任何验证方"
+      },
+      {
+        "id": "C",
+        "text": "签名必须由接收端私钥才能验证"
+      },
+      {
+        "id": "D",
+        "text": "只需把公钥文件名改为 trusted.pem"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "验签成功证明数据与某个密钥匹配；要证明授权来源，还需验证该密钥是否被系统可信地授权。",
+    "optionExplanations": {
+      "A": "验签成功证明数据与某个密钥匹配；要证明授权来源，还需验证该密钥是否被系统可信地授权。",
+      "B": "公钥本身可公开，关键是来源可信。",
+      "C": "验签通常使用签名方对应公钥。",
+      "D": "文件名不会建立信任。"
+    },
+    "engineeringContext": "安全启动的根公钥或其摘要需要受信任的保护与更新策略，不能从未验证镜像任意读取。",
+    "commonMistakes": [
+      "误把“公钥不能公开给任何验证方”用于本概念：公钥本身可公开，关键是来源可信。"
+    ],
+    "terminology": [
+      {
+        "term": "Public Key Authenticity",
+        "fullName": "Trusted Public Key Authenticity",
+        "definition": "验签成功证明数据与某个密钥匹配；要证明授权来源，还需验证该密钥是否被系统可信地授权。"
+      }
+    ],
+    "references": [
+      {
+        "title": "NIST SP 800-193: Platform Firmware Resiliency",
+        "url": "https://csrc.nist.gov/pubs/sp/800/193/final"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch17-042"
+    ],
+    "tags": [
+      "Public Key Authenticity",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 90,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch17-042",
+    "chapterId": "ch17",
+    "subchapterId": "ch17-s2",
+    "knowledgePointIds": [
+      "ECB Pattern Leakage"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "ECB Pattern Leakage",
+    "question": "同一密钥下对重复明文块独立使用 ECB 加密，为什么仍可能暴露数据模式？",
+    "options": [
+      {
+        "id": "A",
+        "text": "ECB 会自动隐藏所有重复块关系"
+      },
+      {
+        "id": "B",
+        "text": "因为加密后必定输出原始明文"
+      },
+      {
+        "id": "C",
+        "text": "只要明文是二进制就不可能存在重复"
+      },
+      {
+        "id": "D",
+        "text": "相同明文块会得到相同密文块，重复结构可被观察"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "加密算法与工作模式必须匹配安全目标。ECB 的独立块处理会泄露相同块关系，不能仅因“用了 AES”就认为满足所有保密需求。",
+    "optionExplanations": {
+      "A": "独立确定性块变换保留重复关系。",
+      "B": "ECB 不是恒等变换，问题是模式泄露而非直接复制全部明文。",
+      "C": "二进制数据同样可能具有结构和重复。",
+      "D": "加密算法与工作模式必须匹配安全目标。ECB 的独立块处理会泄露相同块关系，不能仅因“用了 AES”就认为满足所有保密需求。"
+    },
+    "engineeringContext": "保护固定布局的配置数据时，应按协议与安全设计选择模式及其参数，避免自创加密封装。",
+    "commonMistakes": [
+      "误把“ECB 会自动隐藏所有重复块关系”用于本概念：独立确定性块变换保留重复关系。"
+    ],
+    "terminology": [
+      {
+        "term": "ECB Pattern Leakage",
+        "fullName": "Electronic Codebook Pattern Leakage",
+        "definition": "加密算法与工作模式必须匹配安全目标。"
+      }
+    ],
+    "references": [
+      {
+        "title": "NIST SP 800-38A: Block Cipher Modes",
+        "url": "https://csrc.nist.gov/pubs/sp/800/38/a/final"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch17-043"
+    ],
+    "tags": [
+      "ECB Pattern Leakage",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 90,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch17-043",
+    "chapterId": "ch17",
+    "subchapterId": "ch17-s2",
+    "knowledgePointIds": [
+      "Encryption without Integrity"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Encryption without Integrity",
+    "question": "通信设计仅写“payload 加密”，为什么还需明确完整性与认证机制？",
+    "options": [
+      {
+        "id": "A",
+        "text": "CRC 在攻击者面前必然可替代消息认证"
+      },
+      {
+        "id": "B",
+        "text": "只要隐藏 CAN ID 就等价于认证"
+      },
+      {
+        "id": "C",
+        "text": "保密性本身不保证数据未被篡改或来自授权发送方"
+      },
+      {
+        "id": "D",
+        "text": "所有加密模式天然拒绝任意篡改"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "应从安全目标明确是否需要认证加密、消息认证或签名，并定义关联数据、新鲜度和错误处理，而不是只列算法名。",
+    "optionExplanations": {
+      "A": "普通 CRC 不提供基于秘密或签名的来源认证。",
+      "B": "隐藏标识不构成可靠认证机制。",
+      "C": "应从安全目标明确是否需要认证加密、消息认证或签名，并定义关联数据、新鲜度和错误处理，而不是只列算法名。",
+      "D": "不同构造的保护属性不同，不能这样泛化。"
+    },
+    "engineeringContext": "ADCU 接收控制配置时，既要考虑未授权读取，也要考虑恶意修改与重放。",
+    "commonMistakes": [
+      "误把“所有加密模式天然拒绝任意篡改”用于本概念：不同构造的保护属性不同，不能这样泛化。"
+    ],
+    "terminology": [
+      {
+        "term": "Encryption without Integrity",
+        "fullName": "Encryption and Integrity Protection",
+        "definition": "应从安全目标明确是否需要认证加密、消息认证或签名，并定义关联数据、新鲜度和错误处理，而不是只列算法名。"
+      }
+    ],
+    "references": [
+      {
+        "title": "NIST SP 800-57 Part 1 Rev.5: Key Management",
+        "url": "https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch17-044"
+    ],
+    "tags": [
+      "Encryption without Integrity",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 90,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch17-044",
+    "chapterId": "ch17",
+    "subchapterId": "ch17-s2",
+    "knowledgePointIds": [
+      "Secret Logging Exposure"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Secret Logging Exposure",
+    "question": "调试日志打印完整会话密钥，即使日志只在售后工具中读取，仍有什么问题？",
+    "options": [
+      {
+        "id": "A",
+        "text": "只需增加“confidential”前缀"
+      },
+      {
+        "id": "B",
+        "text": "售后与日志分发链路可能扩大密钥暴露，应限制敏感输出并评估已暴露范围"
+      },
+      {
+        "id": "C",
+        "text": "日志不在 CAN 上传输所以密钥绝不可能泄露"
+      },
+      {
+        "id": "D",
+        "text": "把文本转为十六进制就完成保密保护"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "调试可观测性不能无条件覆盖密钥保护要求；日志脱敏、权限、保存时限及发布配置需要明确。",
+    "optionExplanations": {
+      "A": "文字标签不能实施访问控制。",
+      "B": "调试可观测性不能无条件覆盖密钥保护要求；日志脱敏、权限、保存时限及发布配置需要明确。",
+      "C": "存储、导出和读取权限同样构成攻击面。",
+      "D": "十六进制只是表示形式。"
+    },
+    "engineeringContext": "客户收集日志时应可定位认证失败而无需获得任何完整私钥、会话密钥或可复用凭据。",
+    "commonMistakes": [
+      "误把“日志不在 CAN 上传输所以密钥绝不可能泄露”用于本概念：存储、导出和读取权限同样构成攻击面。"
+    ],
+    "terminology": [
+      {
+        "term": "Secret Logging Exposure",
+        "fullName": "Sensitive Key-material Logging",
+        "definition": "调试可观测性不能无条件覆盖密钥保护要求；日志脱敏、权限、保存时限及发布配置需要明确。"
+      }
+    ],
+    "references": [
+      {
+        "title": "NIST SP 800-57 Part 1 Rev.5: Key Management",
+        "url": "https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch17-045"
+    ],
+    "tags": [
+      "Secret Logging Exposure",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 90,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch17-045",
+    "chapterId": "ch17",
+    "subchapterId": "ch17-s2",
+    "knowledgePointIds": [
+      "Debug Port Lifecycle"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Debug Port Lifecycle",
+    "question": "开发阶段开放 JTAG 与量产阶段调试访问管理，哪项策略更合理？",
+    "options": [
+      {
+        "id": "A",
+        "text": "按生命周期定义调试授权、锁定与受控恢复机制，并验证量产配置"
+      },
+      {
+        "id": "B",
+        "text": "出厂时保留通用调试口令用于所有设备"
+      },
+      {
+        "id": "C",
+        "text": "只在说明书写“勿使用”即可"
+      },
+      {
+        "id": "D",
+        "text": "禁止调试就不再需要故障诊断方案"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "调试口可以绕过上层边界，因此生命周期策略必须结合认证、设备状态、权限和维修恢复场景评估。",
+    "optionExplanations": {
+      "A": "调试口可以绕过上层边界，因此生命周期策略必须结合认证、设备状态、权限和维修恢复场景评估。",
+      "B": "通用长期凭据会扩大单点泄露影响。",
+      "C": "文字告知不能代替访问保护。",
+      "D": "保护与可维护性需要共同设计。"
+    },
+    "engineeringContext": "开发签名、调试熔丝与量产发布配置应建立可追溯检查，避免测试镜像进入量产。",
+    "commonMistakes": [
+      "误把“出厂时保留通用调试口令用于所有设备”用于本概念：通用长期凭据会扩大单点泄露影响。"
+    ],
+    "terminology": [
+      {
+        "term": "Debug Port Lifecycle",
+        "fullName": "Debug-port Access Lifecycle",
+        "definition": "调试口可以绕过上层边界，因此生命周期策略必须结合认证、设备状态、权限和维修恢复场景评估。"
+      }
+    ],
+    "references": [
+      {
+        "title": "NIST SP 800-193: Platform Firmware Resiliency",
+        "url": "https://csrc.nist.gov/pubs/sp/800/193/final"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch17-046"
+    ],
+    "tags": [
+      "Debug Port Lifecycle",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 90,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch17-046",
+    "chapterId": "ch17",
+    "subchapterId": "ch17-s2",
+    "knowledgePointIds": [
+      "Certificate Time Dependency"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Certificate Time Dependency",
+    "question": "设备时间停在出厂日期导致新证书被判未生效，优先应如何处理？",
+    "options": [
+      {
+        "id": "A",
+        "text": "永久忽略所有有效期错误"
+      },
+      {
+        "id": "B",
+        "text": "只修改日志文本隐藏错误"
+      },
+      {
+        "id": "C",
+        "text": "假定签名通过就无需任何其他证书检查"
+      },
+      {
+        "id": "D",
+        "text": "核查可信时间获取与启动校验策略，修复时间链路而非永久关闭证书验证"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "时间依赖应进入系统启动和恢复设计。离线设备无法随时联网时，需要项目化的可信时间或授权策略，而非临时绕过。",
+    "optionExplanations": {
+      "A": "这移除了证书生命周期的重要检查。",
+      "B": "隐藏证据不解决信任建立。",
+      "C": "证书用途、信任链和时间等仍需适用验证。",
+      "D": "时间依赖应进入系统启动和恢复设计。离线设备无法随时联网时，需要项目化的可信时间或授权策略，而非临时绕过。"
+    },
+    "engineeringContext": "T-Box/ADCU 冷启动时的 RTC、网络授时和 TLS 建链顺序应在集成测试中覆盖。",
+    "commonMistakes": [
+      "误把“永久忽略所有有效期错误”用于本概念：这移除了证书生命周期的重要检查。"
+    ],
+    "terminology": [
+      {
+        "term": "Certificate Time Dependency",
+        "fullName": "Certificate Validation Time Dependency",
+        "definition": "时间依赖应进入系统启动和恢复设计。"
+      }
+    ],
+    "references": [
+      {
+        "title": "NIST CSRC Glossary: Public Key Infrastructure",
+        "url": "https://csrc.nist.gov/glossary/term/public_key_infrastructure"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch17-047"
+    ],
+    "tags": [
+      "Certificate Time Dependency",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 90,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch17-047",
+    "chapterId": "ch17",
+    "subchapterId": "ch17-s2",
+    "knowledgePointIds": [
+      "Risk Acceptance Accountability"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Risk Acceptance Accountability",
+    "question": "威胁风险选择接受而非新增技术控制时，工程记录最应明确什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "删除原始威胁记录"
+      },
+      {
+        "id": "B",
+        "text": "等同于证明风险已经为零"
+      },
+      {
+        "id": "C",
+        "text": "授权责任人、理由、适用假设、剩余风险与重新评估条件"
+      },
+      {
+        "id": "D",
+        "text": "只标一个绿色图标"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "风险接受是有边界的管理决定，应与资产、场景和变更触发条件相连。不能让开发人员默默跳过无法满足的安全要求。",
+    "optionExplanations": {
+      "A": "删除会破坏追踪与后续重新评估。",
+      "B": "接受风险不表示风险不存在。",
+      "C": "风险接受是有边界的管理决定，应与资产、场景和变更触发条件相连。不能让开发人员默默跳过无法满足的安全要求。",
+      "D": "图标不提供决策依据与责任。"
+    },
+    "engineeringContext": "更换诊断接口或扩大网络可达范围时，原有接受决定可能不再适用。",
+    "commonMistakes": [
+      "误把“只标一个绿色图标”用于本概念：图标不提供决策依据与责任。"
+    ],
+    "terminology": [
+      {
+        "term": "Risk Acceptance Accountability",
+        "fullName": "Cybersecurity Risk Acceptance",
+        "definition": "风险接受是有边界的管理决定，应与资产、场景和变更触发条件相连。"
+      }
+    ],
+    "references": [
+      {
+        "title": "NIST SP 800-193: Platform Firmware Resiliency",
+        "url": "https://csrc.nist.gov/pubs/sp/800/193/final"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch17-048"
+    ],
+    "tags": [
+      "Risk Acceptance Accountability",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 90,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch17-048",
+    "chapterId": "ch17",
+    "subchapterId": "ch17-s3",
+    "knowledgePointIds": [
+      "Signature Verification Budget"
+    ],
+    "type": "calculation",
+    "difficulty": 3,
+    "title": "Signature Verification Budget",
+    "question": "教学更新流程：每个镜像验签耗时 0.8 ms，顺序验证 5 个镜像，当前阶段 CPU 时间预算 10 ms。忽略其他开销，验签占用预算多少百分比？",
+    "options": [],
+    "correctAnswers": [
+      "40"
+    ],
+    "explanation": "验签总耗时为 4 ms，占 10 ms 预算的 40%。这是给定测量值的预算估算，实际需覆盖密钥/算法与最坏平台负载。",
+    "optionExplanations": {},
+    "engineeringContext": "更新依赖检查和验签都需要时间预算，不能为了缩短启动时间而无分析地跳过授权验证。",
+    "commonMistakes": [
+      "把单次耗时直接除以总预算而漏掉五个镜像，或把平均测量视为 WCET。"
+    ],
+    "terminology": [
+      {
+        "term": "Signature Verification Budget",
+        "fullName": "Signature Verification CPU Budget",
+        "definition": "验签总耗时为 4 ms，占 10 ms 预算的 40%。"
+      }
+    ],
+    "references": [
+      {
+        "title": "NIST SP 800-193: Platform Firmware Resiliency",
+        "url": "https://csrc.nist.gov/pubs/sp/800/193/final"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch17-049"
+    ],
+    "tags": [
+      "Signature Verification Budget",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 150,
+    "version": "1.1.0",
+    "verificationStatus": "verified",
+    "numericAnswer": 40,
+    "tolerance": 1e-09,
+    "calculationFormula": "U=\\frac{5\\times0.8\\,ms}{10\\,ms}\\times100\\%=40\\%"
+  },
+  {
+    "id": "ch17-049",
+    "chapterId": "ch17",
+    "subchapterId": "ch17-s3",
+    "knowledgePointIds": [
+      "Authenticated Command Resource Exhaustion"
+    ],
+    "type": "scenario",
+    "difficulty": 4,
+    "title": "Authenticated Command Resource Exhaustion",
+    "question": "诊断请求全部通过身份验证，但同一授权测试仪并发请求大量大内存操作，系统失去响应。为何“已认证”仍不够，如何补充设计？",
+    "options": [],
+    "correctAnswers": [
+      "认证只回答身份可信，不保证请求频率和资源消耗可接受；定义每主体和全局并发、内存与执行时间配额，保护关键实时任务；验证拒绝/取消/断开连接后的资源回收；在不破坏合法维修流程的条件下设计限流、审计与恢复"
+    ],
+    "explanation": "认证只回答身份可信，不保证请求频率和资源消耗可接受；定义每主体和全局并发、内存与执行时间配额，保护关键实时任务；验证拒绝/取消/断开连接后的资源回收；在不破坏合法维修流程的条件下设计限流、审计与恢复",
+    "optionExplanations": {},
+    "engineeringContext": "受信任客户端也可能出错或被控制，可用性保护不能只依赖认证结果。",
+    "commonMistakes": [
+      "把授权客户端视为永远不会造成资源耗尽。"
+    ],
+    "terminology": [
+      {
+        "term": "Authenticated Command Resource Exhaustion",
+        "fullName": "Authenticated Resource-exhaustion Scenario",
+        "definition": "认证只回答身份可信，不保证请求频率和资源消耗可接受；定义每主体和全局并发、内存与执行时间配额，保护关键实时任务；验证拒绝/取消/断开连接后的资源回收；在不破坏合法维修流程的条件下设计限流、审计与恢复。"
+      }
+    ],
+    "references": [
+      {
+        "title": "NIST SP 800-193: Platform Firmware Resiliency",
+        "url": "https://csrc.nist.gov/pubs/sp/800/193/final"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch17-050"
+    ],
+    "tags": [
+      "Authenticated Command Resource Exhaustion",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 240,
+    "version": "1.1.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "认证只回答身份可信，不保证请求频率和资源消耗可接受",
+      "定义每主体和全局并发、内存与执行时间配额，保护关键实时任务",
+      "验证拒绝/取消/断开连接后的资源回收",
+      "在不破坏合法维修流程的条件下设计限流、审计与恢复"
+    ]
+  },
+  {
+    "id": "ch17-050",
+    "chapterId": "ch17",
+    "subchapterId": "ch17-s3",
+    "knowledgePointIds": [
+      "Secure Service Recovery after Key Rotation"
+    ],
+    "type": "requirement",
+    "difficulty": 4,
+    "title": "Secure Service Recovery after Key Rotation",
+    "question": "需求只写“后台随时可以更新诊断信任证书”。评审时需要补哪些失败分支和接口限制？",
+    "options": [],
+    "correctAnswers": [
+      "定义谁有权限更新、如何验证新信任材料及其用途；指定原子切换、旧新兼容窗口和更新中断恢复；防止未授权回退或撤销绕过，并保留恢复授权机制；验证设备离线、时间无效、存储满和断电情况下仍有受控可维护路径"
+    ],
+    "explanation": "定义谁有权限更新、如何验证新信任材料及其用途；指定原子切换、旧新兼容窗口和更新中断恢复；防止未授权回退或撤销绕过，并保留恢复授权机制；验证设备离线、时间无效、存储满和断电情况下仍有受控可维护路径",
+    "optionExplanations": {},
+    "engineeringContext": "信任材料更新既影响安全性也影响售后可达性，应纳入系统状态和发布验证。",
+    "commonMistakes": [
+      "只测试一条在线成功路径，导致换证失败后设备永久无法维护。"
+    ],
+    "terminology": [
+      {
+        "term": "Secure Service Recovery after Key Rotation",
+        "fullName": "Key Rotation Recovery Review",
+        "definition": "定义谁有权限更新、如何验证新信任材料及其用途；指定原子切换、旧新兼容窗口和更新中断恢复；防止未授权回退或撤销绕过，并保留恢复授权机制；验证设备离线、时间无效、存储满和断电情况下仍有受控可维护路径。"
+      }
+    ],
+    "references": [
+      {
+        "title": "NIST CSRC Glossary: Public Key Infrastructure",
+        "url": "https://csrc.nist.gov/glossary/term/public_key_infrastructure"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch17-026"
+    ],
+    "tags": [
+      "Secure Service Recovery after Key Rotation",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 240,
+    "version": "1.1.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "定义谁有权限更新、如何验证新信任材料及其用途",
+      "指定原子切换、旧新兼容窗口和更新中断恢复",
+      "防止未授权回退或撤销绕过，并保留恢复授权机制",
+      "验证设备离线、时间无效、存储满和断电情况下仍有受控可维护路径"
+    ]
+  }
+]

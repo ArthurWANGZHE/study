@@ -1,0 +1,1117 @@
+# Project: Automotive Electronics Learning & Assessment Platform
+
+## 1. 项目目标 Project Objective
+
+请从零开发一个完整、可运行、可持续扩展的汽车电子专业知识学习与题库网站。
+
+目标用户是一名具有机器人工程和基础编程背景的 ADCU（Autonomous Driving Control Unit）底层软件系统工程师，主要工作涉及：
+
+- CAN / CAN FD / Automotive Ethernet
+- UDS Diagnostics
+- DoIP / CAN Flashing / OTA
+- Power Management
+- Thermal Management
+- Embedded Software
+- System Requirements Engineering
+- System Integration & Debugging
+- FSI-based SoC Architecture
+- Customer Requirements Analysis
+- Baseline Gap Analysis
+
+网站需要帮助用户从汽车电子基础术语开始，逐步建立完整的专业知识体系，最终具备独立进行需求分析、架构理解、源码阅读、测试验证和故障定位的能力。
+
+不要仅生成网站原型、空页面、占位数据或简单 Demo。需要实际完成网站功能和真实题库内容。
+
+## 2. 技术栈 Technical Stack
+
+优先采用以下技术栈：
+
+- React
+- TypeScript
+- Vite
+- Tailwind CSS
+- Recharts
+- Lucide Icons
+- IndexedDB / Dexie.js
+- Vitest
+- KaTeX（数学公式）
+- Mermaid（架构图、状态机和时序图）
+
+采用 Local-first Architecture。
+
+所有学习记录、答题历史、错题、收藏和学习进度均应在本地持久化。无需注册账号，无需付费 API，无需外部 AI 服务即可使用完整功能。
+
+如果已有项目，请先检查目录及现有技术栈，再决定是否沿用。
+
+## 3. UI / UX Design
+
+设计风格参考专业技术学习平台、LeetCode、Linear 和现代工程 Dashboard。
+
+要求：
+
+- 简洁、专业、低视觉干扰。
+- 支持 Light Mode 和 Dark Mode。
+- 支持 Desktop、Tablet 和 Mobile。
+- 桌面端采用左侧导航栏、中央内容区域。
+- 支持键盘快捷键答题。
+- 支持中英文技术术语混合显示。
+- 中文用于主要解释，英文用于专业术语、缩写、接口名称及规范名称。
+- 避免过多动画、渐变、大面积装饰和无意义的视觉元素。
+- 优先保证长时间学习与阅读的舒适性。
+
+## 4. 网站功能模块
+
+### 4.1 Dashboard 首页
+
+展示以下数据：
+
+- 题库总题量
+- 已完成题目数量
+- 未完成题目数量
+- 总体正确率
+- 首次答题正确率
+- 各章节正确率
+- 各章节覆盖率
+- 各章节掌握程度
+- 错题数量
+- 收藏数量
+- 连续学习天数
+- 累计学习时间
+- 最近7天及30天学习趋势
+- 当前薄弱知识点
+- 推荐复习章节
+- 每日学习任务
+
+使用可视化图表展示各技术领域的能力分布、学习进度和正确率趋势。
+
+掌握程度需要综合首次答题、重复答题、最近答题时间及错题恢复情况计算，不能直接将答过的题目视为已经掌握。
+
+### 4.2 Knowledge Map 知识地图
+
+建立树形、多层级知识体系。
+
+每个章节必须支持：
+
+- Chapter
+- Subchapter
+- Knowledge Point
+- Difficulty
+- Question Count
+- Completion Rate
+- Accuracy
+- Mastery Level
+
+章节之间应能够体现 Prerequisite（前置知识）关系。
+
+支持按照章节进入学习、练习或考试模式。
+
+### 4.3 Question Bank 题库
+
+支持以下题型：
+
+1. Single Choice 单选题
+2. Multiple Choice 多选题
+3. True / False 判断题
+4. Fill in the Blank 填空题
+5. Calculation 计算题
+6. Code Reading 源码阅读题
+7. CAN Frame Analysis 报文解析题
+8. Ethernet Packet Analysis 网络数据包分析题
+9. Scenario-based Question 工程场景题
+10. Troubleshooting 故障分析题
+11. Requirement Review 需求评审题
+12. Short Answer 简答题
+
+支持以下筛选条件：
+
+- 一级章节
+- 二级章节
+- 具体知识点
+- 难度
+- 题型
+- 已做 / 未做
+- 正确 / 错误
+- 收藏状态
+- 掌握程度
+- 实际工作相关度
+
+题目必须支持搜索。
+
+难度划分：
+
+- L1：Terminology，术语识别
+- L2：Fundamentals，基础原理
+- L3：Application，工程应用
+- L4：Analysis，综合分析及故障定位
+- L5：Expert，架构设计与复杂工程判断
+
+### 4.4 Answer Explanation 答案解析
+
+每一道题必须具有独立、完整且具有教学价值的答案解析。
+
+答题提交后应展示：
+
+- 用户选择的答案
+- 正确答案
+- 答题结果
+- 核心知识点
+- 正确答案成立的原因
+- 每个错误选项错误的原因
+- 相关底层原理
+- 实际汽车电子工程应用
+- 常见误区
+- 相关技术术语及英文全称
+- 对应标准或参考资料（如适用）
+- 推荐复习知识点
+- 相关练习题
+
+对于计算题，应展示公式、变量含义、代入过程、单位及最终结果。
+
+对于源码阅读题，应解释执行流程、调用关系、状态转换和潜在问题。
+
+对于故障分析题，应展示合理的故障树、排查顺序、所需证据和可能的 Root Cause。
+
+对于简答题，不依赖外部 AI API 进行虚假的智能评分。提供参考答案、关键评分点及用户自评功能。
+
+无论用户回答正确还是错误，都必须能够查看解析。
+
+### 4.5 Wrong Answer Notebook 错题本
+
+自动记录所有答错的题目。
+
+记录：
+
+- 首次答错时间
+- 最近答错时间
+- 累计错误次数
+- 用户历史答案
+- 正确答案
+- 错误知识点
+- 连续答对次数
+- 下次复习时间
+- 当前掌握状态
+
+支持：
+
+- 按章节复习错题
+- 按知识点复习错题
+- 高频错题优先
+- 随机错题练习
+- 手动标记已掌握
+- 查看历史错误原因
+- 添加个人笔记
+- 错题重做
+- 生成薄弱知识点报告
+
+使用 Spaced Repetition（间隔重复）机制，参考 1、3、7、14、30 天的复习间隔，并根据答题表现动态调整。
+
+### 4.6 Exam Mode 模拟考试
+
+支持：
+
+- 自定义考试题量
+- 选择指定章节
+- 选择多个章节
+- 选择难度分布
+- 随机组卷
+- 限时考试
+- 错题专项考试
+- 每日随机测试
+- 综合能力考试
+- ADCU System Engineer 模拟面试考试
+
+考试过程中不显示正确答案。
+
+考试结束后生成完整报告，包括：
+
+- 总分
+- 正确率
+- 答题耗时
+- 各领域得分
+- 各难度得分
+- 错题及解析
+- 知识薄弱点
+- 推荐学习路径
+
+### 4.7 Learning Mode 学习模式
+
+除了题库，还应包含知识点学习页面。
+
+每个知识点至少包含：
+
+- 英文全称
+- 中文定义
+- 基本原理
+- 相关术语辨析
+- 实际工程案例
+- 架构图或时序图（适用时）
+- 常见错误
+- 关联题目
+- 前置知识
+- 后续知识
+
+支持术语词典 Glossary、Flashcards 和快速知识检索。
+
+## 5. 完整知识体系 Syllabus
+
+题库必须覆盖以下20个一级技术领域，包括目前已经学习的章节，以及后续尚未学习的内容。
+
+### Chapter 01 — Automotive Industry & E/E Architecture
+
+- OEM、Tier 1、Tier 2、ODM、EMS
+- ECU、DCU、ADCU、VCU、BCM、BMS、TCU、T-Box、CGW、HPC、ZCU
+- Distributed Architecture
+- Domain Architecture
+- Centralized Architecture
+- Zonal Architecture
+- Hybrid Architecture
+- SDV、SOA
+- Sensor、Controller、Actuator
+- LiDAR、Radar、Camera、IMU、GNSS
+- 整车电子电气架构
+- ADCU功能边界及系统接口
+
+### Chapter 02 — Semiconductor & Computing Platform
+
+- Chip、IC、Die、Package、PCB、PCBA
+- CPU、MCU、MPU、GPU、DSP、NPU、FPGA
+- SoC、Heterogeneous Computing
+- Arm Cortex-A、Cortex-R、Cortex-M
+- AP、Cluster、Core、IP Core、NoC
+- FSI、Safety Island
+- External MCU vs Integrated Safety Island
+- Lockstep、ECC、Watchdog
+- Cache、Register、SRAM、DRAM、DDR、LPDDR、TCM
+- NOR Flash、NAND Flash、EEPROM、eMMC、UFS
+- DMA、MMU、IOMMU
+- IPC、Shared Memory、Mailbox、Interrupt
+- TOPS、FLOPS、Latency、Throughput、DVFS
+
+### Chapter 03 — Hardware & Electronic Circuits
+
+- Voltage、Current、Resistance、Power、Energy
+- Ohm's Law
+- Ground、Ground Offset、Ground Loop
+- Resistor、Capacitor、Inductor、Diode、MOSFET
+- Relay、Fuse、TVS
+- Decoupling、Ripple、Noise、Transient
+- Pull-up、Pull-down
+- Active High、Active Low
+- Push-pull、Open-drain、High-Z
+- PMIC、LDO、Buck、Boost、DC-DC
+- Power Rail、Power Domain、AON
+- Crystal、Oscillator、PLL、Clock Gating
+- Reset、POR、Warm Reset、Cold Reset
+- GPIO、Pinmux、ADC、DAC、PWM
+- SPI、I2C、UART、PCIe、USB、JTAG
+- PHY、MAC、Transceiver
+- SerDes、GMSL、FPD-Link、MIPI CSI-2
+- Schematic、Block Diagram、Layout、BOM、Datasheet、TRM
+- DMM、Oscilloscope、Logic Analyzer
+
+### Chapter 04 — Power & State Management
+
+- KL30、KL15、KL31、KL50、ACC、IGN
+- Virtual KL15
+- Vehicle Mode、ECU Power State
+- Cranking、Load Dump、Brownout
+- Undervoltage、Overvoltage
+- Threshold、Hysteresis、Debounce
+- Boot、Resume、Active、Standby、Sleep、Suspend、Shutdown
+- Suspend to RAM
+- Wakeup Source、Local Wakeup、Remote Wakeup
+- CAN Wakeup、Ethernet Wakeup
+- WUP、WUF、Wakeup Validation
+- Keep Alive、After-run、Sleep Inhibition
+- Power Hold、Power Latch
+- Graceful Shutdown、Forced Shutdown
+- Shutdown Request、ACK、Shutdown Ready
+- FSM、State、Event、Guard、Action、Transition
+- Power Sequencing
+- Reset Strategy、Recovery Strategy
+- Dark Current、Quiescent Current、Inrush Current
+- FSI与AP上下电协调
+- 异常下电及唤醒场景
+
+### Chapter 05 — Embedded Software Architecture
+
+- Firmware、Driver、Middleware、Application
+- API、ABI、SDK、HAL、BSP、OSAL
+- BootROM、PBL、SBL、SPL、Bootloader
+- Secure Boot、Root of Trust、Chain of Trust
+- Boot Slot、A/B Partition、Rollback、Anti-rollback
+- Linux、QNX、RTOS、Bare Metal
+- Kernel、User Space、System Call
+- Process、Thread、Task、Runnable
+- Scheduler、Priority、Preemption、Context Switch
+- Hard Real-time、Soft Real-time、WCET
+- Polling、IRQ、ISR、Callback
+- Mutex、Semaphore、Spinlock、Atomic Operation
+- Race Condition、Deadlock、Priority Inversion
+- Compiler、Assembler、Linker、Toolchain
+- ELF、BIN、HEX、S19、MAP
+- Stack、Heap、.text、.data、.bss、.rodata
+- Memory Leak、Stack Overflow、Segmentation Fault
+- Git、Makefile、CMake、Build System
+- Source Code Reading、Call Graph、Call Stack
+
+### Chapter 06 — Communication Fundamentals
+
+- Sender、Receiver、Tx、Rx、Node、Channel
+- Protocol、Interface、Encoding、Decoding
+- Serialization、Deserialization
+- Bit、Byte、Word、Nibble
+- Binary、Hexadecimal、Signed、Unsigned
+- MSB、LSB、Endianness
+- Signal、Message、PDU、SDU、Frame、Packet
+- Header、Payload、Trailer
+- OSI Model、TCP/IP Model
+- Encapsulation、Decapsulation
+- Bus、Star、Point-to-point Topology
+- Switch、Router、Gateway
+- Simplex、Half-duplex、Full-duplex
+- Unicast、Broadcast、Multicast
+- Client/Server、Publish/Subscribe
+- Cyclic、Event-triggered、Timeout、Jitter
+- CRC、Checksum、Alive Counter、E2E
+- Bandwidth、Bitrate、Throughput、Goodput
+- Communication Matrix
+- Factor、Offset、Raw Value、Physical Value
+- SNA、Invalid Value、Signal Age
+
+### Chapter 07 — CAN / CAN FD / LIN
+
+- CAN Controller、CAN Transceiver
+- Differential Signal
+- CAN_H、CAN_L
+- Dominant、Recessive
+- Termination Resistance
+- Standard ID、Extended ID
+- SOF、RTR、IDE、DLC、CRC、ACK、EOF
+- Data Frame、Remote Frame、Error Frame
+- Arbitration、CSMA/CR
+- Bit Stuffing
+- Bit Timing、TQ、BRP、TSEG1、TSEG2
+- Sample Point、SJW
+- TEC、REC
+- Error Active、Error Passive、Bus-off
+- Bus-off Recovery
+- FDF、BRS、ESI、TDC、SSP
+- CAN FD DLC Mapping
+- CAN Bus Load
+- DBC、BO_、SG_、VAL_
+- Intel、Motorola、Start Bit
+- Multiplexing
+- LIN Commander、Responder
+- LIN Schedule Table、PID、Checksum、LDF
+- SocketCAN
+- CANoe、CANalyzer、CAPL
+- Restbus Simulation
+- CAN Trace Analysis
+
+### Chapter 08 — Automotive Ethernet
+
+- IEEE 802.3基础
+- 100BASE-T1、1000BASE-T1、10BASE-T1S
+- Automotive Ethernet PHY
+- MAC、MDI、MII、RMII、RGMII、SGMII
+- MDIO、MDC
+- Master/Slave角色及链路建立
+- Link Up、Link Down、Link Training
+- Ethernet Frame、Preamble、SFD、FCS、EtherType
+- MAC Address
+- Switch、FDB、MAC Learning、Flooding
+- VLAN、802.1Q、VID、PCP、DEI
+- Tagged、Untagged、PVID
+- Access Port、Trunk Port
+- IPv4、IPv6
+- Subnet Mask、CIDR
+- ARP、ICMP、Ping
+- DHCP、Static IP、Routing
+- TCP、UDP
+- TCP Three-way Handshake、Connection Termination
+- Sequence Number、Acknowledgement Number
+- TCP Retransmission、Window Size
+- Port、Socket、MTU、Fragmentation
+- PTP、gPTP、Grandmaster、802.1AS
+- TSN、QoS、Traffic Shaping
+- TC10、Ethernet Sleep/Wakeup
+- Wireshark、tcpdump、ethtool
+- Port Mirroring
+- Ethernet Packet Analysis
+
+### Chapter 09 — Automotive Middleware & SOME/IP
+
+- Signal-based Communication
+- Service-oriented Communication
+- SOME/IP
+- Service ID、Method ID、Client ID、Session ID
+- Message ID、Request ID
+- Interface Version、Protocol Version
+- Message Type、Return Code
+- Method、Event、Field
+- Getter、Setter、Notifier
+- Request/Response、Fire-and-forget
+- Service Discovery
+- OfferService、FindService
+- SubscribeEventgroup、SubscribeEventgroupAck
+- Event Group
+- TTL
+- Initial Wait、Repetition Phase、Main Phase
+- SOME/IP Serialization
+- SOME/IP-TP
+- Service Instance
+- Endpoint
+- Unicast、Multicast
+- Service Availability
+- E2E Protection
+- SOME/IP Trace Analysis
+
+### Chapter 10 — AUTOSAR
+
+- Classic Platform、Adaptive Platform
+- SWC、Runnable、RTE
+- BSW、MCAL、CDD
+- EcuM、BswM、ComM、CanSM、EthSM
+- CanNm、UdpNm、Nm
+- COM、PduR、CanIf、CanTp
+- DCM、DEM、FiM
+- NvM、MemIf、Fee、Ea
+- WdgM、SchM、Det
+- EthIf、TcpIp、SoAd、Sd
+- Dio、Port、Adc、Pwm、Spi、Fls
+- ARXML
+- ECU Extract、System Description
+- Configuration、Code Generation
+- Adaptive ARA
+- Execution Management
+- State Management
+- Communication Management
+- Persistency
+- Platform Health Management
+- Update and Configuration Management
+- Manifest
+
+### Chapter 11 — Network Management
+
+- AUTOSAR NM
+- CAN NM、UDP NM
+- Network Request、Network Release
+- Repeat Message State
+- Normal Operation State
+- Ready Sleep State
+- Prepare Bus-Sleep
+- Bus-Sleep Mode
+- NM PDU
+- NM Timer
+- NM User Data
+- Partial Networking
+- PNC、PNI
+- Selective Wakeup
+- Communication Mode
+- NM与ECU电源状态机交互
+- 网络无法休眠
+- 网络异常唤醒
+
+### Chapter 12 — UDS Diagnostics
+
+- ISO 14229体系
+- Diagnostic Tester、Diagnostic Server
+- SID、Sub-function、DID、RID
+- DTC、NRC
+- Physical Addressing、Functional Addressing
+- Diagnostic Session
+- Default、Extended、Programming Session
+- P2、P2*、S3 Timer
+- Positive Response、Negative Response
+- Suppress Positive Response
+- 0x10 DiagnosticSessionControl
+- 0x11 ECUReset
+- 0x14 ClearDiagnosticInformation
+- 0x19 ReadDTCInformation
+- 0x22 ReadDataByIdentifier
+- 0x23 ReadMemoryByAddress
+- 0x27 SecurityAccess
+- 0x28 CommunicationControl
+- 0x29 Authentication
+- 0x2E WriteDataByIdentifier
+- 0x2F InputOutputControlByIdentifier
+- 0x31 RoutineControl
+- 0x34 RequestDownload
+- 0x35 RequestUpload
+- 0x36 TransferData
+- 0x37 RequestTransferExit
+- 0x3E TesterPresent
+- 0x85 ControlDTCSetting
+- 常见NRC及触发条件
+- Diagnostic Session Matrix
+- Diagnostic Service Matrix
+- DID Access Condition
+- Diagnostic Trace Analysis
+
+### Chapter 13 — DoCAN / ISO-TP / DoIP
+
+- ISO 15765-2
+- Single Frame、First Frame
+- Consecutive Frame、Flow Control
+- PCI
+- Block Size、STmin
+- Sequence Number
+- N_As、N_Ar、N_Bs、N_Br、N_Cs、N_Cr
+- Normal Addressing、Extended Addressing、Mixed Addressing
+- CAN FD ISO-TP
+- ISO 13400
+- DoIP Header
+- Protocol Version、Inverse Version
+- Payload Type、Payload Length
+- Logical Address
+- Vehicle Identification
+- Vehicle Announcement
+- Routing Activation
+- Alive Check
+- Diagnostic Message
+- Diagnostic Message ACK/NACK
+- TCP与UDP在DoIP中的用途
+- DoIP Gateway
+- DoIP Routing
+- DoIP连接异常分析
+
+### Chapter 14 — Flashing & OTA
+
+- Bootloader、Application、Flash Driver
+- Programming Session
+- Programming Preconditions
+- SecurityAccess
+- Authentication
+- Erase Memory
+- RequestDownload
+- TransferData
+- TransferExit
+- Block Sequence Counter
+- Checksum、CRC、Hash、Signature
+- Image Verification
+- Programming Dependency Check
+- Flash Layout、Partition
+- A/B Update
+- Rollback、Recovery
+- Anti-rollback
+- Full Update、Delta Update
+- FOTA、SOTA
+- OTA Campaign
+- Update Package
+- Programming Failure Recovery
+- Power-loss Protection
+- Sleep Inhibition During Flashing
+- CAN Flashing、DoIP Flashing
+- LiDAR Upgrade
+- 多ECU升级协调
+- 刷写时序及异常分支分析
+
+### Chapter 15 — Fault Management & Thermal Management
+
+- Fault、Failure、Error
+- Diagnostic Event
+- DTC Status Byte
+- Pending DTC、Confirmed DTC
+- Operation Cycle
+- Debounce Counter、Debounce Timer
+- Freeze Frame
+- Extended Data
+- Healing、Aging
+- Fault Detection、Fault Confirmation、Fault Recovery
+- Fault Reaction
+- Degradation、Fallback、Safe State
+- Thermal Sensor、Junction Temperature
+- Thermal Threshold、Hysteresis
+- Thermal Zone
+- Fan Control、PWM、RPM、TACH
+- Thermal Throttling
+- DVFS
+- Overtemperature Protection
+- Thermal Shutdown
+- Reset Reason
+- Watchdog Supervision
+- Heartbeat Monitoring
+
+### Chapter 16 — Functional Safety
+
+- ISO 26262
+- FuSa
+- Hazard、Risk、Malfunctioning Behavior
+- HARA
+- Severity、Exposure、Controllability
+- ASIL A/B/C/D、QM
+- Safety Goal
+- FSC、TSC
+- FSR、TSR
+- Safety Mechanism
+- FTTI
+- Fault Detection Time
+- Safe State
+- Fail-safe、Fail-operational
+- Freedom from Interference
+- Dependent Failure Analysis
+- Common Cause Failure
+- FMEA、FMEDA、FTA
+- SPFM、LFM、PMHF
+- ASIL Decomposition
+- Safety Manual
+- Safety Island、Lockstep、ECC
+- ISO 21448、SOTIF
+
+### Chapter 17 — Automotive Cybersecurity
+
+- ISO/SAE 21434
+- TARA
+- Asset、Threat、Vulnerability、Attack Surface
+- Confidentiality、Integrity、Availability
+- HSM、TEE
+- Secure Boot
+- Secure Flashing
+- Secure Diagnostics
+- UDS Authentication
+- Cryptographic Hash
+- Digital Signature
+- Symmetric / Asymmetric Encryption
+- Certificate、PKI
+- TLS
+- Secure Onboard Communication、SecOC
+- Freshness Value
+- Message Authentication Code
+- UN R155、UN R156
+- CSMS、SUMS
+
+### Chapter 18 — Systems Engineering & Requirements
+
+- Stakeholder Requirement
+- System Requirement
+- Hardware Requirement
+- Software Requirement
+- Functional Requirement
+- Non-functional Requirement
+- Constraint
+- Interface Requirement
+- Requirement Allocation
+- Traceability
+- Verification vs Validation
+- Acceptance Criteria
+- Requirement Quality
+- Shall、Should、May
+- Trigger、Precondition、Guard、Behavior、Timing
+- State Machine、Sequence Diagram
+- Use Case、Scenario
+- System Architecture
+- Functional Architecture
+- Logical Architecture
+- Physical Architecture
+- Interface Control Document
+- Change Impact Analysis
+- Baseline Reuse
+- Gap Analysis
+- Customer Requirements Clarification
+- Requirement Review
+
+### Chapter 19 — ASPICE & Automotive Development Process
+
+- Automotive SPICE
+- V-Model
+- SYS.1、SYS.2、SYS.3、SYS.4、SYS.5
+- SWE.1至SWE.6
+- HWE相关过程
+- SUP.1、SUP.8、SUP.9、SUP.10
+- MAN.3
+- Configuration Management
+- Problem Resolution Management
+- Change Request Management
+- Quality Assurance
+- Capability Level
+- Work Product
+- Baseline
+- Release、Milestone
+- SOP、DV、PV
+- EVT、DVT、PVT
+- Engineering Change Request
+- Engineering Change Order
+- BOM、Variant、Configuration
+- OEM与Tier 1协同开发
+
+ASPICE过程名称及范围需要根据对应版本准确区分，避免混用不同版本的过程定义。
+
+### Chapter 20 — System Integration, Testing & Debugging
+
+- Unit Test
+- Integration Test
+- System Test
+- Regression Test
+- Smoke Test
+- Sanity Test
+- Stress Test
+- Boundary Value Analysis
+- Equivalence Partitioning
+- Fault Injection
+- SIL、MIL、HIL
+- DUT、SUT
+- Test Bench
+- Restbus Simulation
+- Test Case、Test Step
+- Expected Result、Actual Result
+- Test Coverage
+- Log Analysis
+- CAN Trace
+- Ethernet Capture
+- Wireshark
+- UART Log
+- JTAG Debug
+- Core Dump
+- Root Cause Analysis
+- 5 Whys
+- Fishbone Diagram
+- Fault Tree
+- Hypothesis-driven Debugging
+- Issue Tracking
+- Reproduction Steps
+- Bug Severity、Priority
+- Workaround
+- Issue Closure
+- 跨软硬件系统故障定位
+- ADCU综合工程案例
+
+## 6. 题库数量与质量要求
+
+目标题库规模：至少3000道高质量题目。
+
+建议章节分布：
+
+| Chapter | 题量 |
+|---|---:|
+| 01 Automotive Architecture | 100 |
+| 02 Semiconductor | 150 |
+| 03 Hardware | 200 |
+| 04 Power Management | 200 |
+| 05 Embedded Software | 200 |
+| 06 Communication Fundamentals | 150 |
+| 07 CAN / CAN FD / LIN | 250 |
+| 08 Automotive Ethernet | 250 |
+| 09 SOME/IP | 180 |
+| 10 AUTOSAR | 180 |
+| 11 Network Management | 120 |
+| 12 UDS | 250 |
+| 13 DoCAN / DoIP | 180 |
+| 14 Flashing / OTA | 180 |
+| 15 Fault / Thermal Management | 150 |
+| 16 Functional Safety | 150 |
+| 17 Cybersecurity | 120 |
+| 18 Systems Engineering | 150 |
+| 19 ASPICE | 120 |
+| 20 Testing & Debugging | 220 |
+
+上述分布合计3300道题，以此为完整题库的建设目标。
+
+难度分布建议：
+
+- L1：30%
+- L2：30%
+- L3：25%
+- L4：12%
+- L5：3%
+
+不要为了达到题量而生成大量重复题目或仅改变措辞的题目。
+
+必须覆盖：
+
+- 概念定义
+- 英文缩写
+- 术语辨析
+- 原理理解
+- 数学计算
+- 数据解析
+- 源码分析
+- 架构分析
+- 状态机分析
+- 时序分析
+- 异常场景
+- 需求编写与评审
+- 工程故障定位
+
+优先增加 CAN、Ethernet、UDS、DoIP、Flashing、Power Management 和 System Requirements 的实际工程题目。
+
+## 7. 题目数据结构
+
+将题库作为独立数据模块管理，禁止将所有题目硬编码在UI组件中。
+
+每道题应至少包含：
+
+- id：唯一标识
+- chapterId
+- subchapterId
+- knowledgePointIds
+- type
+- difficulty
+- title
+- question
+- options
+- correctAnswers
+- explanation
+- optionExplanations
+- engineeringContext
+- commonMistakes
+- terminology
+- references
+- relatedQuestionIds
+- tags
+- estimatedTime
+- version
+- verificationStatus
+
+对于包含图表、代码、报文或时序的题目，支持：
+
+- codeBlock
+- language
+- diagram
+- traceData
+- packetData
+- calculationFormula
+- scoringRubric
+
+使用 JSON Schema 或 Zod 对题目进行结构校验。
+
+每个章节拆分为独立的数据文件，方便后续新增、修改和维护。
+
+支持 JSON 导入、导出、题库版本管理及数据迁移。
+
+## 8. 工程案例与交互实验
+
+除了传统题目，增加以下交互式实验：
+
+1. Binary / Hex Converter
+2. Intel / Motorola Endianness Simulator
+3. DBC Signal Decoder
+4. CAN Arbitration Simulator
+5. CAN Bit Stuffing Simulator
+6. CAN Bit Timing Calculator
+7. CAN Bus Load Calculator
+8. CAN Error State Simulator
+9. CAN FD DLC Decoder
+10. IPv4 Subnet Calculator
+11. Ethernet Frame Decoder
+12. VLAN Frame Visualizer
+13. TCP Handshake Visualizer
+14. SOME/IP Header Decoder
+15. SOME/IP Service Discovery Sequence
+16. ISO-TP Segmentation Simulator
+17. UDS Request/Response Decoder
+18. DoIP Header Decoder
+19. Flashing Sequence Simulator
+20. ECU Power State Machine Simulator
+21. Hysteresis & Debounce Simulator
+22. Sleep Current Calculator
+23. DTC Status Byte Decoder
+24. Requirement Quality Review Exercise
+
+交互实验需要能够与题库关联。
+
+模拟器使用明确标注的教学模型，并说明省略的协议细节及实际工程限制。
+
+## 9. 技术准确性 Technical Accuracy
+
+汽车电子属于专业工程领域，必须严格控制技术事实的准确性。
+
+优先使用以下资料作为知识依据：
+
+- ISO 11898
+- ISO 14229
+- ISO 15765
+- ISO 13400
+- ISO 17987
+- ISO 26262
+- ISO 21448
+- ISO/SAE 21434
+- IEEE 802.3
+- IEEE 802.1Q
+- IEEE 802.1AS
+- AUTOSAR官方规范
+- OPEN Alliance官方技术资料
+- Automotive SPICE官方PAM
+- Linux Kernel Documentation
+- Arm官方技术文档
+- Qualcomm官方技术资料
+- Kvaser Technical Documentation
+- Vector官方技术资料
+- Bosch CAN相关技术文档
+- IETF RFC
+
+如果可以联网，优先查阅官方规范及原厂技术资料。
+
+不得伪造标准条款编号、标准原文、引用链接和具体参数。
+
+无法验证的内容标记为 needs_review，不纳入正式考试题库。
+
+区分：
+
+- 标准协议规定
+- 常见行业实现
+- 芯片平台相关行为
+- OEM项目自定义行为
+- 教学假设
+
+例如：
+
+- FSI的具体职责取决于芯片平台。
+- ECU电源状态名称取决于项目定义。
+- DTC及DID具体业务含义可能由OEM定义。
+- CAN Bus-off恢复需要区分协议条件与软件策略。
+- CAN FD与Classical CAN的DLC映射存在差异。
+- DoIP ACK、TCP ACK与UDS Positive Response是不同层级的确认。
+- Secure Boot和Flash写入成功属于不同的验证阶段。
+- UDS Programming Preconditions需要结合项目规范定义。
+- 不得将虚构的电压、时间、CAN ID或IP地址作为行业通用强制要求。
+
+引用受版权保护的标准时，以准确的知识总结为主，不大段复制标准原文。
+
+## 10. 数据持久化与维护
+
+用户学习数据必须持久化，刷新网页或关闭浏览器后不能丢失。
+
+支持：
+
+- 学习数据导出为JSON
+- 学习数据备份
+- 学习数据恢复
+- 题库增量更新
+- 错题笔记导出
+- Markdown学习报告导出
+- CSV答题记录导出
+
+题库更新时保留已有题目的稳定ID，避免破坏用户历史记录。
+
+支持新增题目、修改题目、标记题目存在技术错误及重新审核。
+
+## 11. 质量检查 Quality Assurance
+
+编写自动化脚本检查：
+
+- 重复题目ID
+- 重复题干
+- 高度相似题目
+- 无效正确答案
+- 选项数量异常
+- 缺少解析
+- 缺少错误选项解析
+- 分类缺失
+- 难度分布异常
+- 无效章节关联
+- 计算题结果错误
+- 引用链接格式错误
+- 正确选项位置分布失衡
+
+对计算题、CAN DLC映射、字节序解析、子网计算等可以程序化验证的内容，使用独立计算逻辑进行交叉验证。
+
+重要功能必须编写测试，包括：
+
+- 答题评分
+- 多选题评分
+- 错题记录
+- 学习记录持久化
+- 章节筛选
+- 随机组卷
+- 考试计时
+- 间隔重复
+- 数据导入导出
+- 模拟器计算逻辑
+
+完成后运行 TypeScript 类型检查、Lint、Unit Tests 和生产环境 Build。
+
+## 12. Implementation Roadmap
+
+按照以下顺序实际执行开发。
+
+Phase 1 — Project Foundation
+
+- 初始化项目。
+- 创建目录结构。
+- 完成数据模型及持久化架构。
+- 完成网站基础布局与导航。
+
+Phase 2 — Core Features
+
+- 实现题库浏览。
+- 实现答题及解析。
+- 实现错题本。
+- 实现学习进度统计。
+- 实现考试模式。
+- 实现题库导入导出。
+
+Phase 3 — Question Bank
+
+- 建立全部20个章节。
+- 创建各章节真实题目及解析。
+- 按章节分批生成数据。
+- 优先完成Chapter 01–07的完整题库。
+- 随后完成Chapter 08–20。
+- 运行题库校验脚本。
+- 生成题库质量报告。
+
+Phase 4 — Advanced Features
+
+- 知识地图。
+- 术语词典。
+- Flashcards。
+- Spaced Repetition。
+- 交互实验。
+- 学习能力分析。
+
+Phase 5 — Testing & Delivery
+
+- 运行所有测试。
+- 修复发现的问题。
+- 检查移动端和桌面端布局。
+- 完成生产环境构建。
+- 编写README。
+- 提供本地运行及部署说明。
+
+## 13. Agent Execution Rules
+
+你是负责完成整个项目的 Senior Full-stack Engineer，同时具有 Automotive Embedded Systems 和 Systems Engineering 领域的技术背景。
+
+请直接在当前工作目录创建和修改项目文件。
+
+不要仅提供架构建议或代码片段。
+
+在开始开发前创建：
+
+- PLAN.md
+- PROGRESS.md
+- SYLLABUS.md
+- QUESTION_SCHEMA.md
+- QUESTION_BANK_STATUS.md
+
+每完成一个阶段及时更新进度文件，确保项目在CLI上下文压缩、会话中断或重新启动后能够继续开发。
+
+如果当前会话无法完成全部3300道题：
+
+1. 优先交付完整可运行的网站。
+2. 首批生成至少500道经过检查的真实题目。
+3. 确保全部20个章节均有实际内容。
+4. 记录每个章节的目标题量、当前题量、待完成数量及质量检查状态。
+5. 后续按照进度文件继续扩充。
+6. 不允许使用占位题目充数。
+7. 不允许声称尚未生成的题目已经完成。
+
+如果有多个可并行执行的子任务，可以按章节拆分给不同Agent，但必须统一数据结构、技术术语、难度标准和质量校验规则。
+
+除非存在真正阻塞项目的关键问题，否则自行作出合理技术决策，并将决策记录在PLAN.md中。
+
+最终交付需要包含：
+
+- 完整网站源码
+- 实际题库数据
+- 本地运行命令
+- 生产构建命令
+- 测试结果
+- 题库质量检查结果
+- 各章节实际题量统计
+- 已实现功能清单
+- 尚未完成的功能及内容
+- 后续扩展方式
+
+现在开始执行项目开发。

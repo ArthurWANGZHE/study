@@ -1,0 +1,3197 @@
+[
+  {
+    "id": "ch06-001",
+    "chapterId": "ch06",
+    "subchapterId": "ch06-s1",
+    "knowledgePointIds": [
+      "Bit / Byte"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Bit / Byte",
+    "question": "通常 1 byte 等于多少 bit？",
+    "options": [
+      {
+        "id": "A",
+        "text": "8 bit"
+      },
+      {
+        "id": "B",
+        "text": "1 bit"
+      },
+      {
+        "id": "C",
+        "text": "10 bit"
+      },
+      {
+        "id": "D",
+        "text": "1024 bit"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "byte 通常是 8 bit；在带宽换算中大小写 b 与 B 必须区分。",
+    "optionExplanations": {
+      "A": "byte 通常是 8 bit；在带宽换算中大小写 b 与 B 必须区分。",
+      "B": "这混淆了位与字节。",
+      "C": "异步串行帧可能含额外起止位，不改变 byte 的数据位数量。",
+      "D": "1024 是常见二进制倍率，不是字节位数。"
+    },
+    "engineeringContext": "ADCU 工程训练：Bit / Byte。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "误选“1 bit”：这混淆了位与字节。"
+    ],
+    "terminology": [
+      {
+        "term": "Bit / Byte",
+        "fullName": "Bit / Byte",
+        "definition": "byte 通常是 8 bit"
+      }
+    ],
+    "references": [
+      {
+        "title": "RFC 791: Internet Protocol",
+        "url": "https://www.rfc-editor.org/rfc/rfc791"
+      },
+      {
+        "title": "RFC 768: User Datagram Protocol",
+        "url": "https://www.rfc-editor.org/rfc/rfc768"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch06-002"
+    ],
+    "tags": [
+      "Bit / Byte",
+      "single",
+      "ADCU"
+    ],
+    "estimatedTime": 45,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch06-002",
+    "chapterId": "ch06",
+    "subchapterId": "ch06-s1",
+    "knowledgePointIds": [
+      "Endianness"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Endianness",
+    "question": "同一 16 bit 数值在小端内存中如何排列？",
+    "options": [
+      {
+        "id": "A",
+        "text": "只能表示无符号数"
+      },
+      {
+        "id": "B",
+        "text": "低地址存最低有效字节"
+      },
+      {
+        "id": "C",
+        "text": "低地址必须存最高有效字节"
+      },
+      {
+        "id": "D",
+        "text": "每个字节都必须逐位反转"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "字节序决定多字节数值的字节排列；不等于每个字节内部位传输顺序。",
+    "optionExplanations": {
+      "A": "有符号数同样有多字节表示。",
+      "B": "字节序决定多字节数值的字节排列；不等于每个字节内部位传输顺序。",
+      "C": "这是常见大端描述。",
+      "D": "字节序变化不是位序反转。"
+    },
+    "engineeringContext": "ADCU 工程训练：Endianness。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "误选“低地址必须存最高有效字节”：这是常见大端描述。"
+    ],
+    "terminology": [
+      {
+        "term": "Endianness",
+        "fullName": "Endianness",
+        "definition": "字节序决定多字节数值的字节排列"
+      }
+    ],
+    "references": [
+      {
+        "title": "RFC 791: Internet Protocol",
+        "url": "https://www.rfc-editor.org/rfc/rfc791"
+      },
+      {
+        "title": "RFC 768: User Datagram Protocol",
+        "url": "https://www.rfc-editor.org/rfc/rfc768"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch06-003"
+    ],
+    "tags": [
+      "Endianness",
+      "single",
+      "ADCU"
+    ],
+    "estimatedTime": 45,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch06-003",
+    "chapterId": "ch06",
+    "subchapterId": "ch06-s1",
+    "knowledgePointIds": [
+      "Encapsulation"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Encapsulation",
+    "question": "将 UDP 数据报作为 IP payload，再放入链路帧，属于什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "信号去抖"
+      },
+      {
+        "id": "B",
+        "text": "Flash 擦除"
+      },
+      {
+        "id": "C",
+        "text": "协议封装"
+      },
+      {
+        "id": "D",
+        "text": "所有头部都是同一层的重复内容"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "各层添加自己的控制信息；接收端按层解析和校验，层间长度关系必须一致。",
+    "optionExplanations": {
+      "A": "不是物理输入滤波。",
+      "B": "与存储操作无关。",
+      "C": "各层添加自己的控制信息；接收端按层解析和校验，层间长度关系必须一致。",
+      "D": "各层有不同寻址和控制职责。"
+    },
+    "engineeringContext": "ADCU 工程训练：Encapsulation。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "误选“所有头部都是同一层的重复内容”：各层有不同寻址和控制职责。"
+    ],
+    "terminology": [
+      {
+        "term": "Encapsulation",
+        "fullName": "Encapsulation",
+        "definition": "各层添加自己的控制信息"
+      }
+    ],
+    "references": [
+      {
+        "title": "RFC 791: Internet Protocol",
+        "url": "https://www.rfc-editor.org/rfc/rfc791"
+      },
+      {
+        "title": "RFC 768: User Datagram Protocol",
+        "url": "https://www.rfc-editor.org/rfc/rfc768"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch06-004"
+    ],
+    "tags": [
+      "Encapsulation",
+      "single",
+      "ADCU"
+    ],
+    "estimatedTime": 45,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch06-004",
+    "chapterId": "ch06",
+    "subchapterId": "ch06-s1",
+    "knowledgePointIds": [
+      "PDU / SDU"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "PDU / SDU",
+    "question": "在发送方向的封装语境中，上层交给本层的用户数据（SDU）与本层封装后产生的数据（PDU），应如何理解？",
+    "options": [
+      {
+        "id": "A",
+        "text": "SDU 是本层完整封装，PDU 只指未封装的上层载荷"
+      },
+      {
+        "id": "B",
+        "text": "SDU 与 PDU 在所有协议层都固定为 8 byte"
+      },
+      {
+        "id": "C",
+        "text": "只有最底层才有 PDU，上层没有自己的协议数据单元"
+      },
+      {
+        "id": "D",
+        "text": "SDU 是本层服务接收的上层载荷，PDU 是加入本层协议控制信息后的数据单元"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "术语相对于具体协议层定义；发送方向中，上层交来的数据作为本层 SDU，本层封装生成 PDU，再交给下一层。因而上一层的 PDU 可成为下一层的 SDU；接收方向是按相反顺序解封装，不能把方向混淆。",
+    "optionExplanations": {
+      "A": "这颠倒了服务数据单元与本层协议数据单元的关系。",
+      "B": "数据长度由具体协议及封装决定，不能把 CAN 的一种数据长度套到所有协议层。",
+      "C": "PDU 是相对于某个协议层的抽象，多层协议各自可定义 PDU。",
+      "D": "术语相对于具体协议层定义；发送方向中，上层交来的数据作为本层 SDU，本层封装生成 PDU，再交给下一层。因而上一层的 PDU 可成为下一层的 SDU；接收方向是按相反顺序解封装，不能把方向混淆。"
+    },
+    "engineeringContext": "分析 UDS 经传输层承载或 UDP 经 IP 封装时，先固定所讨论的层与发送/接收方向，再核对各层载荷和长度，避免把上层消息长度当作下层完整帧长。",
+    "commonMistakes": [
+      "未固定层和方向就说“下层交给本层的数据一定是本层 SDU”，混淆发送封装与接收解封装。"
+    ],
+    "terminology": [
+      {
+        "term": "PDU / SDU",
+        "fullName": "Protocol Data Unit / Service Data Unit",
+        "definition": "术语相对于具体协议层定义"
+      }
+    ],
+    "references": [
+      {
+        "title": "RFC 791: Internet Protocol",
+        "url": "https://www.rfc-editor.org/rfc/rfc791"
+      },
+      {
+        "title": "RFC 768: User Datagram Protocol",
+        "url": "https://www.rfc-editor.org/rfc/rfc768"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch06-005"
+    ],
+    "tags": [
+      "PDU / SDU",
+      "single",
+      "ADCU"
+    ],
+    "estimatedTime": 45,
+    "version": "1.0.1",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch06-005",
+    "chapterId": "ch06",
+    "subchapterId": "ch06-s1",
+    "knowledgePointIds": [
+      "CRC / Authentication"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "CRC / Authentication",
+    "question": "CRC 校验通过，能否证明发送者是可信 ECU？",
+    "options": [
+      {
+        "id": "A",
+        "text": "不能，CRC 主要检测偶然传输错误"
+      },
+      {
+        "id": "B",
+        "text": "能，CRC 就是数字签名"
+      },
+      {
+        "id": "C",
+        "text": "能，只要 CRC 位数大于 8"
+      },
+      {
+        "id": "D",
+        "text": "能，因为错误与攻击没有区别"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "攻击者可能重算普通 CRC；发送者认证需要密钥相关机制和相应安全协议。",
+    "optionExplanations": {
+      "A": "攻击者可能重算普通 CRC；发送者认证需要密钥相关机制和相应安全协议。",
+      "B": "CRC 不具有签名的身份保证。",
+      "C": "增加位数不改变缺乏密钥认证这一事实。",
+      "D": "故障模型与攻击模型不同。"
+    },
+    "engineeringContext": "ADCU 工程训练：CRC / Authentication。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "误选“能，CRC 就是数字签名”：CRC 不具有签名的身份保证。"
+    ],
+    "terminology": [
+      {
+        "term": "CRC / Authentication",
+        "fullName": "CRC / Authentication",
+        "definition": "攻击者可能重算普通 CRC"
+      }
+    ],
+    "references": [
+      {
+        "title": "RFC 791: Internet Protocol",
+        "url": "https://www.rfc-editor.org/rfc/rfc791"
+      },
+      {
+        "title": "RFC 768: User Datagram Protocol",
+        "url": "https://www.rfc-editor.org/rfc/rfc768"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch06-006"
+    ],
+    "tags": [
+      "CRC / Authentication",
+      "single",
+      "ADCU"
+    ],
+    "estimatedTime": 45,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch06-006",
+    "chapterId": "ch06",
+    "subchapterId": "ch06-s1",
+    "knowledgePointIds": [
+      "Alive Counter"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Alive Counter",
+    "question": "周期报文里的 alive counter 通常能帮助检测什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "自动修复线束短路"
+      },
+      {
+        "id": "B",
+        "text": "重复、丢失或序列异常，具体按协议定义"
+      },
+      {
+        "id": "C",
+        "text": "保证传感器数值真实"
+      },
+      {
+        "id": "D",
+        "text": "保证没有恶意重放"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "计数器需考虑模数、允许跳变和重启同步；它不能单独检测所有内容错误。",
+    "optionExplanations": {
+      "A": "计数器是检测信息，不是物理修复。",
+      "B": "计数器需考虑模数、允许跳变和重启同步；它不能单独检测所有内容错误。",
+      "C": "计数器递增不证明内容准确。",
+      "D": "无安全绑定时攻击者可构造计数器。"
+    },
+    "engineeringContext": "ADCU 工程训练：Alive Counter。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "误选“保证传感器数值真实”：计数器递增不证明内容准确。"
+    ],
+    "terminology": [
+      {
+        "term": "Alive Counter",
+        "fullName": "Alive Counter",
+        "definition": "计数器需考虑模数、允许跳变和重启同步"
+      }
+    ],
+    "references": [
+      {
+        "title": "RFC 791: Internet Protocol",
+        "url": "https://www.rfc-editor.org/rfc/rfc791"
+      },
+      {
+        "title": "RFC 768: User Datagram Protocol",
+        "url": "https://www.rfc-editor.org/rfc/rfc768"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch06-007"
+    ],
+    "tags": [
+      "Alive Counter",
+      "single",
+      "ADCU"
+    ],
+    "estimatedTime": 45,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch06-007",
+    "chapterId": "ch06",
+    "subchapterId": "ch06-s1",
+    "knowledgePointIds": [
+      "Signal Age"
+    ],
+    "type": "single",
+    "difficulty": 3,
+    "title": "Signal Age",
+    "question": "报文刚被网关转发，载荷时间戳却早于当前 500 ms，何项判断合理？",
+    "options": [
+      {
+        "id": "A",
+        "text": "转发会自动更新真实采样时刻"
+      },
+      {
+        "id": "B",
+        "text": "信号年龄与功能无关"
+      },
+      {
+        "id": "C",
+        "text": "接收时间新不代表测量数据新"
+      },
+      {
+        "id": "D",
+        "text": "只要链路 CRC 正确，数据永不过期"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "数据年龄应结合采样/生成时间与可接受阈值；网关缓存可能造成新帧携带旧数据。",
+    "optionExplanations": {
+      "A": "更改传输时刻不能更新历史测量。",
+      "B": "控制可能对数据时效敏感。",
+      "C": "数据年龄应结合采样/生成时间与可接受阈值；网关缓存可能造成新帧携带旧数据。",
+      "D": "完整性和时效是不同维度。"
+    },
+    "engineeringContext": "ADCU 工程训练：Signal Age。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "误选“只要链路 CRC 正确，数据永不过期”：完整性和时效是不同维度。"
+    ],
+    "terminology": [
+      {
+        "term": "Signal Age",
+        "fullName": "Signal Age",
+        "definition": "数据年龄应结合采样/生成时间与可接受阈值"
+      }
+    ],
+    "references": [
+      {
+        "title": "RFC 791: Internet Protocol",
+        "url": "https://www.rfc-editor.org/rfc/rfc791"
+      },
+      {
+        "title": "RFC 768: User Datagram Protocol",
+        "url": "https://www.rfc-editor.org/rfc/rfc768"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch06-008"
+    ],
+    "tags": [
+      "Signal Age",
+      "single",
+      "ADCU"
+    ],
+    "estimatedTime": 45,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch06-008",
+    "chapterId": "ch06",
+    "subchapterId": "ch06-s1",
+    "knowledgePointIds": [
+      "Unicast / Multicast"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Unicast / Multicast",
+    "question": "向一个已定义的接收组发送数据，最贴近什么通信方式？",
+    "options": [
+      {
+        "id": "A",
+        "text": "Unicast"
+      },
+      {
+        "id": "B",
+        "text": "任何意义上的全网广播"
+      },
+      {
+        "id": "C",
+        "text": "只读本地寄存器"
+      },
+      {
+        "id": "D",
+        "text": "Multicast"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "组播以组为寻址对象；是否被网络或应用订阅还受具体协议和交换配置影响。",
+    "optionExplanations": {
+      "A": "单播针对一个目标。",
+      "B": "广播与指定组播组不相同。",
+      "C": "不涉及向接收组传输。",
+      "D": "组播以组为寻址对象；是否被网络或应用订阅还受具体协议和交换配置影响。"
+    },
+    "engineeringContext": "ADCU 工程训练：Unicast / Multicast。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "误选“Unicast”：单播针对一个目标。"
+    ],
+    "terminology": [
+      {
+        "term": "Unicast / Multicast",
+        "fullName": "Unicast / Multicast",
+        "definition": "组播以组为寻址对象"
+      }
+    ],
+    "references": [
+      {
+        "title": "RFC 791: Internet Protocol",
+        "url": "https://www.rfc-editor.org/rfc/rfc791"
+      },
+      {
+        "title": "RFC 768: User Datagram Protocol",
+        "url": "https://www.rfc-editor.org/rfc/rfc768"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch06-009"
+    ],
+    "tags": [
+      "Unicast / Multicast",
+      "single",
+      "ADCU"
+    ],
+    "estimatedTime": 45,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch06-009",
+    "chapterId": "ch06",
+    "subchapterId": "ch06-s1",
+    "knowledgePointIds": [
+      "Jitter"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Jitter",
+    "question": "周期期望 10 ms，实际相邻发送间隔为 9、11、10 ms，应关注什么指标？",
+    "options": [
+      {
+        "id": "A",
+        "text": "发送间隔偏离标称周期的抖动"
+      },
+      {
+        "id": "B",
+        "text": "只有总帧数，不必看时间"
+      },
+      {
+        "id": "C",
+        "text": "所有间隔平均 10 ms，因此没有任何抖动"
+      },
+      {
+        "id": "D",
+        "text": "载荷字节序必定错误"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Jitter 的具体统计口径应明确，如峰值偏差或峰峰值；平均周期正常不能说明抖动为零。",
+    "optionExplanations": {
+      "A": "Jitter 的具体统计口径应明确，如峰值偏差或峰峰值；平均周期正常不能说明抖动为零。",
+      "B": "丢失了时序偏差信息。",
+      "C": "平均值掩盖单次变化。",
+      "D": "时间变化不构成字节序证据。"
+    },
+    "engineeringContext": "ADCU 工程训练：Jitter。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "误选“只有总帧数，不必看时间”：丢失了时序偏差信息。"
+    ],
+    "terminology": [
+      {
+        "term": "Jitter",
+        "fullName": "Jitter",
+        "definition": "Jitter 的具体统计口径应明确，如峰值偏差或峰峰值"
+      }
+    ],
+    "references": [
+      {
+        "title": "RFC 791: Internet Protocol",
+        "url": "https://www.rfc-editor.org/rfc/rfc791"
+      },
+      {
+        "title": "RFC 768: User Datagram Protocol",
+        "url": "https://www.rfc-editor.org/rfc/rfc768"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch06-010"
+    ],
+    "tags": [
+      "Jitter",
+      "single",
+      "ADCU"
+    ],
+    "estimatedTime": 45,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch06-010",
+    "chapterId": "ch06",
+    "subchapterId": "ch06-s2",
+    "knowledgePointIds": [
+      "Gateway / Router"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Gateway / Router",
+    "question": "IP router 与简单二层 switch 的常见主要区别是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "两者都只看 CRC 决定业务目的地"
+      },
+      {
+        "id": "B",
+        "text": "router 根据网络层地址跨网络转发"
+      },
+      {
+        "id": "C",
+        "text": "router 只能传模拟音频"
+      },
+      {
+        "id": "D",
+        "text": "switch 永远替应用做诊断会话管理"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "二层交换通常按 MAC/FDB 转发；实际设备可集成多种功能，不能仅凭盒子名字判定全部能力。",
+    "optionExplanations": {
+      "A": "CRC 用于错误检测，不是完整的寻址信息。",
+      "B": "二层交换通常按 MAC/FDB 转发；实际设备可集成多种功能，不能仅凭盒子名字判定全部能力。",
+      "C": "路由器转发网络层数据。",
+      "D": "这不是普通二层交换职责。"
+    },
+    "engineeringContext": "ADCU 工程训练：Gateway / Router。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "误选“router 只能传模拟音频”：路由器转发网络层数据。"
+    ],
+    "terminology": [
+      {
+        "term": "Gateway / Router",
+        "fullName": "Gateway / Router",
+        "definition": "二层交换通常按 MAC/FDB 转发"
+      }
+    ],
+    "references": [
+      {
+        "title": "RFC 791: Internet Protocol",
+        "url": "https://www.rfc-editor.org/rfc/rfc791"
+      },
+      {
+        "title": "RFC 768: User Datagram Protocol",
+        "url": "https://www.rfc-editor.org/rfc/rfc768"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch06-011"
+    ],
+    "tags": [
+      "Gateway / Router",
+      "single",
+      "ADCU"
+    ],
+    "estimatedTime": 45,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch06-011",
+    "chapterId": "ch06",
+    "subchapterId": "ch06-s2",
+    "knowledgePointIds": [
+      "Communication Contract"
+    ],
+    "type": "multiple",
+    "difficulty": 2,
+    "title": "Communication Contract",
+    "question": "【多选】描述周期车速信号应明确哪些？",
+    "options": [
+      {
+        "id": "A",
+        "text": "单位、factor、offset 和有效范围"
+      },
+      {
+        "id": "B",
+        "text": "只要双方都叫 speed 就足够"
+      },
+      {
+        "id": "C",
+        "text": "发送周期、超时、无效值和重启策略"
+      },
+      {
+        "id": "D",
+        "text": "忽略接收者数据年龄检查"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "C"
+    ],
+    "explanation": "缩放/单位决定数值解释，周期/超时/无效值决定时效与失效行为；仅一个变量名不可互操作。",
+    "optionExplanations": {
+      "A": "可避免数值语义错误。",
+      "B": "同名不能替代数据契约。",
+      "C": "决定何时可信及失效反应。",
+      "D": "可能把过期值用于控制。"
+    },
+    "engineeringContext": "ADCU 工程训练：Communication Contract。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "忽略题设适用条件：仅一个变量名不可互操作。"
+    ],
+    "terminology": [
+      {
+        "term": "Communication Contract",
+        "fullName": "Communication Contract",
+        "definition": "缩放/单位决定数值解释，周期/超时/无效值决定时效与失效行为"
+      }
+    ],
+    "references": [
+      {
+        "title": "RFC 791: Internet Protocol",
+        "url": "https://www.rfc-editor.org/rfc/rfc791"
+      },
+      {
+        "title": "RFC 768: User Datagram Protocol",
+        "url": "https://www.rfc-editor.org/rfc/rfc768"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch06-012"
+    ],
+    "tags": [
+      "Communication Contract",
+      "multiple",
+      "ADCU"
+    ],
+    "estimatedTime": 45,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch06-012",
+    "chapterId": "ch06",
+    "subchapterId": "ch06-s2",
+    "knowledgePointIds": [
+      "Full-duplex"
+    ],
+    "type": "boolean",
+    "difficulty": 1,
+    "title": "Full-duplex",
+    "question": "【判断】Full-duplex 表示两个方向可以同时传输，不代表每个方向都有相同的应用有效吞吐。",
+    "options": [
+      {
+        "id": "A",
+        "text": "正确"
+      },
+      {
+        "id": "B",
+        "text": "错误"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "全双工描述方向并行能力；协议开销、流控和应用负载仍决定各方向 goodput。",
+    "optionExplanations": {
+      "A": "方向并行与有效负载速率是不同指标。",
+      "B": "将双工模式与应用带宽混为一谈。"
+    },
+    "engineeringContext": "ADCU 工程训练：Full-duplex。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "忽略题设适用条件：协议开销、流控和应用负载仍决定各方向 goodput。"
+    ],
+    "terminology": [
+      {
+        "term": "Full-duplex",
+        "fullName": "Full-duplex",
+        "definition": "全双工描述方向并行能力"
+      }
+    ],
+    "references": [
+      {
+        "title": "RFC 791: Internet Protocol",
+        "url": "https://www.rfc-editor.org/rfc/rfc791"
+      },
+      {
+        "title": "RFC 768: User Datagram Protocol",
+        "url": "https://www.rfc-editor.org/rfc/rfc768"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch06-013"
+    ],
+    "tags": [
+      "Full-duplex",
+      "boolean",
+      "ADCU"
+    ],
+    "estimatedTime": 45,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch06-013",
+    "chapterId": "ch06",
+    "subchapterId": "ch06-s2",
+    "knowledgePointIds": [
+      "MSB"
+    ],
+    "type": "fill",
+    "difficulty": 1,
+    "title": "MSB",
+    "question": "对一个 8 bit 无符号二进制数，权值为 2^7 的那个“位”称为 MSB。请将此处 MSB 展开为三个英文单词。",
+    "options": [],
+    "correctAnswers": [
+      "most significant bit"
+    ],
+    "explanation": "本题明确讨论单个 bit，因此 MSB 是 Most Significant Bit，即最高有效位；8 bit 无符号数中该位权值为 128。若上下文讨论多字节数值中的 byte，MSB 也可能用于 Most Significant Byte，应明确术语粒度。",
+    "optionExplanations": {},
+    "engineeringContext": "解读 CAN payload 位域或寄存器时，须分别明确位权、字节序与线上位序。本题只询问位权中的最高有效位，不指定字节的排列或发送顺序。",
+    "commonMistakes": [
+      "忽略题干对“位”的限定，回答 Most Significant Byte；或把最高有效位与小端数据的最低地址字节混为一谈。"
+    ],
+    "terminology": [
+      {
+        "term": "MSB",
+        "fullName": "Most Significant Bit",
+        "definition": "本题明确讨论单个 bit，因此 MSB 是 Most Significant Bit，即最高有效位"
+      }
+    ],
+    "references": [
+      {
+        "title": "RFC 791: Internet Protocol",
+        "url": "https://www.rfc-editor.org/rfc/rfc791"
+      },
+      {
+        "title": "RFC 768: User Datagram Protocol",
+        "url": "https://www.rfc-editor.org/rfc/rfc768"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch06-014"
+    ],
+    "tags": [
+      "MSB",
+      "fill",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.1",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch06-014",
+    "chapterId": "ch06",
+    "subchapterId": "ch06-s2",
+    "knowledgePointIds": [
+      "Hex Conversion"
+    ],
+    "type": "calculation",
+    "difficulty": 3,
+    "title": "Hex Conversion",
+    "question": "十六进制 0x2A 对应十进制多少？（仅输入数值）",
+    "options": [],
+    "correctAnswers": [
+      "42"
+    ],
+    "explanation": "高位 2 表示两个 16，A 表示 10，合计 42；不是把十六进制字符当十进制拼接。",
+    "optionExplanations": {},
+    "engineeringContext": "ADCU 工程训练：Hex Conversion。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "忽略题设适用条件：不是把十六进制字符当十进制拼接。"
+    ],
+    "terminology": [
+      {
+        "term": "Hex Conversion",
+        "fullName": "Hex Conversion",
+        "definition": "高位 2 表示两个 16，A 表示 10，合计 42"
+      }
+    ],
+    "references": [
+      {
+        "title": "RFC 791: Internet Protocol",
+        "url": "https://www.rfc-editor.org/rfc/rfc791"
+      },
+      {
+        "title": "RFC 768: User Datagram Protocol",
+        "url": "https://www.rfc-editor.org/rfc/rfc768"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch06-015"
+    ],
+    "tags": [
+      "Hex Conversion",
+      "calculation",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "numericAnswer": 42,
+    "tolerance": 1e-06,
+    "calculationFormula": "0x2A = 2×16 + 10"
+  },
+  {
+    "id": "ch06-015",
+    "chapterId": "ch06",
+    "subchapterId": "ch06-s2",
+    "knowledgePointIds": [
+      "Signal Scaling"
+    ],
+    "type": "calculation",
+    "difficulty": 3,
+    "title": "Signal Scaling",
+    "question": "教学信号 raw=1234，factor=0.1，offset=−40，physical=raw×factor+offset。物理值多少？（仅输入数值）",
+    "options": [],
+    "correctAnswers": [
+      "83.4"
+    ],
+    "explanation": "先缩放得到 123.4，再加偏移 −40，结果 83.4；单位应由接口定义提供。",
+    "optionExplanations": {},
+    "engineeringContext": "ADCU 工程训练：Signal Scaling。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "忽略题设适用条件：单位应由接口定义提供。"
+    ],
+    "terminology": [
+      {
+        "term": "Signal Scaling",
+        "fullName": "Signal Scaling",
+        "definition": "先缩放得到 123.4，再加偏移 −40，结果 83.4"
+      }
+    ],
+    "references": [
+      {
+        "title": "RFC 791: Internet Protocol",
+        "url": "https://www.rfc-editor.org/rfc/rfc791"
+      },
+      {
+        "title": "RFC 768: User Datagram Protocol",
+        "url": "https://www.rfc-editor.org/rfc/rfc768"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch06-016"
+    ],
+    "tags": [
+      "Signal Scaling",
+      "calculation",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "numericAnswer": 83.4,
+    "tolerance": 1e-06,
+    "calculationFormula": "physical = 1234×0.1−40"
+  },
+  {
+    "id": "ch06-016",
+    "chapterId": "ch06",
+    "subchapterId": "ch06-s2",
+    "knowledgePointIds": [
+      "Goodput"
+    ],
+    "type": "calculation",
+    "difficulty": 3,
+    "title": "Goodput",
+    "question": "教学链路每秒发 1000 个帧，每帧总长 100 byte，其中有效载荷 60 byte，不计帧外间隔。应用 goodput 多少 kbit/s？（仅输入数值，单位 kbit/s）",
+    "options": [],
+    "correctAnswers": [
+      "480"
+    ],
+    "explanation": "有效载荷每秒 60000 byte，即 480000 bit/s=480 kbit/s；总帧字节速率为 800 kbit/s，二者不同。",
+    "optionExplanations": {},
+    "engineeringContext": "ADCU 工程训练：Goodput。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "忽略题设适用条件：总帧字节速率为 800 kbit/s，二者不同。"
+    ],
+    "terminology": [
+      {
+        "term": "Goodput",
+        "fullName": "Goodput",
+        "definition": "有效载荷每秒 60000 byte，即 480000 bit/s=480 kbit/s"
+      }
+    ],
+    "references": [
+      {
+        "title": "RFC 791: Internet Protocol",
+        "url": "https://www.rfc-editor.org/rfc/rfc791"
+      },
+      {
+        "title": "RFC 768: User Datagram Protocol",
+        "url": "https://www.rfc-editor.org/rfc/rfc768"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch06-017"
+    ],
+    "tags": [
+      "Goodput",
+      "calculation",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "numericAnswer": 480,
+    "tolerance": 1e-06,
+    "calculationFormula": "G=1000×60×8/1000"
+  },
+  {
+    "id": "ch06-017",
+    "chapterId": "ch06",
+    "subchapterId": "ch06-s2",
+    "knowledgePointIds": [
+      "Signed Decode"
+    ],
+    "type": "short",
+    "difficulty": 2,
+    "title": "Signed Decode",
+    "question": "8 bit 二进制补码 0xF6 表示的有符号数是多少？解释步骤。",
+    "options": [],
+    "correctAnswers": [
+      "无符号值为 246；符号位为 1，按 246−256 得 −10；位宽固定为 8 bit"
+    ],
+    "explanation": "同一位模式的数值取决于有符号/无符号和位宽。不能看到 F6 就默认是温度或故障码。",
+    "optionExplanations": {},
+    "engineeringContext": "ADCU 工程训练：Signed Decode。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "忽略题设适用条件：同一位模式的数值取决于有符号/无符号和位宽。不能看到 F6 就默认是温度或故障码。"
+    ],
+    "terminology": [
+      {
+        "term": "Signed Decode",
+        "fullName": "Signed Decode",
+        "definition": "同一位模式的数值取决于有符号/无符号和位宽。不能看到 F6 就默认是温度或故障码。"
+      }
+    ],
+    "references": [
+      {
+        "title": "RFC 791: Internet Protocol",
+        "url": "https://www.rfc-editor.org/rfc/rfc791"
+      },
+      {
+        "title": "RFC 768: User Datagram Protocol",
+        "url": "https://www.rfc-editor.org/rfc/rfc768"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch06-018"
+    ],
+    "tags": [
+      "Signed Decode",
+      "short",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "无符号值为 246",
+      "符号位为 1，按 246−256 得 −10",
+      "位宽固定为 8 bit"
+    ]
+  },
+  {
+    "id": "ch06-018",
+    "chapterId": "ch06",
+    "subchapterId": "ch06-s2",
+    "knowledgePointIds": [
+      "Little-endian Decode"
+    ],
+    "type": "can",
+    "difficulty": 3,
+    "title": "Little-endian Decode",
+    "question": "教学 16 bit unsigned 小端信号的两个字节是 34 12。给出 raw 数值及公式。",
+    "options": [],
+    "correctAnswers": [
+      "raw=0x1234=4660；raw=0x34+(0x12<<8)；无符号且忽略缩放"
+    ],
+    "explanation": "首字节是最低有效字节。注意字节内位序不因小端而反转。",
+    "optionExplanations": {},
+    "engineeringContext": "ADCU 工程训练：Little-endian Decode。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "忽略题设适用条件：首字节是最低有效字节。注意字节内位序不因小端而反转。"
+    ],
+    "terminology": [
+      {
+        "term": "Little-endian Decode",
+        "fullName": "Little-endian Decode",
+        "definition": "首字节是最低有效字节。注意字节内位序不因小端而反转。"
+      }
+    ],
+    "references": [
+      {
+        "title": "RFC 791: Internet Protocol",
+        "url": "https://www.rfc-editor.org/rfc/rfc791"
+      },
+      {
+        "title": "RFC 768: User Datagram Protocol",
+        "url": "https://www.rfc-editor.org/rfc/rfc768"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch06-019"
+    ],
+    "tags": [
+      "Little-endian Decode",
+      "can",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "raw=0x1234=4660",
+      "raw=0x34+(0x12<<8)",
+      "无符号且忽略缩放"
+    ],
+    "traceData": "Payload bytes: 34 12",
+    "calculationFormula": "raw = byte0 + 256×byte1"
+  },
+  {
+    "id": "ch06-019",
+    "chapterId": "ch06",
+    "subchapterId": "ch06-s3",
+    "knowledgePointIds": [
+      "Timeout Recovery"
+    ],
+    "type": "scenario",
+    "difficulty": 3,
+    "title": "Timeout Recovery",
+    "question": "信号超时后第一次收到帧就立即清除故障，可能遗漏什么验证？",
+    "options": [],
+    "correctAnswers": [
+      "核查新帧有效性与数据年龄；核查计数器/E2E 与重启同步；按项目恢复条件决定是否需要连续有效样本"
+    ],
+    "explanation": "“有帧”不能替代“数据可用”。恢复条件要与检测条件一起定义，避免在噪声边缘抖动。",
+    "optionExplanations": {},
+    "engineeringContext": "ADCU 工程训练：Timeout Recovery。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "忽略题设适用条件：“有帧”不能替代“数据可用”。恢复条件要与检测条件一起定义，避免在噪声边缘抖动。"
+    ],
+    "terminology": [
+      {
+        "term": "Timeout Recovery",
+        "fullName": "Timeout Recovery",
+        "definition": "“有帧”不能替代“数据可用”。恢复条件要与检测条件一起定义，避免在噪声边缘抖动。"
+      }
+    ],
+    "references": [
+      {
+        "title": "RFC 791: Internet Protocol",
+        "url": "https://www.rfc-editor.org/rfc/rfc791"
+      },
+      {
+        "title": "RFC 768: User Datagram Protocol",
+        "url": "https://www.rfc-editor.org/rfc/rfc768"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch06-020"
+    ],
+    "tags": [
+      "Timeout Recovery",
+      "scenario",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "核查新帧有效性与数据年龄",
+      "核查计数器/E2E 与重启同步",
+      "按项目恢复条件决定是否需要连续有效样本"
+    ]
+  },
+  {
+    "id": "ch06-020",
+    "chapterId": "ch06",
+    "subchapterId": "ch06-s3",
+    "knowledgePointIds": [
+      "Serialization Padding"
+    ],
+    "type": "code",
+    "difficulty": 3,
+    "title": "Serialization Padding",
+    "question": "直接把 C struct 内存复制到网络，为什么跨编译器或平台可能失败？",
+    "options": [],
+    "correctAnswers": [
+      "结构体可能含 padding 和不同对齐；多字节字节序与类型宽度可能不同；应定义显式线格式并逐字段编码"
+    ],
+    "explanation": "本机 ABI 不是网络协议。编码与解码应有固定长度、字节序、范围及版本，并用已知向量验证。",
+    "optionExplanations": {},
+    "engineeringContext": "ADCU 工程训练：Serialization Padding。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "忽略题设适用条件：本机 ABI 不是网络协议。编码与解码应有固定长度、字节序、范围及版本，并用已知向量验证。"
+    ],
+    "terminology": [
+      {
+        "term": "Serialization Padding",
+        "fullName": "Serialization Padding",
+        "definition": "本机 ABI 不是网络协议。编码与解码应有固定长度、字节序、范围及版本，并用已知向量验证。"
+      }
+    ],
+    "references": [
+      {
+        "title": "RFC 791: Internet Protocol",
+        "url": "https://www.rfc-editor.org/rfc/rfc791"
+      },
+      {
+        "title": "RFC 768: User Datagram Protocol",
+        "url": "https://www.rfc-editor.org/rfc/rfc768"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch06-021"
+    ],
+    "tags": [
+      "Serialization Padding",
+      "code",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "结构体可能含 padding 和不同对齐",
+      "多字节字节序与类型宽度可能不同",
+      "应定义显式线格式并逐字段编码"
+    ],
+    "codeBlock": "struct Msg { uint8_t id; uint32_t value; };\nsend(sock, &msg, sizeof(msg), 0);",
+    "language": "c"
+  },
+  {
+    "id": "ch06-021",
+    "chapterId": "ch06",
+    "subchapterId": "ch06-s3",
+    "knowledgePointIds": [
+      "Checksum Scope"
+    ],
+    "type": "troubleshooting",
+    "difficulty": 3,
+    "title": "Checksum Scope",
+    "question": "某帧链路 FCS 正确但应用解析报字段长度非法，二者矛盾吗？",
+    "options": [],
+    "correctAnswers": [
+      "不矛盾；FCS 主要说明链路传输位模式通过该校验；发送者也可能构造语义错误或版本不兼容的数据"
+    ],
+    "explanation": "应按层检查。载荷长度、类型和业务有效性需要上层验证，不能用链路校验结果替代。",
+    "optionExplanations": {},
+    "engineeringContext": "ADCU 工程训练：Checksum Scope。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "忽略题设适用条件：应按层检查。载荷长度、类型和业务有效性需要上层验证，不能用链路校验结果替代。"
+    ],
+    "terminology": [
+      {
+        "term": "Checksum Scope",
+        "fullName": "Checksum Scope",
+        "definition": "应按层检查。载荷长度、类型和业务有效性需要上层验证，不能用链路校验结果替代。"
+      }
+    ],
+    "references": [
+      {
+        "title": "RFC 791: Internet Protocol",
+        "url": "https://www.rfc-editor.org/rfc/rfc791"
+      },
+      {
+        "title": "RFC 768: User Datagram Protocol",
+        "url": "https://www.rfc-editor.org/rfc/rfc768"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch06-022"
+    ],
+    "tags": [
+      "Checksum Scope",
+      "troubleshooting",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "不矛盾",
+      "FCS 主要说明链路传输位模式通过该校验",
+      "发送者也可能构造语义错误或版本不兼容的数据"
+    ]
+  },
+  {
+    "id": "ch06-022",
+    "chapterId": "ch06",
+    "subchapterId": "ch06-s3",
+    "knowledgePointIds": [
+      "Publish / Subscribe"
+    ],
+    "type": "scenario",
+    "difficulty": 3,
+    "title": "Publish / Subscribe",
+    "question": "订阅成功但长时间没有事件，为什么不能立即认为网络断开？",
+    "options": [],
+    "correctAnswers": [
+      "服务可能按变化触发而非周期发送；订阅租期和事件组可能不匹配；需核对事件触发条件及发布者日志"
+    ],
+    "explanation": "通信范式只规定交互方式，具体发送条件和超时语义仍由接口规定；先确定期望再下结论。",
+    "optionExplanations": {},
+    "engineeringContext": "ADCU 工程训练：Publish / Subscribe。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "忽略题设适用条件：先确定期望再下结论。"
+    ],
+    "terminology": [
+      {
+        "term": "Publish / Subscribe",
+        "fullName": "Publish / Subscribe",
+        "definition": "通信范式只规定交互方式，具体发送条件和超时语义仍由接口规定"
+      }
+    ],
+    "references": [
+      {
+        "title": "RFC 791: Internet Protocol",
+        "url": "https://www.rfc-editor.org/rfc/rfc791"
+      },
+      {
+        "title": "RFC 768: User Datagram Protocol",
+        "url": "https://www.rfc-editor.org/rfc/rfc768"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch06-023"
+    ],
+    "tags": [
+      "Publish / Subscribe",
+      "scenario",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "服务可能按变化触发而非周期发送",
+      "订阅租期和事件组可能不匹配",
+      "需核对事件触发条件及发布者日志"
+    ]
+  },
+  {
+    "id": "ch06-023",
+    "chapterId": "ch06",
+    "subchapterId": "ch06-s3",
+    "knowledgePointIds": [
+      "Communication Matrix"
+    ],
+    "type": "troubleshooting",
+    "difficulty": 4,
+    "title": "Communication Matrix",
+    "question": "通信矩阵中一个信号被两 ECU 用同一 ID 不同字节序发送，会有什么问题？",
+    "options": [],
+    "correctAnswers": [
+      "接收者可能无法区分来源并交替得到不同语义；应明确每个报文的发送责任和布局；用总线抓包及配置对照定位"
+    ],
+    "explanation": "协议 ID、信号定义和发送节点是整套契约。不可只修改一端的解码脚本掩盖系统配置冲突。",
+    "optionExplanations": {},
+    "engineeringContext": "ADCU 工程训练：Communication Matrix。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "忽略题设适用条件：协议 ID、信号定义和发送节点是整套契约。不可只修改一端的解码脚本掩盖系统配置冲突。"
+    ],
+    "terminology": [
+      {
+        "term": "Communication Matrix",
+        "fullName": "Communication Matrix",
+        "definition": "协议 ID、信号定义和发送节点是整套契约。不可只修改一端的解码脚本掩盖系统配置冲突。"
+      }
+    ],
+    "references": [
+      {
+        "title": "RFC 791: Internet Protocol",
+        "url": "https://www.rfc-editor.org/rfc/rfc791"
+      },
+      {
+        "title": "RFC 768: User Datagram Protocol",
+        "url": "https://www.rfc-editor.org/rfc/rfc768"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch06-024"
+    ],
+    "tags": [
+      "Communication Matrix",
+      "troubleshooting",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "接收者可能无法区分来源并交替得到不同语义",
+      "应明确每个报文的发送责任和布局",
+      "用总线抓包及配置对照定位"
+    ]
+  },
+  {
+    "id": "ch06-024",
+    "chapterId": "ch06",
+    "subchapterId": "ch06-s3",
+    "knowledgePointIds": [
+      "Invalid Value"
+    ],
+    "type": "code",
+    "difficulty": 3,
+    "title": "Invalid Value",
+    "question": "若 0xFFFF 保留为 SNA，而接收端先按 factor/offset 换算再限幅，会有什么风险？",
+    "options": [],
+    "correctAnswers": [
+      "SNA 可能被变成看似合理的最大物理值；应先判定保留/无效编码再换算；将有效性随数据传播到使用者"
+    ],
+    "explanation": "无效编码属于协议语义，不是普通超范围测量。限幅不能替代有效性处理。",
+    "optionExplanations": {},
+    "engineeringContext": "ADCU 工程训练：Invalid Value。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "忽略题设适用条件：无效编码属于协议语义，不是普通超范围测量。限幅不能替代有效性处理。"
+    ],
+    "terminology": [
+      {
+        "term": "Invalid Value",
+        "fullName": "Invalid Value",
+        "definition": "无效编码属于协议语义，不是普通超范围测量。限幅不能替代有效性处理。"
+      }
+    ],
+    "references": [
+      {
+        "title": "RFC 791: Internet Protocol",
+        "url": "https://www.rfc-editor.org/rfc/rfc791"
+      },
+      {
+        "title": "RFC 768: User Datagram Protocol",
+        "url": "https://www.rfc-editor.org/rfc/rfc768"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch06-025"
+    ],
+    "tags": [
+      "Invalid Value",
+      "code",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "SNA 可能被变成看似合理的最大物理值",
+      "应先判定保留/无效编码再换算",
+      "将有效性随数据传播到使用者"
+    ],
+    "codeBlock": "raw = 0xFFFF;\nphysical = clamp(raw * factor + offset, min, max);",
+    "language": "c"
+  },
+  {
+    "id": "ch06-025",
+    "chapterId": "ch06",
+    "subchapterId": "ch06-s3",
+    "knowledgePointIds": [
+      "Bandwidth Budget"
+    ],
+    "type": "short",
+    "difficulty": 4,
+    "title": "Bandwidth Budget",
+    "question": "为什么平均总线负载 30% 仍不能证明每个控制报文都满足最坏时延？",
+    "options": [],
+    "correctAnswers": [
+      "突发、高优先级竞争和队列调度会集中占用链路；应分析周期、突发上界、优先级和最大帧阻塞；验证最坏组合"
+    ],
+    "explanation": "平均量掩盖短时间拥塞。需要根据实际介质访问与调度模型计算端到端时延。",
+    "optionExplanations": {},
+    "engineeringContext": "ADCU 工程训练：Bandwidth Budget。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "忽略题设适用条件：平均量掩盖短时间拥塞。需要根据实际介质访问与调度模型计算端到端时延。"
+    ],
+    "terminology": [
+      {
+        "term": "Bandwidth Budget",
+        "fullName": "Bandwidth Budget",
+        "definition": "平均量掩盖短时间拥塞。需要根据实际介质访问与调度模型计算端到端时延。"
+      }
+    ],
+    "references": [
+      {
+        "title": "RFC 791: Internet Protocol",
+        "url": "https://www.rfc-editor.org/rfc/rfc791"
+      },
+      {
+        "title": "RFC 768: User Datagram Protocol",
+        "url": "https://www.rfc-editor.org/rfc/rfc768"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch06-001"
+    ],
+    "tags": [
+      "Bandwidth Budget",
+      "short",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "突发、高优先级竞争和队列调度会集中占用链路",
+      "应分析周期、突发上界、优先级和最大帧阻塞",
+      "验证最坏组合"
+    ]
+  },
+  {
+    "id": "ch06-026",
+    "chapterId": "ch06",
+    "subchapterId": "ch06-s1",
+    "knowledgePointIds": [
+      "Nibble"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Nibble",
+    "question": "在常见二进制数据描述中，一个 nibble 是多少 bit？",
+    "options": [
+      {
+        "id": "A",
+        "text": "4 bit"
+      },
+      {
+        "id": "B",
+        "text": "8 bit"
+      },
+      {
+        "id": "C",
+        "text": "16 bit"
+      },
+      {
+        "id": "D",
+        "text": "1 bit"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Nibble 通常指半个 8-bit byte，即 4 bit；恰好可表示一个十六进制数字。",
+    "optionExplanations": {
+      "A": "Nibble 通常指半个 8-bit byte，即 4 bit；恰好可表示一个十六进制数字。",
+      "B": "8 bit 是本题常用 byte 的宽度。",
+      "C": "16 bit 可称某些平台的 word，但不是 nibble。",
+      "D": "一个二进制位只能表示两种状态，不是一位十六进制数字。"
+    },
+    "engineeringContext": "看 CAN payload 的十六进制文本时，两位 hex 通常对应一个字节，而不是两个字节。",
+    "commonMistakes": [
+      "把“8 bit”当作答案：8 bit 是本题常用 byte 的宽度。"
+    ],
+    "terminology": [
+      {
+        "term": "Nibble",
+        "fullName": "Nibble",
+        "definition": "Nibble 通常指半个 8-bit byte，即 4 bit；恰好可表示一个十六进制数字"
+      }
+    ],
+    "references": [
+      {
+        "title": "IETF RFC1122: Internet host communication layers",
+        "url": "https://www.rfc-editor.org/rfc/rfc1122.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch06-027"
+    ],
+    "tags": [
+      "Nibble",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch06-027",
+    "chapterId": "ch06",
+    "subchapterId": "ch06-s1",
+    "knowledgePointIds": [
+      "Word Width"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Word Width",
+    "question": "接口文档只写“1 word”，没有指定平台或位宽，为什么仍不充分？",
+    "options": [
+      {
+        "id": "A",
+        "text": "word 自动包含一个完整 Ethernet frame"
+      },
+      {
+        "id": "B",
+        "text": "word 的位宽依平台/文档约定，必须明确 bit/byte 数"
+      },
+      {
+        "id": "C",
+        "text": "word 在所有平台上固定 16 bit"
+      },
+      {
+        "id": "D",
+        "text": "word 在所有平台上固定 32 bit"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Word 常表示平台自然处理单位，但没有全行业唯一宽度；接口需固定编码宽度。",
+    "optionExplanations": {
+      "A": "机器字与帧是不同数据粒度。",
+      "B": "Word 常表示平台自然处理单位，但没有全行业唯一宽度；接口需固定编码宽度。",
+      "C": "某些平台使用 16 bit，但不能普遍化。",
+      "D": "32 bit 也只是部分平台的约定。"
+    },
+    "engineeringContext": "AP 与 MCU 共享结构时，不能因两端都使用 word 就假定 ABI 相同。",
+    "commonMistakes": [
+      "把“word 在所有平台上固定 16 bit”当作答案：某些平台使用 16 bit，但不能普遍化。"
+    ],
+    "terminology": [
+      {
+        "term": "Word Width",
+        "fullName": "Machine Word",
+        "definition": "Word 常表示平台自然处理单位，但没有全行业唯一宽度；接口需固定编码宽度"
+      }
+    ],
+    "references": [
+      {
+        "title": "IETF RFC1122: Internet host communication layers",
+        "url": "https://www.rfc-editor.org/rfc/rfc1122.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch06-028"
+    ],
+    "tags": [
+      "Word Width",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch06-028",
+    "chapterId": "ch06",
+    "subchapterId": "ch06-s1",
+    "knowledgePointIds": [
+      "Serialization"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Serialization",
+    "question": "Serialization 的主要任务是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "必然把所有载荷压缩为更短"
+      },
+      {
+        "id": "B",
+        "text": "仅给网络接口分配 IP 地址"
+      },
+      {
+        "id": "C",
+        "text": "按约定格式把数据对象编码为可传输/存储的序列"
+      },
+      {
+        "id": "D",
+        "text": "保证载荷不可被未授权方阅读"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "序列化需要规定字段顺序、长度、字节序等；不自动提供加密或压缩。",
+    "optionExplanations": {
+      "A": "压缩可选，序列化不保证长度变小。",
+      "B": "地址配置不定义对象字节编码。",
+      "C": "序列化需要规定字段顺序、长度、字节序等；不自动提供加密或压缩。",
+      "D": "这是保密目标，通常需要加密。"
+    },
+    "engineeringContext": "发送 ADCU 对象列表前，应使用明确的 wire format，而不是直接 memcpy 任意 C++ 对象。",
+    "commonMistakes": [
+      "把“保证载荷不可被未授权方阅读”当作答案：这是保密目标，通常需要加密。"
+    ],
+    "terminology": [
+      {
+        "term": "Serialization",
+        "fullName": "Serialization",
+        "definition": "序列化需要规定字段顺序、长度、字节序等；不自动提供加密或压缩"
+      }
+    ],
+    "references": [
+      {
+        "title": "IETF RFC1122: Internet host communication layers",
+        "url": "https://www.rfc-editor.org/rfc/rfc1122.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch06-029"
+    ],
+    "tags": [
+      "Serialization",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch06-029",
+    "chapterId": "ch06",
+    "subchapterId": "ch06-s1",
+    "knowledgePointIds": [
+      "Deserialization"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Deserialization",
+    "question": "反序列化接收缓冲区时，首先需要已知什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "只知道接收机主频就足够"
+      },
+      {
+        "id": "B",
+        "text": "只知道源 MAC 就能推断所有业务类型"
+      },
+      {
+        "id": "C",
+        "text": "只看抓包软件字体就足够"
+      },
+      {
+        "id": "D",
+        "text": "与发送端一致的编码格式及有效长度"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Deserialization 根据格式重建字段；应先检查边界和版本，不能信任任意远端长度。",
+    "optionExplanations": {
+      "A": "主频不定义字段布局。",
+      "B": "网络地址不携带完整类型定义。",
+      "C": "显示样式不决定线上的编码。",
+      "D": "Deserialization 根据格式重建字段；应先检查边界和版本，不能信任任意远端长度。"
+    },
+    "engineeringContext": "SOME/IP 或诊断载荷解析器在读取可变长数组前必须验证长度。",
+    "commonMistakes": [
+      "把“只知道接收机主频就足够”当作答案：主频不定义字段布局。"
+    ],
+    "terminology": [
+      {
+        "term": "Deserialization",
+        "fullName": "Deserialization",
+        "definition": "Deserialization 根据格式重建字段；应先检查边界和版本，不能信任任意远端长度"
+      }
+    ],
+    "references": [
+      {
+        "title": "IETF RFC1122: Internet host communication layers",
+        "url": "https://www.rfc-editor.org/rfc/rfc1122.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch06-030"
+    ],
+    "tags": [
+      "Deserialization",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch06-030",
+    "chapterId": "ch06",
+    "subchapterId": "ch06-s1",
+    "knowledgePointIds": [
+      "Header"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Header",
+    "question": "协议中的 header 通常放在哪里、承担什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "通常在载荷前，携带该层控制/寻址等信息"
+      },
+      {
+        "id": "B",
+        "text": "一定是应用有效数据的同义词"
+      },
+      {
+        "id": "C",
+        "text": "一定是帧最后的校验字段"
+      },
+      {
+        "id": "D",
+        "text": "仅表示采集工具屏幕第一行文字"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Header 是协议头；字段位置和含义由具体协议定义，不能把一个协议的头长直接套给另一个协议。",
+    "optionExplanations": {
+      "A": "Header 是协议头；字段位置和含义由具体协议定义，不能把一个协议的头长直接套给另一个协议。",
+      "B": "控制头与应用载荷的职责不同。",
+      "C": "尾部校验更接近 trailer/FCS 位置。",
+      "D": "显示标题不是线上协议结构。"
+    },
+    "engineeringContext": "解析报文应先按层识别头，再定位 payload，而不是统一跳过固定字节数。",
+    "commonMistakes": [
+      "把“一定是应用有效数据的同义词”当作答案：控制头与应用载荷的职责不同。"
+    ],
+    "terminology": [
+      {
+        "term": "Header",
+        "fullName": "Protocol Header",
+        "definition": "Header 是协议头；字段位置和含义由具体协议定义，不能把一个协议的头长直接套给另一个协议"
+      }
+    ],
+    "references": [
+      {
+        "title": "IETF RFC1122: Internet host communication layers",
+        "url": "https://www.rfc-editor.org/rfc/rfc1122.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch06-031"
+    ],
+    "tags": [
+      "Header",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch06-031",
+    "chapterId": "ch06",
+    "subchapterId": "ch06-s1",
+    "knowledgePointIds": [
+      "Payload"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Payload",
+    "question": "Payload 一般表示什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "永远不允许再含其他协议头"
+      },
+      {
+        "id": "B",
+        "text": "当前协议层承载的数据部分"
+      },
+      {
+        "id": "C",
+        "text": "所有层固定唯一的物理地址"
+      },
+      {
+        "id": "D",
+        "text": "一定只包含 CRC 校验"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Payload 相对于所讨论的协议层定义；上层协议的头也可包含在下层 payload 中。",
+    "optionExplanations": {
+      "A": "分层封装恰可把上层完整协议单元放入 payload。",
+      "B": "Payload 相对于所讨论的协议层定义；上层协议的头也可包含在下层 payload 中。",
+      "C": "地址字段属于某层格式，不是 payload 的普遍定义。",
+      "D": "CRC 不是当前层所承载全部数据的定义。"
+    },
+    "engineeringContext": "Ethernet payload 内可含 IP 头和更上层数据，不能把“payload”一律等同最终业务数据。",
+    "commonMistakes": [
+      "把“所有层固定唯一的物理地址”当作答案：地址字段属于某层格式，不是 payload 的普遍定义。"
+    ],
+    "terminology": [
+      {
+        "term": "Payload",
+        "fullName": "Protocol Payload",
+        "definition": "Payload 相对于所讨论的协议层定义；上层协议的头也可包含在下层 payload 中"
+      }
+    ],
+    "references": [
+      {
+        "title": "IETF RFC1122: Internet host communication layers",
+        "url": "https://www.rfc-editor.org/rfc/rfc1122.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch06-032"
+    ],
+    "tags": [
+      "Payload",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch06-032",
+    "chapterId": "ch06",
+    "subchapterId": "ch06-s1",
+    "knowledgePointIds": [
+      "Trailer"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Trailer",
+    "question": "帧结构中的 Trailer 通常指什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "必然是应用的第一条业务信号"
+      },
+      {
+        "id": "B",
+        "text": "就是设备启动引导程序"
+      },
+      {
+        "id": "C",
+        "text": "位于数据后部的协议附加字段"
+      },
+      {
+        "id": "D",
+        "text": "只能位于所有字段之前的地址"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Trailer 是尾部结构，可能承载校验等信息；不是每种协议都具有相同 trailer。",
+    "optionExplanations": {
+      "A": "trailer 属于封装结构，不按业务顺序命名。",
+      "B": "Bootloader 与帧尾无关。",
+      "C": "Trailer 是尾部结构，可能承载校验等信息；不是每种协议都具有相同 trailer。",
+      "D": "那更接近 header 中的寻址字段。"
+    },
+    "engineeringContext": "以太网抓包是否包含 FCS 依采集条件，计算帧长度前需确认采集边界。",
+    "commonMistakes": [
+      "把“只能位于所有字段之前的地址”当作答案：那更接近 header 中的寻址字段。"
+    ],
+    "terminology": [
+      {
+        "term": "Trailer",
+        "fullName": "Protocol Trailer",
+        "definition": "Trailer 是尾部结构，可能承载校验等信息；不是每种协议都具有相同 trailer"
+      }
+    ],
+    "references": [
+      {
+        "title": "IETF RFC1122: Internet host communication layers",
+        "url": "https://www.rfc-editor.org/rfc/rfc1122.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch06-033"
+    ],
+    "tags": [
+      "Trailer",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch06-033",
+    "chapterId": "ch06",
+    "subchapterId": "ch06-s1",
+    "knowledgePointIds": [
+      "Protocol vs Interface"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Protocol vs Interface",
+    "question": "Protocol 与 Interface 的关系最合理的是哪项？",
+    "options": [
+      {
+        "id": "A",
+        "text": "只要连接器相同就等于协议完全相同"
+      },
+      {
+        "id": "B",
+        "text": "任意 API 名称自动定义全部电气特性"
+      },
+      {
+        "id": "C",
+        "text": "协议只描述金属接点形状"
+      },
+      {
+        "id": "D",
+        "text": "协议规定交互规则，接口描述交互边界/接入方式，二者相关但不等同"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "一个接口可承载多个协议；协议也可通过不同平台接口实现。需同时明确物理、软件和行为层次。",
+    "optionExplanations": {
+      "A": "相同物理接入可承载不同上层规则。",
+      "B": "软件调用名称不能替代物理接口规格。",
+      "C": "协议还规定消息/时序/状态等交互规则。",
+      "D": "一个接口可承载多个协议；协议也可通过不同平台接口实现。需同时明确物理、软件和行为层次。"
+    },
+    "engineeringContext": "“支持 Ethernet 接口”不能证明已支持 DoIP、SOME/IP 或某个应用服务。",
+    "commonMistakes": [
+      "把“只要连接器相同就等于协议完全相同”当作答案：相同物理接入可承载不同上层规则。"
+    ],
+    "terminology": [
+      {
+        "term": "Protocol vs Interface",
+        "fullName": "Protocol and Interface",
+        "definition": "一个接口可承载多个协议；协议也可通过不同平台接口实现"
+      }
+    ],
+    "references": [
+      {
+        "title": "IETF RFC1122: Internet host communication layers",
+        "url": "https://www.rfc-editor.org/rfc/rfc1122.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch06-034"
+    ],
+    "tags": [
+      "Protocol vs Interface",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch06-034",
+    "chapterId": "ch06",
+    "subchapterId": "ch06-s1",
+    "knowledgePointIds": [
+      "Tx / Rx"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Tx / Rx",
+    "question": "日志中的 Tx 与 Rx 通常分别缩写自什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "Transmit / Receive"
+      },
+      {
+        "id": "B",
+        "text": "Test / Reset"
+      },
+      {
+        "id": "C",
+        "text": "Transfer / Retry"
+      },
+      {
+        "id": "D",
+        "text": "Timeout / Recovery"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Tx 表示发送，Rx 表示接收；解释方向时需要固定观察节点。",
+    "optionExplanations": {
+      "A": "Tx 表示发送，Rx 表示接收；解释方向时需要固定观察节点。",
+      "B": "测试与复位不是此处收发方向。",
+      "C": "重试是动作，不是 Rx 的接收全称。",
+      "D": "超时与恢复是行为，不是基本收发缩写。"
+    },
+    "engineeringContext": "CAN Trace 的 Tx/Rx 可能以测量设备为参照，不一定以目标 ECU 为参照。",
+    "commonMistakes": [
+      "把“Test / Reset”当作答案：测试与复位不是此处收发方向。"
+    ],
+    "terminology": [
+      {
+        "term": "Tx / Rx",
+        "fullName": "Transmit / Receive",
+        "definition": "Tx 表示发送，Rx 表示接收；解释方向时需要固定观察节点"
+      }
+    ],
+    "references": [
+      {
+        "title": "IETF RFC1122: Internet host communication layers",
+        "url": "https://www.rfc-editor.org/rfc/rfc1122.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch06-035"
+    ],
+    "tags": [
+      "Tx / Rx",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch06-035",
+    "chapterId": "ch06",
+    "subchapterId": "ch06-s1",
+    "knowledgePointIds": [
+      "Cyclic Communication"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Cyclic Communication",
+    "question": "通信矩阵中的 Cyclic 报文通常按什么触发？",
+    "options": [
+      {
+        "id": "A",
+        "text": "每次任意函数调用都必须发一帧"
+      },
+      {
+        "id": "B",
+        "text": "按配置周期发送"
+      },
+      {
+        "id": "C",
+        "text": "只在信号数值改变时发送"
+      },
+      {
+        "id": "D",
+        "text": "只在诊断服务被拒绝时发送"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "周期发送以时间计划触发；允许抖动、启动条件和丢失判据仍需定义。",
+    "optionExplanations": {
+      "A": "函数调用不是周期通信的定义。",
+      "B": "周期发送以时间计划触发；允许抖动、启动条件和丢失判据仍需定义。",
+      "C": "这更接近 event-triggered。",
+      "D": "这不是周期发送的一般触发。"
+    },
+    "engineeringContext": "评审 20 ms 周期车速时，应同时问首次发送条件及最大允许间隔。",
+    "commonMistakes": [
+      "把“只在信号数值改变时发送”当作答案：这更接近 event-triggered。"
+    ],
+    "terminology": [
+      {
+        "term": "Cyclic Communication",
+        "fullName": "Cyclic Transmission",
+        "definition": "周期发送以时间计划触发；允许抖动、启动条件和丢失判据仍需定义"
+      }
+    ],
+    "references": [
+      {
+        "title": "IETF RFC1122: Internet host communication layers",
+        "url": "https://www.rfc-editor.org/rfc/rfc1122.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch06-036"
+    ],
+    "tags": [
+      "Cyclic Communication",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch06-036",
+    "chapterId": "ch06",
+    "subchapterId": "ch06-s1",
+    "knowledgePointIds": [
+      "Event-triggered Communication"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Event-triggered Communication",
+    "question": "Event-triggered 通信最直接表示什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "不需要定义任何发送条件"
+      },
+      {
+        "id": "B",
+        "text": "每收到一个物理噪声边沿就必然无条件发包"
+      },
+      {
+        "id": "C",
+        "text": "由规定事件触发发送"
+      },
+      {
+        "id": "D",
+        "text": "所有报文必须以同一固定周期发送"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "事件可能是状态变化或特定条件；最小发送间隔、去抖和重发规则应由契约定义。",
+    "optionExplanations": {
+      "A": "必须明确是什么事件。",
+      "B": "实际通常需要定义有效事件和过滤规则。",
+      "C": "事件可能是状态变化或特定条件；最小发送间隔、去抖和重发规则应由契约定义。",
+      "D": "这不是事件触发的必要条件。"
+    },
+    "engineeringContext": "车门状态改变触发报文时，还需明确是否有心跳和失联检测。",
+    "commonMistakes": [
+      "把“所有报文必须以同一固定周期发送”当作答案：这不是事件触发的必要条件。"
+    ],
+    "terminology": [
+      {
+        "term": "Event-triggered Communication",
+        "fullName": "Event-triggered Transmission",
+        "definition": "事件可能是状态变化或特定条件；最小发送间隔、去抖和重发规则应由契约定义"
+      }
+    ],
+    "references": [
+      {
+        "title": "IETF RFC1122: Internet host communication layers",
+        "url": "https://www.rfc-editor.org/rfc/rfc1122.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch06-037"
+    ],
+    "tags": [
+      "Event-triggered Communication",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch06-037",
+    "chapterId": "ch06",
+    "subchapterId": "ch06-s1",
+    "knowledgePointIds": [
+      "Timeout"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Timeout",
+    "question": "Timeout 在通信逻辑中通常表示什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "收到报文时必然发现 CRC 错误"
+      },
+      {
+        "id": "B",
+        "text": "一定证明物理线已经断开"
+      },
+      {
+        "id": "C",
+        "text": "是链路速率的计量单位"
+      },
+      {
+        "id": "D",
+        "text": "规定期限内未出现预期事件而判定超时"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "超时必须说明时限起点、预期事件和边界；不等于原因已确定为硬件故障。",
+    "optionExplanations": {
+      "A": "校验错误与等待事件超时不同。",
+      "B": "调度阻塞、过滤或服务未响应也会超时。",
+      "C": "超时是时间判定，不是 bit/s。",
+      "D": "超时必须说明时限起点、预期事件和边界；不等于原因已确定为硬件故障。"
+    },
+    "engineeringContext": "UDS 等待响应超时，应先区分应用、传输层和连接状态的时限。",
+    "commonMistakes": [
+      "把“收到报文时必然发现 CRC 错误”当作答案：校验错误与等待事件超时不同。"
+    ],
+    "terminology": [
+      {
+        "term": "Timeout",
+        "fullName": "Timeout",
+        "definition": "超时必须说明时限起点、预期事件和边界；不等于原因已确定为硬件故障"
+      }
+    ],
+    "references": [
+      {
+        "title": "IETF RFC1122: Internet host communication layers",
+        "url": "https://www.rfc-editor.org/rfc/rfc1122.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch06-038"
+    ],
+    "tags": [
+      "Timeout",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch06-038",
+    "chapterId": "ch06",
+    "subchapterId": "ch06-s1",
+    "knowledgePointIds": [
+      "Simplex"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Simplex",
+    "question": "Simplex 通信的基本方向特征是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "单向传输"
+      },
+      {
+        "id": "B",
+        "text": "双向但不能同时发送"
+      },
+      {
+        "id": "C",
+        "text": "双向且可同时发送"
+      },
+      {
+        "id": "D",
+        "text": "所有节点轮流使用同一 CAN ID"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Simplex 指信息只沿一个方向传输；不说明是否具备重发、校验或冗余。",
+    "optionExplanations": {
+      "A": "Simplex 指信息只沿一个方向传输；不说明是否具备重发、校验或冗余。",
+      "B": "这是半双工。",
+      "C": "这是全双工。",
+      "D": "这属于协议/调度安排，不是 simplex 定义。"
+    },
+    "engineeringContext": "单向传感器通道若需要健康确认，应另设计观测或回传机制。",
+    "commonMistakes": [
+      "把“双向但不能同时发送”当作答案：这是半双工。"
+    ],
+    "terminology": [
+      {
+        "term": "Simplex",
+        "fullName": "Simplex Communication",
+        "definition": "Simplex 指信息只沿一个方向传输；不说明是否具备重发、校验或冗余"
+      }
+    ],
+    "references": [
+      {
+        "title": "IETF RFC1122: Internet host communication layers",
+        "url": "https://www.rfc-editor.org/rfc/rfc1122.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch06-039"
+    ],
+    "tags": [
+      "Simplex",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch06-039",
+    "chapterId": "ch06",
+    "subchapterId": "ch06-s1",
+    "knowledgePointIds": [
+      "Half-duplex"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Half-duplex",
+    "question": "Half-duplex 与 full-duplex 的关键差别是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "半双工表示每个字节只有 4 bit"
+      },
+      {
+        "id": "B",
+        "text": "可双向通信，但不同时双向传输"
+      },
+      {
+        "id": "C",
+        "text": "半双工只能从 A 永远发到 B"
+      },
+      {
+        "id": "D",
+        "text": "半双工一定同时拥有两条独立发送通道"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "半双工允许双方在不同时刻发送；同一介质的访问协调仍由协议或调度负责。",
+    "optionExplanations": {
+      "A": "duplex 描述方向，不是数据位宽。",
+      "B": "半双工允许双方在不同时刻发送；同一介质的访问协调仍由协议或调度负责。",
+      "C": "那是单向 simplex。",
+      "D": "这不是半双工定义。"
+    },
+    "engineeringContext": "读取接口说明时，不应把“两端都可发送”直接理解为同时全双工。",
+    "commonMistakes": [
+      "把“半双工只能从 A 永远发到 B”当作答案：那是单向 simplex。"
+    ],
+    "terminology": [
+      {
+        "term": "Half-duplex",
+        "fullName": "Half-duplex Communication",
+        "definition": "半双工允许双方在不同时刻发送；同一介质的访问协调仍由协议或调度负责"
+      }
+    ],
+    "references": [
+      {
+        "title": "IETF RFC1122: Internet host communication layers",
+        "url": "https://www.rfc-editor.org/rfc/rfc1122.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch06-040"
+    ],
+    "tags": [
+      "Half-duplex",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch06-040",
+    "chapterId": "ch06",
+    "subchapterId": "ch06-s1",
+    "knowledgePointIds": [
+      "Star Topology"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Star Topology",
+    "question": "星形网络拓扑最典型的连接组织是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "每个端点只连接两个邻居形成闭环"
+      },
+      {
+        "id": "B",
+        "text": "每个端点必然与所有其他端点直接连线"
+      },
+      {
+        "id": "C",
+        "text": "多个端点连接到中心节点"
+      },
+      {
+        "id": "D",
+        "text": "所有端点直接共用一条沿线总线"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Star 描述连接形态；中心节点可能形成可用性瓶颈，其内部转发策略需另外分析。",
+    "optionExplanations": {
+      "A": "这更接近 ring topology。",
+      "B": "这更接近全互连 mesh。",
+      "C": "Star 描述连接形态；中心节点可能形成可用性瓶颈，其内部转发策略需另外分析。",
+      "D": "这更接近 bus topology。"
+    },
+    "engineeringContext": "ADCU 的多端口交换机星形连接与 CAN 线性总线应使用不同布线和故障模型。",
+    "commonMistakes": [
+      "把“所有端点直接共用一条沿线总线”当作答案：这更接近 bus topology。"
+    ],
+    "terminology": [
+      {
+        "term": "Star Topology",
+        "fullName": "Star Topology",
+        "definition": "Star 描述连接形态；中心节点可能形成可用性瓶颈，其内部转发策略需另外分析"
+      }
+    ],
+    "references": [
+      {
+        "title": "IETF RFC1122: Internet host communication layers",
+        "url": "https://www.rfc-editor.org/rfc/rfc1122.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch06-041"
+    ],
+    "tags": [
+      "Star Topology",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch06-041",
+    "chapterId": "ch06",
+    "subchapterId": "ch06-s2",
+    "knowledgePointIds": [
+      "Baud vs Bitrate"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Baud vs Bitrate",
+    "question": "在每个符号可承载多个 bit 的编码下，baud 与 bit/s 的关系如何？",
+    "options": [
+      {
+        "id": "A",
+        "text": "任何编码都严格 1 baud=1 bit/s"
+      },
+      {
+        "id": "B",
+        "text": "baud 总是应用有效 byte/s"
+      },
+      {
+        "id": "C",
+        "text": "bit/s 与符号率完全没有任何关系"
+      },
+      {
+        "id": "D",
+        "text": "baud 是符号率，bit/s 还取决于每符号承载的位数"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "符号率与比特率不是无条件相等；具体编码、纠错和协议开销也影响有效吞吐。",
+    "optionExplanations": {
+      "A": "只有每符号一位等特定条件下才相等。",
+      "B": "符号层与应用有效载荷不是同一计量边界。",
+      "C": "每符号携带的位数建立了两者关系。",
+      "D": "符号率与比特率不是无条件相等；具体编码、纠错和协议开销也影响有效吞吐。"
+    },
+    "engineeringContext": "比较物理链路指标时，必须先确认标的是 symbol/s、bit/s 还是应用 byte/s。",
+    "commonMistakes": [
+      "把“任何编码都严格 1 baud=1 bit/s”当作答案：只有每符号一位等特定条件下才相等。"
+    ],
+    "terminology": [
+      {
+        "term": "Baud vs Bitrate",
+        "fullName": "Symbol Rate and Bitrate",
+        "definition": "符号率与比特率不是无条件相等；具体编码、纠错和协议开销也影响有效吞吐"
+      }
+    ],
+    "references": [
+      {
+        "title": "IETF RFC1122: Internet host communication layers",
+        "url": "https://www.rfc-editor.org/rfc/rfc1122.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch06-042"
+    ],
+    "tags": [
+      "Baud vs Bitrate",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch06-042",
+    "chapterId": "ch06",
+    "subchapterId": "ch06-s2",
+    "knowledgePointIds": [
+      "Unsigned Range"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Unsigned Range",
+    "question": "无符号 12-bit 字段的可表示整数范围是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "0 到 4095"
+      },
+      {
+        "id": "B",
+        "text": "0 到 4096"
+      },
+      {
+        "id": "C",
+        "text": "-2048 到 2047"
+      },
+      {
+        "id": "D",
+        "text": "0 到 255"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "n 位无符号整数有 2ⁿ 个组合，从 0 到 2ⁿ−1；物理量有效范围还可能受保留值约束。",
+    "optionExplanations": {
+      "A": "n 位无符号整数有 2ⁿ 个组合，从 0 到 2ⁿ−1；物理量有效范围还可能受保留值约束。",
+      "B": "4096 是组合数量，而非最大值。",
+      "C": "这是常见 12-bit 二进制补码范围。",
+      "D": "这是 8-bit 无符号范围。"
+    },
+    "engineeringContext": "解析传感器状态字时，应先提取位域，再判断其中哪些编码代表无效值。",
+    "commonMistakes": [
+      "把“0 到 4096”当作答案：4096 是组合数量，而非最大值。"
+    ],
+    "terminology": [
+      {
+        "term": "Unsigned Range",
+        "fullName": "Unsigned Binary Range",
+        "definition": "n 位无符号整数有 2ⁿ 个组合，从 0 到 2ⁿ−1；物理量有效范围还可能受保留值约束"
+      }
+    ],
+    "references": [
+      {
+        "title": "IETF RFC1122: Internet host communication layers",
+        "url": "https://www.rfc-editor.org/rfc/rfc1122.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch06-043"
+    ],
+    "tags": [
+      "Unsigned Range",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch06-043",
+    "chapterId": "ch06",
+    "subchapterId": "ch06-s2",
+    "knowledgePointIds": [
+      "TCP/IP Layering"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "TCP/IP Layering",
+    "question": "在 Internet 分层语境中，TCP 与 IP 分别更接近哪一层？",
+    "options": [
+      {
+        "id": "A",
+        "text": "IP 是应用 JSON 对象的固定类型"
+      },
+      {
+        "id": "B",
+        "text": "传输层与互联网层"
+      },
+      {
+        "id": "C",
+        "text": "二者都是物理电压层"
+      },
+      {
+        "id": "D",
+        "text": "TCP 是 IP 下方的以太网 FCS 字段"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "TCP 提供端到端传输语义，IP 提供分组寻址/转发基础；Ethernet 是常见链路承载之一。",
+    "optionExplanations": {
+      "A": "IP 不定义业务对象格式。",
+      "B": "TCP 提供端到端传输语义，IP 提供分组寻址/转发基础；Ethernet 是常见链路承载之一。",
+      "C": "它们是更高层协议。",
+      "D": "TCP 承载于 IP 之上，FCS 属于链路层。"
+    },
+    "engineeringContext": "DoIP 调试应把 TCP 连接、IP 可达与 Ethernet link 分开取证。",
+    "commonMistakes": [
+      "把“二者都是物理电压层”当作答案：它们是更高层协议。"
+    ],
+    "terminology": [
+      {
+        "term": "TCP/IP Layering",
+        "fullName": "TCP/IP Communication Layers",
+        "definition": "TCP 提供端到端传输语义，IP 提供分组寻址/转发基础；Ethernet 是常见链路承载之一"
+      }
+    ],
+    "references": [
+      {
+        "title": "IETF RFC1122: Internet host communication layers",
+        "url": "https://www.rfc-editor.org/rfc/rfc1122.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch06-044"
+    ],
+    "tags": [
+      "TCP/IP Layering",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch06-044",
+    "chapterId": "ch06",
+    "subchapterId": "ch06-s2",
+    "knowledgePointIds": [
+      "Client / Server"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Client / Server",
+    "question": "一次请求/响应调用中，Client 和 Server 的主要区别是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "Client 必须比 Server 算力低"
+      },
+      {
+        "id": "B",
+        "text": "一旦被命名 Client，就永远不能提供任何服务"
+      },
+      {
+        "id": "C",
+        "text": "Client 发起服务请求，Server 按契约处理并响应"
+      },
+      {
+        "id": "D",
+        "text": "Server 必须是云端大型机，车内 ECU 不能成为 Server"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "角色按交互关系定义，不等于硬件大小；同一 ECU 可在不同服务中同时充当客户端和服务器。",
+    "optionExplanations": {
+      "A": "性能高低不定义请求关系。",
+      "B": "不同交互中可承担不同角色。",
+      "C": "角色按交互关系定义，不等于硬件大小；同一 ECU 可在不同服务中同时充当客户端和服务器。",
+      "D": "服务器是服务角色，不受此硬件限制。"
+    },
+    "engineeringContext": "ADCU 向诊断服务器发请求、向其他应用提供服务时，其角色需按具体接口描述。",
+    "commonMistakes": [
+      "把“Server 必须是云端大型机，车内 ECU 不能成为 Server”当作答案：服务器是服务角色，不受此硬件限制。"
+    ],
+    "terminology": [
+      {
+        "term": "Client / Server",
+        "fullName": "Client/Server Interaction",
+        "definition": "角色按交互关系定义，不等于硬件大小；同一 ECU 可在不同服务中同时充当客户端和服务器"
+      }
+    ],
+    "references": [
+      {
+        "title": "IETF RFC1122: Internet host communication layers",
+        "url": "https://www.rfc-editor.org/rfc/rfc1122.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch06-045"
+    ],
+    "tags": [
+      "Client / Server",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch06-045",
+    "chapterId": "ch06",
+    "subchapterId": "ch06-s2",
+    "knowledgePointIds": [
+      "Sampling vs Publication Rate"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Sampling vs Publication Rate",
+    "question": "传感器每 1 ms 采样，但每 10 ms 发布一次数据。这两个周期是否必然矛盾？",
+    "options": [
+      {
+        "id": "A",
+        "text": "矛盾，采样周期必须在所有设备上等于发送周期"
+      },
+      {
+        "id": "B",
+        "text": "不矛盾，因此无需任何时间戳定义"
+      },
+      {
+        "id": "C",
+        "text": "二者差异会自动由 CRC 修复"
+      },
+      {
+        "id": "D",
+        "text": "不矛盾，内部采样与接口发布是不同阶段"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "发布可能选择、聚合或降采样内部数据；应明确发布数据的测量时刻及聚合语义。",
+    "optionExplanations": {
+      "A": "两者无此通用恒等要求。",
+      "B": "正因为存在不同阶段，时间语义需要明确。",
+      "C": "校验不会补齐时间信息。",
+      "D": "发布可能选择、聚合或降采样内部数据；应明确发布数据的测量时刻及聚合语义。"
+    },
+    "engineeringContext": "ADCU 计算信号年龄时，不能无条件把接收时刻当作全部内部样本的采样时刻。",
+    "commonMistakes": [
+      "把“矛盾，采样周期必须在所有设备上等于发送周期”当作答案：两者无此通用恒等要求。"
+    ],
+    "terminology": [
+      {
+        "term": "Sampling vs Publication Rate",
+        "fullName": "Sampling and Publication Rates",
+        "definition": "发布可能选择、聚合或降采样内部数据；应明确发布数据的测量时刻及聚合语义"
+      }
+    ],
+    "references": [
+      {
+        "title": "IETF RFC1122: Internet host communication layers",
+        "url": "https://www.rfc-editor.org/rfc/rfc1122.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch06-046"
+    ],
+    "tags": [
+      "Sampling vs Publication Rate",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch06-046",
+    "chapterId": "ch06",
+    "subchapterId": "ch06-s2",
+    "knowledgePointIds": [
+      "Decoder Length Check"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Decoder Length Check",
+    "question": "接收缓冲区长度为 3 byte，却读取 offset=2 的 16-bit 字段。哪项检查正确？",
+    "options": [
+      {
+        "id": "A",
+        "text": "应先验证 offset+字段长度不超过缓冲区长度"
+      },
+      {
+        "id": "B",
+        "text": "offset 小于长度就足够"
+      },
+      {
+        "id": "C",
+        "text": "只看第一字节是否非零即可"
+      },
+      {
+        "id": "D",
+        "text": "先读取再检查可保证安全"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "该字段要读取索引 2 和 3，长度 3 的缓冲区最大有效索引为 2，因此越界。实际还需防止整数加法溢出。",
+    "optionExplanations": {
+      "A": "该字段要读取索引 2 和 3，长度 3 的缓冲区最大有效索引为 2，因此越界。实际还需防止整数加法溢出。",
+      "B": "字段跨多个字节，起始偏移合法不代表完整字段合法。",
+      "C": "字段值不替代边界。",
+      "D": "越界访问可能在检查前已经发生。"
+    },
+    "engineeringContext": "诊断/以太网解析器不应依靠抓包正常样本假定每个长度都合法。",
+    "commonMistakes": [
+      "把“offset 小于长度就足够”当作答案：字段跨多个字节，起始偏移合法不代表完整字段合法。"
+    ],
+    "terminology": [
+      {
+        "term": "Decoder Length Check",
+        "fullName": "Bounds Checking before Field Access",
+        "definition": "该字段要读取索引 2 和 3，长度 3 的缓冲区最大有效索引为 2，因此越界"
+      }
+    ],
+    "references": [
+      {
+        "title": "IETF RFC1122: Internet host communication layers",
+        "url": "https://www.rfc-editor.org/rfc/rfc1122.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch06-047"
+    ],
+    "tags": [
+      "Decoder Length Check",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch06-047",
+    "chapterId": "ch06",
+    "subchapterId": "ch06-s3",
+    "knowledgePointIds": [
+      "Periodic Publication Phase Delay"
+    ],
+    "type": "calculation",
+    "difficulty": 3,
+    "title": "Periodic Publication Phase Delay",
+    "question": "教学模型：数据事件在固定 40 ms 发布周期内均匀到达，每次到下一发布点才发送，忽略传输和处理。平均等待时间是多少 ms？（只输入数值，单位 ms）",
+    "options": [],
+    "correctAnswers": [
+      "20"
+    ],
+    "explanation": "均匀相位下等待在 0 到 40 ms 间分布，平均为 20 ms；这是题设统计模型，不是每次事件固定延迟。",
+    "optionExplanations": {},
+    "engineeringContext": "评估周期采集链路时，应区分平均相位等待、最坏等待与总端到端时延。",
+    "commonMistakes": [
+      "均匀相位下等待在 0 到 40 ms 间分布，平均为 20 ms；这是题设统计模型，不是每次事件固定延迟；不能省略题设条件。"
+    ],
+    "terminology": [
+      {
+        "term": "Periodic Publication Phase Delay",
+        "fullName": "Periodic Publication Teaching Model",
+        "definition": "均匀相位下等待在 0 到 40 ms 间分布，平均为 20 ms；这是题设统计模型，不是每次事件固定延迟"
+      }
+    ],
+    "references": [
+      {
+        "title": "IETF RFC1122: Internet host communication layers",
+        "url": "https://www.rfc-editor.org/rfc/rfc1122.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch06-048"
+    ],
+    "tags": [
+      "Periodic Publication Phase Delay",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 150,
+    "version": "1.1.0",
+    "verificationStatus": "verified",
+    "numericAnswer": 20,
+    "tolerance": 1e-06,
+    "calculationFormula": "E[W]=T/2=40/2"
+  },
+  {
+    "id": "ch06-048",
+    "chapterId": "ch06",
+    "subchapterId": "ch06-s3",
+    "knowledgePointIds": [
+      "Unit Contract Mismatch"
+    ],
+    "type": "scenario",
+    "difficulty": 3,
+    "title": "Unit Contract Mismatch",
+    "question": "发送方把速度值 10 编为 m/s，接收方按 km/h 使用，CRC 与长度都正确。为什么数据仍会错误？",
+    "options": [],
+    "correctAnswers": [
+      "编码正确不代表单位契约一致；10 m/s 等于 36 km/h；修正单位/缩放并追踪所有消费者"
+    ],
+    "explanation": "CRC 只检查规定的数据位，不检查双方对同一数值的物理解释；量纲属于接口语义。",
+    "optionExplanations": {},
+    "engineeringContext": "ADCU 移植国外车型或替换传感器时，单位差异必须进入 gap analysis。",
+    "commonMistakes": [
+      "CRC 只检查规定的数据位，不检查双方对同一数值的物理解释；量纲属于接口语义；不能省略题设条件。"
+    ],
+    "terminology": [
+      {
+        "term": "Unit Contract Mismatch",
+        "fullName": "Physical-Unit Interface Mismatch",
+        "definition": "CRC 只检查规定的数据位，不检查双方对同一数值的物理解释；量纲属于接口语义"
+      }
+    ],
+    "references": [
+      {
+        "title": "IETF RFC1122: Internet host communication layers",
+        "url": "https://www.rfc-editor.org/rfc/rfc1122.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch06-049"
+    ],
+    "tags": [
+      "Unit Contract Mismatch",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 150,
+    "version": "1.1.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "编码正确不代表单位契约一致",
+      "10 m/s 等于 36 km/h",
+      "修正单位/缩放并追踪所有消费者"
+    ]
+  },
+  {
+    "id": "ch06-049",
+    "chapterId": "ch06",
+    "subchapterId": "ch06-s3",
+    "knowledgePointIds": [
+      "Duplicate Counter Evidence"
+    ],
+    "type": "troubleshooting",
+    "difficulty": 3,
+    "title": "Duplicate Counter Evidence",
+    "question": "教学约定：新发布帧的 8-bit counter 每次加 1。收到 counter=8,9,9,10，第二个 9 能直接证明物理链路断开吗？",
+    "options": [],
+    "correctAnswers": [
+      "不能；它提示重复/重发/缓存或采集问题等假设；结合时间戳、发送端计数与抓包位置区分原因"
+    ],
+    "explanation": "应用计数的重复是证据而非唯一根因。链路自动重试、应用再次发送和采集重复也需分层分析，具体规则以协议为准。",
+    "optionExplanations": {},
+    "engineeringContext": "评审 Alive Counter 告警时，应避免把单一异常直接归因到线束。",
+    "commonMistakes": [
+      "应用计数的重复是证据而非唯一根因；不能省略题设条件。"
+    ],
+    "terminology": [
+      {
+        "term": "Duplicate Counter Evidence",
+        "fullName": "Application Sequence-Counter Evidence",
+        "definition": "应用计数的重复是证据而非唯一根因"
+      }
+    ],
+    "references": [
+      {
+        "title": "IETF RFC1122: Internet host communication layers",
+        "url": "https://www.rfc-editor.org/rfc/rfc1122.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch06-050"
+    ],
+    "tags": [
+      "Duplicate Counter Evidence",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 150,
+    "version": "1.1.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "不能",
+      "它提示重复/重发/缓存或采集问题等假设",
+      "结合时间戳、发送端计数与抓包位置区分原因"
+    ]
+  },
+  {
+    "id": "ch06-050",
+    "chapterId": "ch06",
+    "subchapterId": "ch06-s3",
+    "knowledgePointIds": [
+      "Timeout Boundary Requirement"
+    ],
+    "type": "requirement",
+    "difficulty": 3,
+    "title": "Timeout Boundary Requirement",
+    "question": "需求写“100 ms 没收到数据就超时”，请补齐能使测试可判定的关键条件。",
+    "options": [],
+    "correctAnswers": [
+      "定义从何时开始计时及由何种有效数据刷新；定义等于100 ms的边界与采样粒度；规定超时后的失效动作和恢复条件"
+    ],
+    "explanation": "超时不是一个孤立数字；时基、有效性与边界影响不同实现是否一致，测量误差也应体现在验收方法。",
+    "optionExplanations": {},
+    "engineeringContext": "在 ADCU 接口需求中，把首帧等待与运行期失联计时分开定义有助于复现问题。",
+    "commonMistakes": [
+      "超时不是一个孤立数字；时基、有效性与边界影响不同实现是否一致，测量误差也应体现在验收方法；不能省略题设条件。"
+    ],
+    "terminology": [
+      {
+        "term": "Timeout Boundary Requirement",
+        "fullName": "Timeout Measurement Contract",
+        "definition": "超时不是一个孤立数字；时基、有效性与边界影响不同实现是否一致，测量误差也应体现在验收方法"
+      }
+    ],
+    "references": [
+      {
+        "title": "IETF RFC1122: Internet host communication layers",
+        "url": "https://www.rfc-editor.org/rfc/rfc1122.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch06-026"
+    ],
+    "tags": [
+      "Timeout Boundary Requirement",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 150,
+    "version": "1.1.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "定义从何时开始计时及由何种有效数据刷新",
+      "定义等于100 ms的边界与采样粒度",
+      "规定超时后的失效动作和恢复条件"
+    ]
+  }
+]

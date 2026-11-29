@@ -1,0 +1,3239 @@
+[
+  {
+    "id": "ch05-001",
+    "chapterId": "ch05",
+    "subchapterId": "ch05-s1",
+    "knowledgePointIds": [
+      "HAL / BSP"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "HAL / BSP",
+    "question": "HAL 与 BSP 的合理区分是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "HAL 抽象硬件操作；BSP 适配具体板级平台"
+      },
+      {
+        "id": "B",
+        "text": "HAL 只表示物理散热片"
+      },
+      {
+        "id": "C",
+        "text": "BSP 是 CAN 的错误帧"
+      },
+      {
+        "id": "D",
+        "text": "使用 HAL 后完全不需要寄存器知识"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "两者在实际 SDK 中可能有重叠；审查时应看接口和依赖，不仅凭目录名字。",
+    "optionExplanations": {
+      "A": "两者在实际 SDK 中可能有重叠；审查时应看接口和依赖，不仅凭目录名字。",
+      "B": "HAL 是 Hardware Abstraction Layer。",
+      "C": "BSP 是 Board Support Package。",
+      "D": "调试底层行为仍常需查寄存器和时序。"
+    },
+    "engineeringContext": "ADCU 工程训练：HAL / BSP。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "误选“HAL 只表示物理散热片”：HAL 是 Hardware Abstraction Layer。"
+    ],
+    "terminology": [
+      {
+        "term": "HAL / BSP",
+        "fullName": "HAL / BSP",
+        "definition": "两者在实际 SDK 中可能有重叠"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux: Core API",
+        "url": "https://www.kernel.org/doc/html/latest/core-api/index.html"
+      },
+      {
+        "title": "Linux: Locking",
+        "url": "https://www.kernel.org/doc/html/latest/locking/index.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch05-002"
+    ],
+    "tags": [
+      "HAL / BSP",
+      "single",
+      "ADCU"
+    ],
+    "estimatedTime": 45,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch05-002",
+    "chapterId": "ch05",
+    "subchapterId": "ch05-s1",
+    "knowledgePointIds": [
+      "Process / Thread"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Process / Thread",
+    "question": "常见操作系统中，同一进程内线程通常共享什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "每个线程必然拥有独立物理 CPU"
+      },
+      {
+        "id": "B",
+        "text": "进程地址空间与部分进程资源"
+      },
+      {
+        "id": "C",
+        "text": "所有线程始终使用同一个栈顶"
+      },
+      {
+        "id": "D",
+        "text": "任何线程都不能访问全局变量"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "线程通常各有执行上下文和栈，共享地址空间；共享也带来同步和生命周期问题。",
+    "optionExplanations": {
+      "A": "线程可在同一核上分时执行。",
+      "B": "线程通常各有执行上下文和栈，共享地址空间；共享也带来同步和生命周期问题。",
+      "C": "每个线程通常有独立栈。",
+      "D": "全局内存通常可在线程间共享。"
+    },
+    "engineeringContext": "ADCU 工程训练：Process / Thread。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "误选“所有线程始终使用同一个栈顶”：每个线程通常有独立栈。"
+    ],
+    "terminology": [
+      {
+        "term": "Process / Thread",
+        "fullName": "Process / Thread",
+        "definition": "线程通常各有执行上下文和栈，共享地址空间"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux: Core API",
+        "url": "https://www.kernel.org/doc/html/latest/core-api/index.html"
+      },
+      {
+        "title": "Linux: Locking",
+        "url": "https://www.kernel.org/doc/html/latest/locking/index.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch05-003"
+    ],
+    "tags": [
+      "Process / Thread",
+      "single",
+      "ADCU"
+    ],
+    "estimatedTime": 45,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch05-003",
+    "chapterId": "ch05",
+    "subchapterId": "ch05-s1",
+    "knowledgePointIds": [
+      "Hard Real-time"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Hard Real-time",
+    "question": "硬实时要求的核心是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "必须使用最高主频 CPU"
+      },
+      {
+        "id": "B",
+        "text": "偶尔超时也永远不影响需求"
+      },
+      {
+        "id": "C",
+        "text": "必须在规定截止期内完成指定行为"
+      },
+      {
+        "id": "D",
+        "text": "平均运行时间比桌面软件短"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "关注最坏情况而非仅平均速度；是否满足需考虑调度、阻塞、中断和平台资源。",
+    "optionExplanations": {
+      "A": "高主频不保证可预测性。",
+      "B": "硬实时需求正强调时限约束。",
+      "C": "关注最坏情况而非仅平均速度；是否满足需考虑调度、阻塞、中断和平台资源。",
+      "D": "平均值不能证明截止期约束。"
+    },
+    "engineeringContext": "ADCU 工程训练：Hard Real-time。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "误选“平均运行时间比桌面软件短”：平均值不能证明截止期约束。"
+    ],
+    "terminology": [
+      {
+        "term": "Hard Real-time",
+        "fullName": "Hard Real-time",
+        "definition": "关注最坏情况而非仅平均速度"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux: Core API",
+        "url": "https://www.kernel.org/doc/html/latest/core-api/index.html"
+      },
+      {
+        "title": "Linux: Locking",
+        "url": "https://www.kernel.org/doc/html/latest/locking/index.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch05-004"
+    ],
+    "tags": [
+      "Hard Real-time",
+      "single",
+      "ADCU"
+    ],
+    "estimatedTime": 45,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch05-004",
+    "chapterId": "ch05",
+    "subchapterId": "ch05-s1",
+    "knowledgePointIds": [
+      "ISR"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "ISR",
+    "question": "在一般中断上下文中，为何应避免不受控阻塞操作？",
+    "options": [
+      {
+        "id": "A",
+        "text": "ISR 永远运行在云端"
+      },
+      {
+        "id": "B",
+        "text": "任何中断都自动拥有无限时间"
+      },
+      {
+        "id": "C",
+        "text": "阻塞总能提高实时性"
+      },
+      {
+        "id": "D",
+        "text": "可能增加中断延迟或违反上下文约束"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "ISR 常应快速确认事件并将耗时工作下放；具体允许 API 依操作系统上下文规则。",
+    "optionExplanations": {
+      "A": "ISR 是本地中断处理上下文。",
+      "B": "长中断会挤占其他工作。",
+      "C": "等待可能使时延无法界定。",
+      "D": "ISR 常应快速确认事件并将耗时工作下放；具体允许 API 依操作系统上下文规则。"
+    },
+    "engineeringContext": "ADCU 工程训练：ISR。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "误选“ISR 永远运行在云端”：ISR 是本地中断处理上下文。"
+    ],
+    "terminology": [
+      {
+        "term": "ISR",
+        "fullName": "Interrupt Service Routine",
+        "definition": "ISR 常应快速确认事件并将耗时工作下放"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux: Core API",
+        "url": "https://www.kernel.org/doc/html/latest/core-api/index.html"
+      },
+      {
+        "title": "Linux: Locking",
+        "url": "https://www.kernel.org/doc/html/latest/locking/index.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch05-005"
+    ],
+    "tags": [
+      "ISR",
+      "single",
+      "ADCU"
+    ],
+    "estimatedTime": 45,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch05-005",
+    "chapterId": "ch05",
+    "subchapterId": "ch05-s1",
+    "knowledgePointIds": [
+      "Mutex / Semaphore"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Mutex / Semaphore",
+    "question": "保护共享对象的互斥锁与计数信号量有何常见差异？",
+    "options": [
+      {
+        "id": "A",
+        "text": "mutex 强调互斥和所有权，计数信号量表示可用数量"
+      },
+      {
+        "id": "B",
+        "text": "mutex 只能保护磁盘文件"
+      },
+      {
+        "id": "C",
+        "text": "计数信号量永远只有 0 和 1"
+      },
+      {
+        "id": "D",
+        "text": "二者都能阻止不遵守协议的 DMA 写入"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "具体实现规则需看 OS；二值信号量不能在全部语义上自动等同于 mutex。",
+    "optionExplanations": {
+      "A": "具体实现规则需看 OS；二值信号量不能在全部语义上自动等同于 mutex。",
+      "B": "可保护内存中的共享状态。",
+      "C": "可表示多个资源数量。",
+      "D": "普通软件锁不约束外设总线访问。"
+    },
+    "engineeringContext": "ADCU 工程训练：Mutex / Semaphore。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "误选“mutex 只能保护磁盘文件”：可保护内存中的共享状态。"
+    ],
+    "terminology": [
+      {
+        "term": "Mutex / Semaphore",
+        "fullName": "Mutex / Semaphore",
+        "definition": "具体实现规则需看 OS"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux: Core API",
+        "url": "https://www.kernel.org/doc/html/latest/core-api/index.html"
+      },
+      {
+        "title": "Linux: Locking",
+        "url": "https://www.kernel.org/doc/html/latest/locking/index.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch05-006"
+    ],
+    "tags": [
+      "Mutex / Semaphore",
+      "single",
+      "ADCU"
+    ],
+    "estimatedTime": 45,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch05-006",
+    "chapterId": "ch05",
+    "subchapterId": "ch05-s1",
+    "knowledgePointIds": [
+      "Priority Inversion"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Priority Inversion",
+    "question": "低优先级任务持锁，高优先级任务等待，中优先级任务持续抢占低任务，属于什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "单纯数组索引越界"
+      },
+      {
+        "id": "B",
+        "text": "优先级反转"
+      },
+      {
+        "id": "C",
+        "text": "缓存必然损坏"
+      },
+      {
+        "id": "D",
+        "text": "CPU 温度传感器故障"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "高任务受间接阻塞；优先级继承/上限等协议可缓解，但仍要分析锁链和执行时间。",
+    "optionExplanations": {
+      "A": "没有地址越界条件。",
+      "B": "高任务受间接阻塞；优先级继承/上限等协议可缓解，但仍要分析锁链和执行时间。",
+      "C": "题设是调度和锁问题。",
+      "D": "没有温度证据。"
+    },
+    "engineeringContext": "ADCU 工程训练：Priority Inversion。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "误选“缓存必然损坏”：题设是调度和锁问题。"
+    ],
+    "terminology": [
+      {
+        "term": "Priority Inversion",
+        "fullName": "Priority Inversion",
+        "definition": "高任务受间接阻塞"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux: Core API",
+        "url": "https://www.kernel.org/doc/html/latest/core-api/index.html"
+      },
+      {
+        "title": "Linux: Locking",
+        "url": "https://www.kernel.org/doc/html/latest/locking/index.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch05-007"
+    ],
+    "tags": [
+      "Priority Inversion",
+      "single",
+      "ADCU"
+    ],
+    "estimatedTime": 45,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch05-007",
+    "chapterId": "ch05",
+    "subchapterId": "ch05-s1",
+    "knowledgePointIds": [
+      "ELF / BIN"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "ELF / BIN",
+    "question": "ELF 相比纯裸 BIN 通常额外保留哪些信息？",
+    "options": [
+      {
+        "id": "A",
+        "text": "ELF 只能存图片"
+      },
+      {
+        "id": "B",
+        "text": "两者都无需说明装载地址"
+      },
+      {
+        "id": "C",
+        "text": "段、节、符号及装载相关元数据"
+      },
+      {
+        "id": "D",
+        "text": "BIN 必然保留所有调试符号"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "ELF 是结构化可执行/链接格式；BIN 通常只是按工具规则导出的原始字节，需另约定地址。",
+    "optionExplanations": {
+      "A": "ELF 面向目标文件和程序映像。",
+      "B": "装载仍需明确映射及入口。",
+      "C": "ELF 是结构化可执行/链接格式；BIN 通常只是按工具规则导出的原始字节，需另约定地址。",
+      "D": "裸二进制通常不包含该结构。"
+    },
+    "engineeringContext": "ADCU 工程训练：ELF / BIN。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "误选“BIN 必然保留所有调试符号”：裸二进制通常不包含该结构。"
+    ],
+    "terminology": [
+      {
+        "term": "ELF / BIN",
+        "fullName": "Executable and Linkable Format",
+        "definition": "ELF 是结构化可执行/链接格式"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux: Core API",
+        "url": "https://www.kernel.org/doc/html/latest/core-api/index.html"
+      },
+      {
+        "title": "Linux: Locking",
+        "url": "https://www.kernel.org/doc/html/latest/locking/index.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch05-008"
+    ],
+    "tags": [
+      "ELF / BIN",
+      "single",
+      "ADCU"
+    ],
+    "estimatedTime": 45,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch05-008",
+    "chapterId": "ch05",
+    "subchapterId": "ch05-s1",
+    "knowledgePointIds": [
+      ".bss / .data"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": ".bss / .data",
+    "question": "常见 C 启动模型中，未显式非零初始化的静态存储对象常位于哪里？",
+    "options": [
+      {
+        "id": "A",
+        "text": ".text，所有变量都当作指令"
+      },
+      {
+        "id": "B",
+        "text": "必然只在 CPU 寄存器且不占空间"
+      },
+      {
+        "id": "C",
+        "text": "只能在函数栈上"
+      },
+      {
+        "id": "D",
+        "text": ".bss，启动时按规则清零"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "非零初始化对象通常对应 .data；具体布局以链接脚本和启动实现为准。",
+    "optionExplanations": {
+      "A": "代码和可写静态数据用途不同。",
+      "B": "静态对象需要规定的存储与生存期。",
+      "C": "静态存储期不同于自动局部变量。",
+      "D": "非零初始化对象通常对应 .data；具体布局以链接脚本和启动实现为准。"
+    },
+    "engineeringContext": "ADCU 工程训练：.bss / .data。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "误选“.text，所有变量都当作指令”：代码和可写静态数据用途不同。"
+    ],
+    "terminology": [
+      {
+        "term": ".bss / .data",
+        "fullName": ".bss / .data",
+        "definition": "非零初始化对象通常对应 .data"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux: Core API",
+        "url": "https://www.kernel.org/doc/html/latest/core-api/index.html"
+      },
+      {
+        "title": "Linux: Locking",
+        "url": "https://www.kernel.org/doc/html/latest/locking/index.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch05-009"
+    ],
+    "tags": [
+      ".bss / .data",
+      "single",
+      "ADCU"
+    ],
+    "estimatedTime": 45,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch05-009",
+    "chapterId": "ch05",
+    "subchapterId": "ch05-s1",
+    "knowledgePointIds": [
+      "Secure Boot"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Secure Boot",
+    "question": "Secure Boot 的直接验证对象主要是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "启动映像的可信性/完整性及其授权链"
+      },
+      {
+        "id": "B",
+        "text": "证明程序绝无逻辑 bug"
+      },
+      {
+        "id": "C",
+        "text": "证明所有传感器已校准"
+      },
+      {
+        "id": "D",
+        "text": "保证写 Flash 后一定能启动"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "它约束哪些映像可执行；不自动证明应用逻辑无缺陷或刷写过程永不掉电。",
+    "optionExplanations": {
+      "A": "它约束哪些映像可执行；不自动证明应用逻辑无缺陷或刷写过程永不掉电。",
+      "B": "签名并不证明功能正确。",
+      "C": "与传感器校准不同。",
+      "D": "还需格式、版本和依赖等验证。"
+    },
+    "engineeringContext": "ADCU 工程训练：Secure Boot。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "误选“证明程序绝无逻辑 bug”：签名并不证明功能正确。"
+    ],
+    "terminology": [
+      {
+        "term": "Secure Boot",
+        "fullName": "Secure Boot",
+        "definition": "它约束哪些映像可执行"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux: Core API",
+        "url": "https://www.kernel.org/doc/html/latest/core-api/index.html"
+      },
+      {
+        "title": "Linux: Locking",
+        "url": "https://www.kernel.org/doc/html/latest/locking/index.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch05-010"
+    ],
+    "tags": [
+      "Secure Boot",
+      "single",
+      "ADCU"
+    ],
+    "estimatedTime": 45,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch05-010",
+    "chapterId": "ch05",
+    "subchapterId": "ch05-s2",
+    "knowledgePointIds": [
+      "Stack / Heap"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Stack / Heap",
+    "question": "函数递归无界增长首先应警惕什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "系统内存必定无限增长而不出错"
+      },
+      {
+        "id": "B",
+        "text": "栈空间耗尽及控制流破坏"
+      },
+      {
+        "id": "C",
+        "text": "Flash 擦除次数必定达到上限"
+      },
+      {
+        "id": "D",
+        "text": "CAN ID 自动变为扩展 ID"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "每层调用会使用栈帧，具体大小依 ABI 和优化；需要有界调用及栈高水位或静态分析。",
+    "optionExplanations": {
+      "A": "内存容量有限。",
+      "B": "每层调用会使用栈帧，具体大小依 ABI 和优化；需要有界调用及栈高水位或静态分析。",
+      "C": "递归不等于 Flash 擦写。",
+      "D": "与 CAN 格式无关。"
+    },
+    "engineeringContext": "ADCU 工程训练：Stack / Heap。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "误选“Flash 擦除次数必定达到上限”：递归不等于 Flash 擦写。"
+    ],
+    "terminology": [
+      {
+        "term": "Stack / Heap",
+        "fullName": "Stack / Heap",
+        "definition": "每层调用会使用栈帧，具体大小依 ABI 和优化"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux: Core API",
+        "url": "https://www.kernel.org/doc/html/latest/core-api/index.html"
+      },
+      {
+        "title": "Linux: Locking",
+        "url": "https://www.kernel.org/doc/html/latest/locking/index.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch05-011"
+    ],
+    "tags": [
+      "Stack / Heap",
+      "single",
+      "ADCU"
+    ],
+    "estimatedTime": 45,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch05-011",
+    "chapterId": "ch05",
+    "subchapterId": "ch05-s2",
+    "knowledgePointIds": [
+      "Concurrency Review"
+    ],
+    "type": "multiple",
+    "difficulty": 3,
+    "title": "Concurrency Review",
+    "question": "【多选】并发共享数据评审应检查哪些？",
+    "options": [
+      {
+        "id": "A",
+        "text": "所有读写是否遵循相同同步协议"
+      },
+      {
+        "id": "B",
+        "text": "只给变量加 volatile 就结束评审"
+      },
+      {
+        "id": "C",
+        "text": "对象释放时是否仍有其他执行路径持有引用"
+      },
+      {
+        "id": "D",
+        "text": "默认打印日志必定修复竞争"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "C"
+    ],
+    "explanation": "正确性同时依赖同步和生命周期；单纯添加日志或 volatile 不能解决全部竞争。",
+    "optionExplanations": {
+      "A": "协议覆盖全部访问才可能有效。",
+      "B": "volatile 不提供原子复合操作或所有权。",
+      "C": "引用生存期关系到 use-after-free。",
+      "D": "日志可能改变时序并掩盖问题。"
+    },
+    "engineeringContext": "ADCU 工程训练：Concurrency Review。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "忽略题设适用条件：单纯添加日志或 volatile 不能解决全部竞争。"
+    ],
+    "terminology": [
+      {
+        "term": "Concurrency Review",
+        "fullName": "Concurrency Review",
+        "definition": "正确性同时依赖同步和生命周期"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux: Core API",
+        "url": "https://www.kernel.org/doc/html/latest/core-api/index.html"
+      },
+      {
+        "title": "Linux: Locking",
+        "url": "https://www.kernel.org/doc/html/latest/locking/index.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch05-012"
+    ],
+    "tags": [
+      "Concurrency Review",
+      "multiple",
+      "ADCU"
+    ],
+    "estimatedTime": 45,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch05-012",
+    "chapterId": "ch05",
+    "subchapterId": "ch05-s2",
+    "knowledgePointIds": [
+      "ABI"
+    ],
+    "type": "boolean",
+    "difficulty": 2,
+    "title": "ABI",
+    "question": "【判断】两个库的 API 函数名一致，就能证明二进制 ABI 兼容。",
+    "options": [
+      {
+        "id": "A",
+        "text": "正确"
+      },
+      {
+        "id": "B",
+        "text": "错误"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "ABI 还包含调用约定、数据布局、符号及平台约定；接口名字相同不足以保证二进制兼容。",
+    "optionExplanations": {
+      "A": "忽略参数布局、结构体对齐及工具链约定。",
+      "B": "需要核查实际 ABI 契约和构建选项。"
+    },
+    "engineeringContext": "ADCU 工程训练：ABI。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "忽略题设适用条件：接口名字相同不足以保证二进制兼容。"
+    ],
+    "terminology": [
+      {
+        "term": "ABI",
+        "fullName": "ABI",
+        "definition": "ABI 还包含调用约定、数据布局、符号及平台约定"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux: Core API",
+        "url": "https://www.kernel.org/doc/html/latest/core-api/index.html"
+      },
+      {
+        "title": "Linux: Locking",
+        "url": "https://www.kernel.org/doc/html/latest/locking/index.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch05-013"
+    ],
+    "tags": [
+      "ABI",
+      "boolean",
+      "ADCU"
+    ],
+    "estimatedTime": 45,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch05-013",
+    "chapterId": "ch05",
+    "subchapterId": "ch05-s2",
+    "knowledgePointIds": [
+      "WCET"
+    ],
+    "type": "fill",
+    "difficulty": 1,
+    "title": "WCET",
+    "question": "WCET 的英文全称是什么？",
+    "options": [],
+    "correctAnswers": [
+      "worst case execution time"
+    ],
+    "explanation": "WCET 是 Worst Case Execution Time，最坏情况执行时间；测得平均值不能替代最坏情况界。",
+    "optionExplanations": {},
+    "engineeringContext": "ADCU 工程训练：WCET。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "忽略题设适用条件：测得平均值不能替代最坏情况界。"
+    ],
+    "terminology": [
+      {
+        "term": "WCET",
+        "fullName": "Worst Case Execution Time",
+        "definition": "WCET 是 Worst Case Execution Time，最坏情况执行时间"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux: Core API",
+        "url": "https://www.kernel.org/doc/html/latest/core-api/index.html"
+      },
+      {
+        "title": "Linux: Locking",
+        "url": "https://www.kernel.org/doc/html/latest/locking/index.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch05-014"
+    ],
+    "tags": [
+      "WCET",
+      "fill",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch05-014",
+    "chapterId": "ch05",
+    "subchapterId": "ch05-s2",
+    "knowledgePointIds": [
+      "Timer Wrap"
+    ],
+    "type": "calculation",
+    "difficulty": 3,
+    "title": "Timer Wrap",
+    "question": "无符号 8 bit 计数器按模 256 运算，起始值 250，当前值 14；假设只跨一次回卷，经过多少 tick？（仅输入数值，单位 tick）",
+    "options": [],
+    "correctAnswers": [
+      "20"
+    ],
+    "explanation": "14−250=-236；模 256 得 20 tick。需要明确位宽和允许的最大测量间隔。",
+    "optionExplanations": {},
+    "engineeringContext": "ADCU 工程训练：Timer Wrap。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "忽略题设适用条件：模 256 得 20 tick。需要明确位宽和允许的最大测量间隔。"
+    ],
+    "terminology": [
+      {
+        "term": "Timer Wrap",
+        "fullName": "Timer Wrap",
+        "definition": "14−250=-236"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux: Core API",
+        "url": "https://www.kernel.org/doc/html/latest/core-api/index.html"
+      },
+      {
+        "title": "Linux: Locking",
+        "url": "https://www.kernel.org/doc/html/latest/locking/index.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch05-015"
+    ],
+    "tags": [
+      "Timer Wrap",
+      "calculation",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "numericAnswer": 20,
+    "tolerance": 1e-06,
+    "calculationFormula": "Δ = (14−250) mod 256"
+  },
+  {
+    "id": "ch05-015",
+    "chapterId": "ch05",
+    "subchapterId": "ch05-s2",
+    "knowledgePointIds": [
+      "Task Deadline Budget"
+    ],
+    "type": "calculation",
+    "difficulty": 3,
+    "title": "Task Deadline Budget",
+    "question": "教学任务截止期 10 ms，计算 4 ms，最长阻塞 2 ms，中断干扰 1.5 ms，不计其他项。剩余预算多少 ms？（仅输入数值，单位 ms）",
+    "options": [],
+    "correctAnswers": [
+      "2.5"
+    ],
+    "explanation": "响应预算已使用 7.5 ms，剩余 2.5 ms；真实调度还需覆盖抢占、释放抖动和平台开销。",
+    "optionExplanations": {},
+    "engineeringContext": "ADCU 工程训练：Task Deadline Budget。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "忽略题设适用条件：真实调度还需覆盖抢占、释放抖动和平台开销。"
+    ],
+    "terminology": [
+      {
+        "term": "Task Deadline Budget",
+        "fullName": "Task Deadline Budget",
+        "definition": "响应预算已使用 7.5 ms，剩余 2.5 ms"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux: Core API",
+        "url": "https://www.kernel.org/doc/html/latest/core-api/index.html"
+      },
+      {
+        "title": "Linux: Locking",
+        "url": "https://www.kernel.org/doc/html/latest/locking/index.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch05-016"
+    ],
+    "tags": [
+      "Task Deadline Budget",
+      "calculation",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "numericAnswer": 2.5,
+    "tolerance": 1e-06,
+    "calculationFormula": "slack=10−4−2−1.5"
+  },
+  {
+    "id": "ch05-016",
+    "chapterId": "ch05",
+    "subchapterId": "ch05-s2",
+    "knowledgePointIds": [
+      "Heap Leak"
+    ],
+    "type": "calculation",
+    "difficulty": 3,
+    "title": "Heap Leak",
+    "question": "教学进程每 10 s 泄漏 256 byte，持续 1 h，忽略分配器开销；泄漏多少 byte？（仅输入数值，单位 byte）",
+    "options": [],
+    "correctAnswers": [
+      "92160"
+    ],
+    "explanation": "共有 360 次泄漏，360×256=92160 byte；真实驻留内存增长还可能含分配器元数据与碎片。",
+    "optionExplanations": {},
+    "engineeringContext": "ADCU 工程训练：Heap Leak。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "忽略题设适用条件：真实驻留内存增长还可能含分配器元数据与碎片。"
+    ],
+    "terminology": [
+      {
+        "term": "Heap Leak",
+        "fullName": "Heap Leak",
+        "definition": "共有 360 次泄漏，360×256=92160 byte"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux: Core API",
+        "url": "https://www.kernel.org/doc/html/latest/core-api/index.html"
+      },
+      {
+        "title": "Linux: Locking",
+        "url": "https://www.kernel.org/doc/html/latest/locking/index.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch05-017"
+    ],
+    "tags": [
+      "Heap Leak",
+      "calculation",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "numericAnswer": 92160,
+    "tolerance": 1e-06,
+    "calculationFormula": "leak = 3600/10 × 256"
+  },
+  {
+    "id": "ch05-017",
+    "chapterId": "ch05",
+    "subchapterId": "ch05-s2",
+    "knowledgePointIds": [
+      "Lost Update"
+    ],
+    "type": "code",
+    "difficulty": 3,
+    "title": "Lost Update",
+    "question": "两个线程初始都读到 counter=5，各自执行 counter++ 后写回。可能的最终值及原因？",
+    "options": [],
+    "correctAnswers": [
+      "可能为 6；读改写不是一个不可分割操作；用适当的原子加或互斥协议避免更新丢失"
+    ],
+    "explanation": "两个线程都计算 6 并写回时只保留一次加法。实际 C/C++ 无同步数据竞争还可能导致未定义行为，不能只依赖该简化交错模型。",
+    "optionExplanations": {},
+    "engineeringContext": "ADCU 工程训练：Lost Update。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "忽略题设适用条件：两个线程都计算 6 并写回时只保留一次加法。实际 C/C++ 无同步数据竞争还可能导致未定义行为，不能只依赖该简化交错模型。"
+    ],
+    "terminology": [
+      {
+        "term": "Lost Update",
+        "fullName": "Lost Update",
+        "definition": "两个线程都计算 6 并写回时只保留一次加法。实际 C/C++ 无同步数据竞争还可能导致未定义行为，不能只依赖该简化交错模型。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux: Core API",
+        "url": "https://www.kernel.org/doc/html/latest/core-api/index.html"
+      },
+      {
+        "title": "Linux: Locking",
+        "url": "https://www.kernel.org/doc/html/latest/locking/index.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch05-018"
+    ],
+    "tags": [
+      "Lost Update",
+      "code",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "可能为 6",
+      "读改写不是一个不可分割操作",
+      "用适当的原子加或互斥协议避免更新丢失"
+    ],
+    "codeBlock": "// Teaching interleaving model; real C/C++ data race is undefined\nint old = counter;\ncounter = old + 1;",
+    "language": "c"
+  },
+  {
+    "id": "ch05-018",
+    "chapterId": "ch05",
+    "subchapterId": "ch05-s2",
+    "knowledgePointIds": [
+      "Deadlock Order"
+    ],
+    "type": "code",
+    "difficulty": 3,
+    "title": "Deadlock Order",
+    "question": "线程 A 持 L1 等 L2，线程 B 持 L2 等 L1。说明原因和一种结构性修复。",
+    "options": [],
+    "correctAnswers": [
+      "存在循环等待；规定一致的全局锁获取顺序；审查异常退出与嵌套调用也遵循顺序"
+    ],
+    "explanation": "增加重试次数不能根除循环等待。应重构锁顺序或缩小临界区，并验证所有路径释放资源。",
+    "optionExplanations": {},
+    "engineeringContext": "ADCU 工程训练：Deadlock Order。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "忽略题设适用条件：增加重试次数不能根除循环等待。应重构锁顺序或缩小临界区，并验证所有路径释放资源。"
+    ],
+    "terminology": [
+      {
+        "term": "Deadlock Order",
+        "fullName": "Deadlock Order",
+        "definition": "增加重试次数不能根除循环等待。应重构锁顺序或缩小临界区，并验证所有路径释放资源。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux: Core API",
+        "url": "https://www.kernel.org/doc/html/latest/core-api/index.html"
+      },
+      {
+        "title": "Linux: Locking",
+        "url": "https://www.kernel.org/doc/html/latest/locking/index.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch05-019"
+    ],
+    "tags": [
+      "Deadlock Order",
+      "code",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "存在循环等待",
+      "规定一致的全局锁获取顺序",
+      "审查异常退出与嵌套调用也遵循顺序"
+    ],
+    "codeBlock": "A: lock(L1); lock(L2);\nB: lock(L2); lock(L1);",
+    "language": "text"
+  },
+  {
+    "id": "ch05-019",
+    "chapterId": "ch05",
+    "subchapterId": "ch05-s3",
+    "knowledgePointIds": [
+      "Boot Chain"
+    ],
+    "type": "short",
+    "difficulty": 3,
+    "title": "Boot Chain",
+    "question": "BootROM、一级 Bootloader、二级 Bootloader 和 OS 之间，应如何描述信任链？",
+    "options": [],
+    "correctAnswers": [
+      "每阶段验证下一阶段被授权且完整；受信根及密钥策略来自平台安全设计；验证失败进入受控恢复而非直接跳过"
+    ],
+    "explanation": "阶段命名因平台而异。可信链要求每次交接满足验证策略，不能仅因为前一阶段可信就信任后续任意字节。",
+    "optionExplanations": {},
+    "engineeringContext": "ADCU 工程训练：Boot Chain。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "忽略题设适用条件：阶段命名因平台而异。可信链要求每次交接满足验证策略，不能仅因为前一阶段可信就信任后续任意字节。"
+    ],
+    "terminology": [
+      {
+        "term": "Boot Chain",
+        "fullName": "Boot Chain",
+        "definition": "阶段命名因平台而异。可信链要求每次交接满足验证策略，不能仅因为前一阶段可信就信任后续任意字节。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux: Core API",
+        "url": "https://www.kernel.org/doc/html/latest/core-api/index.html"
+      },
+      {
+        "title": "Linux: Locking",
+        "url": "https://www.kernel.org/doc/html/latest/locking/index.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch05-020"
+    ],
+    "tags": [
+      "Boot Chain",
+      "short",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "每阶段验证下一阶段被授权且完整",
+      "受信根及密钥策略来自平台安全设计",
+      "验证失败进入受控恢复而非直接跳过"
+    ]
+  },
+  {
+    "id": "ch05-020",
+    "chapterId": "ch05",
+    "subchapterId": "ch05-s3",
+    "knowledgePointIds": [
+      "A/B Update"
+    ],
+    "type": "scenario",
+    "difficulty": 4,
+    "title": "A/B Update",
+    "question": "新槽位可启动一次后立即覆盖旧槽位，有什么风险？",
+    "options": [],
+    "correctAnswers": [
+      "一次启动未证明关键服务健康；需定义启动成功确认与重试计数；在确认前保留可回退槽并协调 anti-rollback 策略"
+    ],
+    "explanation": "A/B 不是只复制文件。元数据原子性、健康检查和版本策略共同决定失败时能否恢复。",
+    "optionExplanations": {},
+    "engineeringContext": "ADCU 工程训练：A/B Update。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "忽略题设适用条件：A/B 不是只复制文件。元数据原子性、健康检查和版本策略共同决定失败时能否恢复。"
+    ],
+    "terminology": [
+      {
+        "term": "A/B Update",
+        "fullName": "A/B Update",
+        "definition": "A/B 不是只复制文件。元数据原子性、健康检查和版本策略共同决定失败时能否恢复。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux: Core API",
+        "url": "https://www.kernel.org/doc/html/latest/core-api/index.html"
+      },
+      {
+        "title": "Linux: Locking",
+        "url": "https://www.kernel.org/doc/html/latest/locking/index.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch05-021"
+    ],
+    "tags": [
+      "A/B Update",
+      "scenario",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "一次启动未证明关键服务健康",
+      "需定义启动成功确认与重试计数",
+      "在确认前保留可回退槽并协调 anti-rollback 策略"
+    ]
+  },
+  {
+    "id": "ch05-021",
+    "chapterId": "ch05",
+    "subchapterId": "ch05-s3",
+    "knowledgePointIds": [
+      "Source Code Reading"
+    ],
+    "type": "short",
+    "difficulty": 2,
+    "title": "Source Code Reading",
+    "question": "面对陌生驱动的 start() 调用，应按什么顺序建立理解？",
+    "options": [],
+    "correctAnswers": [
+      "找到入口和调用者；追踪关键状态、资源与异步回调；结合配置、错误返回和日志验证运行路径"
+    ],
+    "explanation": "只顺序阅读文件容易忽略回调和条件编译。调用图要与当前构建配置和真实执行证据结合。",
+    "optionExplanations": {},
+    "engineeringContext": "ADCU 工程训练：Source Code Reading。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "忽略题设适用条件：只顺序阅读文件容易忽略回调和条件编译。调用图要与当前构建配置和真实执行证据结合。"
+    ],
+    "terminology": [
+      {
+        "term": "Source Code Reading",
+        "fullName": "Source Code Reading",
+        "definition": "只顺序阅读文件容易忽略回调和条件编译。调用图要与当前构建配置和真实执行证据结合。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux: Core API",
+        "url": "https://www.kernel.org/doc/html/latest/core-api/index.html"
+      },
+      {
+        "title": "Linux: Locking",
+        "url": "https://www.kernel.org/doc/html/latest/locking/index.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch05-022"
+    ],
+    "tags": [
+      "Source Code Reading",
+      "short",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "找到入口和调用者",
+      "追踪关键状态、资源与异步回调",
+      "结合配置、错误返回和日志验证运行路径"
+    ]
+  },
+  {
+    "id": "ch05-022",
+    "chapterId": "ch05",
+    "subchapterId": "ch05-s3",
+    "knowledgePointIds": [
+      "Use-after-free"
+    ],
+    "type": "code",
+    "difficulty": 4,
+    "title": "Use-after-free",
+    "question": "定时器回调持有对象指针，退出路径先 free 对象后取消定时器。说明风险及安全顺序。",
+    "options": [],
+    "correctAnswers": [
+      "回调可能访问已释放对象；先阻止新回调并同步等待在途执行结束；再释放对象和依赖资源"
+    ],
+    "explanation": "仅置退出标志仍可能存在检查与访问间竞态。需要使用 OS 提供的同步取消或引用计数协议。",
+    "optionExplanations": {},
+    "engineeringContext": "ADCU 工程训练：Use-after-free。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "忽略题设适用条件：仅置退出标志仍可能存在检查与访问间竞态。需要使用 OS 提供的同步取消或引用计数协议。"
+    ],
+    "terminology": [
+      {
+        "term": "Use-after-free",
+        "fullName": "Use-after-free",
+        "definition": "仅置退出标志仍可能存在检查与访问间竞态。需要使用 OS 提供的同步取消或引用计数协议。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux: Core API",
+        "url": "https://www.kernel.org/doc/html/latest/core-api/index.html"
+      },
+      {
+        "title": "Linux: Locking",
+        "url": "https://www.kernel.org/doc/html/latest/locking/index.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch05-023"
+    ],
+    "tags": [
+      "Use-after-free",
+      "code",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "回调可能访问已释放对象",
+      "先阻止新回调并同步等待在途执行结束",
+      "再释放对象和依赖资源"
+    ],
+    "codeBlock": "stop() {\n  free(ctx);\n  cancel_timer(ctx->timer);\n}",
+    "language": "c"
+  },
+  {
+    "id": "ch05-023",
+    "chapterId": "ch05",
+    "subchapterId": "ch05-s3",
+    "knowledgePointIds": [
+      "Polling / IRQ"
+    ],
+    "type": "scenario",
+    "difficulty": 3,
+    "title": "Polling / IRQ",
+    "question": "每 100 μs 轮询状态改为中断通知后，还需验证哪些方面？",
+    "options": [],
+    "correctAnswers": [
+      "中断路由与触发类型；事件丢失、合并及确认顺序；中断负载、处理时延和低功耗唤醒行为"
+    ],
+    "explanation": "中断可降低空转，但并不自动保证更低最坏时延。应覆盖高事件速率和并发退出路径。",
+    "optionExplanations": {},
+    "engineeringContext": "ADCU 工程训练：Polling / IRQ。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "忽略题设适用条件：中断可降低空转，但并不自动保证更低最坏时延。应覆盖高事件速率和并发退出路径。"
+    ],
+    "terminology": [
+      {
+        "term": "Polling / IRQ",
+        "fullName": "Polling / IRQ",
+        "definition": "中断可降低空转，但并不自动保证更低最坏时延。应覆盖高事件速率和并发退出路径。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux: Core API",
+        "url": "https://www.kernel.org/doc/html/latest/core-api/index.html"
+      },
+      {
+        "title": "Linux: Locking",
+        "url": "https://www.kernel.org/doc/html/latest/locking/index.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch05-024"
+    ],
+    "tags": [
+      "Polling / IRQ",
+      "scenario",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "中断路由与触发类型",
+      "事件丢失、合并及确认顺序",
+      "中断负载、处理时延和低功耗唤醒行为"
+    ]
+  },
+  {
+    "id": "ch05-024",
+    "chapterId": "ch05",
+    "subchapterId": "ch05-s3",
+    "knowledgePointIds": [
+      "Linker Map"
+    ],
+    "type": "troubleshooting",
+    "difficulty": 4,
+    "title": "Linker Map",
+    "question": "固件构建成功但启动时栈覆盖共享内存，MAP 文件如何帮助定位？",
+    "options": [],
+    "correctAnswers": [
+      "查看段、符号、栈和共享区地址范围；与链接脚本及平台保留区比对；检查加载地址和运行地址是否混淆"
+    ],
+    "explanation": "链接成功只证明工具规则未报错；若保留区未被准确描述，仍可能生成相互覆盖的映像。",
+    "optionExplanations": {},
+    "engineeringContext": "ADCU 工程训练：Linker Map。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "忽略题设适用条件：若保留区未被准确描述，仍可能生成相互覆盖的映像。"
+    ],
+    "terminology": [
+      {
+        "term": "Linker Map",
+        "fullName": "Linker Map",
+        "definition": "链接成功只证明工具规则未报错"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux: Core API",
+        "url": "https://www.kernel.org/doc/html/latest/core-api/index.html"
+      },
+      {
+        "title": "Linux: Locking",
+        "url": "https://www.kernel.org/doc/html/latest/locking/index.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch05-025"
+    ],
+    "tags": [
+      "Linker Map",
+      "troubleshooting",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "查看段、符号、栈和共享区地址范围",
+      "与链接脚本及平台保留区比对",
+      "检查加载地址和运行地址是否混淆"
+    ]
+  },
+  {
+    "id": "ch05-025",
+    "chapterId": "ch05",
+    "subchapterId": "ch05-s3",
+    "knowledgePointIds": [
+      "Priority and Blocking"
+    ],
+    "type": "troubleshooting",
+    "difficulty": 4,
+    "title": "Priority and Blocking",
+    "question": "高优先级任务在等待磁盘写入时超时，为什么单纯继续提高优先级未必有效？",
+    "options": [],
+    "correctAnswers": [
+      "瓶颈可能是 I/O、互斥阻塞或设备队列；拆分可界定的实时路径与异步持久化；测量等待原因并分析最坏响应"
+    ],
+    "explanation": "优先级只能影响可调度 CPU 时间，不能消除外部设备延迟或不受控的持锁时间。",
+    "optionExplanations": {},
+    "engineeringContext": "ADCU 工程训练：Priority and Blocking。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "忽略题设适用条件：优先级只能影响可调度 CPU 时间，不能消除外部设备延迟或不受控的持锁时间。"
+    ],
+    "terminology": [
+      {
+        "term": "Priority and Blocking",
+        "fullName": "Priority and Blocking",
+        "definition": "优先级只能影响可调度 CPU 时间，不能消除外部设备延迟或不受控的持锁时间。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux: Core API",
+        "url": "https://www.kernel.org/doc/html/latest/core-api/index.html"
+      },
+      {
+        "title": "Linux: Locking",
+        "url": "https://www.kernel.org/doc/html/latest/locking/index.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch05-001"
+    ],
+    "tags": [
+      "Priority and Blocking",
+      "troubleshooting",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "瓶颈可能是 I/O、互斥阻塞或设备队列",
+      "拆分可界定的实时路径与异步持久化",
+      "测量等待原因并分析最坏响应"
+    ]
+  },
+  {
+    "id": "ch05-026",
+    "chapterId": "ch05",
+    "subchapterId": "ch05-s1",
+    "knowledgePointIds": [
+      "Firmware"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Firmware",
+    "question": "嵌入式项目中的 Firmware 通常指什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "与设备运行紧密相关的软件映像/程序"
+      },
+      {
+        "id": "B",
+        "text": "芯片中的金属布线本身"
+      },
+      {
+        "id": "C",
+        "text": "仅任意一份用户说明书"
+      },
+      {
+        "id": "D",
+        "text": "专指以太网线束"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Firmware 可包括启动、驱动及设备功能软件；它不是硬件本身，也不必等同某个单一文件扩展名。",
+    "optionExplanations": {
+      "A": "Firmware 可包括启动、驱动及设备功能软件；它不是硬件本身，也不必等同某个单一文件扩展名。",
+      "B": "金属布线是硬件结构，不是可执行固件。",
+      "C": "说明文档不是设备执行的软件。",
+      "D": "线束属于物理连接。"
+    },
+    "engineeringContext": "发布 ADCU 固件时，应记录其包含的启动阶段、应用和配置，以及与硬件的兼容关系。",
+    "commonMistakes": [
+      "把“芯片中的金属布线本身”当作答案：金属布线是硬件结构，不是可执行固件。"
+    ],
+    "terminology": [
+      {
+        "term": "Firmware",
+        "fullName": "Firmware",
+        "definition": "Firmware 可包括启动、驱动及设备功能软件；它不是硬件本身，也不必等同某个单一文件扩展名"
+      }
+    ],
+    "references": [
+      {
+        "title": "GCC: Compilation stages and overall options",
+        "url": "https://gcc.gnu.org/onlinedocs/gcc/Overall-Options.html"
+      },
+      {
+        "title": "Arm: CPU architecture",
+        "url": "https://www.arm.com/architecture/cpu"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch05-027"
+    ],
+    "tags": [
+      "Firmware",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch05-027",
+    "chapterId": "ch05",
+    "subchapterId": "ch05-s1",
+    "knowledgePointIds": [
+      "Device Driver"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Device Driver",
+    "question": "驱动 Driver 在软件分层中的主要职责是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "只保存软件需求的 PDF"
+      },
+      {
+        "id": "B",
+        "text": "把硬件控制接口接入操作系统或上层软件接口"
+      },
+      {
+        "id": "C",
+        "text": "只定义整车商业销售策略"
+      },
+      {
+        "id": "D",
+        "text": "替代所有硬件电气保护"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "驱动处理寄存器、DMA、中断和设备生命周期等，具体职责依框架；它不等同全部业务算法。",
+    "optionExplanations": {
+      "A": "需求文档与运行时驱动不同。",
+      "B": "驱动处理寄存器、DMA、中断和设备生命周期等，具体职责依框架；它不等同全部业务算法。",
+      "C": "这不是设备控制软件职责。",
+      "D": "软件驱动不能无条件代替电气保护。"
+    },
+    "engineeringContext": "CAN 驱动正常不代表 UDS 会话逻辑正确，二者处于不同软件层次。",
+    "commonMistakes": [
+      "把“只定义整车商业销售策略”当作答案：这不是设备控制软件职责。"
+    ],
+    "terminology": [
+      {
+        "term": "Device Driver",
+        "fullName": "Device Driver",
+        "definition": "驱动处理寄存器、DMA、中断和设备生命周期等，具体职责依框架；它不等同全部业务算法"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux: GPIO introduction",
+        "url": "https://docs.kernel.org/driver-api/gpio/intro.html"
+      },
+      {
+        "title": "Linux: Core API",
+        "url": "https://www.kernel.org/doc/html/latest/core-api/index.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch05-028"
+    ],
+    "tags": [
+      "Device Driver",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch05-028",
+    "chapterId": "ch05",
+    "subchapterId": "ch05-s1",
+    "knowledgePointIds": [
+      "Middleware"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Middleware",
+    "question": "Middleware 在常见嵌入式分层中位于何处？",
+    "options": [
+      {
+        "id": "A",
+        "text": "总是指芯片制造工艺层"
+      },
+      {
+        "id": "B",
+        "text": "等同所有应用的最终业务逻辑"
+      },
+      {
+        "id": "C",
+        "text": "为应用提供可复用能力，连接应用与底层平台"
+      },
+      {
+        "id": "D",
+        "text": "仅位于供电插头和保险丝之间"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "中间件可提供通信、服务或数据管理等能力；边界随架构而定，不能只看文件夹名称。",
+    "optionExplanations": {
+      "A": "软件中间件与半导体工艺不同。",
+      "B": "可复用平台能力与业务功能应区分。",
+      "C": "中间件可提供通信、服务或数据管理等能力；边界随架构而定，不能只看文件夹名称。",
+      "D": "这是硬件电源路径，不是软件层。"
+    },
+    "engineeringContext": "在 SOME/IP 业务超时时，应区分中间件序列化/路由与应用处理时延。",
+    "commonMistakes": [
+      "把“仅位于供电插头和保险丝之间”当作答案：这是硬件电源路径，不是软件层。"
+    ],
+    "terminology": [
+      {
+        "term": "Middleware",
+        "fullName": "Middleware",
+        "definition": "中间件可提供通信、服务或数据管理等能力；边界随架构而定，不能只看文件夹名称"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux: Core API",
+        "url": "https://www.kernel.org/doc/html/latest/core-api/index.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch05-029"
+    ],
+    "tags": [
+      "Middleware",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch05-029",
+    "chapterId": "ch05",
+    "subchapterId": "ch05-s1",
+    "knowledgePointIds": [
+      "API"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "API",
+    "question": "API 的英文全称及核心含义是哪项？",
+    "options": [
+      {
+        "id": "A",
+        "text": "Application Binary Image，固定镜像格式"
+      },
+      {
+        "id": "B",
+        "text": "Automotive Power Input，供电端口"
+      },
+      {
+        "id": "C",
+        "text": "Arm Processor Instruction，单条指令"
+      },
+      {
+        "id": "D",
+        "text": "Application Programming Interface，软件调用契约"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "API 规定可调用的函数/消息及其参数、结果等；二进制兼容 ABI 和源级 API 是相关但不同的层次。",
+    "optionExplanations": {
+      "A": "这是映像描述，不是调用接口全称。",
+      "B": "供电接口不是本题的软件 API。",
+      "C": "指令集接口与应用编程接口不同。",
+      "D": "API 规定可调用的函数/消息及其参数、结果等；二进制兼容 ABI 和源级 API 是相关但不同的层次。"
+    },
+    "engineeringContext": "客户升级 SDK 时，头文件调用仍能编译不证明所有二进制依赖都兼容。",
+    "commonMistakes": [
+      "把“Application Binary Image，固定镜像格式”当作答案：这是映像描述，不是调用接口全称。"
+    ],
+    "terminology": [
+      {
+        "term": "API",
+        "fullName": "Application Programming Interface",
+        "definition": "API 规定可调用的函数/消息及其参数、结果等；二进制兼容 ABI 和源级 API 是相关但不同的层次"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux: Core API",
+        "url": "https://www.kernel.org/doc/html/latest/core-api/index.html"
+      },
+      {
+        "title": "GCC: Compilation stages and overall options",
+        "url": "https://gcc.gnu.org/onlinedocs/gcc/Overall-Options.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch05-030"
+    ],
+    "tags": [
+      "API",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch05-030",
+    "chapterId": "ch05",
+    "subchapterId": "ch05-s1",
+    "knowledgePointIds": [
+      "SDK"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "SDK",
+    "question": "供应商 SDK 通常表示什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "Software Development Kit，软件开发套件"
+      },
+      {
+        "id": "B",
+        "text": "Safety Diagnostic Key，唯一安全密钥"
+      },
+      {
+        "id": "C",
+        "text": "只有最终客户需求的集合"
+      },
+      {
+        "id": "D",
+        "text": "SoC 的最大安全工作电压"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "SDK 可包含库、头文件、工具与示例；是否含 BSP、编译器或全部源码需看套件清单。",
+    "optionExplanations": {
+      "A": "SDK 可包含库、头文件、工具与示例；是否含 BSP、编译器或全部源码需看套件清单。",
+      "B": "SDK 不是通用密钥名称。",
+      "C": "开发工具与需求文档是不同交付物。",
+      "D": "电压规格不是开发套件。"
+    },
+    "engineeringContext": "导入 SoC SDK 基线时，应固定版本并追踪工具链和目标平台依赖。",
+    "commonMistakes": [
+      "把“Safety Diagnostic Key，唯一安全密钥”当作答案：SDK 不是通用密钥名称。"
+    ],
+    "terminology": [
+      {
+        "term": "SDK",
+        "fullName": "Software Development Kit",
+        "definition": "SDK 可包含库、头文件、工具与示例；是否含 BSP、编译器或全部源码需看套件清单"
+      }
+    ],
+    "references": [
+      {
+        "title": "GCC: Compilation stages and overall options",
+        "url": "https://gcc.gnu.org/onlinedocs/gcc/Overall-Options.html"
+      },
+      {
+        "title": "Linux: Core API",
+        "url": "https://www.kernel.org/doc/html/latest/core-api/index.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch05-031"
+    ],
+    "tags": [
+      "SDK",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch05-031",
+    "chapterId": "ch05",
+    "subchapterId": "ch05-s1",
+    "knowledgePointIds": [
+      "OSAL"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "OSAL",
+    "question": "OSAL 的目标通常是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "仅指操作系统安装许可证"
+      },
+      {
+        "id": "B",
+        "text": "抽象不同操作系统的部分公共服务接口"
+      },
+      {
+        "id": "C",
+        "text": "使任意操作系统自动具有同样 WCET"
+      },
+      {
+        "id": "D",
+        "text": "直接替代 SoC 电源轨"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "OSAL 封装线程、同步、定时等差异；底层语义和实时特性仍可能不同，不能保证零改动移植。",
+    "optionExplanations": {
+      "A": "许可证不定义服务封装接口。",
+      "B": "OSAL 封装线程、同步、定时等差异；底层语义和实时特性仍可能不同，不能保证零改动移植。",
+      "C": "抽象不能消除调度和实现差异。",
+      "D": "这是软件抽象层，不是电源器件。"
+    },
+    "engineeringContext": "移植 ADCU 模块到 QNX/Linux 时，应核查超时单位、优先级及锁语义。",
+    "commonMistakes": [
+      "把“使任意操作系统自动具有同样 WCET”当作答案：抽象不能消除调度和实现差异。"
+    ],
+    "terminology": [
+      {
+        "term": "OSAL",
+        "fullName": "Operating System Abstraction Layer",
+        "definition": "OSAL 封装线程、同步、定时等差异；底层语义和实时特性仍可能不同，不能保证零改动移植"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux: Core API",
+        "url": "https://www.kernel.org/doc/html/latest/core-api/index.html"
+      },
+      {
+        "title": "Linux: Locking lessons",
+        "url": "https://docs.kernel.org/locking/spinlocks.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch05-032"
+    ],
+    "tags": [
+      "OSAL",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch05-032",
+    "chapterId": "ch05",
+    "subchapterId": "ch05-s1",
+    "knowledgePointIds": [
+      "BootROM"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "BootROM",
+    "question": "BootROM 在典型启动链中的角色更接近哪项？",
+    "options": [
+      {
+        "id": "A",
+        "text": "所有应用可随意覆盖的动态堆对象"
+      },
+      {
+        "id": "B",
+        "text": "只表示车身控制器外壳"
+      },
+      {
+        "id": "C",
+        "text": "复位后最早执行的芯片内置启动代码之一"
+      },
+      {
+        "id": "D",
+        "text": "仅在 Linux 用户态登录后才运行的脚本"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "BootROM 通常由芯片厂商固化，建立后续加载起点；支持介质、验证机制和恢复入口依芯片而定。",
+    "optionExplanations": {
+      "A": "固化启动代码与动态内存不同。",
+      "B": "ROM 是存储/代码概念，不是外壳。",
+      "C": "BootROM 通常由芯片厂商固化，建立后续加载起点；支持介质、验证机制和恢复入口依芯片而定。",
+      "D": "它通常位于用户态前很早的启动阶段。"
+    },
+    "engineeringContext": "分析 AP 无 UART 输出时，不能先假设已经运行到可更新的应用 bootloader。",
+    "commonMistakes": [
+      "把“仅在 Linux 用户态登录后才运行的脚本”当作答案：它通常位于用户态前很早的启动阶段。"
+    ],
+    "terminology": [
+      {
+        "term": "BootROM",
+        "fullName": "Boot Read-Only Memory",
+        "definition": "BootROM 通常由芯片厂商固化，建立后续加载起点；支持介质、验证机制和恢复入口依芯片而定"
+      }
+    ],
+    "references": [
+      {
+        "title": "Arm: CPU architecture",
+        "url": "https://www.arm.com/architecture/cpu"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch05-033"
+    ],
+    "tags": [
+      "BootROM",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch05-033",
+    "chapterId": "ch05",
+    "subchapterId": "ch05-s1",
+    "knowledgePointIds": [
+      "Bootloader"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Bootloader",
+    "question": "Bootloader 的典型职责是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "只能在车载应用退出后显示 UI"
+      },
+      {
+        "id": "B",
+        "text": "必须永远放在可丢弃的线程栈内"
+      },
+      {
+        "id": "C",
+        "text": "自动包含全部整车功能安全论证"
+      },
+      {
+        "id": "D",
+        "text": "初始化所需平台资源并加载/转交后续软件"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Bootloader 连接早期启动与操作系统/应用；不同阶段职责、验证和恢复功能由启动架构定义。",
+    "optionExplanations": {
+      "A": "启动加载角色不以 UI 显示定义。",
+      "B": "启动代码需要可用的持久介质或芯片固化位置。",
+      "C": "启动能力不能替代系统论证。",
+      "D": "Bootloader 连接早期启动与操作系统/应用；不同阶段职责、验证和恢复功能由启动架构定义。"
+    },
+    "engineeringContext": "刷写 bootloader 与刷写应用的失败恢复风险不同，发布流程应区分分区和依赖。",
+    "commonMistakes": [
+      "把“只能在车载应用退出后显示 UI”当作答案：启动加载角色不以 UI 显示定义。"
+    ],
+    "terminology": [
+      {
+        "term": "Bootloader",
+        "fullName": "Bootloader",
+        "definition": "Bootloader 连接早期启动与操作系统/应用；不同阶段职责、验证和恢复功能由启动架构定义"
+      }
+    ],
+    "references": [
+      {
+        "title": "Arm: CPU architecture",
+        "url": "https://www.arm.com/architecture/cpu"
+      },
+      {
+        "title": "Linux: Early userspace support",
+        "url": "https://docs.kernel.org/driver-api/early-userspace/early_userspace_support.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch05-034"
+    ],
+    "tags": [
+      "Bootloader",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch05-034",
+    "chapterId": "ch05",
+    "subchapterId": "ch05-s1",
+    "knowledgePointIds": [
+      "Kernel"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Kernel",
+    "question": "Kernel 在操作系统中最接近哪种角色？",
+    "options": [
+      {
+        "id": "A",
+        "text": "管理核心资源并提供受控硬件/系统服务"
+      },
+      {
+        "id": "B",
+        "text": "仅一个应用界面的图标集合"
+      },
+      {
+        "id": "C",
+        "text": "一条固定 CAN payload"
+      },
+      {
+        "id": "D",
+        "text": "只用来保存永不执行的注释"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "内核负责调度、内存及设备等基础机制；具体功能边界受操作系统架构影响。",
+    "optionExplanations": {
+      "A": "内核负责调度、内存及设备等基础机制；具体功能边界受操作系统架构影响。",
+      "B": "UI 资源不是操作系统核心。",
+      "C": "协议载荷不是内核。",
+      "D": "内核包含实际执行的系统代码。"
+    },
+    "engineeringContext": "驱动内核崩溃与单个用户进程异常的影响范围不同，日志分析要先定位层次。",
+    "commonMistakes": [
+      "把“仅一个应用界面的图标集合”当作答案：UI 资源不是操作系统核心。"
+    ],
+    "terminology": [
+      {
+        "term": "Kernel",
+        "fullName": "Operating System Kernel",
+        "definition": "内核负责调度、内存及设备等基础机制；具体功能边界受操作系统架构影响"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux: Core API",
+        "url": "https://www.kernel.org/doc/html/latest/core-api/index.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch05-035"
+    ],
+    "tags": [
+      "Kernel",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch05-035",
+    "chapterId": "ch05",
+    "subchapterId": "ch05-s1",
+    "knowledgePointIds": [
+      "User Space"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "User Space",
+    "question": "在 Linux 中，User Space 与内核空间的关键区别之一是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "用户空间只存在于没有操作系统的裸机"
+      },
+      {
+        "id": "B",
+        "text": "用户程序通过受控接口请求内核服务"
+      },
+      {
+        "id": "C",
+        "text": "用户程序天然拥有全部寄存器写权限"
+      },
+      {
+        "id": "D",
+        "text": "所有用户进程共享同一个无隔离堆"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "用户空间通常受地址与权限隔离；设备访问需通过允许的驱动或映射路径，不可默认任意写物理地址。",
+    "optionExplanations": {
+      "A": "User Space 是操作系统分层概念。",
+      "B": "用户空间通常受地址与权限隔离；设备访问需通过允许的驱动或映射路径，不可默认任意写物理地址。",
+      "C": "这忽略了地址空间与权限控制。",
+      "D": "进程地址空间通常相互隔离。"
+    },
+    "engineeringContext": "ADCU 应用无法打开设备时，先查设备节点、权限和驱动状态，而不是绕过隔离。",
+    "commonMistakes": [
+      "把“用户程序天然拥有全部寄存器写权限”当作答案：这忽略了地址空间与权限控制。"
+    ],
+    "terminology": [
+      {
+        "term": "User Space",
+        "fullName": "User Space",
+        "definition": "用户空间通常受地址与权限隔离；设备访问需通过允许的驱动或映射路径，不可默认任意写物理地址"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux: Core API",
+        "url": "https://www.kernel.org/doc/html/latest/core-api/index.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch05-036"
+    ],
+    "tags": [
+      "User Space",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch05-036",
+    "chapterId": "ch05",
+    "subchapterId": "ch05-s1",
+    "knowledgePointIds": [
+      "System Call"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "System Call",
+    "question": "System Call 通常用于什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "所有函数之间任意调用的同义词"
+      },
+      {
+        "id": "B",
+        "text": "只能表示 CPU 上电复位"
+      },
+      {
+        "id": "C",
+        "text": "用户程序受控进入内核请求服务"
+      },
+      {
+        "id": "D",
+        "text": "直接给 PMIC 输出一个模拟电压"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "系统调用是用户态到内核服务的接口；普通库函数不一定都是系统调用。",
+    "optionExplanations": {
+      "A": "函数调用可发生在同一权限层，不一定进入内核。",
+      "B": "启动复位不是运行期服务请求。",
+      "C": "系统调用是用户态到内核服务的接口；普通库函数不一定都是系统调用。",
+      "D": "系统调用是软件机制，不直接等同电压输出。"
+    },
+    "engineeringContext": "追踪 read/send 的阻塞时，应区分用户库、系统调用与设备等待。",
+    "commonMistakes": [
+      "把“直接给 PMIC 输出一个模拟电压”当作答案：系统调用是软件机制，不直接等同电压输出。"
+    ],
+    "terminology": [
+      {
+        "term": "System Call",
+        "fullName": "System Call",
+        "definition": "系统调用是用户态到内核服务的接口；普通库函数不一定都是系统调用"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux: Core API",
+        "url": "https://www.kernel.org/doc/html/latest/core-api/index.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch05-037"
+    ],
+    "tags": [
+      "System Call",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch05-037",
+    "chapterId": "ch05",
+    "subchapterId": "ch05-s1",
+    "knowledgePointIds": [
+      "Compiler"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Compiler",
+    "question": "C/C++ 工具链中的 compiler 主要完成什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "只焊接 PCBA 元件"
+      },
+      {
+        "id": "B",
+        "text": "只能复制二进制文件而不分析源代码"
+      },
+      {
+        "id": "C",
+        "text": "专门测量供电电流"
+      },
+      {
+        "id": "D",
+        "text": "把源语言转换为更低层表示/目标代码的编译工作"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "完整构建还涉及预处理、汇编和链接；编译通过不证明所有外部符号已解析。",
+    "optionExplanations": {
+      "A": "这是制造工序，不是代码翻译。",
+      "B": "编译包含对源程序的语法和语义处理。",
+      "C": "电流测量由仪器完成。",
+      "D": "完整构建还涉及预处理、汇编和链接；编译通过不证明所有外部符号已解析。"
+    },
+    "engineeringContext": "排查“编译成功但链接失败”时，应区分编译阶段与符号合并阶段。",
+    "commonMistakes": [
+      "把“只焊接 PCBA 元件”当作答案：这是制造工序，不是代码翻译。"
+    ],
+    "terminology": [
+      {
+        "term": "Compiler",
+        "fullName": "Compiler",
+        "definition": "完整构建还涉及预处理、汇编和链接；编译通过不证明所有外部符号已解析"
+      }
+    ],
+    "references": [
+      {
+        "title": "GCC: Compilation stages and overall options",
+        "url": "https://gcc.gnu.org/onlinedocs/gcc/Overall-Options.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch05-038"
+    ],
+    "tags": [
+      "Compiler",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch05-038",
+    "chapterId": "ch05",
+    "subchapterId": "ch05-s1",
+    "knowledgePointIds": [
+      "Assembler"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Assembler",
+    "question": "Assembler 主要将哪类输入转换为目标文件？",
+    "options": [
+      {
+        "id": "A",
+        "text": "汇编语言指令及相关定义"
+      },
+      {
+        "id": "B",
+        "text": "仅把 ARXML 转成车辆需求"
+      },
+      {
+        "id": "C",
+        "text": "只把物理 CAN 波形变成电压"
+      },
+      {
+        "id": "D",
+        "text": "只把 PCB 图纸转成机械外壳"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "汇编器通常把汇编表示编码成目标代码和重定位信息；不负责最终完成全部跨文件符号解析。",
+    "optionExplanations": {
+      "A": "汇编器通常把汇编表示编码成目标代码和重定位信息；不负责最终完成全部跨文件符号解析。",
+      "B": "配置生成不是汇编器的核心任务。",
+      "C": "这是通信物理过程，不是汇编。",
+      "D": "机械制造工具不叫软件汇编器。"
+    },
+    "engineeringContext": "阅读编译输出时，.s 与 .o 所处阶段不同，可帮助定位指令或链接问题。",
+    "commonMistakes": [
+      "把“仅把 ARXML 转成车辆需求”当作答案：配置生成不是汇编器的核心任务。"
+    ],
+    "terminology": [
+      {
+        "term": "Assembler",
+        "fullName": "Assembler",
+        "definition": "汇编器通常把汇编表示编码成目标代码和重定位信息；不负责最终完成全部跨文件符号解析"
+      }
+    ],
+    "references": [
+      {
+        "title": "GCC: Compilation stages and overall options",
+        "url": "https://gcc.gnu.org/onlinedocs/gcc/Overall-Options.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch05-039"
+    ],
+    "tags": [
+      "Assembler",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch05-039",
+    "chapterId": "ch05",
+    "subchapterId": "ch05-s1",
+    "knowledgePointIds": [
+      "Linker"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Linker",
+    "question": "链接器 Linker 的典型工作是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "在运行时自动修复所有越界访问"
+      },
+      {
+        "id": "B",
+        "text": "合并目标文件并解析符号、安排节区地址"
+      },
+      {
+        "id": "C",
+        "text": "把 C 注释直接变成实际供电时序"
+      },
+      {
+        "id": "D",
+        "text": "只统计系统测试通过率"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "链接器根据目标文件和链接脚本生成可执行/映像；布局错误可使程序无法在目标硬件正确启动。",
+    "optionExplanations": {
+      "A": "链接成功不保证运行时内存安全。",
+      "B": "链接器根据目标文件和链接脚本生成可执行/映像；布局错误可使程序无法在目标硬件正确启动。",
+      "C": "链接器处理软件对象，不能替代硬件时序设计。",
+      "D": "测试报告工具与链接器不同。"
+    },
+    "engineeringContext": "新增驱动库后出现 undefined reference，应检查库、符号可见性和链接顺序。",
+    "commonMistakes": [
+      "把“把 C 注释直接变成实际供电时序”当作答案：链接器处理软件对象，不能替代硬件时序设计。"
+    ],
+    "terminology": [
+      {
+        "term": "Linker",
+        "fullName": "Linker",
+        "definition": "链接器根据目标文件和链接脚本生成可执行/映像；布局错误可使程序无法在目标硬件正确启动"
+      }
+    ],
+    "references": [
+      {
+        "title": "GCC: Compilation stages and overall options",
+        "url": "https://gcc.gnu.org/onlinedocs/gcc/Overall-Options.html"
+      },
+      {
+        "title": "GNU ld: Output section load and virtual addresses",
+        "url": "https://sourceware.org/binutils/docs/ld/Output-Section-LMA.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch05-040"
+    ],
+    "tags": [
+      "Linker",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch05-040",
+    "chapterId": "ch05",
+    "subchapterId": "ch05-s1",
+    "knowledgePointIds": [
+      "Toolchain"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Toolchain",
+    "question": "Toolchain 一词最合理地描述什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "只指一个运行期互斥锁"
+      },
+      {
+        "id": "B",
+        "text": "任何操作系统必须提供的 UI 主题"
+      },
+      {
+        "id": "C",
+        "text": "编译、汇编、链接及相关构建工具的组合"
+      },
+      {
+        "id": "D",
+        "text": "一条物理 CAN 双绞线"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "工具链各工具及其版本/目标 ABI 共同影响构建结果；同名编译器也可能面向不同架构。",
+    "optionExplanations": {
+      "A": "锁属于同步机制，不是构建工具组合。",
+      "B": "外观配置不是目标软件构建链。",
+      "C": "工具链各工具及其版本/目标 ABI 共同影响构建结果；同名编译器也可能面向不同架构。",
+      "D": "chain 在此不是线束。"
+    },
+    "engineeringContext": "发布 ADCU 软件时应记录工具链版本和编译选项，支持构建复现与问题追踪。",
+    "commonMistakes": [
+      "把“一条物理 CAN 双绞线”当作答案：chain 在此不是线束。"
+    ],
+    "terminology": [
+      {
+        "term": "Toolchain",
+        "fullName": "Software Toolchain",
+        "definition": "工具链各工具及其版本/目标 ABI 共同影响构建结果；同名编译器也可能面向不同架构"
+      }
+    ],
+    "references": [
+      {
+        "title": "GCC: Compilation stages and overall options",
+        "url": "https://gcc.gnu.org/onlinedocs/gcc/Overall-Options.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch05-041"
+    ],
+    "tags": [
+      "Toolchain",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch05-041",
+    "chapterId": "ch05",
+    "subchapterId": "ch05-s2",
+    "knowledgePointIds": [
+      "Preemption"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Preemption",
+    "question": "抢占式调度中的 Preemption 主要表示什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "所有线程永远以固定顺序运行到退出"
+      },
+      {
+        "id": "B",
+        "text": "CPU 同时执行无限个线程"
+      },
+      {
+        "id": "C",
+        "text": "所有函数调用都必须改变进程"
+      },
+      {
+        "id": "D",
+        "text": "当前执行实体可被调度器暂停并切换到其他就绪实体"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "能否抢占、优先级和不可抢占区影响响应；抢占式不保证任意高优先级任务零延迟启动。",
+    "optionExplanations": {
+      "A": "这是不允许抢占的另一类执行假设。",
+      "B": "并发切换不等于无限并行硬件。",
+      "C": "普通函数调用不是调度抢占。",
+      "D": "能否抢占、优先级和不可抢占区影响响应；抢占式不保证任意高优先级任务零延迟启动。"
+    },
+    "engineeringContext": "实时线程超时分析需包含中断屏蔽与锁阻塞，而非只看静态优先级。",
+    "commonMistakes": [
+      "把“所有线程永远以固定顺序运行到退出”当作答案：这是不允许抢占的另一类执行假设。"
+    ],
+    "terminology": [
+      {
+        "term": "Preemption",
+        "fullName": "Preemptive Scheduling",
+        "definition": "能否抢占、优先级和不可抢占区影响响应；抢占式不保证任意高优先级任务零延迟启动"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux: Core API",
+        "url": "https://www.kernel.org/doc/html/latest/core-api/index.html"
+      },
+      {
+        "title": "Linux: Locking lessons",
+        "url": "https://docs.kernel.org/locking/spinlocks.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch05-042"
+    ],
+    "tags": [
+      "Preemption",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch05-042",
+    "chapterId": "ch05",
+    "subchapterId": "ch05-s2",
+    "knowledgePointIds": [
+      "Context Switch"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Context Switch",
+    "question": "Context switch 的本质工作更接近哪项？",
+    "options": [
+      {
+        "id": "A",
+        "text": "保存/恢复执行上下文并切换执行实体"
+      },
+      {
+        "id": "B",
+        "text": "仅在源代码中修改变量名字"
+      },
+      {
+        "id": "C",
+        "text": "每次切换都强制关闭整颗 SoC 电源"
+      },
+      {
+        "id": "D",
+        "text": "把所有共享内存自动加锁"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "上下文可包括寄存器等状态；地址空间切换、缓存和 TLB 影响使切换成本依场景而变。",
+    "optionExplanations": {
+      "A": "上下文可包括寄存器等状态；地址空间切换、缓存和 TLB 影响使切换成本依场景而变。",
+      "B": "编译期命名与运行期切换不同。",
+      "C": "线程调度不通常要求芯片掉电。",
+      "D": "切换执行实体不会自动建立数据保护协议。"
+    },
+    "engineeringContext": "高频小任务的总开销可能包含显著调度成本，不能只累加函数执行时间。",
+    "commonMistakes": [
+      "把“仅在源代码中修改变量名字”当作答案：编译期命名与运行期切换不同。"
+    ],
+    "terminology": [
+      {
+        "term": "Context Switch",
+        "fullName": "Context Switch",
+        "definition": "上下文可包括寄存器等状态；地址空间切换、缓存和 TLB 影响使切换成本依场景而变"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux: Core API",
+        "url": "https://www.kernel.org/doc/html/latest/core-api/index.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch05-043"
+    ],
+    "tags": [
+      "Context Switch",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch05-043",
+    "chapterId": "ch05",
+    "subchapterId": "ch05-s2",
+    "knowledgePointIds": [
+      "Spinlock"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Spinlock",
+    "question": "传统 Linux 非 PREEMPT_RT 语境中，持有自旋锁的临界区为什么通常不允许睡眠？",
+    "options": [
+      {
+        "id": "A",
+        "text": "因为任何 Linux 锁都只允许用户界面调用"
+      },
+      {
+        "id": "B",
+        "text": "锁依赖短时忙等及执行上下文约束，睡眠可能造成死锁或错误延迟"
+      },
+      {
+        "id": "C",
+        "text": "因为自旋锁本来就是供电器件"
+      },
+      {
+        "id": "D",
+        "text": "因为睡眠会让内存内容自动全部清零"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "自旋锁使用必须符合内核上下文和中断规则；PREEMPT_RT 的锁实现语义有特别规定，不能混用推断。",
+    "optionExplanations": {
+      "A": "内核驱动也使用锁。",
+      "B": "自旋锁使用必须符合内核上下文和中断规则；PREEMPT_RT 的锁实现语义有特别规定，不能混用推断。",
+      "C": "它是同步机制，不是电源开关。",
+      "D": "问题在上下文和同步，不是这种存储保证。"
+    },
+    "engineeringContext": "驱动中断共享队列应选合适锁并缩短临界区，耗时工作转移到适当上下文。",
+    "commonMistakes": [
+      "把“因为自旋锁本来就是供电器件”当作答案：它是同步机制，不是电源开关。"
+    ],
+    "terminology": [
+      {
+        "term": "Spinlock",
+        "fullName": "Spinlock",
+        "definition": "自旋锁使用必须符合内核上下文和中断规则；PREEMPT_RT 的锁实现语义有特别规定，不能混用推断"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux: Locking lessons",
+        "url": "https://docs.kernel.org/locking/spinlocks.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch05-044"
+    ],
+    "tags": [
+      "Spinlock",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch05-044",
+    "chapterId": "ch05",
+    "subchapterId": "ch05-s2",
+    "knowledgePointIds": [
+      "Atomic Operation"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Atomic Operation",
+    "question": "共享计数器的 atomic increment 最直接保证什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "任意设备 MMIO 均可套用普通 atomic_t API"
+      },
+      {
+        "id": "B",
+        "text": "所有其他数据都会自动获得最强内存序"
+      },
+      {
+        "id": "C",
+        "text": "该读改写操作相对相关并发访问不可被拆开观察"
+      },
+      {
+        "id": "D",
+        "text": "任何包含该变量的函数都自动成为事务"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "原子操作需有匹配的访问方式与内存序；一个字段原子增加不自动使整个多字段协议正确。",
+    "optionExplanations": {
+      "A": "Linux atomic_t 不支持通用 MMIO 原子访问。",
+      "B": "具体原子 API 的内存序语义要单独核对。",
+      "C": "原子操作需有匹配的访问方式与内存序；一个字段原子增加不自动使整个多字段协议正确。",
+      "D": "原子性通常局限于指定操作/对象。"
+    },
+    "engineeringContext": "消息计数器原子化后，缓冲区发布顺序和生命周期仍须单独验证。",
+    "commonMistakes": [
+      "把“任何包含该变量的函数都自动成为事务”当作答案：原子性通常局限于指定操作/对象。"
+    ],
+    "terminology": [
+      {
+        "term": "Atomic Operation",
+        "fullName": "Atomic Read-Modify-Write Operation",
+        "definition": "原子操作需有匹配的访问方式与内存序；一个字段原子增加不自动使整个多字段协议正确"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux: Atomic types and ordering semantics",
+        "url": "https://docs.kernel.org/core-api/wrappers/atomic_t.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch05-045"
+    ],
+    "tags": [
+      "Atomic Operation",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch05-045",
+    "chapterId": "ch05",
+    "subchapterId": "ch05-s2",
+    "knowledgePointIds": [
+      ".rodata"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": ".rodata",
+    "question": "常见 ELF 链接布局中的 .rodata 通常放什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "仅用于动态堆空闲链表"
+      },
+      {
+        "id": "B",
+        "text": "只保存 CPU 当前线程栈指针"
+      },
+      {
+        "id": "C",
+        "text": "全部未初始化的可写全局变量"
+      },
+      {
+        "id": "D",
+        "text": "只读常量数据"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "只读节常包含常量表或字符串等；物理存储位置和运行时保护取决于链接脚本及平台映射。",
+    "optionExplanations": {
+      "A": "动态堆通常属于可写运行期内存。",
+      "B": "栈指针是执行状态，不定义 .rodata。",
+      "C": "这类对象通常放 .bss，而非只读数据节。",
+      "D": "只读节常包含常量表或字符串等；物理存储位置和运行时保护取决于链接脚本及平台映射。"
+    },
+    "engineeringContext": "查标定常量被意外改写时，应区分声明 const、节区位置与实际 MMU/MPU 写权限。",
+    "commonMistakes": [
+      "把“仅用于动态堆空闲链表”当作答案：动态堆通常属于可写运行期内存。"
+    ],
+    "terminology": [
+      {
+        "term": ".rodata",
+        "fullName": "Read-Only Data Section",
+        "definition": "只读节常包含常量表或字符串等；物理存储位置和运行时保护取决于链接脚本及平台映射"
+      }
+    ],
+    "references": [
+      {
+        "title": "GNU ld: Output section load and virtual addresses",
+        "url": "https://sourceware.org/binutils/docs/ld/Output-Section-LMA.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch05-046"
+    ],
+    "tags": [
+      ".rodata",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch05-046",
+    "chapterId": "ch05",
+    "subchapterId": "ch05-s2",
+    "knowledgePointIds": [
+      "Stack Overflow"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Stack Overflow",
+    "question": "线程栈不足导致局部对象/返回信息越界，通常称什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "Stack overflow，栈溢出"
+      },
+      {
+        "id": "B",
+        "text": "Memory leak，所有未释放堆对象"
+      },
+      {
+        "id": "C",
+        "text": "CAN bus-off"
+      },
+      {
+        "id": "D",
+        "text": "Link-time symbol resolution"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "栈溢出可能由深递归、大局部数组或调用深度变化引起；应结合栈水位、保护区和调用图取证。",
+    "optionExplanations": {
+      "A": "栈溢出可能由深递归、大局部数组或调用深度变化引起；应结合栈水位、保护区和调用图取证。",
+      "B": "泄漏是另一类生命周期问题，不必是栈越界。",
+      "C": "总线错误状态不是栈内存故障。",
+      "D": "链接符号解析发生在构建期，不是线程栈运行越界。"
+    },
+    "engineeringContext": "增加日志后触发任务崩溃时，应检查新调用链的栈需求，而非只修改堆大小。",
+    "commonMistakes": [
+      "把“Memory leak，所有未释放堆对象”当作答案：泄漏是另一类生命周期问题，不必是栈越界。"
+    ],
+    "terminology": [
+      {
+        "term": "Stack Overflow",
+        "fullName": "Stack Overflow",
+        "definition": "栈溢出可能由深递归、大局部数组或调用深度变化引起；应结合栈水位、保护区和调用图取证"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux: Core API",
+        "url": "https://www.kernel.org/doc/html/latest/core-api/index.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch05-047"
+    ],
+    "tags": [
+      "Stack Overflow",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch05-047",
+    "chapterId": "ch05",
+    "subchapterId": "ch05-s3",
+    "knowledgePointIds": [
+      "Runtime RAM Section Budget"
+    ],
+    "type": "calculation",
+    "difficulty": 3,
+    "title": "Runtime RAM Section Budget",
+    "question": "教学裸机链接布局：.data 1024 byte、.bss 3072 byte、栈预留 2048 byte、堆预留 4096 byte；忽略对齐且无其他 RAM 区，总预留 RAM 多少 byte？（只输入数值，单位 byte）",
+    "options": [],
+    "correctAnswers": [
+      "10240"
+    ],
+    "explanation": "四项均占运行期 RAM，合计 10240 byte。.data 的初始化值可能另占 Flash，但不应从本题 RAM 预算扣除。",
+    "optionExplanations": {},
+    "engineeringContext": "审查安全 MCU 内存预算时，应同时看链接地址与运行期栈/堆预留，而非只看 BIN 大小。",
+    "commonMistakes": [
+      "四项均占运行期 RAM，合计 10240 byte；不能省略题设条件。"
+    ],
+    "terminology": [
+      {
+        "term": "Runtime RAM Section Budget",
+        "fullName": "Runtime RAM Budget Teaching Model",
+        "definition": "四项均占运行期 RAM，合计 10240 byte"
+      }
+    ],
+    "references": [
+      {
+        "title": "GNU ld: Output section load and virtual addresses",
+        "url": "https://sourceware.org/binutils/docs/ld/Output-Section-LMA.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch05-048"
+    ],
+    "tags": [
+      "Runtime RAM Section Budget",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 150,
+    "version": "1.1.0",
+    "verificationStatus": "verified",
+    "numericAnswer": 10240,
+    "tolerance": 1e-06,
+    "calculationFormula": "R=1024+3072+2048+4096"
+  },
+  {
+    "id": "ch05-048",
+    "chapterId": "ch05",
+    "subchapterId": "ch05-s3",
+    "knowledgePointIds": [
+      "Deferred Work Context"
+    ],
+    "type": "code",
+    "difficulty": 3,
+    "title": "Deferred Work Context",
+    "question": "Linux 普通硬中断处理函数需要等待可能睡眠的总线传输。请说明应如何拆分任务。",
+    "options": [],
+    "correctAnswers": [
+      "硬中断只做必要确认与状态记录；把可睡眠/耗时操作交给适当线程化或 workqueue 上下文；保证共享数据生命周期和同步"
+    ],
+    "explanation": "硬中断上下文不适合执行可能睡眠的等待；分离上下半部后仍要明确设备访问顺序和错误恢复。",
+    "optionExplanations": {},
+    "engineeringContext": "CAN/传感器驱动不应通过在 ISR 里轮询长时间等待来规避设备状态机设计。",
+    "commonMistakes": [
+      "硬中断上下文不适合执行可能睡眠的等待；分离上下半部后仍要明确设备访问顺序和错误恢复；不能省略题设条件。"
+    ],
+    "terminology": [
+      {
+        "term": "Deferred Work Context",
+        "fullName": "Interrupt Handler and Workqueue Context",
+        "definition": "硬中断上下文不适合执行可能睡眠的等待；分离上下半部后仍要明确设备访问顺序和错误恢复"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux: Workqueues",
+        "url": "https://docs.kernel.org/core-api/workqueue.html"
+      },
+      {
+        "title": "Linux: Locking lessons",
+        "url": "https://docs.kernel.org/locking/spinlocks.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch05-049"
+    ],
+    "tags": [
+      "Deferred Work Context",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 150,
+    "version": "1.1.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "硬中断只做必要确认与状态记录",
+      "把可睡眠/耗时操作交给适当线程化或 workqueue 上下文",
+      "保证共享数据生命周期和同步"
+    ],
+    "codeBlock": "irq_handler() {\n    device_ack_irq();\n    wait_for_slow_bus_transfer(); /* may sleep */\n}",
+    "language": "c"
+  },
+  {
+    "id": "ch05-049",
+    "chapterId": "ch05",
+    "subchapterId": "ch05-s3",
+    "knowledgePointIds": [
+      "Early Userspace Boot Failure"
+    ],
+    "type": "troubleshooting",
+    "difficulty": 3,
+    "title": "Early Userspace Boot Failure",
+    "question": "Linux 内核已输出日志，但切换根文件系统失败。为何不能把问题直接归为 BootROM 没启动？",
+    "options": [],
+    "correctAnswers": [
+      "内核日志证明已经过早期启动阶段；核查 initramfs、存储驱动和根分区标识；对齐启动参数与镜像布局"
+    ],
+    "explanation": "启动链需要按阶段证据定位；早期用户空间负责部分启动辅助工作，根挂载失败与 BootROM 未执行是不同问题。",
+    "optionExplanations": {},
+    "engineeringContext": "ADCU 更换 eMMC/UFS 分区布局后，应核对 root 参数、驱动可用时机和文件系统。",
+    "commonMistakes": [
+      "启动链需要按阶段证据定位；早期用户空间负责部分启动辅助工作，根挂载失败与 BootROM 未执行是不同问题；不能省略题设条件。"
+    ],
+    "terminology": [
+      {
+        "term": "Early Userspace Boot Failure",
+        "fullName": "Initramfs and Root Filesystem",
+        "definition": "启动链需要按阶段证据定位；早期用户空间负责部分启动辅助工作，根挂载失败与 BootROM 未执行是不同问题"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux: Early userspace support",
+        "url": "https://docs.kernel.org/driver-api/early-userspace/early_userspace_support.html"
+      },
+      {
+        "title": "Linux: Message logging with printk",
+        "url": "https://www.kernel.org/doc/html/latest/core-api/printk-basics.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch05-050"
+    ],
+    "tags": [
+      "Early Userspace Boot Failure",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 150,
+    "version": "1.1.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "内核日志证明已经过早期启动阶段",
+      "核查 initramfs、存储驱动和根分区标识",
+      "对齐启动参数与镜像布局"
+    ]
+  },
+  {
+    "id": "ch05-050",
+    "chapterId": "ch05",
+    "subchapterId": "ch05-s3",
+    "knowledgePointIds": [
+      "Logging-induced Timing Change"
+    ],
+    "type": "scenario",
+    "difficulty": 3,
+    "title": "Logging-induced Timing Change",
+    "question": "给接收路径加入大量同步控制台日志后超时消失/出现，如何评价这份证据？",
+    "options": [],
+    "correctAnswers": [
+      "日志可能改变调度与时序；保留低侵入时间戳并做有/无日志对照；不能把现象改变直接当作根因已修复"
+    ],
+    "explanation": "控制台输出开销可能显著影响实时路径，具体内核/控制台实现亦有差别；调试应量化观测手段的影响。",
+    "optionExplanations": {},
+    "engineeringContext": "ADCU 高负载通信问题应优先使用合适 trace 或限速日志，而非无限打印每个字节。",
+    "commonMistakes": [
+      "控制台输出开销可能显著影响实时路径，具体内核/控制台实现亦有差别；调试应量化观测手段的影响；不能省略题设条件。"
+    ],
+    "terminology": [
+      {
+        "term": "Logging-induced Timing Change",
+        "fullName": "Logging-induced Timing Perturbation",
+        "definition": "控制台输出开销可能显著影响实时路径，具体内核/控制台实现亦有差别；调试应量化观测手段的影响"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux: Message logging with printk",
+        "url": "https://www.kernel.org/doc/html/latest/core-api/printk-basics.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch05-026"
+    ],
+    "tags": [
+      "Logging-induced Timing Change",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 150,
+    "version": "1.1.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "日志可能改变调度与时序",
+      "保留低侵入时间戳并做有/无日志对照",
+      "不能把现象改变直接当作根因已修复"
+    ]
+  }
+]

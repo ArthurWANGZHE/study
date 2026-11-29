@@ -1,0 +1,3177 @@
+[
+  {
+    "id": "ch19-001",
+    "chapterId": "ch19",
+    "subchapterId": "ch19-s1",
+    "knowledgePointIds": [
+      "Automotive SPICE"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Automotive SPICE",
+    "question": "本章明确采用 Automotive SPICE PAM 4.0。其主要用途是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "评价选定范围内过程的能力并支持改进"
+      },
+      {
+        "id": "B",
+        "text": "直接认证每辆车绝无功能缺陷"
+      },
+      {
+        "id": "C",
+        "text": "规定所有项目必须用相同源代码目录"
+      },
+      {
+        "id": "D",
+        "text": "只比较供应商代码行数"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "PAM 为过程评价提供参照和指标，项目仍需定义适合自身的过程。版本、范围和评价实例必须明确，不能把一个等级无条件推广到组织全部项目。",
+    "optionExplanations": {
+      "A": "评价对象是实际过程及其证据。",
+      "B": "过程评价不是无缺陷产品保证。",
+      "C": "PAM 不是具体开发流程蓝图。",
+      "D": "代码量不能充分代表过程目的达成。"
+    },
+    "engineeringContext": "供应商审查应查看实际项目证据及评价范围，而非只看宣传页。",
+    "commonMistakes": [
+      "把过程能力等级当作产品安全认证。"
+    ],
+    "terminology": [
+      {
+        "term": "Automotive SPICE",
+        "fullName": "Automotive Software Process Improvement and Capability dEtermination",
+        "definition": "PAM 为过程评价提供参照和指标，项目仍需定义适合自身的过程。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Automotive SPICE PRM/PAM 4.0 (2023-11-29)",
+        "url": "https://vda-qmc.de/wp-content/uploads/2023/12/Automotive-SPICE-PAM-v40.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch19-002"
+    ],
+    "tags": [
+      "Automotive SPICE",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch19-002",
+    "chapterId": "ch19",
+    "subchapterId": "ch19-s1",
+    "knowledgePointIds": [
+      "SYS.1"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "SYS.1",
+    "question": "在 PAM 4.0 中，SYS.1 对应什么主题？",
+    "options": [
+      {
+        "id": "A",
+        "text": "System Verification"
+      },
+      {
+        "id": "B",
+        "text": "Software Unit Verification"
+      },
+      {
+        "id": "C",
+        "text": "Configuration Management"
+      },
+      {
+        "id": "D",
+        "text": "Requirements Elicitation：获取并理解利益相关方需求"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "SYS.1 与后续系统需求分析有联系，但不等同。应区分客户输入、澄清、协议与转化后的系统需求，保留来源和变更。",
+    "optionExplanations": {
+      "A": "系统验证在 4.0 中为 SYS.5。",
+      "B": "软件单元验证在 4.0 中为 SWE.4。",
+      "C": "配置管理为 SUP.8。",
+      "D": "该过程关注从相关方获取、理解并维护期望/需求。"
+    },
+    "engineeringContext": "客户给出的“唤醒后在线”需先澄清语义再转成可分析系统要求。",
+    "commonMistakes": [
+      "将客户文档导入工具即视为完整完成需求获取。"
+    ],
+    "terminology": [
+      {
+        "term": "SYS.1",
+        "fullName": "Requirements Elicitation",
+        "definition": "SYS.1 与后续系统需求分析有联系，但不等同。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Automotive SPICE PRM/PAM 4.0 (2023-11-29)",
+        "url": "https://vda-qmc.de/wp-content/uploads/2023/12/Automotive-SPICE-PAM-v40.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch19-003"
+    ],
+    "tags": [
+      "SYS.1",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch19-003",
+    "chapterId": "ch19",
+    "subchapterId": "ch19-s1",
+    "knowledgePointIds": [
+      "SYS.2"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "SYS.2",
+    "question": "PAM 4.0 SYS.2 的重点是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "只生成一份芯片采购报价"
+      },
+      {
+        "id": "B",
+        "text": "不经分析照搬全部客户原句"
+      },
+      {
+        "id": "C",
+        "text": "分析并建立系统需求，检查一致性、可行性和可验证性等"
+      },
+      {
+        "id": "D",
+        "text": "直接进行软件单元编码"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "系统需求分析需处理需求质量、依赖和技术影响，而不仅是格式整理。分析结果与来源、架构和后续证据需保持一致。",
+    "optionExplanations": {
+      "A": "采购报价不等于系统需求分析。",
+      "B": "输入可能模糊、冲突或需要分解。",
+      "C": "分析应支撑下游架构和验证。",
+      "D": "软件详细设计和单元构建属于 SWE.3 范围。"
+    },
+    "engineeringContext": "电源、诊断和更新要求可能冲突，需要在系统层识别。",
+    "commonMistakes": [
+      "以工具字段填满率代替需求分析质量。"
+    ],
+    "terminology": [
+      {
+        "term": "SYS.2",
+        "fullName": "System Requirements Analysis",
+        "definition": "系统需求分析需处理需求质量、依赖和技术影响，而不仅是格式整理。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Automotive SPICE PRM/PAM 4.0 (2023-11-29)",
+        "url": "https://vda-qmc.de/wp-content/uploads/2023/12/Automotive-SPICE-PAM-v40.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch19-004"
+    ],
+    "tags": [
+      "SYS.2",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch19-004",
+    "chapterId": "ch19",
+    "subchapterId": "ch19-s1",
+    "knowledgePointIds": [
+      "SYS.3"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "SYS.3",
+    "question": "PAM 4.0 SYS.3 最应关注什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "跳过架构直接将全部需求分给测试"
+      },
+      {
+        "id": "B",
+        "text": "系统元素、接口和需求分配及架构行为"
+      },
+      {
+        "id": "C",
+        "text": "只按公司组织架构画人员汇报线"
+      },
+      {
+        "id": "D",
+        "text": "只有硬件 BOM 就足够"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "系统架构需要表达静态组成与动态行为，分析关键属性并与系统需求一致。图形存在并不意味着边界和接口已经充分定义。",
+    "optionExplanations": {
+      "A": "测试不能代替实现分配。",
+      "B": "架构为实现和集成建立结构及交互基础。",
+      "C": "组织图不等同技术架构。",
+      "D": "接口和行为、需求分配也需要描述。"
+    },
+    "engineeringContext": "AP、FSI、PMIC、外部 MCU 的职责与关机时序属于系统架构的重要内容。",
+    "commonMistakes": [
+      "画芯片方框却没有接口语义和异常路径。"
+    ],
+    "terminology": [
+      {
+        "term": "SYS.3",
+        "fullName": "System Architectural Design",
+        "definition": "系统架构需要表达静态组成与动态行为，分析关键属性并与系统需求一致。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Automotive SPICE PRM/PAM 4.0 (2023-11-29)",
+        "url": "https://vda-qmc.de/wp-content/uploads/2023/12/Automotive-SPICE-PAM-v40.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch19-005"
+    ],
+    "tags": [
+      "SYS.3",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch19-005",
+    "chapterId": "ch19",
+    "subchapterId": "ch19-s1",
+    "knowledgePointIds": [
+      "SYS.4"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "SYS.4",
+    "question": "PAM 4.0 SYS.4 的名称与侧重点，哪项正确？",
+    "options": [
+      {
+        "id": "A",
+        "text": "System Integration and Integration Verification，关注系统元素集成及接口/交互的验证"
+      },
+      {
+        "id": "B",
+        "text": "System Integration and Integration Test 是 4.0 唯一官方名称"
+      },
+      {
+        "id": "C",
+        "text": "只核对客户最终用途，不看接口"
+      },
+      {
+        "id": "D",
+        "text": "仅做单函数边界测试"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "本题明确以 PAM 4.0 为准。系统集成的顺序、条件、集成验证措施及结果应支持架构一致性，不能只将所有零件连在一起。",
+    "optionExplanations": {
+      "A": "使用 4.0 的 Verification 术语，不能沿用旧版名称代替。",
+      "B": "这是容易混入旧版本用词的答案。",
+      "C": "系统集成验证需关注架构与集成交互。",
+      "D": "这属于较低层级验证，不能覆盖系统集成。"
+    },
+    "engineeringContext": "跨 AP/FSI 的 Shutdown ACK 语义和超时交互需在集成层验证。",
+    "commonMistakes": [
+      "把某一个集成烟测通过当成全部接口已验证。"
+    ],
+    "terminology": [
+      {
+        "term": "SYS.4",
+        "fullName": "System Integration and Integration Verification",
+        "definition": "本题明确以 PAM 4.0 为准。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Automotive SPICE PRM/PAM 4.0 (2023-11-29)",
+        "url": "https://vda-qmc.de/wp-content/uploads/2023/12/Automotive-SPICE-PAM-v40.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch19-006"
+    ],
+    "tags": [
+      "SYS.4",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch19-006",
+    "chapterId": "ch19",
+    "subchapterId": "ch19-s1",
+    "knowledgePointIds": [
+      "SYS.5"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "SYS.5",
+    "question": "PAM 4.0 SYS.5 的主要对照基础是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "只对照软件函数内部设计"
+      },
+      {
+        "id": "B",
+        "text": "只看销售宣传语"
+      },
+      {
+        "id": "C",
+        "text": "只要系统上电就视为所有需求满足"
+      },
+      {
+        "id": "D",
+        "text": "系统需求"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "SYS.5 需要基于系统需求定义验证措施、选择回归范围、执行并评价结果，与集成验证和预期用途确认各有关注点。",
+    "optionExplanations": {
+      "A": "这是较低层级的关注点。",
+      "B": "不能替代受控需求与判据。",
+      "C": "上电成功只覆盖有限行为。",
+      "D": "验证系统对系统需求的符合性。"
+    },
+    "engineeringContext": "系统启动时间、暗电流与诊断行为需各自有适用的验证证据。",
+    "commonMistakes": [
+      "使用一个“系统能运行”的演示替代全部系统要求验证。"
+    ],
+    "terminology": [
+      {
+        "term": "SYS.5",
+        "fullName": "System Verification",
+        "definition": "SYS.5 需要基于系统需求定义验证措施、选择回归范围、执行并评价结果，与集成验证和预期用途确认各有关注点。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Automotive SPICE PRM/PAM 4.0 (2023-11-29)",
+        "url": "https://vda-qmc.de/wp-content/uploads/2023/12/Automotive-SPICE-PAM-v40.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch19-007"
+    ],
+    "tags": [
+      "SYS.5",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch19-007",
+    "chapterId": "ch19",
+    "subchapterId": "ch19-s1",
+    "knowledgePointIds": [
+      "SWE.3 / SWE.4"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "SWE.3 / SWE.4",
+    "question": "PAM 4.0 中，SWE.3 与 SWE.4 的关系是？",
+    "options": [
+      {
+        "id": "A",
+        "text": "有编译成功记录就永远不需要单元验证"
+      },
+      {
+        "id": "B",
+        "text": "SWE.3 只负责组织考勤"
+      },
+      {
+        "id": "C",
+        "text": "SWE.3 建立详细设计/构建单元，SWE.4 对单元实施验证"
+      },
+      {
+        "id": "D",
+        "text": "SWE.4 是车辆型式批准法规"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "单元验证应有适当措施和判据，验证证据可涵盖评审、分析或测试等方法。不要将 Verification 缩窄成只运行测试。",
+    "optionExplanations": {
+      "A": "编译不能充分证明单元行为。",
+      "B": "这不属于其软件工程主题。",
+      "C": "构建与验证各自有过程目的且相互关联。",
+      "D": "SWE.4 属于软件工程过程组。"
+    },
+    "engineeringContext": "电源状态转换函数的边界和错误输入应有单元层验证。",
+    "commonMistakes": [
+      "把 build success 当成单元验证全通过。"
+    ],
+    "terminology": [
+      {
+        "term": "SWE.3 / SWE.4",
+        "fullName": "Software Detailed Design and Unit Construction / Software Unit Verification",
+        "definition": "单元验证应有适当措施和判据，验证证据可涵盖评审、分析或测试等方法。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Automotive SPICE PRM/PAM 4.0 (2023-11-29)",
+        "url": "https://vda-qmc.de/wp-content/uploads/2023/12/Automotive-SPICE-PAM-v40.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch19-008"
+    ],
+    "tags": [
+      "SWE.3 / SWE.4",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch19-008",
+    "chapterId": "ch19",
+    "subchapterId": "ch19-s1",
+    "knowledgePointIds": [
+      "SWE.5"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "SWE.5",
+    "question": "PAM 4.0 SWE.5 的准确名称是？",
+    "options": [
+      {
+        "id": "A",
+        "text": "System Requirements Analysis"
+      },
+      {
+        "id": "B",
+        "text": "Software Component Verification and Integration Verification"
+      },
+      {
+        "id": "C",
+        "text": "Software Qualification Test"
+      },
+      {
+        "id": "D",
+        "text": "Software Integration and Integration Test，且可不注明版本"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "按采用版本说明过程名称和范围，迁移旧基线时要比较内容变化而非只批量替换标题。组件与集成交互验证应与软件架构等基础一致。",
+    "optionExplanations": {
+      "A": "该名称对应 SYS.2。",
+      "B": "4.0 在软件组件验证和集成验证方面明确表述。",
+      "C": "这不是 4.0 SWE.5 的名称。",
+      "D": "混用旧版用词会造成范围理解错误。"
+    },
+    "engineeringContext": "软件服务单独可用不代表组合后调用关系和共享资源行为正确。",
+    "commonMistakes": [
+      "把旧版模板中的过程名直接标为 4.0。"
+    ],
+    "terminology": [
+      {
+        "term": "SWE.5",
+        "fullName": "Software Component Verification and Integration Verification",
+        "definition": "按采用版本说明过程名称和范围，迁移旧基线时要比较内容变化而非只批量替换标题。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Automotive SPICE PRM/PAM 4.0 (2023-11-29)",
+        "url": "https://vda-qmc.de/wp-content/uploads/2023/12/Automotive-SPICE-PAM-v40.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch19-009"
+    ],
+    "tags": [
+      "SWE.5",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch19-009",
+    "chapterId": "ch19",
+    "subchapterId": "ch19-s1",
+    "knowledgePointIds": [
+      "SWE.6"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "SWE.6",
+    "question": "PAM 4.0 SWE.6 主要验证软件相对于什么的符合性？",
+    "options": [
+      {
+        "id": "A",
+        "text": "软件需求"
+      },
+      {
+        "id": "B",
+        "text": "车辆外观设计图"
+      },
+      {
+        "id": "C",
+        "text": "只核对源文件扩展名"
+      },
+      {
+        "id": "D",
+        "text": "只看所有单元是否有函数名"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "软件层验证与系统层验证的边界要按架构和需求分配区分；完整软件可在目标或适当环境中验证，环境适用性要有依据。",
+    "optionExplanations": {
+      "A": "软件验证应围绕软件需求和适用判据。",
+      "B": "与该软件工程过程的主要基础不匹配。",
+      "C": "格式检查不足以证明软件需求。",
+      "D": "命名清单不是软件验证结果。"
+    },
+    "engineeringContext": "软件诊断会话行为可在软件层验证，但实车端到端供电行为仍需系统证据。",
+    "commonMistakes": [
+      "将所有系统测试结果自动视为软件需求已充分覆盖。"
+    ],
+    "terminology": [
+      {
+        "term": "SWE.6",
+        "fullName": "Software Verification",
+        "definition": "软件层验证与系统层验证的边界要按架构和需求分配区分；完整软件可在目标或适当环境中验证，环境适用性要有依据。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Automotive SPICE PRM/PAM 4.0 (2023-11-29)",
+        "url": "https://vda-qmc.de/wp-content/uploads/2023/12/Automotive-SPICE-PAM-v40.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch19-010"
+    ],
+    "tags": [
+      "SWE.6",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch19-010",
+    "chapterId": "ch19",
+    "subchapterId": "ch19-s2",
+    "knowledgePointIds": [
+      "HWE.1–HWE.4"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "HWE.1–HWE.4",
+    "question": "PAM 4.0 HWE 过程匹配，哪项正确？",
+    "options": [
+      {
+        "id": "A",
+        "text": "HWE.1–4 都只是 PCB 布局检查"
+      },
+      {
+        "id": "B",
+        "text": "HWE.3 是软件单元构建"
+      },
+      {
+        "id": "C",
+        "text": "采用硬件供应商方案便不再需要硬件验证"
+      },
+      {
+        "id": "D",
+        "text": "HWE.1 需求分析、HWE.2 设计、HWE.3 对设计验证、HWE.4 对需求验证"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "硬件工程应与系统分配、接口及软硬件协作保持一致。具体评估范围要声明，不能从存在这些过程就推断所有项目评价都包含它们。",
+    "optionExplanations": {
+      "A": "硬件工程范围不限于布局。",
+      "B": "这是软件工程相关主题。",
+      "C": "复用不消除适用性和符合性证据。",
+      "D": "四者区分硬件需求/设计及其对应验证。"
+    },
+    "engineeringContext": "PMIC 供电设计的验证和整板暗电流需求验证可能对照不同基础。",
+    "commonMistakes": [
+      "把硬件设计评审和硬件需求验证混成一项无明确判据的活动。"
+    ],
+    "terminology": [
+      {
+        "term": "HWE.1–HWE.4",
+        "fullName": "Hardware Engineering Process Group",
+        "definition": "硬件工程应与系统分配、接口及软硬件协作保持一致。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Automotive SPICE PRM/PAM 4.0 (2023-11-29)",
+        "url": "https://vda-qmc.de/wp-content/uploads/2023/12/Automotive-SPICE-PAM-v40.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch19-011"
+    ],
+    "tags": [
+      "HWE.1–HWE.4",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch19-011",
+    "chapterId": "ch19",
+    "subchapterId": "ch19-s2",
+    "knowledgePointIds": [
+      "SUP.1"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "SUP.1",
+    "question": "SUP.1 Quality Assurance 最重要的特点是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "只在发布前盖章，不看证据"
+      },
+      {
+        "id": "B",
+        "text": "允许为了进度隐藏不符合项"
+      },
+      {
+        "id": "C",
+        "text": "客观评价过程/工作产品符合性并推动不符合项解决"
+      },
+      {
+        "id": "D",
+        "text": "确保所有测试都由 QA 编写代码"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "QA 要依据约定标准和准则评价，记录、沟通并跟踪不符合项。独立/客观性安排应与组织和评价要求一致。",
+    "optionExplanations": {
+      "A": "缺乏客观活动无法支持符合性评价。",
+      "B": "隐藏问题破坏质量保证作用。",
+      "C": "QA 不是简单替开发团队执行产品测试。",
+      "D": "过程质量保证与测试职责不必完全重合。"
+    },
+    "engineeringContext": "需求追溯缺口即使尚未造成测试失败，也可能是应处理的不符合项。",
+    "commonMistakes": [
+      "把 QA 与 QC/测试岗位简单等同。"
+    ],
+    "terminology": [
+      {
+        "term": "SUP.1",
+        "fullName": "Quality Assurance",
+        "definition": "QA 要依据约定标准和准则评价，记录、沟通并跟踪不符合项。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Automotive SPICE PRM/PAM 4.0 (2023-11-29)",
+        "url": "https://vda-qmc.de/wp-content/uploads/2023/12/Automotive-SPICE-PAM-v40.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch19-012"
+    ],
+    "tags": [
+      "SUP.1",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch19-012",
+    "chapterId": "ch19",
+    "subchapterId": "ch19-s2",
+    "knowledgePointIds": [
+      "SUP.8"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "SUP.8",
+    "question": "能支持可复现发布的配置管理信息应包含什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "只记录最后一次会议日期"
+      },
+      {
+        "id": "B",
+        "text": "受控源码、依赖、工具链、配置/变体、构建与制品标识"
+      },
+      {
+        "id": "C",
+        "text": "只记录发布文件的可见文件名"
+      },
+      {
+        "id": "D",
+        "text": "只保留开发者当前工作目录"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "配置管理需识别配置项、控制修改、建立基线、报告状态并保持一致性与可恢复性。应能解释某一制品由哪些受控输入形成。",
+    "optionExplanations": {
+      "A": "日期不能描述完整配置。",
+      "B": "仅源码提交不足以确定实际二进制。",
+      "C": "同名文件内容可能不同。",
+      "D": "不可依赖未受控本地状态。"
+    },
+    "engineeringContext": "同一源码使用不同 DBC、ARXML 或编译宏可能产生不同车辆行为。",
+    "commonMistakes": [
+      "把 Git 已存在当成整个配置管理自动完成。"
+    ],
+    "terminology": [
+      {
+        "term": "SUP.8",
+        "fullName": "Configuration Management",
+        "definition": "配置管理需识别配置项、控制修改、建立基线、报告状态并保持一致性与可恢复性。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Automotive SPICE PRM/PAM 4.0 (2023-11-29)",
+        "url": "https://vda-qmc.de/wp-content/uploads/2023/12/Automotive-SPICE-PAM-v40.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch19-013"
+    ],
+    "tags": [
+      "SUP.8",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch19-013",
+    "chapterId": "ch19",
+    "subchapterId": "ch19-s2",
+    "knowledgePointIds": [
+      "SUP.9 / SUP.10"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "SUP.9 / SUP.10",
+    "question": "PAM 4.0 中，SUP.9 与 SUP.10 如何匹配？",
+    "options": [
+      {
+        "id": "A",
+        "text": "SUP.9 管理问题解决，SUP.10 管理变更请求"
+      },
+      {
+        "id": "B",
+        "text": "SUP.9 管理变更，SUP.10 管理问题"
+      },
+      {
+        "id": "C",
+        "text": "两者只是同一缺陷表的不同颜色"
+      },
+      {
+        "id": "D",
+        "text": "只要提交代码就可关闭所有问题和变更"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "问题记录描述症状、原因、影响和解决状态；变更请求控制对受控内容的修改及其影响、批准与实施。二者可通过稳定 ID 关联。",
+    "optionExplanations": {
+      "A": "问题可能引发变更，但二者是不同管理对象。",
+      "B": "这将编号对应关系颠倒。",
+      "C": "应明确分析、决定、实施与闭环关系。",
+      "D": "还需要验证、状态和受影响方接受等证据。"
+    },
+    "engineeringContext": "修复唤醒误判缺陷可能需要一条受控需求变更和多项代码/配置修改。",
+    "commonMistakes": [
+      "把代码合入当作客户问题已经验证关闭。"
+    ],
+    "terminology": [
+      {
+        "term": "SUP.9 / SUP.10",
+        "fullName": "Problem Resolution Management / Change Request Management",
+        "definition": "问题记录描述症状、原因、影响和解决状态；变更请求控制对受控内容的修改及其影响、批准与实施。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Automotive SPICE PRM/PAM 4.0 (2023-11-29)",
+        "url": "https://vda-qmc.de/wp-content/uploads/2023/12/Automotive-SPICE-PAM-v40.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch19-014"
+    ],
+    "tags": [
+      "SUP.9 / SUP.10",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch19-014",
+    "chapterId": "ch19",
+    "subchapterId": "ch19-s2",
+    "knowledgePointIds": [
+      "MAN.3"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "MAN.3",
+    "question": "项目状态报告中，哪种信息更有助于 MAN.3 的实际管理？",
+    "options": [
+      {
+        "id": "A",
+        "text": "只展示全部任务为绿色，不记录证据"
+      },
+      {
+        "id": "B",
+        "text": "只累计每天写了多少行代码"
+      },
+      {
+        "id": "C",
+        "text": "项目计划一旦建立就禁止更新"
+      },
+      {
+        "id": "D",
+        "text": "基于范围、资源、进度、依赖和风险的偏差及调整措施"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "项目管理围绕目标、计划、资源、接口和执行监控展开。报告应支持决策和行动，不能只追求图表好看。",
+    "optionExplanations": {
+      "A": "颜色不能替代真实状态与风险。",
+      "B": "产出规模不足以说明目标达成和交付风险。",
+      "C": "条件变化时应受控调整。",
+      "D": "管理需要监控并对偏差采取行动。"
+    },
+    "engineeringContext": "芯片 SDK 延迟可能影响网络栈集成，需要记录依赖、影响及替代方案。",
+    "commonMistakes": [
+      "把按时开周会当作项目风险已经受控。"
+    ],
+    "terminology": [
+      {
+        "term": "MAN.3",
+        "fullName": "Project Management",
+        "definition": "项目管理围绕目标、计划、资源、接口和执行监控展开。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Automotive SPICE PRM/PAM 4.0 (2023-11-29)",
+        "url": "https://vda-qmc.de/wp-content/uploads/2023/12/Automotive-SPICE-PAM-v40.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch19-015"
+    ],
+    "tags": [
+      "MAN.3",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch19-015",
+    "chapterId": "ch19",
+    "subchapterId": "ch19-s2",
+    "knowledgePointIds": [
+      "Capability Level"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Capability Level",
+    "question": "PAM 4.0 中，Level 1 与 Level 2 的核心区分是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "Level 1 完全不要求过程结果"
+      },
+      {
+        "id": "B",
+        "text": "有工具许可证就自动达到 Level 2"
+      },
+      {
+        "id": "C",
+        "text": "Level 1 达成过程目的，Level 2 增加受管理的执行与工作产品管理"
+      },
+      {
+        "id": "D",
+        "text": "Level 2 只要求代码量翻倍"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "等级评价需按模型的过程属性及评级规则，以实际实例证据判断。某过程 Level 2 不代表整个企业所有过程均为 Level 2。",
+    "optionExplanations": {
+      "A": "达成过程目的正是 Level 1 的核心。",
+      "B": "工具存在不证明实际管理效果。",
+      "C": "不能仅凭模板存在判断过程等级。",
+      "D": "能力等级不是产量倍数。"
+    },
+    "engineeringContext": "需求分析有好结果，还需计划、监控和受控工作产品等证据才能论证更高能力。",
+    "commonMistakes": [
+      "以“有模板/有工具”替代执行证据。"
+    ],
+    "terminology": [
+      {
+        "term": "Capability Level",
+        "fullName": "Process Capability Level",
+        "definition": "等级评价需按模型的过程属性及评级规则，以实际实例证据判断。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Automotive SPICE PRM/PAM 4.0 (2023-11-29)",
+        "url": "https://vda-qmc.de/wp-content/uploads/2023/12/Automotive-SPICE-PAM-v40.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch19-016"
+    ],
+    "tags": [
+      "Capability Level",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch19-016",
+    "chapterId": "ch19",
+    "subchapterId": "ch19-s2",
+    "knowledgePointIds": [
+      "Review Completion"
+    ],
+    "type": "calculation",
+    "difficulty": 3,
+    "title": "Review Completion",
+    "question": "教学计划有 40 个需完成的评审项，32 个有已接受结果，4 个仅已排会，4 个未启动。按已接受结果计，完成率是多少百分数？",
+    "options": [],
+    "correctAnswers": [
+      "80"
+    ],
+    "explanation": "32/40×100%=80%。排会不是完成；该指标是项目教学定义，不是 PAM 规定的统一评估等级算法。",
+    "optionExplanations": {},
+    "engineeringContext": "工程指标需事先定义口径，避免计划完成与实际完成混算。",
+    "commonMistakes": [
+      "把日历邀请发出就计为评审完成。"
+    ],
+    "terminology": [
+      {
+        "term": "Review Completion",
+        "fullName": "Review Completion Ratio",
+        "definition": "32/40×100%=80%。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Automotive SPICE PRM/PAM 4.0 (2023-11-29)",
+        "url": "https://vda-qmc.de/wp-content/uploads/2023/12/Automotive-SPICE-PAM-v40.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch19-017"
+    ],
+    "tags": [
+      "Review Completion",
+      "ADCU",
+      "教学假设"
+    ],
+    "estimatedTime": 180,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "numericAnswer": 80,
+    "tolerance": 0.001,
+    "calculationFormula": "completion = accepted_items / planned_items × 100%"
+  },
+  {
+    "id": "ch19-017",
+    "chapterId": "ch19",
+    "subchapterId": "ch19-s2",
+    "knowledgePointIds": [
+      "Variant Build Count"
+    ],
+    "type": "calculation",
+    "difficulty": 3,
+    "title": "Variant Build Count",
+    "question": "教学发布矩阵：2 种硬件版本×3 个客户配置×2 个编译模式，假设全部组合有效且都需独立制品。需要管理多少个组合？",
+    "options": [],
+    "correctAnswers": [
+      "12"
+    ],
+    "explanation": "2×3×2=12 个组合。实际项目需排除无效组合并记录兼容矩阵、命名与证据；不能默认任意配置都可混用。",
+    "optionExplanations": {},
+    "engineeringContext": "ADCU 多变体发布应把源码、配置、硬件和校验标识一起管理。",
+    "commonMistakes": [
+      "只记录一个版本号而不区分客户配置。"
+    ],
+    "terminology": [
+      {
+        "term": "Variant Build Count",
+        "fullName": "Variant Configuration Combination",
+        "definition": "2×3×2=12 个组合。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Automotive SPICE PRM/PAM 4.0 (2023-11-29)",
+        "url": "https://vda-qmc.de/wp-content/uploads/2023/12/Automotive-SPICE-PAM-v40.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch19-018"
+    ],
+    "tags": [
+      "Variant Build Count",
+      "ADCU",
+      "教学假设"
+    ],
+    "estimatedTime": 180,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "numericAnswer": 12,
+    "tolerance": 0.001,
+    "calculationFormula": "N = N_hardware × N_customer × N_mode"
+  },
+  {
+    "id": "ch19-018",
+    "chapterId": "ch19",
+    "subchapterId": "ch19-s3",
+    "knowledgePointIds": [
+      "Assessment Version Boundary"
+    ],
+    "type": "requirement",
+    "difficulty": 3,
+    "title": "Assessment Version Boundary",
+    "question": "供应商材料同时写“PAM 4.0”和“SYS.5 System Qualification Test”。应如何处理？",
+    "options": [],
+    "correctAnswers": [
+      "指出版本与过程名称不一致，确认实际采用的模型、过程范围和证据基础；若从旧版迁移，逐项比较内容与术语变化并更新映射。不可仅改封面或推断其评价无效，应核实报告和实际执行依据。"
+    ],
+    "explanation": "指出版本与过程名称不一致，确认实际采用的模型、过程范围和证据基础；若从旧版迁移，逐项比较内容与术语变化并更新映射。不可仅改封面或推断其评价无效，应核实报告和实际执行依据。",
+    "optionExplanations": {},
+    "engineeringContext": "过程材料可能沿用历史模板，评审要区分文字残留与实际范围缺口。",
+    "commonMistakes": [
+      "只看封面 4.0 就接受全部旧版过程标签。"
+    ],
+    "terminology": [
+      {
+        "term": "Assessment Version Boundary",
+        "fullName": "Assessment Version Boundary",
+        "definition": "指出版本与过程名称不一致，确认实际采用的模型、过程范围和证据基础；若从旧版迁移，逐项比较内容与术语变化并更新映射。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Automotive SPICE PRM/PAM 4.0 (2023-11-29)",
+        "url": "https://vda-qmc.de/wp-content/uploads/2023/12/Automotive-SPICE-PAM-v40.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch19-019"
+    ],
+    "tags": [
+      "Assessment Version Boundary",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 180,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "识别版本混用",
+      "核实模型/范围/证据",
+      "内容映射而非只换标题"
+    ]
+  },
+  {
+    "id": "ch19-019",
+    "chapterId": "ch19",
+    "subchapterId": "ch19-s3",
+    "knowledgePointIds": [
+      "Baseline vs Release"
+    ],
+    "type": "short",
+    "difficulty": 2,
+    "title": "Baseline vs Release",
+    "question": "Baseline 与 Release 为什么不能无条件视为同义？",
+    "options": [],
+    "correctAnswers": [
+      "基线是一组经识别并受控的配置项状态，用于后续活动参照；发布是将特定产品/制品按准则交付给目标接收方的活动/结果。一个基线不一定对外发布，发布通常应关联明确基线、变体、限制和验证状态。"
+    ],
+    "explanation": "基线是一组经识别并受控的配置项状态，用于后续活动参照；发布是将特定产品/制品按准则交付给目标接收方的活动/结果。一个基线不一定对外发布，发布通常应关联明确基线、变体、限制和验证状态。",
+    "optionExplanations": {},
+    "engineeringContext": "系统集成基线可包含尚未具备外部交付资格的组件版本。",
+    "commonMistakes": [
+      "每个 Git tag 都自动算完整批准发布。"
+    ],
+    "terminology": [
+      {
+        "term": "Baseline vs Release",
+        "fullName": "Baseline and Release",
+        "definition": "基线是一组经识别并受控的配置项状态，用于后续活动参照；发布是将特定产品/制品按准则交付给目标接收方的活动/结果。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Automotive SPICE PRM/PAM 4.0 (2023-11-29)",
+        "url": "https://vda-qmc.de/wp-content/uploads/2023/12/Automotive-SPICE-PAM-v40.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch19-020"
+    ],
+    "tags": [
+      "Baseline vs Release",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 180,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "区分受控状态与交付",
+      "说明对应关系",
+      "记录版本/限制/证据"
+    ]
+  },
+  {
+    "id": "ch19-020",
+    "chapterId": "ch19",
+    "subchapterId": "ch19-s3",
+    "knowledgePointIds": [
+      "Work Product Evidence"
+    ],
+    "type": "scenario",
+    "difficulty": 3,
+    "title": "Work Product Evidence",
+    "question": "为了评估而临时补一份完美模板，为什么仍不足以证明过程在项目中有效执行？",
+    "options": [],
+    "correctAnswers": [
+      "需查看与实际项目实例、版本、责任、时间和下游使用相一致的客观证据，包括结果和问题闭环。单个文件形式完整不证明其内容正确、及时使用或持续受控；也不应为迎评伪造历史。"
+    ],
+    "explanation": "需查看与实际项目实例、版本、责任、时间和下游使用相一致的客观证据，包括结果和问题闭环。单个文件形式完整不证明其内容正确、及时使用或持续受控；也不应为迎评伪造历史。",
+    "optionExplanations": {},
+    "engineeringContext": "需求分析评审记录若晚于发布很久，需解释其真实作用而非只看签字齐全。",
+    "commonMistakes": [
+      "认为模板字段完整度就是过程能力。"
+    ],
+    "terminology": [
+      {
+        "term": "Work Product Evidence",
+        "fullName": "Work Product Evidence",
+        "definition": "需查看与实际项目实例、版本、责任、时间和下游使用相一致的客观证据，包括结果和问题闭环。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Automotive SPICE PRM/PAM 4.0 (2023-11-29)",
+        "url": "https://vda-qmc.de/wp-content/uploads/2023/12/Automotive-SPICE-PAM-v40.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch19-021"
+    ],
+    "tags": [
+      "Work Product Evidence",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 180,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "证据关联实际实例",
+      "一致性/使用/时效",
+      "拒绝伪造历史"
+    ]
+  },
+  {
+    "id": "ch19-021",
+    "chapterId": "ch19",
+    "subchapterId": "ch19-s3",
+    "knowledgePointIds": [
+      "Change and Problem Closure"
+    ],
+    "type": "scenario",
+    "difficulty": 3,
+    "title": "Change and Problem Closure",
+    "question": "一个故障已提交补丁并合入主干，但客户仍使用旧版本。问题能否直接按“用户已解决”关闭？",
+    "options": [],
+    "correctAnswers": [
+      "不能只依据合入。应明确修复包含的受控版本、变体、验证结果、发布/交付和客户或相关方接受条件，保持问题与变更记录关联。代码解决、已验证、已交付和已关闭应按项目状态语义区分。"
+    ],
+    "explanation": "不能只依据合入。应明确修复包含的受控版本、变体、验证结果、发布/交付和客户或相关方接受条件，保持问题与变更记录关联。代码解决、已验证、已交付和已关闭应按项目状态语义区分。",
+    "optionExplanations": {},
+    "engineeringContext": "车队分批 OTA 时不同车辆的解决状态可能不同。",
+    "commonMistakes": [
+      "主干绿色就自动把全部现场问题关闭。"
+    ],
+    "terminology": [
+      {
+        "term": "Change and Problem Closure",
+        "fullName": "Change and Problem Closure",
+        "definition": "不能只依据合入。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Automotive SPICE PRM/PAM 4.0 (2023-11-29)",
+        "url": "https://vda-qmc.de/wp-content/uploads/2023/12/Automotive-SPICE-PAM-v40.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch19-022"
+    ],
+    "tags": [
+      "Change and Problem Closure",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 180,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "区分合入/验证/交付/接受",
+      "记录版本变体",
+      "关联问题与变更"
+    ]
+  },
+  {
+    "id": "ch19-022",
+    "chapterId": "ch19",
+    "subchapterId": "ch19-s3",
+    "knowledgePointIds": [
+      "Regression Selection"
+    ],
+    "type": "short",
+    "difficulty": 3,
+    "title": "Regression Selection",
+    "question": "一个共用 CAN 驱动修改后，如何说明回归范围的选择有依据？",
+    "options": [],
+    "correctAnswers": [
+      "从变更影响、需求/架构追溯、使用该组件的变体、故障风险及历史缺陷分析选择验证措施，覆盖受影响功能和关键未改行为，记录排除理由和结果。不能仅重跑开发者最方便的一个用例。"
+    ],
+    "explanation": "从变更影响、需求/架构追溯、使用该组件的变体、故障风险及历史缺陷分析选择验证措施，覆盖受影响功能和关键未改行为，记录排除理由和结果。不能仅重跑开发者最方便的一个用例。",
+    "optionExplanations": {},
+    "engineeringContext": "驱动影响诊断、NM、信号通信和唤醒路径，需要跨模块分析。",
+    "commonMistakes": [
+      "补丁只改一行就认为无需任何回归。"
+    ],
+    "terminology": [
+      {
+        "term": "Regression Selection",
+        "fullName": "Regression Verification Selection",
+        "definition": "从变更影响、需求/架构追溯、使用该组件的变体、故障风险及历史缺陷分析选择验证措施，覆盖受影响功能和关键未改行为，记录排除理由和结果。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Automotive SPICE PRM/PAM 4.0 (2023-11-29)",
+        "url": "https://vda-qmc.de/wp-content/uploads/2023/12/Automotive-SPICE-PAM-v40.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch19-023"
+    ],
+    "tags": [
+      "Regression Selection",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 180,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "影响分析",
+      "变体和风险",
+      "选择/排除理由及结果"
+    ]
+  },
+  {
+    "id": "ch19-023",
+    "chapterId": "ch19",
+    "subchapterId": "ch19-s3",
+    "knowledgePointIds": [
+      "OEM Supplier Interface"
+    ],
+    "type": "scenario",
+    "difficulty": 4,
+    "title": "OEM Supplier Interface",
+    "question": "客户需求尚有未决澄清，供应商为赶进度自行选择假设。如何管理才能减少集成争议？",
+    "options": [],
+    "correctAnswers": [
+      "记录未决项、假设、风险、责任人和决策期限，向相关方沟通并维护受控接口/需求基线；明确假设失效的影响与回退，后续将正式澄清同步到设计、配置和验证。进度压力不应让口头决定成为隐藏合同。"
+    ],
+    "explanation": "记录未决项、假设、风险、责任人和决策期限，向相关方沟通并维护受控接口/需求基线；明确假设失效的影响与回退，后续将正式澄清同步到设计、配置和验证。进度压力不应让口头决定成为隐藏合同。",
+    "optionExplanations": {},
+    "engineeringContext": "Shutdown ACK 含义未统一时，双方独立开发可能导致过早断电。",
+    "commonMistakes": [
+      "把“对方应该知道”作为接口一致性证据。"
+    ],
+    "terminology": [
+      {
+        "term": "OEM Supplier Interface",
+        "fullName": "OEM and Tier-1 Collaboration",
+        "definition": "记录未决项、假设、风险、责任人和决策期限，向相关方沟通并维护受控接口/需求基线；明确假设失效的影响与回退，后续将正式澄清同步到设计、配置和验证。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Automotive SPICE PRM/PAM 4.0 (2023-11-29)",
+        "url": "https://vda-qmc.de/wp-content/uploads/2023/12/Automotive-SPICE-PAM-v40.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch19-024"
+    ],
+    "tags": [
+      "OEM Supplier Interface",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 180,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "显式假设与风险",
+      "责任/期限/沟通",
+      "同步下游与变更"
+    ]
+  },
+  {
+    "id": "ch19-024",
+    "chapterId": "ch19",
+    "subchapterId": "ch19-s3",
+    "knowledgePointIds": [
+      "Milestone Exit Criteria"
+    ],
+    "type": "requirement",
+    "difficulty": 3,
+    "title": "Milestone Exit Criteria",
+    "question": "项目把“SOP 日期已到”当作唯一发布准则。应补充哪些工程准入信息？",
+    "options": [],
+    "correctAnswers": [
+      "需明确适用产品/变体、受控配置、需求/验证状态、未解决问题与风险接受、兼容性、交付物/安装恢复说明和相关方决定。日历里程碑不等于产品已具备工程交付条件；具体准则由项目与适用规范确定。"
+    ],
+    "explanation": "需明确适用产品/变体、受控配置、需求/验证状态、未解决问题与风险接受、兼容性、交付物/安装恢复说明和相关方决定。日历里程碑不等于产品已具备工程交付条件；具体准则由项目与适用规范确定。",
+    "optionExplanations": {},
+    "engineeringContext": "安全或刷写恢复缺口不能仅因日期到来而被隐藏。",
+    "commonMistakes": [
+      "用“按时发布”替代发布资格证据。"
+    ],
+    "terminology": [
+      {
+        "term": "Milestone Exit Criteria",
+        "fullName": "Milestone Exit Criteria",
+        "definition": "需明确适用产品/变体、受控配置、需求/验证状态、未解决问题与风险接受、兼容性、交付物/安装恢复说明和相关方决定。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Automotive SPICE PRM/PAM 4.0 (2023-11-29)",
+        "url": "https://vda-qmc.de/wp-content/uploads/2023/12/Automotive-SPICE-PAM-v40.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch19-025"
+    ],
+    "tags": [
+      "Milestone Exit Criteria",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 180,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "配置和验证状态",
+      "残余问题与决定",
+      "交付/恢复和责任"
+    ]
+  },
+  {
+    "id": "ch19-025",
+    "chapterId": "ch19",
+    "subchapterId": "ch19-s3",
+    "knowledgePointIds": [
+      "Backup Recovery Evidence"
+    ],
+    "type": "scenario",
+    "difficulty": 3,
+    "title": "Backup Recovery Evidence",
+    "question": "仓库每天备份但从未恢复过。为什么 SUP.8 相关实践仍需要关注恢复可用性？",
+    "options": [],
+    "correctAnswers": [
+      "备份存在不代表内容完整、权限/密钥可用或恢复过程能成功。应按计划验证备份与恢复机制可用，明确范围、位置、版本和责任，并检查恢复后配置一致性。源码以外的工具链/配置/制品元数据也可能不可缺。"
+    ],
+    "explanation": "备份存在不代表内容完整、权限/密钥可用或恢复过程能成功。应按计划验证备份与恢复机制可用，明确范围、位置、版本和责任，并检查恢复后配置一致性。源码以外的工具链/配置/制品元数据也可能不可缺。",
+    "optionExplanations": {},
+    "engineeringContext": "构建服务器故障后只有源码备份而缺少生成配置，会阻塞可复现交付。",
+    "commonMistakes": [
+      "只看备份作业显示 success，不检查能否使用。"
+    ],
+    "terminology": [
+      {
+        "term": "Backup Recovery Evidence",
+        "fullName": "Configuration Backup and Recovery",
+        "definition": "备份存在不代表内容完整、权限/密钥可用或恢复过程能成功。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Automotive SPICE PRM/PAM 4.0 (2023-11-29)",
+        "url": "https://vda-qmc.de/wp-content/uploads/2023/12/Automotive-SPICE-PAM-v40.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch19-001"
+    ],
+    "tags": [
+      "Backup Recovery Evidence",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 180,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "备份不等于可恢复",
+      "实际恢复/一致性证据",
+      "完整范围和责任"
+    ]
+  },
+  {
+    "id": "ch19-026",
+    "chapterId": "ch19",
+    "subchapterId": "ch19-s1",
+    "knowledgePointIds": [
+      "PRM Abbreviation"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "PRM Abbreviation",
+    "question": "Automotive SPICE 4.0 中 PRM 的英文全称是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "Product Release Manifest，产品发布清单"
+      },
+      {
+        "id": "B",
+        "text": "Power Recovery Mechanism，电源恢复机制"
+      },
+      {
+        "id": "C",
+        "text": "Project Resource Matrix，项目资源矩阵"
+      },
+      {
+        "id": "D",
+        "text": "Process Reference Model，过程参考模型"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "PRM 描述过程的目的与成果等参考内容；不能把过程模型缩写和某个具体项目工作产品混为一谈。",
+    "optionExplanations": {
+      "A": "发布清单可以是交付信息，但不是 PRM 的模型含义。",
+      "B": "属于系统功能而非过程模型。",
+      "C": "资源矩阵不是 PRM 的展开。",
+      "D": "PRM 描述过程的目的与成果等参考内容；不能把过程模型缩写和某个具体项目工作产品混为一谈。"
+    },
+    "engineeringContext": "选择系统工程过程范围时，应先识别过程目的和成果，再讨论项目证据如何体现。",
+    "commonMistakes": [
+      "误把“Product Release Manifest，产品发布清单”用于本概念：发布清单可以是交付信息，但不是 PRM 的模型含义。"
+    ],
+    "terminology": [
+      {
+        "term": "PRM Abbreviation",
+        "fullName": "Process Reference Model",
+        "definition": "PRM 描述过程的目的与成果等参考内容；不能把过程模型缩写和某个具体项目工作产品混为一谈。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Automotive SPICE PRM/PAM 4.0 (2023-11-29)",
+        "url": "https://vda-qmc.de/wp-content/uploads/2023/12/Automotive-SPICE-PAM-v40.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch19-027"
+    ],
+    "tags": [
+      "PRM Abbreviation",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch19-027",
+    "chapterId": "ch19",
+    "subchapterId": "ch19-s1",
+    "knowledgePointIds": [
+      "PAM Abbreviation"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "PAM Abbreviation",
+    "question": "Automotive SPICE 的 PAM 通常展开为何？",
+    "options": [
+      {
+        "id": "A",
+        "text": "Product Architecture Map，产品架构图"
+      },
+      {
+        "id": "B",
+        "text": "Power Allocation Module，功率分配模块"
+      },
+      {
+        "id": "C",
+        "text": "Process Assessment Model，过程评估模型"
+      },
+      {
+        "id": "D",
+        "text": "Project Approval Memo，项目批准备忘录"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "PAM 用于支持过程能力评估；它不是供项目逐页复制的文件模板，也不替代工程内容有效性。",
+    "optionExplanations": {
+      "A": "产品架构与过程能力评估是不同对象。",
+      "B": "这是运行系统模块语境。",
+      "C": "PAM 用于支持过程能力评估；它不是供项目逐页复制的文件模板，也不替代工程内容有效性。",
+      "D": "批准记录不等于过程评估模型。"
+    },
+    "engineeringContext": "准备评估时，应理解评估对象、模型版本与证据，而非只要求每个团队补齐相同文档。",
+    "commonMistakes": [
+      "误把“Project Approval Memo，项目批准备忘录”用于本概念：批准记录不等于过程评估模型。"
+    ],
+    "terminology": [
+      {
+        "term": "PAM Abbreviation",
+        "fullName": "Process Assessment Model",
+        "definition": "PAM 用于支持过程能力评估；它不是供项目逐页复制的文件模板，也不替代工程内容有效性。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Automotive SPICE PRM/PAM 4.0 (2023-11-29)",
+        "url": "https://vda-qmc.de/wp-content/uploads/2023/12/Automotive-SPICE-PAM-v40.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch19-028"
+    ],
+    "tags": [
+      "PAM Abbreviation",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch19-028",
+    "chapterId": "ch19",
+    "subchapterId": "ch19-s1",
+    "knowledgePointIds": [
+      "Base Practice Meaning"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Base Practice Meaning",
+    "question": "PAM 4.0 中的 Base Practice 更接近哪种概念？",
+    "options": [
+      {
+        "id": "A",
+        "text": "只有办公软件版本正确才能实现的操作"
+      },
+      {
+        "id": "B",
+        "text": "与特定过程目的和成果相关的实践指标"
+      },
+      {
+        "id": "C",
+        "text": "任何项目都必须同名实现的 C 函数"
+      },
+      {
+        "id": "D",
+        "text": "产品功耗测试的基本电压值"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Base Practice 帮助评估特定过程的实现情况，不能只由同名文档是否存在推定已有效实施。",
+    "optionExplanations": {
+      "A": "工具选型不等于实践效果。",
+      "B": "Base Practice 帮助评估特定过程的实现情况，不能只由同名文档是否存在推定已有效实施。",
+      "C": "过程实践不是代码接口规范。",
+      "D": "这是产品参数，不是过程实践指标。"
+    },
+    "engineeringContext": "SYS.2 的需求分析实践需要实际分析与一致性证据，而不仅是创建一个 requirements 文件。",
+    "commonMistakes": [
+      "误把“任何项目都必须同名实现的 C 函数”用于本概念：过程实践不是代码接口规范。"
+    ],
+    "terminology": [
+      {
+        "term": "Base Practice Meaning",
+        "fullName": "Base Practice",
+        "definition": "Base Practice 帮助评估特定过程的实现情况，不能只由同名文档是否存在推定已有效实施。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Automotive SPICE PRM/PAM 4.0 (2023-11-29)",
+        "url": "https://vda-qmc.de/wp-content/uploads/2023/12/Automotive-SPICE-PAM-v40.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch19-029"
+    ],
+    "tags": [
+      "Base Practice Meaning",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch19-029",
+    "chapterId": "ch19",
+    "subchapterId": "ch19-s1",
+    "knowledgePointIds": [
+      "Process Attribute Meaning"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Process Attribute Meaning",
+    "question": "能力维度中的 Process Attribute 主要是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "用于评价过程能力某一方面的属性"
+      },
+      {
+        "id": "B",
+        "text": "只能记录一个 CAN 帧的 DLC"
+      },
+      {
+        "id": "C",
+        "text": "芯片的引脚电流最大值"
+      },
+      {
+        "id": "D",
+        "text": "评估员偏好的文档颜色"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "过程属性从能力维度描述过程表现和管理等方面，需结合客观证据进行评价，不能用产品性能分数代替。",
+    "optionExplanations": {
+      "A": "过程属性从能力维度描述过程表现和管理等方面，需结合客观证据进行评价，不能用产品性能分数代替。",
+      "B": "帧字段不是过程属性。",
+      "C": "器件电气指标不属于过程能力维度。",
+      "D": "个人外观偏好不能定义能力属性。"
+    },
+    "engineeringContext": "团队满足功能测试要求后，仍需依据相应属性检查计划、监控、工作产品受控等能力证据。",
+    "commonMistakes": [
+      "误把“只能记录一个 CAN 帧的 DLC”用于本概念：帧字段不是过程属性。"
+    ],
+    "terminology": [
+      {
+        "term": "Process Attribute Meaning",
+        "fullName": "Process Attribute",
+        "definition": "过程属性从能力维度描述过程表现和管理等方面，需结合客观证据进行评价，不能用产品性能分数代替。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Automotive SPICE PRM/PAM 4.0 (2023-11-29)",
+        "url": "https://vda-qmc.de/wp-content/uploads/2023/12/Automotive-SPICE-PAM-v40.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch19-030"
+    ],
+    "tags": [
+      "Process Attribute Meaning",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch19-030",
+    "chapterId": "ch19",
+    "subchapterId": "ch19-s1",
+    "knowledgePointIds": [
+      "Two Model Dimensions"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Two Model Dimensions",
+    "question": "PAM 的过程维度与能力维度分别关注什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "CPU 与 GPU 的两种核心类型"
+      },
+      {
+        "id": "B",
+        "text": "开发人员数量与办公地点"
+      },
+      {
+        "id": "C",
+        "text": "一个仅看中文模板，一个仅看英文模板"
+      },
+      {
+        "id": "D",
+        "text": "做什么过程，以及该过程实施得如何"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "过程维度辨识评估对象及成果，能力维度评价其实施能力；同一组织的不同过程可有不同能力表现。",
+    "optionExplanations": {
+      "A": "模型维度不是计算硬件分类。",
+      "B": "这些不是两个模型维度的定义。",
+      "C": "语言格式不定义过程和能力。",
+      "D": "过程维度辨识评估对象及成果，能力维度评价其实施能力；同一组织的不同过程可有不同能力表现。"
+    },
+    "engineeringContext": "不能用“已做过需求分析”直接替代对需求过程管理能力的评价。",
+    "commonMistakes": [
+      "误把“CPU 与 GPU 的两种核心类型”用于本概念：模型维度不是计算硬件分类。"
+    ],
+    "terminology": [
+      {
+        "term": "Two Model Dimensions",
+        "fullName": "Process Dimension and Capability Dimension",
+        "definition": "过程维度辨识评估对象及成果，能力维度评价其实施能力；同一组织的不同过程可有不同能力表现。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Automotive SPICE PRM/PAM 4.0 (2023-11-29)",
+        "url": "https://vda-qmc.de/wp-content/uploads/2023/12/Automotive-SPICE-PAM-v40.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch19-031"
+    ],
+    "tags": [
+      "Two Model Dimensions",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch19-031",
+    "chapterId": "ch19",
+    "subchapterId": "ch19-s1",
+    "knowledgePointIds": [
+      "SYS Process Group"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "SYS Process Group",
+    "question": "Automotive SPICE 4.0 的 SYS 过程组主要面向什么层级？",
+    "options": [
+      {
+        "id": "A",
+        "text": "只处理应用程序的一条语句"
+      },
+      {
+        "id": "B",
+        "text": "只做采购付款"
+      },
+      {
+        "id": "C",
+        "text": "系统工程层级"
+      },
+      {
+        "id": "D",
+        "text": "仅芯片晶体管布局"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "SYS 过程从系统需求、架构到集成/验证等系统层活动组织证据，需要与软件及硬件层接口保持一致。",
+    "optionExplanations": {
+      "A": "这不是系统层级的范围。",
+      "B": "采购活动与系统工程范围不同。",
+      "C": "SYS 过程从系统需求、架构到集成/验证等系统层活动组织证据，需要与软件及硬件层接口保持一致。",
+      "D": "硬件设计细节不是 SYS 的唯一范围。"
+    },
+    "engineeringContext": "ADCU 对整车网络、电源和计算平台的系统约束应在系统层明确，不应全部隐含在驱动代码里。",
+    "commonMistakes": [
+      "误把“仅芯片晶体管布局”用于本概念：硬件设计细节不是 SYS 的唯一范围。"
+    ],
+    "terminology": [
+      {
+        "term": "SYS Process Group",
+        "fullName": "System Engineering Process Group",
+        "definition": "SYS 过程从系统需求、架构到集成/验证等系统层活动组织证据，需要与软件及硬件层接口保持一致。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Automotive SPICE PRM/PAM 4.0 (2023-11-29)",
+        "url": "https://vda-qmc.de/wp-content/uploads/2023/12/Automotive-SPICE-PAM-v40.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch19-032"
+    ],
+    "tags": [
+      "SYS Process Group",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch19-032",
+    "chapterId": "ch19",
+    "subchapterId": "ch19-s1",
+    "knowledgePointIds": [
+      "SWE Process Group"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "SWE Process Group",
+    "question": "SWE 过程组的英文含义和主要关注对象是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "Safety Wiring Equipment，仅安全线束设备"
+      },
+      {
+        "id": "B",
+        "text": "Software Engineering，软件工程"
+      },
+      {
+        "id": "C",
+        "text": "Switch Ethernet，仅以太网交换机配置"
+      },
+      {
+        "id": "D",
+        "text": "System Warranty Expense，仅质保费用"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "软件工程过程围绕软件需求、架构、详细设计/实现及相应验证活动形成关联证据。",
+    "optionExplanations": {
+      "A": "这不是软件工程过程组的展开。",
+      "B": "软件工程过程围绕软件需求、架构、详细设计/实现及相应验证活动形成关联证据。",
+      "C": "SWE 不局限网络交换机。",
+      "D": "费用统计不是该过程组。"
+    },
+    "engineeringContext": "底层电源服务修改应能连接软件需求、设计、实现和验证，而不仅保留二进制发布包。",
+    "commonMistakes": [
+      "误把“Switch Ethernet，仅以太网交换机配置”用于本概念：SWE 不局限网络交换机。"
+    ],
+    "terminology": [
+      {
+        "term": "SWE Process Group",
+        "fullName": "Software Engineering Process Group",
+        "definition": "软件工程过程围绕软件需求、架构、详细设计/实现及相应验证活动形成关联证据。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Automotive SPICE PRM/PAM 4.0 (2023-11-29)",
+        "url": "https://vda-qmc.de/wp-content/uploads/2023/12/Automotive-SPICE-PAM-v40.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch19-033"
+    ],
+    "tags": [
+      "SWE Process Group",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch19-033",
+    "chapterId": "ch19",
+    "subchapterId": "ch19-s1",
+    "knowledgePointIds": [
+      "HWE Process Group"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "HWE Process Group",
+    "question": "PAM 4.0 中 HWE 过程组主要针对哪类工程对象？",
+    "options": [
+      {
+        "id": "A",
+        "text": "Hardware Engineering，硬件工程对象"
+      },
+      {
+        "id": "B",
+        "text": "仅售后邮件管理"
+      },
+      {
+        "id": "C",
+        "text": "只为软件仓库设置用户名"
+      },
+      {
+        "id": "D",
+        "text": "仅衡量整车销售情况"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "硬件工程与系统、软件工程有不同的工作对象和证据，需要明确其相互分配、接口与验证关系。",
+    "optionExplanations": {
+      "A": "硬件工程与系统、软件工程有不同的工作对象和证据，需要明确其相互分配、接口与验证关系。",
+      "B": "这不是硬件工程。",
+      "C": "账户管理不能定义 HWE 范围。",
+      "D": "商业销量不是该过程组目的。"
+    },
+    "engineeringContext": "PMIC、电源保持和复位电路的设计与验证不能只用软件单元测试报告替代。",
+    "commonMistakes": [
+      "误把“仅售后邮件管理”用于本概念：这不是硬件工程。"
+    ],
+    "terminology": [
+      {
+        "term": "HWE Process Group",
+        "fullName": "Hardware Engineering Process Group",
+        "definition": "硬件工程与系统、软件工程有不同的工作对象和证据，需要明确其相互分配、接口与验证关系。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Automotive SPICE PRM/PAM 4.0 (2023-11-29)",
+        "url": "https://vda-qmc.de/wp-content/uploads/2023/12/Automotive-SPICE-PAM-v40.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch19-034"
+    ],
+    "tags": [
+      "HWE Process Group",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch19-034",
+    "chapterId": "ch19",
+    "subchapterId": "ch19-s1",
+    "knowledgePointIds": [
+      "SUP Process Group"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "SUP Process Group",
+    "question": "SUP 过程组的名称最接近哪项？",
+    "options": [
+      {
+        "id": "A",
+        "text": "Supply Voltage，供电电压"
+      },
+      {
+        "id": "B",
+        "text": "Super User Password，超级用户密码"
+      },
+      {
+        "id": "C",
+        "text": "System Unit Performance，系统单元性能"
+      },
+      {
+        "id": "D",
+        "text": "Supporting Processes，支持过程"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "支持过程为工程和管理工作提供配置、质量、问题与变更等支持，不等于可忽略的附加文书。",
+    "optionExplanations": {
+      "A": "供电是产品属性，不是此处过程组。",
+      "B": "权限凭据不对应 SUP 模型分组。",
+      "C": "性能指标不是支持过程组名称。",
+      "D": "支持过程为工程和管理工作提供配置、质量、问题与变更等支持，不等于可忽略的附加文书。"
+    },
+    "engineeringContext": "软件修改若缺少配置和变更控制，即使局部功能正常，也可能无法可靠复现客户交付状态。",
+    "commonMistakes": [
+      "误把“Supply Voltage，供电电压”用于本概念：供电是产品属性，不是此处过程组。"
+    ],
+    "terminology": [
+      {
+        "term": "SUP Process Group",
+        "fullName": "Supporting Processes",
+        "definition": "支持过程为工程和管理工作提供配置、质量、问题与变更等支持，不等于可忽略的附加文书。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Automotive SPICE PRM/PAM 4.0 (2023-11-29)",
+        "url": "https://vda-qmc.de/wp-content/uploads/2023/12/Automotive-SPICE-PAM-v40.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch19-035"
+    ],
+    "tags": [
+      "SUP Process Group",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch19-035",
+    "chapterId": "ch19",
+    "subchapterId": "ch19-s1",
+    "knowledgePointIds": [
+      "MAN Process Group"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "MAN Process Group",
+    "question": "MAN 在 PAM 4.0 过程组语境中主要指什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "Memory Address Number，存储地址编号"
+      },
+      {
+        "id": "B",
+        "text": "Multicast Address Negotiation，组播地址协商"
+      },
+      {
+        "id": "C",
+        "text": "Management Processes，管理过程"
+      },
+      {
+        "id": "D",
+        "text": "Manual Instruction，处理器手册指令"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "管理过程关注项目等管理活动，与技术实现协同工作；计划、监控与风险沟通不应只存在于口头承诺。",
+    "optionExplanations": {
+      "A": "存储地址属于产品技术对象。",
+      "B": "不对应管理过程。",
+      "C": "管理过程关注项目等管理活动，与技术实现协同工作；计划、监控与风险沟通不应只存在于口头承诺。",
+      "D": "不是过程组含义。"
+    },
+    "engineeringContext": "集成里程碑受芯片样件、软件和台架共同约束时，需要可跟踪的计划与调整记录。",
+    "commonMistakes": [
+      "误把“Manual Instruction，处理器手册指令”用于本概念：不是过程组含义。"
+    ],
+    "terminology": [
+      {
+        "term": "MAN Process Group",
+        "fullName": "Management Processes",
+        "definition": "管理过程关注项目等管理活动，与技术实现协同工作；计划、监控与风险沟通不应只存在于口头承诺。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Automotive SPICE PRM/PAM 4.0 (2023-11-29)",
+        "url": "https://vda-qmc.de/wp-content/uploads/2023/12/Automotive-SPICE-PAM-v40.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch19-036"
+    ],
+    "tags": [
+      "MAN Process Group",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch19-036",
+    "chapterId": "ch19",
+    "subchapterId": "ch19-s1",
+    "knowledgePointIds": [
+      "ACQ.4 Name in 4.0"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "ACQ.4 Name in 4.0",
+    "question": "按 Automotive SPICE 4.0，ACQ.4 的过程名称是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "Problem Resolution Management，问题解决管理"
+      },
+      {
+        "id": "B",
+        "text": "Supplier Monitoring，供应商监控"
+      },
+      {
+        "id": "C",
+        "text": "Software Unit Verification，软件单元验证"
+      },
+      {
+        "id": "D",
+        "text": "Hardware Design，硬件设计"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "ACQ.4 聚焦供应商交付与约定的监控、进展和协同，不应以一次采购订单替代供应关系中的持续工程证据。",
+    "optionExplanations": {
+      "A": "这是 SUP.9 的过程名称。",
+      "B": "ACQ.4 聚焦供应商交付与约定的监控、进展和协同，不应以一次采购订单替代供应关系中的持续工程证据。",
+      "C": "该名称属于软件验证层次，不是 ACQ.4。",
+      "D": "硬件设计属于硬件工程范围。"
+    },
+    "engineeringContext": "ADCU 客户依赖供应商交付 BSP 与安全资料时，需要监控承诺、偏差与协调动作。",
+    "commonMistakes": [
+      "误把“Software Unit Verification，软件单元验证”用于本概念：该名称属于软件验证层次，不是 ACQ.4。"
+    ],
+    "terminology": [
+      {
+        "term": "ACQ.4 Name in 4.0",
+        "fullName": "Supplier Monitoring",
+        "definition": "ACQ.4 聚焦供应商交付与约定的监控、进展和协同，不应以一次采购订单替代供应关系中的持续工程证据。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Automotive SPICE PRM/PAM 4.0 (2023-11-29)",
+        "url": "https://vda-qmc.de/wp-content/uploads/2023/12/Automotive-SPICE-PAM-v40.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch19-037"
+    ],
+    "tags": [
+      "ACQ.4 Name in 4.0",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch19-037",
+    "chapterId": "ch19",
+    "subchapterId": "ch19-s1",
+    "knowledgePointIds": [
+      "SPL.2 Name in 4.0"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "SPL.2 Name in 4.0",
+    "question": "按 Automotive SPICE 4.0，SPL.2 的过程名称是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "Product Release，产品发布"
+      },
+      {
+        "id": "B",
+        "text": "Software Requirements Analysis，软件需求分析"
+      },
+      {
+        "id": "C",
+        "text": "Configuration Management，配置管理"
+      },
+      {
+        "id": "D",
+        "text": "System Requirements Analysis，系统需求分析"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "产品发布关注可识别、受控并符合约定的发布内容与交付信息，不能把“编译成功”视为全部发布活动。",
+    "optionExplanations": {
+      "A": "产品发布关注可识别、受控并符合约定的发布内容与交付信息，不能把“编译成功”视为全部发布活动。",
+      "B": "软件需求分析是 SWE.1。",
+      "C": "配置管理是 SUP.8。",
+      "D": "系统需求分析是 SYS.2。"
+    },
+    "engineeringContext": "交付 ADCU 软件时需要明确软件、配置、限制、发布说明与接收方，而不是仅发送一个无版本 BIN。",
+    "commonMistakes": [
+      "误把“Software Requirements Analysis，软件需求分析”用于本概念：软件需求分析是 SWE.1。"
+    ],
+    "terminology": [
+      {
+        "term": "SPL.2 Name in 4.0",
+        "fullName": "Product Release",
+        "definition": "产品发布关注可识别、受控并符合约定的发布内容与交付信息，不能把“编译成功”视为全部发布活动。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Automotive SPICE PRM/PAM 4.0 (2023-11-29)",
+        "url": "https://vda-qmc.de/wp-content/uploads/2023/12/Automotive-SPICE-PAM-v40.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch19-038"
+    ],
+    "tags": [
+      "SPL.2 Name in 4.0",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch19-038",
+    "chapterId": "ch19",
+    "subchapterId": "ch19-s1",
+    "knowledgePointIds": [
+      "SWE.1 Name in 4.0"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "SWE.1 Name in 4.0",
+    "question": "按 PAM 4.0，SWE.1 对应哪个过程？",
+    "options": [
+      {
+        "id": "A",
+        "text": "Software Architectural Design，软件架构设计"
+      },
+      {
+        "id": "B",
+        "text": "Software Unit Verification，软件单元验证"
+      },
+      {
+        "id": "C",
+        "text": "System Architectural Design，系统架构设计"
+      },
+      {
+        "id": "D",
+        "text": "Software Requirements Analysis，软件需求分析"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "软件需求分析在系统分配与架构背景下形成可分析、可验证的软件需求，不能直接以源代码列表代替。",
+    "optionExplanations": {
+      "A": "该名称对应 SWE.2。",
+      "B": "软件单元验证是 SWE.4。",
+      "C": "系统架构设计是 SYS.3。",
+      "D": "软件需求分析在系统分配与架构背景下形成可分析、可验证的软件需求，不能直接以源代码列表代替。"
+    },
+    "engineeringContext": "把“关机时保存状态”分配到软件后，应明确状态内容、接口、时序和失败行为。",
+    "commonMistakes": [
+      "误把“Software Architectural Design，软件架构设计”用于本概念：该名称对应 SWE.2。"
+    ],
+    "terminology": [
+      {
+        "term": "SWE.1 Name in 4.0",
+        "fullName": "Software Requirements Analysis",
+        "definition": "软件需求分析在系统分配与架构背景下形成可分析、可验证的软件需求，不能直接以源代码列表代替。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Automotive SPICE PRM/PAM 4.0 (2023-11-29)",
+        "url": "https://vda-qmc.de/wp-content/uploads/2023/12/Automotive-SPICE-PAM-v40.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch19-039"
+    ],
+    "tags": [
+      "SWE.1 Name in 4.0",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch19-039",
+    "chapterId": "ch19",
+    "subchapterId": "ch19-s1",
+    "knowledgePointIds": [
+      "SWE.2 Name in 4.0"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "SWE.2 Name in 4.0",
+    "question": "按 PAM 4.0，SWE.2 的过程名称是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "Hardware Verification，硬件验证"
+      },
+      {
+        "id": "B",
+        "text": "Stakeholder Requirements Elicitation，利益相关方需求获取"
+      },
+      {
+        "id": "C",
+        "text": "Software Architectural Design，软件架构设计"
+      },
+      {
+        "id": "D",
+        "text": "Software Verification，软件验证"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "软件架构描述软件元素、接口及动态行为等，并支持需求分配和实现；不能仅用文件夹名称充当完整架构。",
+    "optionExplanations": {
+      "A": "不属于 SWE.2 的软件架构范围。",
+      "B": "该名称对应系统需求来源层活动。",
+      "C": "软件架构描述软件元素、接口及动态行为等，并支持需求分配和实现；不能仅用文件夹名称充当完整架构。",
+      "D": "该名称对应 SWE.6。"
+    },
+    "engineeringContext": "电源管理服务、诊断栈与存储服务之间的依赖和线程交互应在软件架构中被分析。",
+    "commonMistakes": [
+      "误把“Software Verification，软件验证”用于本概念：该名称对应 SWE.6。"
+    ],
+    "terminology": [
+      {
+        "term": "SWE.2 Name in 4.0",
+        "fullName": "Software Architectural Design",
+        "definition": "软件架构描述软件元素、接口及动态行为等，并支持需求分配和实现；不能仅用文件夹名称充当完整架构。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Automotive SPICE PRM/PAM 4.0 (2023-11-29)",
+        "url": "https://vda-qmc.de/wp-content/uploads/2023/12/Automotive-SPICE-PAM-v40.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch19-040"
+    ],
+    "tags": [
+      "SWE.2 Name in 4.0",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch19-040",
+    "chapterId": "ch19",
+    "subchapterId": "ch19-s2",
+    "knowledgePointIds": [
+      "Configuration Item Identification"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Configuration Item Identification",
+    "question": "配置项识别时，为什么只保存最终可执行文件可能不足？",
+    "options": [
+      {
+        "id": "A",
+        "text": "因为代码仓库名称本身能代替全部版本信息"
+      },
+      {
+        "id": "B",
+        "text": "重建和解释该发布还可能依赖配置、标定、脚本、工具版本及相关工作产品"
+      },
+      {
+        "id": "C",
+        "text": "因为所有历史临时文件都必须永久无差别归档"
+      },
+      {
+        "id": "D",
+        "text": "因为二进制文件永远没有任何价值"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "配置项范围应支撑识别、重现和受控修改；哪些对象纳入管理需要结合产品和开发环境确定。",
+    "optionExplanations": {
+      "A": "仓库名无法唯一确定完整构建输入。",
+      "B": "配置项范围应支撑识别、重现和受控修改；哪些对象纳入管理需要结合产品和开发环境确定。",
+      "C": "配置范围应根据控制与重现需要定义，不是无差别堆积。",
+      "D": "二进制是重要对象，但不一定是唯一对象。"
+    },
+    "engineeringContext": "客户报告只在某标定组合复现时，单独找应用 BIN 可能无法复现问题。",
+    "commonMistakes": [
+      "误把“因为所有历史临时文件都必须永久无差别归档”用于本概念：配置范围应根据控制与重现需要定义，不是无差别堆积。"
+    ],
+    "terminology": [
+      {
+        "term": "Configuration Item Identification",
+        "fullName": "Configuration Item Identification",
+        "definition": "配置项范围应支撑识别、重现和受控修改；哪些对象纳入管理需要结合产品和开发环境确定。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Automotive SPICE PRM/PAM 4.0 (2023-11-29)",
+        "url": "https://vda-qmc.de/wp-content/uploads/2023/12/Automotive-SPICE-PAM-v40.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch19-041"
+    ],
+    "tags": [
+      "Configuration Item Identification",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 90,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch19-041",
+    "chapterId": "ch19",
+    "subchapterId": "ch19-s2",
+    "knowledgePointIds": [
+      "Configuration Status Accounting"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Configuration Status Accounting",
+    "question": "配置状态记录最应支持回答哪类问题？",
+    "options": [
+      {
+        "id": "A",
+        "text": "哪些受控项处于哪个版本/状态，它们与基线、变更或发布如何关联"
+      },
+      {
+        "id": "B",
+        "text": "测试人员今天用哪种字体写报告"
+      },
+      {
+        "id": "C",
+        "text": "只给出最新文件的下载速度"
+      },
+      {
+        "id": "D",
+        "text": "所有文档的页数是否相同"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "状态记录应使授权人员理解配置项版本、变更状态与基线关系，避免各团队持有不一致对象却使用相同发布名。",
+    "optionExplanations": {
+      "A": "状态记录应使授权人员理解配置项版本、变更状态与基线关系，避免各团队持有不一致对象却使用相同发布名。",
+      "B": "排版习惯不定义配置状态。",
+      "C": "下载速度不回答版本与受控状态。",
+      "D": "页数一致不证明配置一致。"
+    },
+    "engineeringContext": "集成 CAN 驱动、DBC 和网络配置时，需要知道它们是否属于同一基线。",
+    "commonMistakes": [
+      "误把“测试人员今天用哪种字体写报告”用于本概念：排版习惯不定义配置状态。"
+    ],
+    "terminology": [
+      {
+        "term": "Configuration Status Accounting",
+        "fullName": "Configuration Status Accounting",
+        "definition": "状态记录应使授权人员理解配置项版本、变更状态与基线关系，避免各团队持有不一致对象却使用相同发布名。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Automotive SPICE PRM/PAM 4.0 (2023-11-29)",
+        "url": "https://vda-qmc.de/wp-content/uploads/2023/12/Automotive-SPICE-PAM-v40.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch19-042"
+    ],
+    "tags": [
+      "Configuration Status Accounting",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 90,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch19-042",
+    "chapterId": "ch19",
+    "subchapterId": "ch19-s2",
+    "knowledgePointIds": [
+      "Quality Assurance Objectivity"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Quality Assurance Objectivity",
+    "question": "质量保证发现工程活动未按约定执行时，哪种做法更符合客观监督的目的？",
+    "options": [
+      {
+        "id": "A",
+        "text": "直接修改全部测试结果为通过"
+      },
+      {
+        "id": "B",
+        "text": "因为是本团队开发就不允许记录偏差"
+      },
+      {
+        "id": "C",
+        "text": "只负责让文档标题看起来一致"
+      },
+      {
+        "id": "D",
+        "text": "保留事实与偏差证据，按定义渠道推动处理并跟踪关闭"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "质量保证需要检查活动和工作产品是否符合相关约定，并使不符合项被可见、受控地处理；不等同于替代所有测试执行。",
+    "optionExplanations": {
+      "A": "这破坏了证据客观性。",
+      "B": "团队归属不能替代客观检查。",
+      "C": "QA 不是单纯排版美化。",
+      "D": "质量保证需要检查活动和工作产品是否符合相关约定，并使不符合项被可见、受控地处理；不等同于替代所有测试执行。"
+    },
+    "engineeringContext": "交付压力下遗漏必要评审，应记录偏差与处置，而非在事后补签伪造发生时间。",
+    "commonMistakes": [
+      "误把“直接修改全部测试结果为通过”用于本概念：这破坏了证据客观性。"
+    ],
+    "terminology": [
+      {
+        "term": "Quality Assurance Objectivity",
+        "fullName": "Quality Assurance Objectivity",
+        "definition": "质量保证需要检查活动和工作产品是否符合相关约定，并使不符合项被可见、受控地处理；不等同于替代所有测试执行。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Automotive SPICE PRM/PAM 4.0 (2023-11-29)",
+        "url": "https://vda-qmc.de/wp-content/uploads/2023/12/Automotive-SPICE-PAM-v40.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch19-043"
+    ],
+    "tags": [
+      "Quality Assurance Objectivity",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 90,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch19-043",
+    "chapterId": "ch19",
+    "subchapterId": "ch19-s2",
+    "knowledgePointIds": [
+      "Change Approval vs Implementation"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Change Approval vs Implementation",
+    "question": "变更请求已批准，是否足以证明对应的软件、需求和测试基线都已正确更新？",
+    "options": [
+      {
+        "id": "A",
+        "text": "不足，因为任何批准都没有意义"
+      },
+      {
+        "id": "B",
+        "text": "足够，只要请求的标题包含 done"
+      },
+      {
+        "id": "C",
+        "text": "不足，批准、实施、验证和基线更新是需要分别确认的状态"
+      },
+      {
+        "id": "D",
+        "text": "足够，批准会自动修改全部工作产品"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "变更控制需连接影响分析、授权、执行结果和状态跟踪。计划改变与实际交付一致性要有证据。",
+    "optionExplanations": {
+      "A": "批准用于授权与控制，但仍需执行闭环。",
+      "B": "标题不能证明下游对象一致。",
+      "C": "变更控制需连接影响分析、授权、执行结果和状态跟踪。计划改变与实际交付一致性要有证据。",
+      "D": "审批不等于已完成实现与验证。"
+    },
+    "engineeringContext": "修改一个诊断 DID 权限后，应检查需求矩阵、DCM 配置和测试是否同步更新。",
+    "commonMistakes": [
+      "误把“足够，批准会自动修改全部工作产品”用于本概念：审批不等于已完成实现与验证。"
+    ],
+    "terminology": [
+      {
+        "term": "Change Approval vs Implementation",
+        "fullName": "Change Approval and Implementation Evidence",
+        "definition": "变更控制需连接影响分析、授权、执行结果和状态跟踪。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Automotive SPICE PRM/PAM 4.0 (2023-11-29)",
+        "url": "https://vda-qmc.de/wp-content/uploads/2023/12/Automotive-SPICE-PAM-v40.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch19-044"
+    ],
+    "tags": [
+      "Change Approval vs Implementation",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 90,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch19-044",
+    "chapterId": "ch19",
+    "subchapterId": "ch19-s2",
+    "knowledgePointIds": [
+      "Problem Record vs Symptom Label"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Problem Record vs Symptom Label",
+    "question": "问题单仅写“偶发不能休眠”，最需要补什么才能推动可复现的问题解决？",
+    "options": [
+      {
+        "id": "A",
+        "text": "随机指定一个模块承担责任"
+      },
+      {
+        "id": "B",
+        "text": "适用版本/配置、工况、复现步骤、期望/实际结果及相关证据"
+      },
+      {
+        "id": "C",
+        "text": "仅把优先级设到最高"
+      },
+      {
+        "id": "D",
+        "text": "删除所有失败日志只留成功日志"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "可操作的问题记录应支持重现、分派、分析和关闭验证，不能只保留症状标签与情绪描述。",
+    "optionExplanations": {
+      "A": "责任判断需有证据而非先入为主。",
+      "B": "可操作的问题记录应支持重现、分派、分析和关闭验证，不能只保留症状标签与情绪描述。",
+      "C": "优先级不替代问题事实。",
+      "D": "这移除了分析异常所需证据。"
+    },
+    "engineeringContext": "同一休眠问题可能由 NM 请求、诊断保持或板级唤醒触发，记录必须支持区分路径。",
+    "commonMistakes": [
+      "误把“仅把优先级设到最高”用于本概念：优先级不替代问题事实。"
+    ],
+    "terminology": [
+      {
+        "term": "Problem Record vs Symptom Label",
+        "fullName": "Actionable Problem Record",
+        "definition": "可操作的问题记录应支持重现、分派、分析和关闭验证，不能只保留症状标签与情绪描述。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Automotive SPICE PRM/PAM 4.0 (2023-11-29)",
+        "url": "https://vda-qmc.de/wp-content/uploads/2023/12/Automotive-SPICE-PAM-v40.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch19-045"
+    ],
+    "tags": [
+      "Problem Record vs Symptom Label",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 90,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch19-045",
+    "chapterId": "ch19",
+    "subchapterId": "ch19-s2",
+    "knowledgePointIds": [
+      "Practice Indicators and Assessment Judgment"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Practice Indicators and Assessment Judgment",
+    "question": "某 Base Practice 的表格全部打勾，为什么不能直接推出相应过程成果已实现？",
+    "options": [
+      {
+        "id": "A",
+        "text": "打勾需要真实、相关、一致的证据支持，并结合过程目的和成果进行判断"
+      },
+      {
+        "id": "B",
+        "text": "因为任何勾选表在评估中都必须禁止"
+      },
+      {
+        "id": "C",
+        "text": "因为只需统计文档总字数"
+      },
+      {
+        "id": "D",
+        "text": "因为工具可以随机生成最终能力等级"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "模型指标帮助寻找和判断证据，不应把机械勾选取代对工程结果的理解；适用情况与不一致也需要分析。",
+    "optionExplanations": {
+      "A": "模型指标帮助寻找和判断证据，不应把机械勾选取代对工程结果的理解；适用情况与不一致也需要分析。",
+      "B": "检查表可以辅助，但不单独构成结论。",
+      "C": "字数不证明成果。",
+      "D": "评估不是随机打分。"
+    },
+    "engineeringContext": "需求追踪工具全绿但关联到无关测试时，仍不能证明需求获得有效验证。",
+    "commonMistakes": [
+      "误把“因为任何勾选表在评估中都必须禁止”用于本概念：检查表可以辅助，但不单独构成结论。"
+    ],
+    "terminology": [
+      {
+        "term": "Practice Indicators and Assessment Judgment",
+        "fullName": "Assessment Indicators and Evidence Judgment",
+        "definition": "模型指标帮助寻找和判断证据，不应把机械勾选取代对工程结果的理解；适用情况与不一致也需要分析。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Automotive SPICE PRM/PAM 4.0 (2023-11-29)",
+        "url": "https://vda-qmc.de/wp-content/uploads/2023/12/Automotive-SPICE-PAM-v40.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch19-046"
+    ],
+    "tags": [
+      "Practice Indicators and Assessment Judgment",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 90,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch19-046",
+    "chapterId": "ch19",
+    "subchapterId": "ch19-s2",
+    "knowledgePointIds": [
+      "V-model Correspondence"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "V-model Correspondence",
+    "question": "V-Model 中实现后的验证活动与左侧分解活动建立对应关系，主要目的是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "规定任何项目都只能使用一张固定甘特图"
+      },
+      {
+        "id": "B",
+        "text": "禁止迭代开发和变更"
+      },
+      {
+        "id": "C",
+        "text": "证明高层系统测试通过可取消所有低层验证"
+      },
+      {
+        "id": "D",
+        "text": "让各层设计/需求都有相应层次的验证依据与追踪"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "分层对应有助于检查验证对象和依据是否完整；活动可迭代，但应保持各层要求、设计与验证的一致性。",
+    "optionExplanations": {
+      "A": "V-Model 不是唯一排期图样式。",
+      "B": "对应关系并不自动排除迭代。",
+      "C": "不同层次有不同证据范围，不能这样替代。",
+      "D": "分层对应有助于检查验证对象和依据是否完整；活动可迭代，但应保持各层要求、设计与验证的一致性。"
+    },
+    "engineeringContext": "ADCU 软件集成验证应面向软件元素接口和集成行为，而系统验证应连接系统层要求。",
+    "commonMistakes": [
+      "误把“规定任何项目都只能使用一张固定甘特图”用于本概念：V-Model 不是唯一排期图样式。"
+    ],
+    "terminology": [
+      {
+        "term": "V-model Correspondence",
+        "fullName": "V-model Verification Correspondence",
+        "definition": "分层对应有助于检查验证对象和依据是否完整；活动可迭代，但应保持各层要求、设计与验证的一致性。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Automotive SPICE PRM/PAM 4.0 (2023-11-29)",
+        "url": "https://vda-qmc.de/wp-content/uploads/2023/12/Automotive-SPICE-PAM-v40.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch19-047"
+    ],
+    "tags": [
+      "V-model Correspondence",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 90,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch19-047",
+    "chapterId": "ch19",
+    "subchapterId": "ch19-s2",
+    "knowledgePointIds": [
+      "Assessment Scope Boundary"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Assessment Scope Boundary",
+    "question": "评估仅覆盖某项目的一组过程及一个产品变型，结果外推时应遵守什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "只要同一公司邮箱就视作全部相同"
+      },
+      {
+        "id": "B",
+        "text": "评估范围只在封面出现就无需记录"
+      },
+      {
+        "id": "C",
+        "text": "保留过程、组织、项目、变型和评估范围的限制，不能无证据扩大结论"
+      },
+      {
+        "id": "D",
+        "text": "可以直接宣称全部产品和未来项目都达到相同能力"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "评估结论必须与所评价范围和证据相匹配；产品共用平台不等于所有项目实施完全相同。",
+    "optionExplanations": {
+      "A": "组织邮箱不能证明过程实施一致。",
+      "B": "范围是解释结论的关键条件。",
+      "C": "评估结论必须与所评价范围和证据相匹配；产品共用平台不等于所有项目实施完全相同。",
+      "D": "范围外对象缺少相应证据。"
+    },
+    "engineeringContext": "供应商提供某项目评估结果时，应确认其与当前 ADCU 交付团队、活动和范围的关系。",
+    "commonMistakes": [
+      "误把“可以直接宣称全部产品和未来项目都达到相同能力”用于本概念：范围外对象缺少相应证据。"
+    ],
+    "terminology": [
+      {
+        "term": "Assessment Scope Boundary",
+        "fullName": "Assessment Scope and Sampling Boundary",
+        "definition": "评估结论必须与所评价范围和证据相匹配；产品共用平台不等于所有项目实施完全相同。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Automotive SPICE PRM/PAM 4.0 (2023-11-29)",
+        "url": "https://vda-qmc.de/wp-content/uploads/2023/12/Automotive-SPICE-PAM-v40.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch19-048"
+    ],
+    "tags": [
+      "Assessment Scope Boundary",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 90,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch19-048",
+    "chapterId": "ch19",
+    "subchapterId": "ch19-s3",
+    "knowledgePointIds": [
+      "Parallel Work Critical Path"
+    ],
+    "type": "calculation",
+    "difficulty": 3,
+    "title": "Parallel Work Critical Path",
+    "question": "教学计划：驱动适配 A 需 5 个工作日，台架准备 B 需 8 个工作日，二者可同时开始；集成验证 C 必须等 A、B 都完成后再执行 2 日。不计资源冲突与缓冲，最早需多少工作日？",
+    "options": [],
+    "correctAnswers": [
+      "10"
+    ],
+    "explanation": "A 与 B 并行时等待较长的 B，共 8 日，之后 C 用 2 日，总计 10 日。该例为明确依赖关系的计划教学模型，不是 PAM 规定工期。",
+    "optionExplanations": {},
+    "engineeringContext": "MAN.3 计划监控应考虑依赖与资源，不能把可并行工作全部相加或把汇合条件漏掉。",
+    "commonMistakes": [
+      "将 5+8+2 全部串行相加，或在 B 未完成时提前启动依赖它的 C。"
+    ],
+    "terminology": [
+      {
+        "term": "Parallel Work Critical Path",
+        "fullName": "Project Critical-path Teaching Model",
+        "definition": "A 与 B 并行时等待较长的 B，共 8 日，之后 C 用 2 日，总计 10 日。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Automotive SPICE PRM/PAM 4.0 (2023-11-29)",
+        "url": "https://vda-qmc.de/wp-content/uploads/2023/12/Automotive-SPICE-PAM-v40.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch19-049"
+    ],
+    "tags": [
+      "Parallel Work Critical Path",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 150,
+    "version": "1.1.0",
+    "verificationStatus": "verified",
+    "numericAnswer": 10,
+    "tolerance": 1e-09,
+    "calculationFormula": "T=\\max(5,8)+2=10\\ \\text{working days}"
+  },
+  {
+    "id": "ch19-049",
+    "chapterId": "ch19",
+    "subchapterId": "ch19-s3",
+    "knowledgePointIds": [
+      "Release Configuration Mismatch"
+    ],
+    "type": "troubleshooting",
+    "difficulty": 4,
+    "title": "Release Configuration Mismatch",
+    "question": "供应商发布说明称软件已含修复，但客户台架仍复现旧故障。Git 标签存在且编译无错误。请给出跨配置证据核查路径。",
+    "options": [],
+    "correctAnswers": [
+      "比对交付包哈希、构建输入提交与生成配置，确认修复是否实际纳入；读取 ECU 运行镜像和配置标识，检查刷写分区/槽位是否生效；确认标定、DBC、硬件变型和测试条件与发布适用范围一致；定位差异后更新问题、变更与发布状态，不以 Git 标签存在替代运行证据"
+    ],
+    "explanation": "比对交付包哈希、构建输入提交与生成配置，确认修复是否实际纳入；读取 ECU 运行镜像和配置标识，检查刷写分区/槽位是否生效；确认标定、DBC、硬件变型和测试条件与发布适用范围一致；定位差异后更新问题、变更与发布状态，不以 Git 标签存在替代运行证据",
+    "optionExplanations": {},
+    "engineeringContext": "发布一致性问题可能发生在构建、打包、刷写、激活和测试配置各层，需要端到端标识。",
+    "commonMistakes": [
+      "把源代码包含修复直接等同于客户 ECU 正在运行修复。"
+    ],
+    "terminology": [
+      {
+        "term": "Release Configuration Mismatch",
+        "fullName": "Released Configuration Consistency",
+        "definition": "比对交付包哈希、构建输入提交与生成配置，确认修复是否实际纳入；读取 ECU 运行镜像和配置标识，检查刷写分区/槽位是否生效；确认标定、DBC、硬件变型和测试条件与发布适用范围一致；定位差异后更新问题、变更与发布状态，不以 Git 标签存在替代运行证据。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Automotive SPICE PRM/PAM 4.0 (2023-11-29)",
+        "url": "https://vda-qmc.de/wp-content/uploads/2023/12/Automotive-SPICE-PAM-v40.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch19-050"
+    ],
+    "tags": [
+      "Release Configuration Mismatch",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 240,
+    "version": "1.1.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "比对交付包哈希、构建输入提交与生成配置，确认修复是否实际纳入",
+      "读取 ECU 运行镜像和配置标识，检查刷写分区/槽位是否生效",
+      "确认标定、DBC、硬件变型和测试条件与发布适用范围一致",
+      "定位差异后更新问题、变更与发布状态，不以 Git 标签存在替代运行证据"
+    ]
+  },
+  {
+    "id": "ch19-050",
+    "chapterId": "ch19",
+    "subchapterId": "ch19-s3",
+    "knowledgePointIds": [
+      "Supplier Deviation Closure"
+    ],
+    "type": "scenario",
+    "difficulty": 4,
+    "title": "Supplier Deviation Closure",
+    "question": "集成前供应商承诺关键接口评审已完成，但仅提供空模板。项目经理希望先标记里程碑完成、以后补证据。你应如何形成可审查决定？",
+    "options": [],
+    "correctAnswers": [
+      "记录缺少的真实评审证据与对集成风险的影响；要求明确责任人、计划和可验证交付，区分已完成与有条件接受；按项目授权渠道决定偏差与进入条件，并保持客户/供应商约定可追踪；后续以实际评审结果及问题关闭证明整改，而不是回填虚假的历史记录"
+    ],
+    "explanation": "记录缺少的真实评审证据与对集成风险的影响；要求明确责任人、计划和可验证交付，区分已完成与有条件接受；按项目授权渠道决定偏差与进入条件，并保持客户/供应商约定可追踪；后续以实际评审结果及问题关闭证明整改，而不是回填虚假的历史记录",
+    "optionExplanations": {},
+    "engineeringContext": "工程协同需要透明的偏差处置，既不应伪造通过，也不能用一句“不合规”替代具体风险与恢复计划。",
+    "commonMistakes": [
+      "把模板格式正确或口头承诺当作已执行评审的客观证据。"
+    ],
+    "terminology": [
+      {
+        "term": "Supplier Deviation Closure",
+        "fullName": "Supplier Deviation and Quality Closure",
+        "definition": "记录缺少的真实评审证据与对集成风险的影响；要求明确责任人、计划和可验证交付，区分已完成与有条件接受；按项目授权渠道决定偏差与进入条件，并保持客户/供应商约定可追踪；后续以实际评审结果及问题关闭证明整改，而不是回填虚假的历史记录。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Automotive SPICE PRM/PAM 4.0 (2023-11-29)",
+        "url": "https://vda-qmc.de/wp-content/uploads/2023/12/Automotive-SPICE-PAM-v40.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch19-026"
+    ],
+    "tags": [
+      "Supplier Deviation Closure",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 240,
+    "version": "1.1.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "记录缺少的真实评审证据与对集成风险的影响",
+      "要求明确责任人、计划和可验证交付，区分已完成与有条件接受",
+      "按项目授权渠道决定偏差与进入条件，并保持客户/供应商约定可追踪",
+      "后续以实际评审结果及问题关闭证明整改，而不是回填虚假的历史记录"
+    ]
+  }
+]

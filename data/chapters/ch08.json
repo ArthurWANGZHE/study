@@ -1,0 +1,3091 @@
+[
+  {
+    "id": "ch08-001",
+    "chapterId": "ch08",
+    "subchapterId": "ch08-s1",
+    "knowledgePointIds": [
+      "TCP byte stream"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "TCP byte stream",
+    "question": "应用连续 send 两次各 100 字节，接收端一次 recv 得到 200 字节，最准确的解释是？",
+    "options": [
+      {
+        "id": "A",
+        "text": "TCP 提供字节流，不保留应用消息边界"
+      },
+      {
+        "id": "B",
+        "text": "TCP 丢失一个报文头"
+      },
+      {
+        "id": "C",
+        "text": "以太网 PHY 把两个 IP 地址合并"
+      },
+      {
+        "id": "D",
+        "text": "recv 一定应与 send 一一对应"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "应用必须定义长度字段、分隔符或固定长度来重建消息。一次 recv 可以包含多个应用消息，也可以只包含半个消息。",
+    "optionExplanations": {
+      "A": "应用必须定义长度字段、分隔符或固定长度来重建消息。一次 recv 可以包含多个应用消息，也可以只包含半个消息。",
+      "B": "recv 返回长度不能证明协议头丢失。",
+      "C": "PHY 不处理应用消息边界和 IP 地址。",
+      "D": "TCP API 不承诺调用次数对应。"
+    },
+    "engineeringContext": "DoIP 接收循环必须缓存并按长度拆包。",
+    "commonMistakes": [
+      "把 TCP segment、recv 和应用消息视作同一个边界。"
+    ],
+    "terminology": [
+      {
+        "term": "TCP byte stream",
+        "fullName": "TCP byte stream",
+        "definition": "应用必须定义长度字段、分隔符或固定长度来重建消息。"
+      }
+    ],
+    "references": [
+      {
+        "title": "IETF RFC 9293: TCP",
+        "url": "https://www.rfc-editor.org/rfc/rfc9293.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch08-002"
+    ],
+    "tags": [
+      "TCP byte stream",
+      "ADCU"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch08-002",
+    "chapterId": "ch08",
+    "subchapterId": "ch08-s1",
+    "knowledgePointIds": [
+      "ARP / Address Resolution Protocol"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "ARP / Address Resolution Protocol",
+    "question": "同一 IPv4 子网内首次向已知 IP 的 ECU 发包，需要查找目标 MAC，使用什么协议？",
+    "options": [
+      {
+        "id": "A",
+        "text": "DNS"
+      },
+      {
+        "id": "B",
+        "text": "UDS"
+      },
+      {
+        "id": "C",
+        "text": "PTP"
+      },
+      {
+        "id": "D",
+        "text": "ARP"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "ARP 在本地链路解析 IPv4 地址到硬件地址。跨网段时解析下一跳网关的 MAC，而非远端终点的 MAC。",
+    "optionExplanations": {
+      "A": "DNS 把名称映射到地址，不解析链路层邻居 MAC。",
+      "B": "UDS 提供诊断服务，不做邻居地址解析。",
+      "C": "PTP 用于时钟同步，不解析 IP 到 MAC。",
+      "D": "ARP 在本地链路解析 IPv4 地址到硬件地址。跨网段时解析下一跳网关的 MAC，而非远端终点的 MAC。"
+    },
+    "engineeringContext": "区分网关 ARP 失败和目标诊断服务未启动。",
+    "commonMistakes": [
+      "以为每一跳都使用最终目标 MAC。"
+    ],
+    "terminology": [
+      {
+        "term": "ARP / Address Resolution Protocol",
+        "fullName": "ARP / Address Resolution Protocol",
+        "definition": "ARP 在本地链路解析 IPv4 地址到硬件地址。"
+      }
+    ],
+    "references": [
+      {
+        "title": "IETF RFC 826: ARP",
+        "url": "https://www.rfc-editor.org/rfc/rfc826.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch08-003"
+    ],
+    "tags": [
+      "ARP / Address Resolution Protocol",
+      "ADCU"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch08-003",
+    "chapterId": "ch08",
+    "subchapterId": "ch08-s1",
+    "knowledgePointIds": [
+      "TCP SYN sequence"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "TCP SYN sequence",
+    "question": "客户端 SYN 的 Seq=100，服务器正常 SYN+ACK 中对应 ACK 应为多少？",
+    "options": [
+      {
+        "id": "A",
+        "text": "200"
+      },
+      {
+        "id": "B",
+        "text": "0"
+      },
+      {
+        "id": "C",
+        "text": "101"
+      },
+      {
+        "id": "D",
+        "text": "100"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "SYN 消耗一个序列号，所以对 Seq=100 的 SYN 确认为 101。实际初始序号并不是标准规定的固定 100。",
+    "optionExplanations": {
+      "A": "不能按任意数据长度推算尚未发送的数据。",
+      "B": "ACK 不是总固定为零。",
+      "C": "SYN 消耗一个序列号，所以对 Seq=100 的 SYN 确认为 101。实际初始序号并不是标准规定的固定 100。",
+      "D": "SYN 本身占用一个序号。"
+    },
+    "engineeringContext": "抓包确认握手与丢包重传。",
+    "commonMistakes": [
+      "忽略 SYN/FIN 在序号空间的占用。"
+    ],
+    "terminology": [
+      {
+        "term": "TCP SYN sequence",
+        "fullName": "TCP SYN sequence",
+        "definition": "SYN 消耗一个序列号，所以对 Seq=100 的 SYN 确认为 101。"
+      }
+    ],
+    "references": [
+      {
+        "title": "IETF RFC 9293: TCP",
+        "url": "https://www.rfc-editor.org/rfc/rfc9293.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch08-004"
+    ],
+    "tags": [
+      "TCP SYN sequence",
+      "ADCU"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch08-004",
+    "chapterId": "ch08",
+    "subchapterId": "ch08-s1",
+    "knowledgePointIds": [
+      "UDP datagram"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "UDP datagram",
+    "question": "哪种表述准确描述 UDP 本身？",
+    "options": [
+      {
+        "id": "A",
+        "text": "不含端口字段"
+      },
+      {
+        "id": "B",
+        "text": "保留数据报边界，但不保证送达与顺序"
+      },
+      {
+        "id": "C",
+        "text": "自动保证可靠且按序交付"
+      },
+      {
+        "id": "D",
+        "text": "自动为应用建立安全会话"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "UDP 是数据报传输协议。应用若需要丢包检测、时序约束或可靠交付，需另行设计相应机制。",
+    "optionExplanations": {
+      "A": "UDP 头包含源端口和目的端口。",
+      "B": "UDP 是数据报传输协议。应用若需要丢包检测、时序约束或可靠交付，需另行设计相应机制。",
+      "C": "UDP 没有 TCP 的可靠重传与排序机制。",
+      "D": "UDP 本身不提供认证加密。"
+    },
+    "engineeringContext": "SOME/IP over UDP 的超时与丢包处理。",
+    "commonMistakes": [
+      "把 UDP checksum 当成交付保证。"
+    ],
+    "terminology": [
+      {
+        "term": "UDP datagram",
+        "fullName": "UDP datagram",
+        "definition": "UDP 是数据报传输协议。"
+      }
+    ],
+    "references": [
+      {
+        "title": "IETF RFC 768: UDP",
+        "url": "https://www.rfc-editor.org/rfc/rfc768.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch08-005"
+    ],
+    "tags": [
+      "UDP datagram",
+      "ADCU"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch08-005",
+    "chapterId": "ch08",
+    "subchapterId": "ch08-s1",
+    "knowledgePointIds": [
+      "IPv4 gateway"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "IPv4 gateway",
+    "question": "主机 192.0.2.10/24 发往 198.51.100.20，下一跳 MAC 通常属于谁？",
+    "options": [
+      {
+        "id": "A",
+        "text": "配置的本地默认网关"
+      },
+      {
+        "id": "B",
+        "text": "最终远端服务器"
+      },
+      {
+        "id": "C",
+        "text": "DNS 服务器"
+      },
+      {
+        "id": "D",
+        "text": "任意广播 MAC"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "IP 目的地址仍为远端地址，本地链路目的 MAC 指向下一跳路由器。例子使用文档地址，不代表量产 ECU 地址。",
+    "optionExplanations": {
+      "A": "IP 目的地址仍为远端地址，本地链路目的 MAC 指向下一跳路由器。例子使用文档地址，不代表量产 ECU 地址。",
+      "B": "远端服务器不在本地二层广播域。",
+      "C": "DNS 不是所有流量的默认转发设备。",
+      "D": "普通单播 IP 流量不会始终以广播 MAC 发送。"
+    },
+    "engineeringContext": "分析路由正确但 ARP 无响应的诊断连接。",
+    "commonMistakes": [
+      "混淆端到端 IP 地址和逐跳 MAC 地址。"
+    ],
+    "terminology": [
+      {
+        "term": "IPv4 gateway",
+        "fullName": "IPv4 gateway",
+        "definition": "IP 目的地址仍为远端地址，本地链路目的 MAC 指向下一跳路由器。"
+      }
+    ],
+    "references": [
+      {
+        "title": "IETF RFC 791: Internet Protocol",
+        "url": "https://www.rfc-editor.org/rfc/rfc791.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch08-006"
+    ],
+    "tags": [
+      "IPv4 gateway",
+      "ADCU"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch08-006",
+    "chapterId": "ch08",
+    "subchapterId": "ch08-s1",
+    "knowledgePointIds": [
+      "TCP receive window"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "TCP receive window",
+    "question": "TCP 接收窗口主要向发送端表达什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "以太网物理速率"
+      },
+      {
+        "id": "B",
+        "text": "应用业务成功码"
+      },
+      {
+        "id": "C",
+        "text": "诊断服务安全等级"
+      },
+      {
+        "id": "D",
+        "text": "接收端当前可接收的数据空间"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "接收窗口用于流量控制，避免发送方淹没接收缓冲区；它与拥塞控制窗口不是同一变量。",
+    "optionExplanations": {
+      "A": "窗口大小不是 PHY 速率。",
+      "B": "TCP 不理解 UDS 业务语义。",
+      "C": "TCP 窗口不表示 SecurityAccess 状态。",
+      "D": "接收窗口用于流量控制，避免发送方淹没接收缓冲区；它与拥塞控制窗口不是同一变量。"
+    },
+    "engineeringContext": "刷写期间 Zero Window 可提示接收处理或缓冲压力。",
+    "commonMistakes": [
+      "把接收窗口和拥塞窗口混为一谈。"
+    ],
+    "terminology": [
+      {
+        "term": "TCP receive window",
+        "fullName": "TCP receive window",
+        "definition": "接收窗口用于流量控制，避免发送方淹没接收缓冲区；它与拥塞控制窗口不是同一变量。"
+      }
+    ],
+    "references": [
+      {
+        "title": "IETF RFC 9293: TCP",
+        "url": "https://www.rfc-editor.org/rfc/rfc9293.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch08-007"
+    ],
+    "tags": [
+      "TCP receive window",
+      "ADCU"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch08-007",
+    "chapterId": "ch08",
+    "subchapterId": "ch08-s1",
+    "knowledgePointIds": [
+      "ICMP vs TCP service"
+    ],
+    "type": "single",
+    "difficulty": 3,
+    "title": "ICMP vs TCP service",
+    "question": "Ping 成功但 TCP 连接诊断端口被拒绝，最合理判断是？",
+    "options": [
+      {
+        "id": "A",
+        "text": "UDS 已返回肯定响应"
+      },
+      {
+        "id": "B",
+        "text": "所有端口必然开放"
+      },
+      {
+        "id": "C",
+        "text": "IP 可达不等于目标 TCP 服务正在监听"
+      },
+      {
+        "id": "D",
+        "text": "网线一定断开"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Ping 只验证特定 ICMP 交互。TCP RST、超时和 TLS 错误需要分别分析监听、访问策略和服务启动状态。",
+    "optionExplanations": {
+      "A": "ICMP 并非 UDS 应用响应。",
+      "B": "主机可按端口独立监听或过滤。",
+      "C": "Ping 只验证特定 ICMP 交互。TCP RST、超时和 TLS 错误需要分别分析监听、访问策略和服务启动状态。",
+      "D": "既然 ICMP 有响应，不能直接断言链路断开。"
+    },
+    "engineeringContext": "DoIP 故障分层定位。",
+    "commonMistakes": [
+      "用 Ping 成功替代应用协议验证。"
+    ],
+    "terminology": [
+      {
+        "term": "ICMP vs TCP service",
+        "fullName": "ICMP vs TCP service",
+        "definition": "Ping 只验证特定 ICMP 交互。"
+      }
+    ],
+    "references": [
+      {
+        "title": "IETF RFC 9293: TCP",
+        "url": "https://www.rfc-editor.org/rfc/rfc9293.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch08-008"
+    ],
+    "tags": [
+      "ICMP vs TCP service",
+      "ADCU"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch08-008",
+    "chapterId": "ch08",
+    "subchapterId": "ch08-s1",
+    "knowledgePointIds": [
+      "TCP checksum"
+    ],
+    "type": "single",
+    "difficulty": 4,
+    "title": "TCP checksum",
+    "question": "抓包显示发送方向 checksum incorrect，但对端正常接收，优先排查什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "直接关闭诊断安全认证"
+      },
+      {
+        "id": "B",
+        "text": "抓包点与网卡 checksum offload"
+      },
+      {
+        "id": "C",
+        "text": "立刻认定线上每包损坏"
+      },
+      {
+        "id": "D",
+        "text": "忽略所有接收校验错误"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "主机在网卡完成 checksum offload 前捕获的报文可能显示未计算校验和。用外部抓包或关闭 offload 的对照实验区分观察伪象和真实错误。",
+    "optionExplanations": {
+      "A": "认证与 TCP offload 并非同一问题。",
+      "B": "主机在网卡完成 checksum offload 前捕获的报文可能显示未计算校验和。用外部抓包或关闭 offload 的对照实验区分观察伪象和真实错误。",
+      "C": "主机抓包可能发生在硬件填入校验和之前。",
+      "D": "真正线上错误仍需验证。"
+    },
+    "engineeringContext": "避免误判以太网硬件质量。",
+    "commonMistakes": [
+      "未说明抓包位置就把 Wireshark 红字作为根因。"
+    ],
+    "terminology": [
+      {
+        "term": "TCP checksum",
+        "fullName": "TCP checksum",
+        "definition": "主机在网卡完成 checksum offload 前捕获的报文可能显示未计算校验和。"
+      }
+    ],
+    "references": [
+      {
+        "title": "IETF RFC 9293: TCP",
+        "url": "https://www.rfc-editor.org/rfc/rfc9293.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch08-009"
+    ],
+    "tags": [
+      "TCP checksum",
+      "ADCU"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch08-009",
+    "chapterId": "ch08",
+    "subchapterId": "ch08-s1",
+    "knowledgePointIds": [
+      "Ethernet layered diagnosis"
+    ],
+    "type": "multiple",
+    "difficulty": 3,
+    "title": "Ethernet layered diagnosis",
+    "question": "链路 Up 但无法建立 TCP，哪些证据有助于继续缩小范围？（多选）",
+    "options": [
+      {
+        "id": "A",
+        "text": "检查本机地址/掩码/路由"
+      },
+      {
+        "id": "B",
+        "text": "检查 ARP 请求及回复"
+      },
+      {
+        "id": "C",
+        "text": "检查 SYN、SYN+ACK、RST"
+      },
+      {
+        "id": "D",
+        "text": "仅凭 Link Up 判定 UDS 故障"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "B",
+      "C"
+    ],
+    "explanation": "分层记录 PHY、二层邻居、IP 路由与 TCP 握手，不跳过尚无证据的层。",
+    "optionExplanations": {
+      "A": "错误路由可使流量根本不走目标接口。",
+      "B": "邻居解析可验证本地下一跳可达性。",
+      "C": "握手轨迹区分拒绝、丢包和正常建立。",
+      "D": "Link Up 只说明链路层部分状态，不能排除 IP/TCP 问题。"
+    },
+    "engineeringContext": "ADCU 冷启动网络联调。",
+    "commonMistakes": [
+      "把 Link Up 等同于端到端服务可用。"
+    ],
+    "terminology": [
+      {
+        "term": "Ethernet layered diagnosis",
+        "fullName": "Ethernet layered diagnosis",
+        "definition": "分层记录 PHY、二层邻居、IP 路由与 TCP 握手，不跳过尚无证据的层。"
+      }
+    ],
+    "references": [
+      {
+        "title": "IETF RFC 9293: TCP",
+        "url": "https://www.rfc-editor.org/rfc/rfc9293.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch08-010"
+    ],
+    "tags": [
+      "Ethernet layered diagnosis",
+      "ADCU"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch08-010",
+    "chapterId": "ch08",
+    "subchapterId": "ch08-s2",
+    "knowledgePointIds": [
+      "UDP application resilience"
+    ],
+    "type": "multiple",
+    "difficulty": 3,
+    "title": "UDP application resilience",
+    "question": "周期 UDP 状态报文要检测旧数据，哪些设计有帮助？（多选）",
+    "options": [
+      {
+        "id": "A",
+        "text": "应用计数器"
+      },
+      {
+        "id": "B",
+        "text": "接收时间与超时规则"
+      },
+      {
+        "id": "C",
+        "text": "配置数据有效性状态"
+      },
+      {
+        "id": "D",
+        "text": "只依赖以太网 FCS 就能检出陈旧数据"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "B",
+      "C"
+    ],
+    "explanation": "完整性、顺序和新鲜度是不同维度；教学方案仍需定义计数器回绕、重启和时钟边界。",
+    "optionExplanations": {
+      "A": "可检测跳号和部分乱序，但要定义回绕规则。",
+      "B": "可发现长时间无新数据。",
+      "C": "可区分数值有效和不可用。",
+      "D": "FCS 检测位错误，不提供业务新鲜度语义。"
+    },
+    "engineeringContext": "感知状态经以太网跨 ECU 传输。",
+    "commonMistakes": [
+      "把传输校验等同于端到端新鲜度。"
+    ],
+    "terminology": [
+      {
+        "term": "UDP application resilience",
+        "fullName": "UDP application resilience",
+        "definition": "完整性、顺序和新鲜度是不同维度；教学方案仍需定义计数器回绕、重启和时钟边界。"
+      }
+    ],
+    "references": [
+      {
+        "title": "IETF RFC 768: UDP",
+        "url": "https://www.rfc-editor.org/rfc/rfc768.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch08-011"
+    ],
+    "tags": [
+      "UDP application resilience",
+      "ADCU"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch08-011",
+    "chapterId": "ch08",
+    "subchapterId": "ch08-s2",
+    "knowledgePointIds": [
+      "TCP ACK semantics"
+    ],
+    "type": "boolean",
+    "difficulty": 2,
+    "title": "TCP ACK semantics",
+    "question": "TCP ACK 已确认诊断请求的所有字节，足以证明 ECU 已成功执行诊断服务。",
+    "options": [
+      {
+        "id": "A",
+        "text": "正确"
+      },
+      {
+        "id": "B",
+        "text": "错误"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "TCP ACK 证明传输层接收进度，不证明诊断应用接收、授权或执行成功；还需检查 UDS 响应。",
+    "optionExplanations": {
+      "A": "该断言不成立。TCP ACK 证明传输层接收进度，不证明诊断应用接收、授权或执行成功；还需检查 UDS 响应。",
+      "B": "TCP ACK 证明传输层接收进度，不证明诊断应用接收、授权或执行成功；还需检查 UDS 响应。"
+    },
+    "engineeringContext": "刷写成功判据分层。",
+    "commonMistakes": [
+      "把 TCP ACK 当成 UDS 肯定响应。"
+    ],
+    "terminology": [
+      {
+        "term": "TCP ACK semantics",
+        "fullName": "TCP ACK semantics",
+        "definition": "TCP ACK 证明传输层接收进度，不证明诊断应用接收、授权或执行成功；还需检查 UDS 响应。"
+      }
+    ],
+    "references": [
+      {
+        "title": "IETF RFC 9293: TCP",
+        "url": "https://www.rfc-editor.org/rfc/rfc9293.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch08-012"
+    ],
+    "tags": [
+      "TCP ACK semantics",
+      "ADCU"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch08-012",
+    "chapterId": "ch08",
+    "subchapterId": "ch08-s2",
+    "knowledgePointIds": [
+      "IPv4 same subnet"
+    ],
+    "type": "boolean",
+    "difficulty": 2,
+    "title": "IPv4 same subnet",
+    "question": "在本题无策略路由、无代理 ARP 的普通直连 /24 网络中，192.0.2.10 与 192.0.2.20 可以直接做邻居解析。",
+    "options": [
+      {
+        "id": "A",
+        "text": "正确"
+      },
+      {
+        "id": "B",
+        "text": "错误"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "两者与 255.255.255.0 按位与均得到 192.0.2.0，不必经默认网关转发。实际配置冲突仍可能导致通信失败。",
+    "optionExplanations": {
+      "A": "两者与 255.255.255.0 按位与均得到 192.0.2.0，不必经默认网关转发。实际配置冲突仍可能导致通信失败。",
+      "B": "否定该断言会忽略：两者与 255.255.255.0 按位与均得到 192.0.2.0，不必经默认网关转发。实际配置冲突仍可能导致通信失败。"
+    },
+    "engineeringContext": "教学子网判断。",
+    "commonMistakes": [
+      "只比较地址最后一段而不看掩码。"
+    ],
+    "terminology": [
+      {
+        "term": "IPv4 same subnet",
+        "fullName": "IPv4 same subnet",
+        "definition": "两者与 255.255.255.0 按位与均得到 192.0.2.0，不必经默认网关转发。"
+      }
+    ],
+    "references": [
+      {
+        "title": "IETF RFC 791: Internet Protocol",
+        "url": "https://www.rfc-editor.org/rfc/rfc791.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch08-013"
+    ],
+    "tags": [
+      "IPv4 same subnet",
+      "ADCU"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch08-013",
+    "chapterId": "ch08",
+    "subchapterId": "ch08-s2",
+    "knowledgePointIds": [
+      "IPv4 /26 host count"
+    ],
+    "type": "calculation",
+    "difficulty": 3,
+    "title": "IPv4 /26 host count",
+    "question": "普通 IPv4 /26 子网，排除网络地址和定向广播地址，可用主机地址有多少？仅输入数量。",
+    "options": [],
+    "correctAnswers": [
+      "62"
+    ],
+    "explanation": "主机位为 6，地址总数为 64，普通 /26 网络保留首尾两个地址，剩余 62。此公式不能机械用于 /31 点对点链路。",
+    "optionExplanations": {},
+    "engineeringContext": "规划测试台架地址池。",
+    "commonMistakes": [
+      "把所有前缀长度都套用减二规则。"
+    ],
+    "terminology": [
+      {
+        "term": "IPv4 /26 host count",
+        "fullName": "IPv4 /26 host count",
+        "definition": "主机位为 6，地址总数为 64，普通 /26 网络保留首尾两个地址，剩余 62。"
+      }
+    ],
+    "references": [
+      {
+        "title": "IETF RFC 791: Internet Protocol",
+        "url": "https://www.rfc-editor.org/rfc/rfc791.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch08-014"
+    ],
+    "tags": [
+      "IPv4 /26 host count",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "numericAnswer": 62,
+    "tolerance": 0.001,
+    "calculationFormula": "2^(32-26)-2"
+  },
+  {
+    "id": "ch08-014",
+    "chapterId": "ch08",
+    "subchapterId": "ch08-s2",
+    "knowledgePointIds": [
+      "TCP payload ACK"
+    ],
+    "type": "calculation",
+    "difficulty": 3,
+    "title": "TCP payload ACK",
+    "question": "已建立连接中，连续数据段 Seq=1000、负载 320 字节、无 SYN/FIN，且无缺口，累计 ACK 应为多少？",
+    "options": [],
+    "correctAnswers": [
+      "1320"
+    ],
+    "explanation": "TCP ACK 表示接收方期望的下一个序号；1000 到 1319 共 320 字节，下一序号是 1320。",
+    "optionExplanations": {},
+    "engineeringContext": "抓包核对数据确认范围。",
+    "commonMistakes": [
+      "把 ACK 写为最后一个已收字节序号。"
+    ],
+    "terminology": [
+      {
+        "term": "TCP payload ACK",
+        "fullName": "TCP payload ACK",
+        "definition": "TCP ACK 表示接收方期望的下一个序号；1000 到 1319 共 320 字节，下一序号是 1320。"
+      }
+    ],
+    "references": [
+      {
+        "title": "IETF RFC 9293: TCP",
+        "url": "https://www.rfc-editor.org/rfc/rfc9293.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch08-015"
+    ],
+    "tags": [
+      "TCP payload ACK",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "numericAnswer": 1320,
+    "tolerance": 0.001,
+    "calculationFormula": "ACK=Seq+payloadBytes"
+  },
+  {
+    "id": "ch08-015",
+    "chapterId": "ch08",
+    "subchapterId": "ch08-s2",
+    "knowledgePointIds": [
+      "VLAN isolation"
+    ],
+    "type": "scenario",
+    "difficulty": 3,
+    "title": "VLAN isolation",
+    "question": "两个 ECU 地址在同一子网，分别接交换机 VLAN 10 和 VLAN 20 的 access port。无路由时为何 ARP 失败？",
+    "options": [],
+    "correctAnswers": [
+      "地址相同子网不代表同一二层域。ARP 广播通常只在所属 VLAN 中转发；需核对 VLAN 成员、PVID、tag/untag 规则，再决定是否需要受控的三层连接。"
+    ],
+    "explanation": "地址相同子网不代表同一二层域。ARP 广播通常只在所属 VLAN 中转发；需核对 VLAN 成员、PVID、tag/untag 规则，再决定是否需要受控的三层连接。",
+    "optionExplanations": {},
+    "engineeringContext": "交换机配置教学案例，VLAN 号为假设。",
+    "commonMistakes": [
+      "通过给主机加更多 IP 来掩盖 VLAN 配置问题。"
+    ],
+    "terminology": [
+      {
+        "term": "VLAN isolation",
+        "fullName": "VLAN isolation",
+        "definition": "地址相同子网不代表同一二层域。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux bridge VLAN filtering",
+        "url": "https://docs.kernel.org/networking/bridge.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch08-016"
+    ],
+    "tags": [
+      "VLAN isolation",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "指出广播域分隔",
+      "核对端口 VLAN 配置",
+      "说明无路由时不能跨域"
+    ]
+  },
+  {
+    "id": "ch08-016",
+    "chapterId": "ch08",
+    "subchapterId": "ch08-s2",
+    "knowledgePointIds": [
+      "FDB learning"
+    ],
+    "type": "short",
+    "difficulty": 2,
+    "title": "FDB learning",
+    "question": "抓到交换机端口 A 发来源 MAC=X 的帧。交换机学习什么信息？未知目的单播通常如何处理？",
+    "options": [],
+    "correctAnswers": [
+      "学习源 MAC X 到入口端口 A 的映射，并关联 VLAN。目的 MAC 未命中时，通常在同 VLAN 允许转发的端口泛洪，排除入口；安全策略可限制这种行为。"
+    ],
+    "explanation": "学习源 MAC X 到入口端口 A 的映射，并关联 VLAN。目的 MAC 未命中时，通常在同 VLAN 允许转发的端口泛洪，排除入口；安全策略可限制这种行为。",
+    "optionExplanations": {},
+    "engineeringContext": "调试抓包看见多份未知单播。",
+    "commonMistakes": [
+      "以为交换机通过查看 IP 路由学习二层 FDB。"
+    ],
+    "terminology": [
+      {
+        "term": "FDB learning",
+        "fullName": "FDB learning",
+        "definition": "学习源 MAC X 到入口端口 A 的映射，并关联 VLAN。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux bridge documentation",
+        "url": "https://docs.kernel.org/networking/bridge.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch08-017"
+    ],
+    "tags": [
+      "FDB learning",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "学习源地址而非目的地址",
+      "说明 VLAN 作用域",
+      "说明未知单播与策略限制"
+    ]
+  },
+  {
+    "id": "ch08-017",
+    "chapterId": "ch08",
+    "subchapterId": "ch08-s2",
+    "knowledgePointIds": [
+      "MTU vs application size"
+    ],
+    "type": "short",
+    "difficulty": 3,
+    "title": "MTU vs application size",
+    "question": "DoIP 应用消息长 8 KiB，接口 MTU 1500，是否必须把接口 MTU 调到 8 KiB？",
+    "options": [],
+    "correctAnswers": [
+      "不必。TCP 可把字节流分段为适合路径的数据段，接收端应用按 DoIP 长度字段重组。需避免以 recv 大小作消息边界，并控制缓冲区上限和超时。"
+    ],
+    "explanation": "不必。TCP 可把字节流分段为适合路径的数据段，接收端应用按 DoIP 长度字段重组。需避免以 recv 大小作消息边界，并控制缓冲区上限和超时。",
+    "optionExplanations": {},
+    "engineeringContext": "大镜像传输。",
+    "commonMistakes": [
+      "把应用消息大小等同于单个 Ethernet 帧大小。"
+    ],
+    "terminology": [
+      {
+        "term": "MTU vs application size",
+        "fullName": "MTU vs application size",
+        "definition": "不必。"
+      }
+    ],
+    "references": [
+      {
+        "title": "IETF RFC 9293: TCP",
+        "url": "https://www.rfc-editor.org/rfc/rfc9293.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch08-018"
+    ],
+    "tags": [
+      "MTU vs application size",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "TCP 分段",
+      "应用按协议重组",
+      "边界与资源限制"
+    ]
+  },
+  {
+    "id": "ch08-018",
+    "chapterId": "ch08",
+    "subchapterId": "ch08-s2",
+    "knowledgePointIds": [
+      "PTP timestamp bias"
+    ],
+    "type": "short",
+    "difficulty": 4,
+    "title": "PTP timestamp bias",
+    "question": "时间同步偏差随负载增加。为什么只比较应用日志时间不足以定位 PTP 问题？",
+    "options": [],
+    "correctAnswers": [
+      "应用时间戳含调度和队列延迟，可能与硬件报文时间戳使用不同时间域。应核对硬件/软件时间戳路径、主时钟选择、链路不对称及负载下队列变化，用同一时基对齐证据。"
+    ],
+    "explanation": "应用时间戳含调度和队列延迟，可能与硬件报文时间戳使用不同时间域。应核对硬件/软件时间戳路径、主时钟选择、链路不对称及负载下队列变化，用同一时基对齐证据。",
+    "optionExplanations": {},
+    "engineeringContext": "传感器时间同步联调。",
+    "commonMistakes": [
+      "把日志打印时刻当成报文上线路径的精确时刻。"
+    ],
+    "terminology": [
+      {
+        "term": "PTP timestamp bias",
+        "fullName": "PTP timestamp bias",
+        "definition": "应用时间戳含调度和队列延迟，可能与硬件报文时间戳使用不同时间域。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux timestamping documentation",
+        "url": "https://docs.kernel.org/networking/timestamping.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch08-019"
+    ],
+    "tags": [
+      "PTP timestamp bias",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "区别时间戳位置",
+      "检查时钟域/主时钟",
+      "提出负载对照"
+    ]
+  },
+  {
+    "id": "ch08-019",
+    "chapterId": "ch08",
+    "subchapterId": "ch08-s3",
+    "knowledgePointIds": [
+      "100BASE-T1 PHY role"
+    ],
+    "type": "short",
+    "difficulty": 3,
+    "title": "100BASE-T1 PHY role",
+    "question": "100BASE-T1 链路训练失败时，为何应检查双方 PHY 的 master/slave 配置，而不是先改 TCP 端口？",
+    "options": [],
+    "correctAnswers": [
+      "PHY 链路训练在 TCP 之下。先核对器件资料、主从角色、时钟、电缆/连接器与链路状态寄存器，待物理链路稳定后再检查 IP 和端口；具体自动协商能力以 PHY 型号为准。"
+    ],
+    "explanation": "PHY 链路训练在 TCP 之下。先核对器件资料、主从角色、时钟、电缆/连接器与链路状态寄存器，待物理链路稳定后再检查 IP 和端口；具体自动协商能力以 PHY 型号为准。",
+    "optionExplanations": {},
+    "engineeringContext": "板间单对以太网 bring-up。",
+    "commonMistakes": [
+      "以为更改 UDP/TCP 端口能修复物理训练。"
+    ],
+    "terminology": [
+      {
+        "term": "100BASE-T1 PHY role",
+        "fullName": "100BASE-T1 PHY role",
+        "definition": "PHY 链路训练在 TCP 之下。"
+      }
+    ],
+    "references": [
+      {
+        "title": "TI DP83TC811-Q1 product documentation",
+        "url": "https://www.ti.com/product/DP83TC811-Q1"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch08-020"
+    ],
+    "tags": [
+      "100BASE-T1 PHY role",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "分层定位",
+      "主从/时钟/线缆",
+      "平台特性不能泛化"
+    ]
+  },
+  {
+    "id": "ch08-020",
+    "chapterId": "ch08",
+    "subchapterId": "ch08-s3",
+    "knowledgePointIds": [
+      "TCP retransmission evidence"
+    ],
+    "type": "troubleshooting",
+    "difficulty": 4,
+    "title": "TCP retransmission evidence",
+    "question": "抓包发现大量重复 ACK，可以直接断言 ECU PHY 损坏吗？给出排查证据。",
+    "options": [],
+    "correctAnswers": [
+      "不能。丢包、乱序、镜像丢包和接收端行为均可产生类似迹象。对比双端序列号、接口丢包/错误计数、交换机队列和带宽，并在同一时基下定位首次缺口。"
+    ],
+    "explanation": "不能。丢包、乱序、镜像丢包和接收端行为均可产生类似迹象。对比双端序列号、接口丢包/错误计数、交换机队列和带宽，并在同一时基下定位首次缺口。",
+    "optionExplanations": {},
+    "engineeringContext": "ADCU 大流量回灌测试。",
+    "commonMistakes": [
+      "看到重传即更换 PHY。"
+    ],
+    "terminology": [
+      {
+        "term": "TCP retransmission evidence",
+        "fullName": "TCP retransmission evidence",
+        "definition": "不能。"
+      }
+    ],
+    "references": [
+      {
+        "title": "IETF RFC 9293: TCP",
+        "url": "https://www.rfc-editor.org/rfc/rfc9293.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch08-021"
+    ],
+    "tags": [
+      "TCP retransmission evidence",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "不把现象等同根因",
+      "双端序列号证据",
+      "接口与队列计数"
+    ]
+  },
+  {
+    "id": "ch08-021",
+    "chapterId": "ch08",
+    "subchapterId": "ch08-s3",
+    "knowledgePointIds": [
+      "Port mirroring limitations"
+    ],
+    "type": "short",
+    "difficulty": 4,
+    "title": "Port mirroring limitations",
+    "question": "镜像口 1 Gbit/s，同时汇聚多个 1 Gbit/s 端口，抓包里丢帧是否代表业务链路一定丢帧？",
+    "options": [],
+    "correctAnswers": [
+      "不能。镜像出口可能过订阅，复制流量先在观测路径丢失。检查镜像带宽、SPAN 方向和交换机计数，缩小镜像范围或使用足够带宽的 TAP 进行对照。"
+    ],
+    "explanation": "不能。镜像出口可能过订阅，复制流量先在观测路径丢失。检查镜像带宽、SPAN 方向和交换机计数，缩小镜像范围或使用足够带宽的 TAP 进行对照。",
+    "optionExplanations": {},
+    "engineeringContext": "多摄像头流量抓包。",
+    "commonMistakes": [
+      "未检查观测链路容量就计算业务丢包率。"
+    ],
+    "terminology": [
+      {
+        "term": "Port mirroring limitations",
+        "fullName": "Port mirroring limitations",
+        "definition": "不能。"
+      }
+    ],
+    "references": [
+      {
+        "title": "IETF RFC 9293: TCP",
+        "url": "https://www.rfc-editor.org/rfc/rfc9293.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch08-022"
+    ],
+    "tags": [
+      "Port mirroring limitations",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "镜像口过订阅",
+      "观测路径与业务路径区别",
+      "可验证对照方案"
+    ]
+  },
+  {
+    "id": "ch08-022",
+    "chapterId": "ch08",
+    "subchapterId": "ch08-s3",
+    "knowledgePointIds": [
+      "Ethernet packet analysis"
+    ],
+    "type": "ethernet",
+    "difficulty": 3,
+    "title": "Ethernet packet analysis",
+    "question": "教学抓包：ARP who-has 192.0.2.1 tell 192.0.2.10 重复出现，没有 ARP reply，也没有 SYN 上线。应先检查什么？",
+    "options": [],
+    "correctAnswers": [
+      "优先检查下一跳 IP 是否正确、网关供电/接口、VLAN 与本地掩码路由。邻居 MAC 尚未获得，TCP SYN 可能仍在主机队列；此时直接调整 UDS 超时缺乏依据。"
+    ],
+    "explanation": "优先检查下一跳 IP 是否正确、网关供电/接口、VLAN 与本地掩码路由。邻居 MAC 尚未获得，TCP SYN 可能仍在主机队列；此时直接调整 UDS 超时缺乏依据。",
+    "optionExplanations": {},
+    "engineeringContext": "示例地址仅供教学。",
+    "commonMistakes": [
+      "将尚未发出的 SYN 超时解释为 ECU UDS 不支持。"
+    ],
+    "terminology": [
+      {
+        "term": "Ethernet packet analysis",
+        "fullName": "Ethernet packet analysis",
+        "definition": "优先检查下一跳 IP 是否正确、网关供电/接口、VLAN 与本地掩码路由。"
+      }
+    ],
+    "references": [
+      {
+        "title": "IETF RFC 826: ARP",
+        "url": "https://www.rfc-editor.org/rfc/rfc826.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch08-023"
+    ],
+    "tags": [
+      "Ethernet packet analysis",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "识别 ARP 阶段阻塞",
+      "列出下一跳/VLAN证据",
+      "避免跨层猜测"
+    ],
+    "packetData": "ARP: who-has 192.0.2.1 tell 192.0.2.10\nARP: no reply"
+  },
+  {
+    "id": "ch08-023",
+    "chapterId": "ch08",
+    "subchapterId": "ch08-s3",
+    "knowledgePointIds": [
+      "IPv6 scope"
+    ],
+    "type": "short",
+    "difficulty": 2,
+    "title": "IPv6 scope",
+    "question": "链路本地 IPv6 地址 fe80::1 在不同接口都存在时，连接为何可能需要接口 scope？",
+    "options": [],
+    "correctAnswers": [
+      "链路本地地址仅在相应链路内有效，同一数值可在不同链路复用。接口索引或 zone 标识消除目标链路歧义；不能把链路本地地址当作可经普通路由跨网访问的全局地址。"
+    ],
+    "explanation": "链路本地地址仅在相应链路内有效，同一数值可在不同链路复用。接口索引或 zone 标识消除目标链路歧义；不能把链路本地地址当作可经普通路由跨网访问的全局地址。",
+    "optionExplanations": {},
+    "engineeringContext": "多网卡台架工具。",
+    "commonMistakes": [
+      "认为 IPv6 地址字符串天然全局唯一。"
+    ],
+    "terminology": [
+      {
+        "term": "IPv6 scope",
+        "fullName": "IPv6 scope",
+        "definition": "链路本地地址仅在相应链路内有效，同一数值可在不同链路复用。"
+      }
+    ],
+    "references": [
+      {
+        "title": "IETF RFC 4007 IPv6 scoped address architecture",
+        "url": "https://www.rfc-editor.org/rfc/rfc4007.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch08-024"
+    ],
+    "tags": [
+      "IPv6 scope",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "地址作用域",
+      "接口 zone 区分",
+      "不能默认跨网路由"
+    ]
+  },
+  {
+    "id": "ch08-024",
+    "chapterId": "ch08",
+    "subchapterId": "ch08-s3",
+    "knowledgePointIds": [
+      "Network recovery requirement"
+    ],
+    "type": "requirement",
+    "difficulty": 4,
+    "title": "Network recovery requirement",
+    "question": "把“网络恢复应很快”改写为可验证的需求，应明确什么？",
+    "options": [],
+    "correctAnswers": [
+      "定义故障类型、恢复触发事件、链路/IP/服务各自的可用判据、计时起止点、上限、重试预算和失败反应。数值由项目分析确定，并为拔线、交换机重启、服务重启分别编写测试。"
+    ],
+    "explanation": "定义故障类型、恢复触发事件、链路/IP/服务各自的可用判据、计时起止点、上限、重试预算和失败反应。数值由项目分析确定，并为拔线、交换机重启、服务重启分别编写测试。",
+    "optionExplanations": {},
+    "engineeringContext": "ADCU 以太网恢复需求评审。",
+    "commonMistakes": [
+      "用一个未定义起点的“恢复时间”覆盖所有协议层。"
+    ],
+    "terminology": [
+      {
+        "term": "Network recovery requirement",
+        "fullName": "Network recovery requirement",
+        "definition": "定义故障类型、恢复触发事件、链路/IP/服务各自的可用判据、计时起止点、上限、重试预算和失败反应。"
+      }
+    ],
+    "references": [
+      {
+        "title": "IETF RFC 9293: TCP",
+        "url": "https://www.rfc-editor.org/rfc/rfc9293.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch08-025"
+    ],
+    "tags": [
+      "Network recovery requirement",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "触发与状态判据",
+      "计时/失败边界",
+      "区分故障与测试场景"
+    ]
+  },
+  {
+    "id": "ch08-025",
+    "chapterId": "ch08",
+    "subchapterId": "ch08-s3",
+    "knowledgePointIds": [
+      "EtherType and IP protocol"
+    ],
+    "type": "ethernet",
+    "difficulty": 2,
+    "title": "EtherType and IP protocol",
+    "question": "Ethernet EtherType=0x0800 与 IPv4 Protocol=6 分别表达什么？",
+    "options": [],
+    "correctAnswers": [
+      "0x0800 表明以太网负载为 IPv4；IPv4 Protocol=6 表明其上层为 TCP。两个字段位于不同封装层，TCP 目的端口还需要进一步解析才能判断候选应用服务。"
+    ],
+    "explanation": "0x0800 表明以太网负载为 IPv4；IPv4 Protocol=6 表明其上层为 TCP。两个字段位于不同封装层，TCP 目的端口还需要进一步解析才能判断候选应用服务。",
+    "optionExplanations": {},
+    "engineeringContext": "原始报文解析。",
+    "commonMistakes": [
+      "把 EtherType 直接解释成 TCP 端口。"
+    ],
+    "terminology": [
+      {
+        "term": "EtherType and IP protocol",
+        "fullName": "EtherType and IP protocol",
+        "definition": "0x0800 表明以太网负载为 IPv4；IPv4 Protocol=6 表明其上层为 TCP。"
+      }
+    ],
+    "references": [
+      {
+        "title": "IETF RFC 791: Internet Protocol",
+        "url": "https://www.rfc-editor.org/rfc/rfc791.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch08-001"
+    ],
+    "tags": [
+      "EtherType and IP protocol",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "正确识别两层字段",
+      "按封装逐层解析",
+      "端口不等于服务执行成功"
+    ],
+    "packetData": "EtherType: 0800\nIPv4 Protocol: 06"
+  },
+  {
+    "id": "ch08-026",
+    "chapterId": "ch08",
+    "subchapterId": "ch08-s1",
+    "knowledgePointIds": [
+      "MAC"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "MAC · Media Access Control",
+    "question": "以太网语境中的 MAC 全称及所属功能层，哪项正确？",
+    "options": [
+      {
+        "id": "A",
+        "text": "Media Access Control，数据链路层的介质访问控制"
+      },
+      {
+        "id": "B",
+        "text": "Memory Access Controller，管理虚拟地址"
+      },
+      {
+        "id": "C",
+        "text": "Media Access Control，直接解释 UDS DID"
+      },
+      {
+        "id": "D",
+        "text": "Message Authentication Code，以太网帧访问子层"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Ethernet MAC 负责链路层帧相关功能；PHY 负责物理信号。密码学 Message Authentication Code 与这里的 MAC 应依语境区分。",
+    "optionExplanations": {
+      "A": "Ethernet MAC 负责链路层帧相关功能；PHY 负责物理信号。密码学 Message Authentication Code 与这里的 MAC 应依语境区分。",
+      "B": "内存访问控制不是 Ethernet MAC 的全称或协议职责。",
+      "C": "DID 解释属于诊断应用，MAC 不理解该业务。",
+      "D": "密码学 MAC 是同缩写异义，不能替代本题链路层术语。"
+    },
+    "engineeringContext": "阅读 ADCU 框图时，区分 SoC MAC、外置 PHY 与安全模块。",
+    "commonMistakes": [
+      "将“Memory Access Controller，管理虚拟地址”当作答案：内存访问控制不是 Ethernet MAC 的全称或协议职责。"
+    ],
+    "terminology": [
+      {
+        "term": "MAC",
+        "fullName": "Media Access Control",
+        "definition": "Ethernet MAC 负责链路层帧相关功能；PHY 负责物理信号。密码学 Message Authentication Code 与这里的 MAC 应依语境区分。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux kernel: Ethernet Bridging",
+        "url": "https://docs.kernel.org/networking/bridge.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch08-027"
+    ],
+    "tags": [
+      "MAC",
+      "ADCU",
+      "基础扩展"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch08-027",
+    "chapterId": "ch08",
+    "subchapterId": "ch08-s1",
+    "knowledgePointIds": [
+      "MDI"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "MDI · Medium Dependent Interface",
+    "question": "在车载以太网 PHY 数据手册中，MDI 指向哪类接口？",
+    "options": [
+      {
+        "id": "A",
+        "text": "MAC 与 PHY 之间的数字接口"
+      },
+      {
+        "id": "B",
+        "text": "PHY 面向传输介质的一侧接口"
+      },
+      {
+        "id": "C",
+        "text": "软件 socket 接口"
+      },
+      {
+        "id": "D",
+        "text": "PHY 的寄存器管理接口 MDIO"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "MDI 是 Medium Dependent Interface，关联 PHY 的介质侧引脚与电气连接；不能与名称相近的 MII/MDIO 混淆。",
+    "optionExplanations": {
+      "A": "该侧常见 MII/RMII/RGMII，而非 MDI。",
+      "B": "MDI 是 Medium Dependent Interface，关联 PHY 的介质侧引脚与电气连接；不能与名称相近的 MII/MDIO 混淆。",
+      "C": "socket 是操作系统提供的通信抽象。",
+      "D": "管理接口与连接线对的介质接口不同。"
+    },
+    "engineeringContext": "检查双绞线连接、ESD 保护与 PHY 管理寄存器时先确定接口边界。",
+    "commonMistakes": [
+      "将“MAC 与 PHY 之间的数字接口”当作答案：该侧常见 MII/RMII/RGMII，而非 MDI。"
+    ],
+    "terminology": [
+      {
+        "term": "MDI",
+        "fullName": "Medium Dependent Interface",
+        "definition": "MDI 是 Medium Dependent Interface，关联 PHY 的介质侧引脚与电气连接；不能与名称相近的 MII/MDIO 混淆。"
+      }
+    ],
+    "references": [
+      {
+        "title": "TI DP83TC812R-Q1 automotive Ethernet PHY datasheet",
+        "url": "https://www.ti.com/lit/ds/symlink/dp83tc812r-q1.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch08-028"
+    ],
+    "tags": [
+      "MDI",
+      "ADCU",
+      "基础扩展"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch08-028",
+    "chapterId": "ch08",
+    "subchapterId": "ch08-s1",
+    "knowledgePointIds": [
+      "MII"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "MII · Media Independent Interface",
+    "question": "MII 家族接口通常连接哪两个功能块？",
+    "options": [
+      {
+        "id": "A",
+        "text": "PHY 与整车双绞线"
+      },
+      {
+        "id": "B",
+        "text": "IP 应用与 TCP socket"
+      },
+      {
+        "id": "C",
+        "text": "Ethernet MAC 与 PHY"
+      },
+      {
+        "id": "D",
+        "text": "两个 UDS 诊断会话"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "MII 表示 Media Independent Interface。不同变体使用不同引脚数、时钟与速率约束，不能仅凭名称互换引脚连接。",
+    "optionExplanations": {
+      "A": "双绞线连接在 PHY 的介质侧。",
+      "B": "这是软件网络栈 API 边界。",
+      "C": "MII 表示 Media Independent Interface。不同变体使用不同引脚数、时钟与速率约束，不能仅凭名称互换引脚连接。",
+      "D": "诊断会话不是硬件接口端点。"
+    },
+    "engineeringContext": "将 SoC 的 RGMII 配置与实际 PHY 数字接口及板级时序核对。",
+    "commonMistakes": [
+      "将“PHY 与整车双绞线”当作答案：双绞线连接在 PHY 的介质侧。"
+    ],
+    "terminology": [
+      {
+        "term": "MII",
+        "fullName": "Media Independent Interface",
+        "definition": "MII 表示 Media Independent Interface。不同变体使用不同引脚数、时钟与速率约束，不能仅凭名称互换引脚连接。"
+      }
+    ],
+    "references": [
+      {
+        "title": "TI DP83TC812R-Q1 automotive Ethernet PHY datasheet",
+        "url": "https://www.ti.com/lit/ds/symlink/dp83tc812r-q1.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch08-029"
+    ],
+    "tags": [
+      "MII",
+      "ADCU",
+      "基础扩展"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch08-029",
+    "chapterId": "ch08",
+    "subchapterId": "ch08-s1",
+    "knowledgePointIds": [
+      "MDIO"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "MDIO · Management Data Input/Output",
+    "question": "MDIO / MDC 最典型的用途是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "承载每一字节以太网业务帧"
+      },
+      {
+        "id": "B",
+        "text": "给 CAN 总线发送显性位"
+      },
+      {
+        "id": "C",
+        "text": "替代所有 PHY 参考时钟"
+      },
+      {
+        "id": "D",
+        "text": "管理和读取 PHY 寄存器"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "MDIO 是管理数据线，MDC 是管理时钟。读取链路状态和配置寄存器与业务数据收发是不同路径。",
+    "optionExplanations": {
+      "A": "业务帧经 MAC–PHY 数据接口传递。",
+      "B": "这是 CAN 收发器的电气语义。",
+      "C": "管理时钟不能任意替代数据通路时钟。",
+      "D": "MDIO 是管理数据线，MDC 是管理时钟。读取链路状态和配置寄存器与业务数据收发是不同路径。"
+    },
+    "engineeringContext": "链路未建立时可先确认 MDIO 能否读到器件标识和有效状态。",
+    "commonMistakes": [
+      "将“承载每一字节以太网业务帧”当作答案：业务帧经 MAC–PHY 数据接口传递。"
+    ],
+    "terminology": [
+      {
+        "term": "MDIO",
+        "fullName": "Management Data Input/Output",
+        "definition": "MDIO 是管理数据线，MDC 是管理时钟。读取链路状态和配置寄存器与业务数据收发是不同路径。"
+      }
+    ],
+    "references": [
+      {
+        "title": "TI DP83TC812R-Q1 automotive Ethernet PHY datasheet",
+        "url": "https://www.ti.com/lit/ds/symlink/dp83tc812r-q1.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch08-030"
+    ],
+    "tags": [
+      "MDIO",
+      "ADCU",
+      "基础扩展"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch08-030",
+    "chapterId": "ch08",
+    "subchapterId": "ch08-s1",
+    "knowledgePointIds": [
+      "PCP"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "PCP · Priority Code Point",
+    "question": "802.1Q TCI 中的 PCP 主要表达什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "帧的优先级标记"
+      },
+      {
+        "id": "B",
+        "text": "VLAN 的完整网络地址"
+      },
+      {
+        "id": "C",
+        "text": "TCP 目的端口"
+      },
+      {
+        "id": "D",
+        "text": "端到端加密密钥编号"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "PCP 为 3 位优先级码点，可参与交换机流量类别映射。实际排队及调度由配置决定，标高优先级不自动保证截止时间。",
+    "optionExplanations": {
+      "A": "PCP 为 3 位优先级码点，可参与交换机流量类别映射。实际排队及调度由配置决定，标高优先级不自动保证截止时间。",
+      "B": "VLAN ID 由 VID 字段表达，PCP 不是地址。",
+      "C": "传输层端口不在 VLAN TCI 中。",
+      "D": "PCP 不是安全认证字段。"
+    },
+    "engineeringContext": "将关键控制流的 PCP 与交换机队列映射及整形策略共同评审。",
+    "commonMistakes": [
+      "将“VLAN 的完整网络地址”当作答案：VLAN ID 由 VID 字段表达，PCP 不是地址。"
+    ],
+    "terminology": [
+      {
+        "term": "PCP",
+        "fullName": "Priority Code Point",
+        "definition": "PCP 为 3 位优先级码点，可参与交换机流量类别映射。实际排队及调度由配置决定，标高优先级不自动保证截止时间。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux kernel: Ethernet Bridging",
+        "url": "https://docs.kernel.org/networking/bridge.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch08-031"
+    ],
+    "tags": [
+      "PCP",
+      "ADCU",
+      "基础扩展"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch08-031",
+    "chapterId": "ch08",
+    "subchapterId": "ch08-s1",
+    "knowledgePointIds": [
+      "DEI"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "DEI · Drop Eligible Indicator",
+    "question": "802.1Q 的 DEI 英文含义及用途，哪项正确？",
+    "options": [
+      {
+        "id": "A",
+        "text": "Diagnostic Event Identifier，指定 DTC"
+      },
+      {
+        "id": "B",
+        "text": "Drop Eligible Indicator，指示拥塞情况下的丢弃资格"
+      },
+      {
+        "id": "C",
+        "text": "Data Encryption Indicator，保证帧已加密"
+      },
+      {
+        "id": "D",
+        "text": "Destination Ethernet Interface，指定出端口"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "DEI 是 VLAN 标签中的一位标记，可被拥塞处理策略使用。DEI=0 也不构成无丢包保证。",
+    "optionExplanations": {
+      "A": "诊断事件标识不是 VLAN 标签的位语义。",
+      "B": "DEI 是 VLAN 标签中的一位标记，可被拥塞处理策略使用。DEI=0 也不构成无丢包保证。",
+      "C": "DEI 不表示加密状态。",
+      "D": "交换机按查表和配置选出端口，DEI 不是出端口编号。"
+    },
+    "engineeringContext": "分析拥塞丢包时，把帧标记与实际队列阈值、丢弃策略一起看。",
+    "commonMistakes": [
+      "将“Diagnostic Event Identifier，指定 DTC”当作答案：诊断事件标识不是 VLAN 标签的位语义。"
+    ],
+    "terminology": [
+      {
+        "term": "DEI",
+        "fullName": "Drop Eligible Indicator",
+        "definition": "DEI 是 VLAN 标签中的一位标记，可被拥塞处理策略使用。DEI=0 也不构成无丢包保证。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux kernel: Ethernet Bridging",
+        "url": "https://docs.kernel.org/networking/bridge.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch08-032"
+    ],
+    "tags": [
+      "DEI",
+      "ADCU",
+      "基础扩展"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch08-032",
+    "chapterId": "ch08",
+    "subchapterId": "ch08-s1",
+    "knowledgePointIds": [
+      "PVID"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "PVID · Port VLAN Identifier",
+    "question": "交换机配置里的 PVID 通常用于什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "为每个 ECU 分配 IPv4 地址"
+      },
+      {
+        "id": "B",
+        "text": "指定所有 TCP 连接的源端口"
+      },
+      {
+        "id": "C",
+        "text": "给端口接收的未标记流量赋予默认 VLAN 归属"
+      },
+      {
+        "id": "D",
+        "text": "规定网络中全部帧都必须去标签"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "PVID 是端口默认 VLAN 标识，影响未标记入帧的分类。它不是自动跨 VLAN 路由，也不单独决定出口标签策略。",
+    "optionExplanations": {
+      "A": "IP 地址分配属于 DHCP 或静态配置。",
+      "B": "PVID 不是传输层端口。",
+      "C": "PVID 是端口默认 VLAN 标识，影响未标记入帧的分类。它不是自动跨 VLAN 路由，也不单独决定出口标签策略。",
+      "D": "出端口打标策略仍需单独配置。"
+    },
+    "engineeringContext": "台架终端发 untagged 帧时，用入端口 PVID 检查其实际广播域。",
+    "commonMistakes": [
+      "将“为每个 ECU 分配 IPv4 地址”当作答案：IP 地址分配属于 DHCP 或静态配置。"
+    ],
+    "terminology": [
+      {
+        "term": "PVID",
+        "fullName": "Port VLAN Identifier",
+        "definition": "PVID 是端口默认 VLAN 标识，影响未标记入帧的分类。它不是自动跨 VLAN 路由，也不单独决定出口标签策略。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux kernel: Ethernet Bridging",
+        "url": "https://docs.kernel.org/networking/bridge.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch08-033"
+    ],
+    "tags": [
+      "PVID",
+      "ADCU",
+      "基础扩展"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch08-033",
+    "chapterId": "ch08",
+    "subchapterId": "ch08-s1",
+    "knowledgePointIds": [
+      "802.1Q Tag"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "802.1Q Tag · IEEE 802.1Q VLAN Tag",
+    "question": "抓包中的 tagged Ethernet frame 与 untagged frame 最直接的结构差别是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "tagged 帧必然使用 IPv6"
+      },
+      {
+        "id": "B",
+        "text": "untagged 帧没有 MAC 地址"
+      },
+      {
+        "id": "C",
+        "text": "untagged 帧一定不属于任何 VLAN"
+      },
+      {
+        "id": "D",
+        "text": "tagged 帧包含 802.1Q 标签字段"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "802.1Q 标签增加 VLAN/优先级信息。终端看到无标签，不代表交换机内部没有 VLAN 分类。",
+    "optionExplanations": {
+      "A": "标签与承载 IPv4/IPv6 并非一一对应。",
+      "B": "两者仍有以太网源与目的地址。",
+      "C": "交换机可按 PVID 将未标记帧归入 VLAN。",
+      "D": "802.1Q 标签增加 VLAN/优先级信息。终端看到无标签，不代表交换机内部没有 VLAN 分类。"
+    },
+    "engineeringContext": "定位标签不匹配时，需要说明抓包点位于打标前还是剥标后。",
+    "commonMistakes": [
+      "将“tagged 帧必然使用 IPv6”当作答案：标签与承载 IPv4/IPv6 并非一一对应。"
+    ],
+    "terminology": [
+      {
+        "term": "802.1Q Tag",
+        "fullName": "IEEE 802.1Q VLAN Tag",
+        "definition": "802.1Q 标签增加 VLAN/优先级信息。终端看到无标签，不代表交换机内部没有 VLAN 分类。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux kernel: Ethernet Bridging",
+        "url": "https://docs.kernel.org/networking/bridge.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch08-034"
+    ],
+    "tags": [
+      "802.1Q Tag",
+      "ADCU",
+      "基础扩展"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch08-034",
+    "chapterId": "ch08",
+    "subchapterId": "ch08-s1",
+    "knowledgePointIds": [
+      "Trunk Port"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Trunk Port · VLAN Trunk Port",
+    "question": "工程中把交换机端口称为 VLAN trunk，最常见的含义是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "该链路可承载多个 VLAN 的流量，通常通过标签区分"
+      },
+      {
+        "id": "B",
+        "text": "链路只能有一个目的 MAC"
+      },
+      {
+        "id": "C",
+        "text": "该端口一定实现 IP 路由"
+      },
+      {
+        "id": "D",
+        "text": "该端口必然关闭所有 VLAN 标签"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Trunk 是常见交换机配置术语，不同设备的 native VLAN、允许列表和出口打标语义应查实际手册。",
+    "optionExplanations": {
+      "A": "Trunk 是常见交换机配置术语，不同设备的 native VLAN、允许列表和出口打标语义应查实际手册。",
+      "B": "trunk 不限制为一个链路层终点。",
+      "C": "二层 trunk 本身不等于三层路由器。",
+      "D": "多 VLAN 常用标签区分，native VLAN 规则另需配置。"
+    },
+    "engineeringContext": "连接 ADCU 与中央网关时，两端须核对允许 VLAN 列表和标签规则。",
+    "commonMistakes": [
+      "将“链路只能有一个目的 MAC”当作答案：trunk 不限制为一个链路层终点。"
+    ],
+    "terminology": [
+      {
+        "term": "Trunk Port",
+        "fullName": "VLAN Trunk Port",
+        "definition": "Trunk 是常见交换机配置术语，不同设备的 native VLAN、允许列表和出口打标语义应查实际手册。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux kernel: Ethernet Bridging",
+        "url": "https://docs.kernel.org/networking/bridge.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch08-035"
+    ],
+    "tags": [
+      "Trunk Port",
+      "ADCU",
+      "基础扩展"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch08-035",
+    "chapterId": "ch08",
+    "subchapterId": "ch08-s1",
+    "knowledgePointIds": [
+      "Link Training"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Link Training · Ethernet PHY Link Training",
+    "question": "PHY 的 Link Training 更接近哪种过程？",
+    "options": [
+      {
+        "id": "A",
+        "text": "UDS 安全解锁的种子密钥运算"
+      },
+      {
+        "id": "B",
+        "text": "物理收发双方建立并调整可用链路的过程"
+      },
+      {
+        "id": "C",
+        "text": "SOME/IP 客户端订阅 Eventgroup"
+      },
+      {
+        "id": "D",
+        "text": "应用根据 VIN 选择升级包"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "链路训练属于 PHY 建链过程，不表示 IP 配置正确或上层应用已可用；具体训练机制取决于 PHY 类型。",
+    "optionExplanations": {
+      "A": "这是诊断应用授权过程。",
+      "B": "链路训练属于 PHY 建链过程，不表示 IP 配置正确或上层应用已可用；具体训练机制取决于 PHY 类型。",
+      "C": "这是服务发现层交互。",
+      "D": "这是升级业务选择逻辑。"
+    },
+    "engineeringContext": "上电联调先记录 PHY 建链进展，再检查 ARP、TCP 和诊断服务。",
+    "commonMistakes": [
+      "将“UDS 安全解锁的种子密钥运算”当作答案：这是诊断应用授权过程。"
+    ],
+    "terminology": [
+      {
+        "term": "Link Training",
+        "fullName": "Ethernet PHY Link Training",
+        "definition": "链路训练属于 PHY 建链过程，不表示 IP 配置正确或上层应用已可用；具体训练机制取决于 PHY 类型。"
+      }
+    ],
+    "references": [
+      {
+        "title": "TI DP83TC812R-Q1 automotive Ethernet PHY datasheet",
+        "url": "https://www.ti.com/lit/ds/symlink/dp83tc812r-q1.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch08-036"
+    ],
+    "tags": [
+      "Link Training",
+      "ADCU",
+      "基础扩展"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch08-036",
+    "chapterId": "ch08",
+    "subchapterId": "ch08-s1",
+    "knowledgePointIds": [
+      "Grandmaster"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Grandmaster · gPTP Grandmaster Clock",
+    "question": "gPTP 网络中的 Grandmaster 角色是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "每个 VLAN 的默认 IP 网关"
+      },
+      {
+        "id": "B",
+        "text": "所有视频流的 TCP 接收端"
+      },
+      {
+        "id": "C",
+        "text": "向同步域提供时间基准的主时钟角色"
+      },
+      {
+        "id": "D",
+        "text": "只能由 GNSS 接收器担任的硬件类型"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Grandmaster 表示同步域的时间来源角色。是否可追溯到 GNSS/UTC、选择策略和质量指标需由项目配置说明。",
+    "optionExplanations": {
+      "A": "时钟角色与 IP 路由角色可以由不同设备承担。",
+      "B": "时间同步并不定义应用流目的端。",
+      "C": "Grandmaster 表示同步域的时间来源角色。是否可追溯到 GNSS/UTC、选择策略和质量指标需由项目配置说明。",
+      "D": "Grandmaster 是时钟角色，具体来源依系统设计。"
+    },
+    "engineeringContext": "多传感器时间对齐时确认共同时间域和实际 Grandmaster 来源。",
+    "commonMistakes": [
+      "将“每个 VLAN 的默认 IP 网关”当作答案：时钟角色与 IP 路由角色可以由不同设备承担。"
+    ],
+    "terminology": [
+      {
+        "term": "Grandmaster",
+        "fullName": "gPTP Grandmaster Clock",
+        "definition": "Grandmaster 表示同步域的时间来源角色。是否可追溯到 GNSS/UTC、选择策略和质量指标需由项目配置说明。"
+      }
+    ],
+    "references": [
+      {
+        "title": "IEEE 802.1AS Timing and Synchronization",
+        "url": "https://www.ieee802.org/1/pages/802.1as.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch08-037"
+    ],
+    "tags": [
+      "Grandmaster",
+      "ADCU",
+      "基础扩展"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch08-037",
+    "chapterId": "ch08",
+    "subchapterId": "ch08-s1",
+    "knowledgePointIds": [
+      "TSN"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "TSN · Time-Sensitive Networking",
+    "question": "TSN 最准确的英文全称是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "Transport Session Numbering"
+      },
+      {
+        "id": "B",
+        "text": "Thermal Sensor Network"
+      },
+      {
+        "id": "C",
+        "text": "Trusted Secure Navigation"
+      },
+      {
+        "id": "D",
+        "text": "Time-Sensitive Networking"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "TSN 是面向时间敏感传输的一组 IEEE 802.1 机制，不是单一带宽规格。时间同步、调度和资源配置需要按所选机制设计。",
+    "optionExplanations": {
+      "A": "这不是 IEEE TSN 的名称。",
+      "B": "热传感网络不是该以太网标准族名称。",
+      "C": "TSN 本身不等于导航安全认证。",
+      "D": "TSN 是面向时间敏感传输的一组 IEEE 802.1 机制，不是单一带宽规格。时间同步、调度和资源配置需要按所选机制设计。"
+    },
+    "engineeringContext": "定义 ADCU 网络截止时间需求时，说明采用哪些 TSN 机制和配置假设。",
+    "commonMistakes": [
+      "将“Transport Session Numbering”当作答案：这不是 IEEE TSN 的名称。"
+    ],
+    "terminology": [
+      {
+        "term": "TSN",
+        "fullName": "Time-Sensitive Networking",
+        "definition": "TSN 是面向时间敏感传输的一组 IEEE 802.1 机制，不是单一带宽规格。时间同步、调度和资源配置需要按所选机制设计。"
+      }
+    ],
+    "references": [
+      {
+        "title": "IEEE Time-Sensitive Networking Task Group",
+        "url": "https://1.ieee802.org/tsn/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch08-038"
+    ],
+    "tags": [
+      "TSN",
+      "ADCU",
+      "基础扩展"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch08-038",
+    "chapterId": "ch08",
+    "subchapterId": "ch08-s1",
+    "knowledgePointIds": [
+      "TC10"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "TC10 · OPEN Alliance TC10 Sleep/Wakeup",
+    "question": "车载以太网语境中 TC10 Sleep/Wakeup 主要关联哪项能力？",
+    "options": [
+      {
+        "id": "A",
+        "text": "物理层相关的低功耗休眠与唤醒协作"
+      },
+      {
+        "id": "B",
+        "text": "给 TCP 连接自动加密"
+      },
+      {
+        "id": "C",
+        "text": "把全部 UDS 服务迁移为 UDP"
+      },
+      {
+        "id": "D",
+        "text": "用 DHCP 为休眠节点分配 ASIL"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "TC10 相关机制用于车载以太网休眠/唤醒；应检查具体 PHY 的支持、配置与系统电源协调，不能等同 Linux suspend 命令。",
+    "optionExplanations": {
+      "A": "TC10 相关机制用于车载以太网休眠/唤醒；应检查具体 PHY 的支持、配置与系统电源协调，不能等同 Linux suspend 命令。",
+      "B": "加密并非 TC10 的功能目标。",
+      "C": "TC10 不规定诊断应用传输替换。",
+      "D": "IP 地址与安全等级都不是这种能力的定义。"
+    },
+    "engineeringContext": "确认选型 PHY 与对端支持相容的低功耗状态及唤醒路径。",
+    "commonMistakes": [
+      "将“给 TCP 连接自动加密”当作答案：加密并非 TC10 的功能目标。"
+    ],
+    "terminology": [
+      {
+        "term": "TC10",
+        "fullName": "OPEN Alliance TC10 Sleep/Wakeup",
+        "definition": "TC10 相关机制用于车载以太网休眠/唤醒；应检查具体 PHY 的支持、配置与系统电源协调，不能等同 Linux suspend 命令。"
+      }
+    ],
+    "references": [
+      {
+        "title": "TI DP83TC812R-Q1 automotive Ethernet PHY datasheet",
+        "url": "https://www.ti.com/lit/ds/symlink/dp83tc812r-q1.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch08-039"
+    ],
+    "tags": [
+      "TC10",
+      "ADCU",
+      "基础扩展"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch08-039",
+    "chapterId": "ch08",
+    "subchapterId": "ch08-s2",
+    "knowledgePointIds": [
+      "BASE-T1 Rate"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "BASE-T1 Rate · Single-pair Automotive Ethernet",
+    "question": "仅比较标称链路速率，1000BASE-T1 与 100BASE-T1 的比值是多少？",
+    "options": [
+      {
+        "id": "A",
+        "text": "2 倍"
+      },
+      {
+        "id": "B",
+        "text": "10 倍"
+      },
+      {
+        "id": "C",
+        "text": "100 倍"
+      },
+      {
+        "id": "D",
+        "text": "两者都是 1000 Mbit/s"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "名称中的 100 与 1000 表示相应标称速率量级，应用有效吞吐仍低于链路速率并受封装、调度及实现约束。",
+    "optionExplanations": {
+      "A": "1000/100 为 10，不是 2。",
+      "B": "名称中的 100 与 1000 表示相应标称速率量级，应用有效吞吐仍低于链路速率并受封装、调度及实现约束。",
+      "C": "把数量级多算了一位。",
+      "D": "100BASE-T1 与 1000BASE-T1 标称速率不同。"
+    },
+    "engineeringContext": "评估传感器流接入时，先核对 PHY 能力，再计算业务及协议开销。",
+    "commonMistakes": [
+      "将“2 倍”当作答案：1000/100 为 10，不是 2。"
+    ],
+    "terminology": [
+      {
+        "term": "BASE-T1 Rate",
+        "fullName": "Single-pair Automotive Ethernet",
+        "definition": "名称中的 100 与 1000 表示相应标称速率量级，应用有效吞吐仍低于链路速率并受封装、调度及实现约束。"
+      }
+    ],
+    "references": [
+      {
+        "title": "TI DP83TC812R-Q1 automotive Ethernet PHY datasheet",
+        "url": "https://www.ti.com/lit/ds/symlink/dp83tc812r-q1.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch08-040"
+    ],
+    "tags": [
+      "BASE-T1 Rate",
+      "ADCU",
+      "接口分析"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch08-040",
+    "chapterId": "ch08",
+    "subchapterId": "ch08-s2",
+    "knowledgePointIds": [
+      "Priority-tagged Frame"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Priority-tagged Frame · IEEE 802.1Q VID 0",
+    "question": "一个 802.1Q 标签的 VID=0，应如何理解？",
+    "options": [
+      {
+        "id": "A",
+        "text": "普通 VLAN 0 可独立作为任意业务 VLAN"
+      },
+      {
+        "id": "B",
+        "text": "帧一定在整个网络被广播"
+      },
+      {
+        "id": "C",
+        "text": "优先级标签；VLAN 归属仍按适用入端口分类规则确定"
+      },
+      {
+        "id": "D",
+        "text": "说明该帧已通过端到端认证"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "VID=0 允许携带优先级信息而不以普通 VID 指定 VLAN；桥的 PVID 等分类规则仍然重要。",
+    "optionExplanations": {
+      "A": "VID 0 用于优先级标签语义，不是普通 VLAN 成员编号。",
+      "B": "VID 0 不等于广播目的 MAC。",
+      "C": "VID=0 允许携带优先级信息而不以普通 VID 指定 VLAN；桥的 PVID 等分类规则仍然重要。",
+      "D": "VLAN 字段不提供密码认证。"
+    },
+    "engineeringContext": "收到带 PCP 的 VID 0 帧时，检查入端口分类而非直接新建普通 VLAN 0。",
+    "commonMistakes": [
+      "将“普通 VLAN 0 可独立作为任意业务 VLAN”当作答案：VID 0 用于优先级标签语义，不是普通 VLAN 成员编号。"
+    ],
+    "terminology": [
+      {
+        "term": "Priority-tagged Frame",
+        "fullName": "IEEE 802.1Q VID 0",
+        "definition": "VID=0 允许携带优先级信息而不以普通 VID 指定 VLAN；桥的 PVID 等分类规则仍然重要。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux kernel: Ethernet Bridging",
+        "url": "https://docs.kernel.org/networking/bridge.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch08-041"
+    ],
+    "tags": [
+      "Priority-tagged Frame",
+      "ADCU",
+      "接口分析"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch08-041",
+    "chapterId": "ch08",
+    "subchapterId": "ch08-s2",
+    "knowledgePointIds": [
+      "Reserved VID"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Reserved VID · IEEE 802.1Q Reserved VLAN Identifier",
+    "question": "12 位 VID 字段中 0xFFF（4095）通常如何处理？",
+    "options": [
+      {
+        "id": "A",
+        "text": "正常业务 VLAN 的首选默认值"
+      },
+      {
+        "id": "B",
+        "text": "固定表示所有帧优先级最高"
+      },
+      {
+        "id": "C",
+        "text": "固定代表 IPv6 组播"
+      },
+      {
+        "id": "D",
+        "text": "保留值，不作为普通 VLAN ID 配置"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "12 位字段有 4096 种编码，但不能据此把 0 与 4095 都当普通业务 VLAN。要区分编码空间和可用标识范围。",
+    "optionExplanations": {
+      "A": "4095 不是普通可用 VLAN 标识。",
+      "B": "优先级由 PCP 表示。",
+      "C": "VID 不编码 IP 协议与组播地址类型。",
+      "D": "12 位字段有 4096 种编码，但不能据此把 0 与 4095 都当普通业务 VLAN。要区分编码空间和可用标识范围。"
+    },
+    "engineeringContext": "自动生成 VLAN 配置时加入保留值检查，避免位宽合法但配置非法。",
+    "commonMistakes": [
+      "将“正常业务 VLAN 的首选默认值”当作答案：4095 不是普通可用 VLAN 标识。"
+    ],
+    "terminology": [
+      {
+        "term": "Reserved VID",
+        "fullName": "IEEE 802.1Q Reserved VLAN Identifier",
+        "definition": "12 位字段有 4096 种编码，但不能据此把 0 与 4095 都当普通业务 VLAN。要区分编码空间和可用标识范围。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux kernel: Ethernet Bridging",
+        "url": "https://docs.kernel.org/networking/bridge.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch08-042"
+    ],
+    "tags": [
+      "Reserved VID",
+      "ADCU",
+      "接口分析"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch08-042",
+    "chapterId": "ch08",
+    "subchapterId": "ch08-s2",
+    "knowledgePointIds": [
+      "Unknown Unicast"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Unknown Unicast · Unknown Unicast Flooding",
+    "question": "无目的 MAC 表项且允许转发时，普通学习型桥如何处理未知单播？",
+    "options": [
+      {
+        "id": "A",
+        "text": "向适用 VLAN 内允许的其他端口泛洪"
+      },
+      {
+        "id": "B",
+        "text": "自动把原始目的 MAC 改为广播 MAC"
+      },
+      {
+        "id": "C",
+        "text": "按 IPv4 掩码计算下一跳 MAC"
+      },
+      {
+        "id": "D",
+        "text": "无论配置都只丢弃"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "未知单播泛洪与广播帧的目的地址不同；转发集合仍受 VLAN、端口状态和过滤策略限制。",
+    "optionExplanations": {
+      "A": "未知单播泛洪与广播帧的目的地址不同；转发集合仍受 VLAN、端口状态和过滤策略限制。",
+      "B": "泛洪复制帧，不要求改写其目的地址为广播。",
+      "C": "二层桥不靠该计算处理普通未知单播。",
+      "D": "泛洪可受配置限制，但不能把绝对丢弃当通用默认机制。"
+    },
+    "engineeringContext": "ECU 迁移端口后瞬时多口可见的单播，应结合 FDB 老化和学习记录解释。",
+    "commonMistakes": [
+      "将“自动把原始目的 MAC 改为广播 MAC”当作答案：泛洪复制帧，不要求改写其目的地址为广播。"
+    ],
+    "terminology": [
+      {
+        "term": "Unknown Unicast",
+        "fullName": "Unknown Unicast Flooding",
+        "definition": "未知单播泛洪与广播帧的目的地址不同；转发集合仍受 VLAN、端口状态和过滤策略限制。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux kernel: Ethernet Bridging",
+        "url": "https://docs.kernel.org/networking/bridge.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch08-043"
+    ],
+    "tags": [
+      "Unknown Unicast",
+      "ADCU",
+      "接口分析"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch08-043",
+    "chapterId": "ch08",
+    "subchapterId": "ch08-s2",
+    "knowledgePointIds": [
+      "IPv4 TTL"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "IPv4 TTL · Time To Live",
+    "question": "正常 IPv4 路由转发时，TTL 主要用于限制什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "应用等待诊断响应的 P2 时间"
+      },
+      {
+        "id": "B",
+        "text": "报文跨路由器转发的生存范围"
+      },
+      {
+        "id": "C",
+        "text": "TCP 可发送缓冲区字节数"
+      },
+      {
+        "id": "D",
+        "text": "以太网 PHY 训练次数"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "TTL 在路由处理时递减，耗尽时不能继续普通转发；它不是应用截止时间或网络延迟的直接测量值。",
+    "optionExplanations": {
+      "A": "IP TTL 与 UDS 定时器不是同一层。",
+      "B": "TTL 在路由处理时递减，耗尽时不能继续普通转发；它不是应用截止时间或网络延迟的直接测量值。",
+      "C": "这是窗口与缓冲管理问题。",
+      "D": "TTL 是 IP 头字段，不控制 PHY。"
+    },
+    "engineeringContext": "排查路由环路时检查 TTL 与 ICMP Time Exceeded，而非只延长诊断超时。",
+    "commonMistakes": [
+      "将“应用等待诊断响应的 P2 时间”当作答案：IP TTL 与 UDS 定时器不是同一层。"
+    ],
+    "terminology": [
+      {
+        "term": "IPv4 TTL",
+        "fullName": "Time To Live",
+        "definition": "TTL 在路由处理时递减，耗尽时不能继续普通转发；它不是应用截止时间或网络延迟的直接测量值。"
+      }
+    ],
+    "references": [
+      {
+        "title": "IETF RFC 791 Internet Protocol",
+        "url": "https://www.rfc-editor.org/rfc/rfc791.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch08-044"
+    ],
+    "tags": [
+      "IPv4 TTL",
+      "ADCU",
+      "接口分析"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch08-044",
+    "chapterId": "ch08",
+    "subchapterId": "ch08-s2",
+    "knowledgePointIds": [
+      "IPv4 DF"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "IPv4 DF · Do Not Fragment",
+    "question": "IPv4 报文设置 DF 且大于下一跳 MTU，路由器无法按原大小转发时，应如何理解？",
+    "options": [
+      {
+        "id": "A",
+        "text": "路由器必须忽略 DF 强制分片"
+      },
+      {
+        "id": "B",
+        "text": "TCP 必须立即改用 UDP"
+      },
+      {
+        "id": "C",
+        "text": "不能在该处按普通 IPv4 分片解决，需处理 MTU 相关错误"
+      },
+      {
+        "id": "D",
+        "text": "所有以太网设备自动提升 MTU"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "DF 约束分片，路径 MTU 发现依赖相关错误反馈和端系统处理；实际还需考虑 ICMP 过滤造成的黑洞。",
+    "optionExplanations": {
+      "A": "DF 明确限制分片，不能任意忽略。",
+      "B": "传输协议切换不是该 IP 错误的自动动作。",
+      "C": "DF 约束分片，路径 MTU 发现依赖相关错误反馈和端系统处理；实际还需考虑 ICMP 过滤造成的黑洞。",
+      "D": "MTU 取决于路径，不能假定沿途一致增加。"
+    },
+    "engineeringContext": "DoIP 大块传输卡住而小包正常时，检查 PMTU、DF 与错误反馈路径。",
+    "commonMistakes": [
+      "将“路由器必须忽略 DF 强制分片”当作答案：DF 明确限制分片，不能任意忽略。"
+    ],
+    "terminology": [
+      {
+        "term": "IPv4 DF",
+        "fullName": "Do Not Fragment",
+        "definition": "DF 约束分片，路径 MTU 发现依赖相关错误反馈和端系统处理；实际还需考虑 ICMP 过滤造成的黑洞。"
+      }
+    ],
+    "references": [
+      {
+        "title": "IETF RFC 791 Internet Protocol",
+        "url": "https://www.rfc-editor.org/rfc/rfc791.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch08-045"
+    ],
+    "tags": [
+      "IPv4 DF",
+      "ADCU",
+      "接口分析"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch08-045",
+    "chapterId": "ch08",
+    "subchapterId": "ch08-s2",
+    "knowledgePointIds": [
+      "TCP Half-close"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "TCP Half-close · TCP Half-closed Connection",
+    "question": "一端发送 FIN 后，在未关闭的反方向继续接收数据是否可能？",
+    "options": [
+      {
+        "id": "A",
+        "text": "不可能，FIN 自动擦除全部双向缓冲"
+      },
+      {
+        "id": "B",
+        "text": "只有 UDP 才存在这种语义"
+      },
+      {
+        "id": "C",
+        "text": "FIN 必然证明应用事务成功"
+      },
+      {
+        "id": "D",
+        "text": "可能；TCP 的两个数据方向可分别关闭"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "TCP 支持半关闭：一方结束发送后仍可接收另一方向的数据。应用应分别处理 EOF、发送失败与业务完成。",
+    "optionExplanations": {
+      "A": "FIN 关闭该方向字节流，不等于任意丢弃反向数据。",
+      "B": "UDP 没有 TCP FIN 的可靠流关闭语义。",
+      "C": "正常传输关闭不能证明业务结果。",
+      "D": "TCP 支持半关闭：一方结束发送后仍可接收另一方向的数据。应用应分别处理 EOF、发送失败与业务完成。"
+    },
+    "engineeringContext": "诊断客户端退出发送方向后，仍要依据协议规则读取最后响应和关闭事件。",
+    "commonMistakes": [
+      "将“不可能，FIN 自动擦除全部双向缓冲”当作答案：FIN 关闭该方向字节流，不等于任意丢弃反向数据。"
+    ],
+    "terminology": [
+      {
+        "term": "TCP Half-close",
+        "fullName": "TCP Half-closed Connection",
+        "definition": "TCP 支持半关闭：一方结束发送后仍可接收另一方向的数据。应用应分别处理 EOF、发送失败与业务完成。"
+      }
+    ],
+    "references": [
+      {
+        "title": "IETF RFC 9293 Transmission Control Protocol",
+        "url": "https://www.rfc-editor.org/rfc/rfc9293.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch08-046"
+    ],
+    "tags": [
+      "TCP Half-close",
+      "ADCU",
+      "接口分析"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch08-046",
+    "chapterId": "ch08",
+    "subchapterId": "ch08-s2",
+    "knowledgePointIds": [
+      "DSCP vs PCP"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "DSCP vs PCP · Differentiated Services Code Point / Priority Code Point",
+    "question": "DSCP 与 PCP 的主要层级区别是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "DSCP 是 IP 层标记，PCP 是 802.1Q 标签中的二层标记"
+      },
+      {
+        "id": "B",
+        "text": "两者是同一个物理位字段的不同名字"
+      },
+      {
+        "id": "C",
+        "text": "PCP 是 TCP 字节序号"
+      },
+      {
+        "id": "D",
+        "text": "DSCP 自动保证端到端实时截止时间"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "跨二层和三层边界时，QoS 标记是否保留或重映射必须由网络策略明确。相同数值不等于相同优先级语义。",
+    "optionExplanations": {
+      "A": "跨二层和三层边界时，QoS 标记是否保留或重映射必须由网络策略明确。相同数值不等于相同优先级语义。",
+      "B": "它们属于不同协议头，位宽和作用域也不同。",
+      "C": "TCP 序号不在 VLAN 标签中。",
+      "D": "标记需要策略映射和资源保障，不能单独保证期限。"
+    },
+    "engineeringContext": "评审从传感器 VLAN 到路由网关的优先级链路，逐点核对映射。",
+    "commonMistakes": [
+      "将“两者是同一个物理位字段的不同名字”当作答案：它们属于不同协议头，位宽和作用域也不同。"
+    ],
+    "terminology": [
+      {
+        "term": "DSCP vs PCP",
+        "fullName": "Differentiated Services Code Point / Priority Code Point",
+        "definition": "跨二层和三层边界时，QoS 标记是否保留或重映射必须由网络策略明确。相同数值不等于相同优先级语义。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux kernel: Ethernet Bridging",
+        "url": "https://docs.kernel.org/networking/bridge.html"
+      },
+      {
+        "title": "IETF RFC 791 Internet Protocol",
+        "url": "https://www.rfc-editor.org/rfc/rfc791.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch08-047"
+    ],
+    "tags": [
+      "DSCP vs PCP",
+      "ADCU",
+      "接口分析"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch08-047",
+    "chapterId": "ch08",
+    "subchapterId": "ch08-s2",
+    "knowledgePointIds": [
+      "VLAN TCI Mask"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "VLAN TCI Mask · Tag Control Information",
+    "question": "已知 16-bit TCI=0xB123，提取 VID 时应使用哪个掩码？",
+    "options": [
+      {
+        "id": "A",
+        "text": "0xE000"
+      },
+      {
+        "id": "B",
+        "text": "0x0FFF"
+      },
+      {
+        "id": "C",
+        "text": "0x1000"
+      },
+      {
+        "id": "D",
+        "text": "0xFFFF"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "TCI 的低 12 位为 VID，掩码 0x0FFF 将高位优先级和 DEI 清零；位宽和字段边界比十六进制显示分组更重要。",
+    "optionExplanations": {
+      "A": "该掩码保留 PCP，不是 VID。",
+      "B": "TCI 的低 12 位为 VID，掩码 0x0FFF 将高位优先级和 DEI 清零；位宽和字段边界比十六进制显示分组更重要。",
+      "C": "该掩码选 DEI 的一位。",
+      "D": "保留全部 TCI 会把 PCP/DEI 混入 VID。"
+    },
+    "engineeringContext": "编写交换机 trace 解析器时，用已知标签向量验证字段提取。",
+    "commonMistakes": [
+      "将“0xE000”当作答案：该掩码保留 PCP，不是 VID。"
+    ],
+    "terminology": [
+      {
+        "term": "VLAN TCI Mask",
+        "fullName": "Tag Control Information",
+        "definition": "TCI 的低 12 位为 VID，掩码 0x0FFF 将高位优先级和 DEI 清零；位宽和字段边界比十六进制显示分组更重要。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux kernel: Ethernet Bridging",
+        "url": "https://docs.kernel.org/networking/bridge.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch08-048"
+    ],
+    "tags": [
+      "VLAN TCI Mask",
+      "ADCU",
+      "接口分析"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch08-048",
+    "chapterId": "ch08",
+    "subchapterId": "ch08-s3",
+    "knowledgePointIds": [
+      "VLAN PCP Decode"
+    ],
+    "type": "calculation",
+    "difficulty": 3,
+    "title": "VLAN PCP Decode · Priority Code Point Extraction",
+    "question": "教学解析：802.1Q TCI=0xB123。PCP 占 bit15..13，DEI 占 bit12，VID 占 bit11..0。PCP 的十进制值是多少？",
+    "options": [],
+    "correctAnswers": [
+      "5"
+    ],
+    "explanation": "0xB123 的最高三位为二进制 101，因此 PCP=5。DEI=1、VID=0x123=291 是其他字段，不能并入 PCP。",
+    "optionExplanations": {},
+    "engineeringContext": "用原始 TCI 向量核查车载交换机优先级日志。",
+    "commonMistakes": [
+      "直接取最高十六进制位 B=11，忽略 PCP 只有三位。"
+    ],
+    "terminology": [
+      {
+        "term": "VLAN PCP Decode",
+        "fullName": "Priority Code Point Extraction",
+        "definition": "0xB123 的最高三位为二进制 101，因此 PCP=5。DEI=1、VID=0x123=291 是其他字段，不能并入 PCP。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux kernel: Ethernet Bridging",
+        "url": "https://docs.kernel.org/networking/bridge.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch08-049"
+    ],
+    "tags": [
+      "VLAN PCP Decode",
+      "ADCU",
+      "接口分析"
+    ],
+    "estimatedTime": 150,
+    "version": "1.1.0",
+    "verificationStatus": "verified",
+    "numericAnswer": 5,
+    "tolerance": 1e-06,
+    "calculationFormula": "PCP=(0xB123\\gg13)\\;\\&\\;7=5"
+  },
+  {
+    "id": "ch08-049",
+    "chapterId": "ch08",
+    "subchapterId": "ch08-s3",
+    "knowledgePointIds": [
+      "PHY Role Mismatch"
+    ],
+    "type": "troubleshooting",
+    "difficulty": 4,
+    "title": "PHY Role Mismatch · PHY Master/Slave Role Configuration",
+    "question": "教学台架两端 100BASE-T1 PHY 都被配置为强制 master，链路反复训练但不上线。制定证据驱动的排查步骤。",
+    "options": [],
+    "correctAnswers": [
+      "读取双方实际 master/slave 配置和状态；依器件手册设置相容角色；核查参考时钟、线对及信号质量；用单变量对照确认建链恢复。"
+    ],
+    "explanation": "“两端同为 master”是本题给定的可疑配置。先证实配置实际生效，不能把所有 Link Down 都归为角色错误；器件支持与具体建链规则以数据手册为准。",
+    "optionExplanations": {},
+    "engineeringContext": "ADCU 与网关冷启动 PHY 联调，建立寄存器配置和波形的对应证据。",
+    "commonMistakes": [
+      "只改 IP 地址或无证据反复重刷应用，跳过尚未建立的物理链路。"
+    ],
+    "terminology": [
+      {
+        "term": "PHY Role Mismatch",
+        "fullName": "PHY Master/Slave Role Configuration",
+        "definition": "“两端同为 master”是本题给定的可疑配置。先证实配置实际生效，不能把所有 Link Down 都归为角色错误；器件支持与具体建链规则以数据手册为准。"
+      }
+    ],
+    "references": [
+      {
+        "title": "TI DP83TC812R-Q1 automotive Ethernet PHY datasheet",
+        "url": "https://www.ti.com/lit/ds/symlink/dp83tc812r-q1.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch08-050"
+    ],
+    "tags": [
+      "PHY Role Mismatch",
+      "ADCU",
+      "接口分析"
+    ],
+    "estimatedTime": 150,
+    "version": "1.1.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "记录双方角色配置/状态和参考时钟",
+      "用相容角色作单变量对照",
+      "同时保留线束、复位和供电证据",
+      "以稳定 Link Up 及误码/帧计数验证，而非只看一次亮灯"
+    ]
+  },
+  {
+    "id": "ch08-050",
+    "chapterId": "ch08",
+    "subchapterId": "ch08-s3",
+    "knowledgePointIds": [
+      "TSN Acceptance Boundary"
+    ],
+    "type": "requirement",
+    "difficulty": 4,
+    "title": "TSN Acceptance Boundary · Time-Sensitive Networking Acceptance Criteria",
+    "question": "需求写“启用 TSN 后控制帧永不超时”。请指出不可验证之处并给出改写要素。",
+    "options": [],
+    "correctAnswers": [
+      "规定流量类别、流量包络、网络拓扑、调度/整形配置、时钟同步精度及故障假设；给出时延/抖动上界和丢包条件，明确测点与验收负载。"
+    ],
+    "explanation": "TSN 是可组合机制。没有资源、同步和负载假设，“启用”不足以推导端到端期限，也不能承诺任意故障下永不超时。",
+    "optionExplanations": {},
+    "engineeringContext": "为 ADCU 控制流制定网络性能接口合同。",
+    "commonMistakes": [
+      "把勾选 TSN 配置当成已经验证的确定性证明。"
+    ],
+    "terminology": [
+      {
+        "term": "TSN Acceptance Boundary",
+        "fullName": "Time-Sensitive Networking Acceptance Criteria",
+        "definition": "TSN 是可组合机制。没有资源、同步和负载假设，“启用”不足以推导端到端期限，也不能承诺任意故障下永不超时。"
+      }
+    ],
+    "references": [
+      {
+        "title": "IEEE Time-Sensitive Networking Task Group",
+        "url": "https://1.ieee802.org/tsn/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch08-026"
+    ],
+    "tags": [
+      "TSN Acceptance Boundary",
+      "ADCU",
+      "接口分析"
+    ],
+    "estimatedTime": 150,
+    "version": "1.1.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "指出绝对承诺缺少适用边界",
+      "量化端到端时延/抖动及测量起终点",
+      "列出同步、拓扑、调度和负载假设",
+      "定义故障/超载时的行为与测试证据"
+    ]
+  }
+]

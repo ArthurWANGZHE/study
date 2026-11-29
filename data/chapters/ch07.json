@@ -1,0 +1,3189 @@
+[
+  {
+    "id": "ch07-001",
+    "chapterId": "ch07",
+    "subchapterId": "ch07-s1",
+    "knowledgePointIds": [
+      "CAN Controller / Transceiver"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "CAN Controller / Transceiver",
+    "question": "CAN controller 与 transceiver 的典型分工是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "controller 处理协议位流/帧，transceiver 对接总线电气信号"
+      },
+      {
+        "id": "B",
+        "text": "transceiver 专门解析 OEM 的 DTC 业务含义"
+      },
+      {
+        "id": "C",
+        "text": "controller 就是双绞线连接器"
+      },
+      {
+        "id": "D",
+        "text": "两者都只负责供电稳压"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "控制器与收发器是不同功能块，可能集成在不同芯片；软件发送成功不代表外部电气路径正确。",
+    "optionExplanations": {
+      "A": "控制器与收发器是不同功能块，可能集成在不同芯片；软件发送成功不代表外部电气路径正确。",
+      "B": "业务诊断在更高层。",
+      "C": "控制器是协议功能，不是连接器。",
+      "D": "稳压属于电源电路。"
+    },
+    "engineeringContext": "ADCU 工程训练：CAN Controller / Transceiver。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "误选“transceiver 专门解析 OEM 的 DTC 业务含义”：业务诊断在更高层。"
+    ],
+    "terminology": [
+      {
+        "term": "CAN Controller / Transceiver",
+        "fullName": "CAN Controller / Transceiver",
+        "definition": "控制器与收发器是不同功能块，可能集成在不同芯片"
+      }
+    ],
+    "references": [
+      {
+        "title": "Kvaser: CAN protocol tutorial",
+        "url": "https://kvaser.com/can-protocol-tutorial/"
+      },
+      {
+        "title": "Kvaser: CAN frame types",
+        "url": "https://kvaser.com/canlib-webhelp/page_user_guide_can_frame_types_types.htm"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch07-002"
+    ],
+    "tags": [
+      "CAN Controller / Transceiver",
+      "single",
+      "ADCU"
+    ],
+    "estimatedTime": 45,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch07-002",
+    "chapterId": "ch07",
+    "subchapterId": "ch07-s1",
+    "knowledgePointIds": [
+      "CAN Arbitration"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "CAN Arbitration",
+    "question": "两个标准 CAN 数据帧同时参与仲裁，ID 分别 0x120 和 0x123。谁先获总线？",
+    "options": [
+      {
+        "id": "A",
+        "text": "先看载荷第一字节大小"
+      },
+      {
+        "id": "B",
+        "text": "0x120"
+      },
+      {
+        "id": "C",
+        "text": "0x123"
+      },
+      {
+        "id": "D",
+        "text": "两帧数据必然相互损坏"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "同格式仲裁中逐位比较，显性 0 压过隐性 1；0x120 在首次不同位发送显性位并继续。",
+    "optionExplanations": {
+      "A": "载荷不参与标识符仲裁。",
+      "B": "同格式仲裁中逐位比较，显性 0 压过隐性 1；0x120 在首次不同位发送显性位并继续。",
+      "C": "同格式下不能把大数值当作更高优先级。",
+      "D": "正常仲裁是非破坏性的，输方停止发送并等待。"
+    },
+    "engineeringContext": "ADCU 工程训练：CAN Arbitration。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "误选“0x123”：同格式下不能把大数值当作更高优先级。"
+    ],
+    "terminology": [
+      {
+        "term": "CAN Arbitration",
+        "fullName": "CAN Arbitration",
+        "definition": "同格式仲裁中逐位比较，显性 0 压过隐性 1"
+      }
+    ],
+    "references": [
+      {
+        "title": "Kvaser: CAN protocol tutorial",
+        "url": "https://kvaser.com/can-protocol-tutorial/"
+      },
+      {
+        "title": "Kvaser: CAN frame types",
+        "url": "https://kvaser.com/canlib-webhelp/page_user_guide_can_frame_types_types.htm"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch07-003"
+    ],
+    "tags": [
+      "CAN Arbitration",
+      "single",
+      "ADCU"
+    ],
+    "estimatedTime": 45,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch07-003",
+    "chapterId": "ch07",
+    "subchapterId": "ch07-s1",
+    "knowledgePointIds": [
+      "CAN ACK"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "CAN ACK",
+    "question": "发送端观察到 ACK slot 被置显性，能直接证明什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "所有 ECU 都已成功保存数据"
+      },
+      {
+        "id": "B",
+        "text": "诊断服务一定返回 positive response"
+      },
+      {
+        "id": "C",
+        "text": "至少一个其他节点正确接收了该帧"
+      },
+      {
+        "id": "D",
+        "text": "指定应用已执行控制命令"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "ACK 是链路层接收确认；不证明目标应用已处理，更不等于 UDS 正响应。",
+    "optionExplanations": {
+      "A": "不能据此证明全部节点或持久化。",
+      "B": "诊断结果属于更高协议层。",
+      "C": "ACK 是链路层接收确认；不证明目标应用已处理，更不等于 UDS 正响应。",
+      "D": "ACK 不包含应用执行结果。"
+    },
+    "engineeringContext": "ADCU 工程训练：CAN ACK。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "误选“指定应用已执行控制命令”：ACK 不包含应用执行结果。"
+    ],
+    "terminology": [
+      {
+        "term": "CAN ACK",
+        "fullName": "CAN ACK",
+        "definition": "ACK 是链路层接收确认"
+      }
+    ],
+    "references": [
+      {
+        "title": "Kvaser: CAN protocol tutorial",
+        "url": "https://kvaser.com/can-protocol-tutorial/"
+      },
+      {
+        "title": "Kvaser: CAN frame types",
+        "url": "https://kvaser.com/canlib-webhelp/page_user_guide_can_frame_types_types.htm"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch07-004"
+    ],
+    "tags": [
+      "CAN ACK",
+      "single",
+      "ADCU"
+    ],
+    "estimatedTime": 45,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch07-004",
+    "chapterId": "ch07",
+    "subchapterId": "ch07-s1",
+    "knowledgePointIds": [
+      "CAN Identifiers"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "CAN Identifiers",
+    "question": "标准帧与扩展帧的标识符位数分别是多少？",
+    "options": [
+      {
+        "id": "A",
+        "text": "8 bit 和 64 bit"
+      },
+      {
+        "id": "B",
+        "text": "16 bit 和 32 bit"
+      },
+      {
+        "id": "C",
+        "text": "两者都固定为 6 byte MAC"
+      },
+      {
+        "id": "D",
+        "text": "11 bit 和 29 bit"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "标识符位宽与 payload 长度不同；不能把 29 bit 当成数据字节数。",
+    "optionExplanations": {
+      "A": "8/64 常见于数据长度上限，不是 ID 位宽。",
+      "B": "不是 CAN 标准/扩展标识符宽度。",
+      "C": "CAN ID 不是 Ethernet MAC。",
+      "D": "标识符位宽与 payload 长度不同；不能把 29 bit 当成数据字节数。"
+    },
+    "engineeringContext": "ADCU 工程训练：CAN Identifiers。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "误选“8 bit 和 64 bit”：8/64 常见于数据长度上限，不是 ID 位宽。"
+    ],
+    "terminology": [
+      {
+        "term": "CAN Identifiers",
+        "fullName": "CAN Identifiers",
+        "definition": "标识符位宽与 payload 长度不同"
+      }
+    ],
+    "references": [
+      {
+        "title": "Kvaser: CAN protocol tutorial",
+        "url": "https://kvaser.com/can-protocol-tutorial/"
+      },
+      {
+        "title": "Kvaser: CAN frame types",
+        "url": "https://kvaser.com/canlib-webhelp/page_user_guide_can_frame_types_types.htm"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch07-005"
+    ],
+    "tags": [
+      "CAN Identifiers",
+      "single",
+      "ADCU"
+    ],
+    "estimatedTime": 45,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch07-005",
+    "chapterId": "ch07",
+    "subchapterId": "ch07-s1",
+    "knowledgePointIds": [
+      "CAN FD DLC"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "CAN FD DLC",
+    "question": "CAN FD 的 DLC=9 对应多少 byte 数据字段？",
+    "options": [
+      {
+        "id": "A",
+        "text": "12 byte"
+      },
+      {
+        "id": "B",
+        "text": "9 byte"
+      },
+      {
+        "id": "C",
+        "text": "16 byte"
+      },
+      {
+        "id": "D",
+        "text": "64 byte"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "CAN FD DLC 0–8 直接映射，9 开始采用离散长度；不能将 DLC 字段简单当字节数。",
+    "optionExplanations": {
+      "A": "CAN FD DLC 0–8 直接映射，9 开始采用离散长度；不能将 DLC 字段简单当字节数。",
+      "B": "CAN FD 不采用 9→9 映射。",
+      "C": "16 byte 对应 DLC=10。",
+      "D": "64 byte 对应 DLC=15。"
+    },
+    "engineeringContext": "ADCU 工程训练：CAN FD DLC。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "误选“9 byte”：CAN FD 不采用 9→9 映射。"
+    ],
+    "terminology": [
+      {
+        "term": "CAN FD DLC",
+        "fullName": "CAN FD DLC",
+        "definition": "CAN FD DLC 0–8 直接映射，9 开始采用离散长度"
+      }
+    ],
+    "references": [
+      {
+        "title": "Kvaser: CAN FD DLC table",
+        "url": "https://kvaser.com/about-can/can-fd-2/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch07-006"
+    ],
+    "tags": [
+      "CAN FD DLC",
+      "single",
+      "ADCU"
+    ],
+    "estimatedTime": 45,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch07-006",
+    "chapterId": "ch07",
+    "subchapterId": "ch07-s1",
+    "knowledgePointIds": [
+      "BRS"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "BRS",
+    "question": "CAN FD 中 BRS=1 的含义最接近哪项？",
+    "options": [
+      {
+        "id": "A",
+        "text": "关掉所有 CRC 检查"
+      },
+      {
+        "id": "B",
+        "text": "允许按配置在帧内切换到数据阶段位率"
+      },
+      {
+        "id": "C",
+        "text": "标识符立即变成 64 bit"
+      },
+      {
+        "id": "D",
+        "text": "强制所有网络使用 8 Mbit/s"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "仲裁和数据阶段可用不同位率；实际速率必须由全网及硬件共同配置，不由 BRS 单独给出数值。",
+    "optionExplanations": {
+      "A": "BRS 不表示取消错误校验。",
+      "B": "仲裁和数据阶段可用不同位率；实际速率必须由全网及硬件共同配置，不由 BRS 单独给出数值。",
+      "C": "ID 格式不是由 BRS 定义。",
+      "D": "位率是配置参数，不是通用固定值。"
+    },
+    "engineeringContext": "ADCU 工程训练：BRS。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "误选“标识符立即变成 64 bit”：ID 格式不是由 BRS 定义。"
+    ],
+    "terminology": [
+      {
+        "term": "BRS",
+        "fullName": "Bit Rate Switch",
+        "definition": "仲裁和数据阶段可用不同位率"
+      }
+    ],
+    "references": [
+      {
+        "title": "Kvaser: CAN protocol tutorial",
+        "url": "https://kvaser.com/can-protocol-tutorial/"
+      },
+      {
+        "title": "Kvaser: CAN frame types",
+        "url": "https://kvaser.com/canlib-webhelp/page_user_guide_can_frame_types_types.htm"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch07-007"
+    ],
+    "tags": [
+      "BRS",
+      "single",
+      "ADCU"
+    ],
+    "estimatedTime": 45,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch07-007",
+    "chapterId": "ch07",
+    "subchapterId": "ch07-s1",
+    "knowledgePointIds": [
+      "Error Passive"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Error Passive",
+    "question": "当 TEC=128、REC=0 且未达到 bus-off 条件时，节点属于哪个错误状态？",
+    "options": [
+      {
+        "id": "A",
+        "text": "Bus-off"
+      },
+      {
+        "id": "B",
+        "text": "必定永久断电"
+      },
+      {
+        "id": "C",
+        "text": "Error Passive"
+      },
+      {
+        "id": "D",
+        "text": "Error Active"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "任一错误计数达到 128 即进入 Error Passive；Bus-off 由 TEC 超过 255 触发。",
+    "optionExplanations": {
+      "A": "TEC 128 尚未达到超过 255 条件。",
+      "B": "错误状态不等同于电源状态。",
+      "C": "任一错误计数达到 128 即进入 Error Passive；Bus-off 由 TEC 超过 255 触发。",
+      "D": "TEC 已达到被动错误门限。"
+    },
+    "engineeringContext": "ADCU 工程训练：Error Passive。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "误选“Error Active”：TEC 已达到被动错误门限。"
+    ],
+    "terminology": [
+      {
+        "term": "Error Passive",
+        "fullName": "Error Passive",
+        "definition": "任一错误计数达到 128 即进入 Error Passive"
+      }
+    ],
+    "references": [
+      {
+        "title": "Kvaser: CAN protocol tutorial",
+        "url": "https://kvaser.com/can-protocol-tutorial/"
+      },
+      {
+        "title": "Kvaser: CAN frame types",
+        "url": "https://kvaser.com/canlib-webhelp/page_user_guide_can_frame_types_types.htm"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch07-008"
+    ],
+    "tags": [
+      "Error Passive",
+      "single",
+      "ADCU"
+    ],
+    "estimatedTime": 45,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch07-008",
+    "chapterId": "ch07",
+    "subchapterId": "ch07-s1",
+    "knowledgePointIds": [
+      "Bus-off"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Bus-off",
+    "question": "以下哪一条件直接对应传统 CAN bus-off 门限？",
+    "options": [
+      {
+        "id": "A",
+        "text": "REC=128 即必然 bus-off"
+      },
+      {
+        "id": "B",
+        "text": "CAN ID 大于 0x700"
+      },
+      {
+        "id": "C",
+        "text": "应用超时一次"
+      },
+      {
+        "id": "D",
+        "text": "TEC > 255"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Bus-off 与发送错误计数门限相关；REC 高不能直接当作 bus-off 判定，恢复还需区分协议与软件策略。",
+    "optionExplanations": {
+      "A": "REC 达门限可导致 Error Passive，非该 bus-off 条件。",
+      "B": "ID 数值不决定错误封锁状态。",
+      "C": "应用超时不是 controller bus-off 计数条件。",
+      "D": "Bus-off 与发送错误计数门限相关；REC 高不能直接当作 bus-off 判定，恢复还需区分协议与软件策略。"
+    },
+    "engineeringContext": "ADCU 工程训练：Bus-off。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "误选“REC=128 即必然 bus-off”：REC 达门限可导致 Error Passive，非该 bus-off 条件。"
+    ],
+    "terminology": [
+      {
+        "term": "Bus-off",
+        "fullName": "Bus-off",
+        "definition": "Bus-off 与发送错误计数门限相关"
+      }
+    ],
+    "references": [
+      {
+        "title": "Kvaser: CAN protocol tutorial",
+        "url": "https://kvaser.com/can-protocol-tutorial/"
+      },
+      {
+        "title": "Kvaser: CAN frame types",
+        "url": "https://kvaser.com/canlib-webhelp/page_user_guide_can_frame_types_types.htm"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch07-009"
+    ],
+    "tags": [
+      "Bus-off",
+      "single",
+      "ADCU"
+    ],
+    "estimatedTime": 45,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch07-009",
+    "chapterId": "ch07",
+    "subchapterId": "ch07-s1",
+    "knowledgePointIds": [
+      "CAN Bit Stuffing"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "CAN Bit Stuffing",
+    "question": "在 Classical CAN 采用动态位填充的区段，连续发送五个相同位后应如何处理？",
+    "options": [
+      {
+        "id": "A",
+        "text": "插入一个相反位"
+      },
+      {
+        "id": "B",
+        "text": "删除五个位以压缩"
+      },
+      {
+        "id": "C",
+        "text": "插入一个相同位"
+      },
+      {
+        "id": "D",
+        "text": "立即宣布应用诊断失败"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "填充提供边沿并帮助检错；该规则有适用区段，不能无条件套到整帧所有固定字段或 CAN FD CRC 细节。",
+    "optionExplanations": {
+      "A": "填充提供边沿并帮助检错；该规则有适用区段，不能无条件套到整帧所有固定字段或 CAN FD CRC 细节。",
+      "B": "接收端将无法保留原始数据。",
+      "C": "会继续加长同极性序列。",
+      "D": "填充是正常编码行为，不等同于业务错误。"
+    },
+    "engineeringContext": "ADCU 工程训练：CAN Bit Stuffing。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "误选“删除五个位以压缩”：接收端将无法保留原始数据。"
+    ],
+    "terminology": [
+      {
+        "term": "CAN Bit Stuffing",
+        "fullName": "CAN Bit Stuffing",
+        "definition": "填充提供边沿并帮助检错"
+      }
+    ],
+    "references": [
+      {
+        "title": "Kvaser: CAN protocol tutorial",
+        "url": "https://kvaser.com/can-protocol-tutorial/"
+      },
+      {
+        "title": "Kvaser: CAN frame types",
+        "url": "https://kvaser.com/canlib-webhelp/page_user_guide_can_frame_types_types.htm"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch07-010"
+    ],
+    "tags": [
+      "CAN Bit Stuffing",
+      "single",
+      "ADCU"
+    ],
+    "estimatedTime": 45,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch07-010",
+    "chapterId": "ch07",
+    "subchapterId": "ch07-s2",
+    "knowledgePointIds": [
+      "LIN Schedule"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "LIN Schedule",
+    "question": "LIN commander 的 schedule table 主要决定什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "以太网 VLAN 的 PCP 位"
+      },
+      {
+        "id": "B",
+        "text": "何时发送各帧 header 以组织总线通信"
+      },
+      {
+        "id": "C",
+        "text": "所有 responder 同时无限竞争 ID"
+      },
+      {
+        "id": "D",
+        "text": "CPU 虚拟内存页表"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "LIN 由 commander 调度 header，response 按帧定义由相应进程提供；不同于 CAN ID 竞争仲裁。",
+    "optionExplanations": {
+      "A": "不是 Ethernet 帧字段。",
+      "B": "LIN 由 commander 调度 header，response 按帧定义由相应进程提供；不同于 CAN ID 竞争仲裁。",
+      "C": "这是将 CAN 介质访问套到 LIN。",
+      "D": "不是内存映射表。"
+    },
+    "engineeringContext": "ADCU 工程训练：LIN Schedule。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "误选“所有 responder 同时无限竞争 ID”：这是将 CAN 介质访问套到 LIN。"
+    ],
+    "terminology": [
+      {
+        "term": "LIN Schedule",
+        "fullName": "LIN Schedule",
+        "definition": "LIN 由 commander 调度 header，response 按帧定义由相应进程提供"
+      }
+    ],
+    "references": [
+      {
+        "title": "Microchip: LIN commander and responder",
+        "url": "https://onlinedocs.microchip.com/oxy/GUID-D6315DA4-4399-4D39-80F4-F1F66A173640-en-US-4/GUID-3C5E0112-DE30-4F38-A65C-84B378E658CE.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch07-011"
+    ],
+    "tags": [
+      "LIN Schedule",
+      "single",
+      "ADCU"
+    ],
+    "estimatedTime": 45,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch07-011",
+    "chapterId": "ch07",
+    "subchapterId": "ch07-s2",
+    "knowledgePointIds": [
+      "CAN Physical Debug"
+    ],
+    "type": "multiple",
+    "difficulty": 3,
+    "title": "CAN Physical Debug",
+    "question": "【多选】高速 CAN 间歇误码，应收集哪些证据？",
+    "options": [
+      {
+        "id": "A",
+        "text": "只看应用界面是否刷新"
+      },
+      {
+        "id": "B",
+        "text": "CAN_H/CAN_L 波形、端接与支线拓扑"
+      },
+      {
+        "id": "C",
+        "text": "假定所有 bitrate 相同即可忽略 sample point"
+      },
+      {
+        "id": "D",
+        "text": "TEC/REC、错误帧和控制器位时序配置"
+      }
+    ],
+    "correctAnswers": [
+      "B",
+      "D"
+    ],
+    "explanation": "差分波形与错误状态可定位电气/位时序问题；应同时保存配置、拓扑与事件时间。",
+    "optionExplanations": {
+      "A": "界面仅是最终现象。",
+      "B": "物理证据影响信号完整性。",
+      "C": "采样位置和传播预算也影响通信。",
+      "D": "错误演化和配置可建立故障相关性。"
+    },
+    "engineeringContext": "ADCU 工程训练：CAN Physical Debug。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "忽略题设适用条件：应同时保存配置、拓扑与事件时间。"
+    ],
+    "terminology": [
+      {
+        "term": "CAN Physical Debug",
+        "fullName": "CAN Physical Debug",
+        "definition": "差分波形与错误状态可定位电气/位时序问题"
+      }
+    ],
+    "references": [
+      {
+        "title": "Kvaser: CAN protocol tutorial",
+        "url": "https://kvaser.com/can-protocol-tutorial/"
+      },
+      {
+        "title": "Kvaser: CAN frame types",
+        "url": "https://kvaser.com/canlib-webhelp/page_user_guide_can_frame_types_types.htm"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch07-012"
+    ],
+    "tags": [
+      "CAN Physical Debug",
+      "multiple",
+      "ADCU"
+    ],
+    "estimatedTime": 45,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch07-012",
+    "chapterId": "ch07",
+    "subchapterId": "ch07-s2",
+    "knowledgePointIds": [
+      "CAN FD Remote Frame"
+    ],
+    "type": "boolean",
+    "difficulty": 2,
+    "title": "CAN FD Remote Frame",
+    "question": "【判断】CAN FD 数据帧可像 Classical CAN 一样使用 RTR 发出 remote frame。",
+    "options": [
+      {
+        "id": "A",
+        "text": "正确"
+      },
+      {
+        "id": "B",
+        "text": "错误"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "CAN FD 不采用 Classical CAN remote frame 机制；请求/响应通常由高层协议定义。",
+    "optionExplanations": {
+      "A": "将 Classical CAN 的 RTR 用法直接移植到 CAN FD。",
+      "B": "需区分两种帧格式及其控制字段。"
+    },
+    "engineeringContext": "ADCU 工程训练：CAN FD Remote Frame。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "忽略题设适用条件：请求/响应通常由高层协议定义。"
+    ],
+    "terminology": [
+      {
+        "term": "CAN FD Remote Frame",
+        "fullName": "CAN FD Remote Frame",
+        "definition": "CAN FD 不采用 Classical CAN remote frame 机制"
+      }
+    ],
+    "references": [
+      {
+        "title": "Kvaser: CAN FD protocol",
+        "url": "https://kvaser.com/can-fd-protocol-tutorial/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch07-013"
+    ],
+    "tags": [
+      "CAN FD Remote Frame",
+      "boolean",
+      "ADCU"
+    ],
+    "estimatedTime": 45,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch07-013",
+    "chapterId": "ch07",
+    "subchapterId": "ch07-s2",
+    "knowledgePointIds": [
+      "DLC"
+    ],
+    "type": "fill",
+    "difficulty": 1,
+    "title": "DLC",
+    "question": "DBC 是用来描述 CAN 报文与信号的数据库格式。填写术语 DLC 的英文全称。",
+    "options": [],
+    "correctAnswers": [
+      "data length code"
+    ],
+    "explanation": "DLC 是 Data Length Code；DBC 中的信号布局、factor、offset 与 DLC 不是同一个概念。",
+    "optionExplanations": {},
+    "engineeringContext": "ADCU 工程训练：DLC。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "忽略题设适用条件：DBC 中的信号布局、factor、offset 与 DLC 不是同一个概念。"
+    ],
+    "terminology": [
+      {
+        "term": "DLC",
+        "fullName": "Data Length Code",
+        "definition": "DLC 是 Data Length Code"
+      }
+    ],
+    "references": [
+      {
+        "title": "Kvaser: CAN protocol tutorial",
+        "url": "https://kvaser.com/can-protocol-tutorial/"
+      },
+      {
+        "title": "Kvaser: CAN frame types",
+        "url": "https://kvaser.com/canlib-webhelp/page_user_guide_can_frame_types_types.htm"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch07-014"
+    ],
+    "tags": [
+      "DLC",
+      "fill",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch07-014",
+    "chapterId": "ch07",
+    "subchapterId": "ch07-s2",
+    "knowledgePointIds": [
+      "CAN Bit Timing"
+    ],
+    "type": "calculation",
+    "difficulty": 3,
+    "title": "CAN Bit Timing",
+    "question": "教学控制器时钟 80 MHz，BRP=8，每位 20 TQ，约定 TQ=BRP/fclk。bitrate 多少 kbit/s？（仅输入数值，单位 kbit/s）",
+    "options": [],
+    "correctAnswers": [
+      "500"
+    ],
+    "explanation": "80 MHz/(8×20)=500000 bit/s=500 kbit/s；实际寄存器编码可能是值减一，需按控制器手册转换。",
+    "optionExplanations": {},
+    "engineeringContext": "ADCU 工程训练：CAN Bit Timing。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "忽略题设适用条件：实际寄存器编码可能是值减一，需按控制器手册转换。"
+    ],
+    "terminology": [
+      {
+        "term": "CAN Bit Timing",
+        "fullName": "CAN Bit Timing",
+        "definition": "80 MHz/(8×20)=500000 bit/s=500 kbit/s"
+      }
+    ],
+    "references": [
+      {
+        "title": "Kvaser: CAN protocol tutorial",
+        "url": "https://kvaser.com/can-protocol-tutorial/"
+      },
+      {
+        "title": "Kvaser: CAN frame types",
+        "url": "https://kvaser.com/canlib-webhelp/page_user_guide_can_frame_types_types.htm"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch07-015"
+    ],
+    "tags": [
+      "CAN Bit Timing",
+      "calculation",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "numericAnswer": 500,
+    "tolerance": 1e-06,
+    "calculationFormula": "bitrate = 80×10^6/(8×20)"
+  },
+  {
+    "id": "ch07-015",
+    "chapterId": "ch07",
+    "subchapterId": "ch07-s2",
+    "knowledgePointIds": [
+      "CAN Sample Point"
+    ],
+    "type": "calculation",
+    "difficulty": 3,
+    "title": "CAN Sample Point",
+    "question": "教学位时序：SyncSeg=1 TQ，TSEG1=15 TQ，TSEG2=4 TQ。采样点百分比是多少？（仅输入数值，单位 %）",
+    "options": [],
+    "correctAnswers": [
+      "80"
+    ],
+    "explanation": "采样发生在 TSEG1 末尾，前 16 TQ 占总 20 TQ，得到 80%；不能把 TSEG1 单独除以总长度。",
+    "optionExplanations": {},
+    "engineeringContext": "ADCU 工程训练：CAN Sample Point。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "忽略题设适用条件：不能把 TSEG1 单独除以总长度。"
+    ],
+    "terminology": [
+      {
+        "term": "CAN Sample Point",
+        "fullName": "CAN Sample Point",
+        "definition": "采样发生在 TSEG1 末尾，前 16 TQ 占总 20 TQ，得到 80%"
+      }
+    ],
+    "references": [
+      {
+        "title": "Kvaser: CAN protocol tutorial",
+        "url": "https://kvaser.com/can-protocol-tutorial/"
+      },
+      {
+        "title": "Kvaser: CAN frame types",
+        "url": "https://kvaser.com/canlib-webhelp/page_user_guide_can_frame_types_types.htm"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch07-016"
+    ],
+    "tags": [
+      "CAN Sample Point",
+      "calculation",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "numericAnswer": 80,
+    "tolerance": 1e-06,
+    "calculationFormula": "SP = (1+15)/(1+15+4)×100%"
+  },
+  {
+    "id": "ch07-016",
+    "chapterId": "ch07",
+    "subchapterId": "ch07-s2",
+    "knowledgePointIds": [
+      "CAN Bus Load"
+    ],
+    "type": "calculation",
+    "difficulty": 3,
+    "title": "CAN Bus Load",
+    "question": "教学模型：每帧固定占 130 bit（已含本题约定的全部开销），每秒 1000 帧，位率 500 kbit/s。总线负载百分比多少？（仅输入数值，单位 %）",
+    "options": [],
+    "correctAnswers": [
+      "26"
+    ],
+    "explanation": "占用 130000 bit/s，除以 500000 bit/s 得 26%；真实帧长受格式、填充和错误重发影响，不能固定套用 130 bit。",
+    "optionExplanations": {},
+    "engineeringContext": "ADCU 工程训练：CAN Bus Load。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "忽略题设适用条件：真实帧长受格式、填充和错误重发影响，不能固定套用 130 bit。"
+    ],
+    "terminology": [
+      {
+        "term": "CAN Bus Load",
+        "fullName": "CAN Bus Load",
+        "definition": "占用 130000 bit/s，除以 500000 bit/s 得 26%"
+      }
+    ],
+    "references": [
+      {
+        "title": "Kvaser: CAN protocol tutorial",
+        "url": "https://kvaser.com/can-protocol-tutorial/"
+      },
+      {
+        "title": "Kvaser: CAN frame types",
+        "url": "https://kvaser.com/canlib-webhelp/page_user_guide_can_frame_types_types.htm"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch07-017"
+    ],
+    "tags": [
+      "CAN Bus Load",
+      "calculation",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "numericAnswer": 26,
+    "tolerance": 1e-06,
+    "calculationFormula": "Load = 130×1000/500000×100%"
+  },
+  {
+    "id": "ch07-017",
+    "chapterId": "ch07",
+    "subchapterId": "ch07-s2",
+    "knowledgePointIds": [
+      "DBC Signed Decode"
+    ],
+    "type": "can",
+    "difficulty": 3,
+    "title": "DBC Signed Decode",
+    "question": "教学 DBC：起始 bit=0、16 bit、Intel、signed、factor=0.1、offset=0。payload 前两 byte 为 9C FF。物理值是什么？",
+    "options": [],
+    "correctAnswers": [
+      "小端 raw=0xFF9C；16 bit 补码为 65436−65536=−100；physical=−100×0.1=−10"
+    ],
+    "explanation": "先按字节序提取，再按位宽做符号扩展，最后缩放；交换这些步骤可能导致巨大正值。",
+    "optionExplanations": {},
+    "engineeringContext": "ADCU 工程训练：DBC Signed Decode。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "忽略题设适用条件：交换这些步骤可能导致巨大正值。"
+    ],
+    "terminology": [
+      {
+        "term": "DBC Signed Decode",
+        "fullName": "DBC Signed Decode",
+        "definition": "先按字节序提取，再按位宽做符号扩展，最后缩放"
+      }
+    ],
+    "references": [
+      {
+        "title": "Kvaser: CAN protocol tutorial",
+        "url": "https://kvaser.com/can-protocol-tutorial/"
+      },
+      {
+        "title": "Kvaser: CAN frame types",
+        "url": "https://kvaser.com/canlib-webhelp/page_user_guide_can_frame_types_types.htm"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch07-018"
+    ],
+    "tags": [
+      "DBC Signed Decode",
+      "can",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "小端 raw=0xFF9C",
+      "16 bit 补码为 65436−65536=−100",
+      "physical=−100×0.1=−10"
+    ],
+    "traceData": "ID 0x321  DLC 8  DATA 9C FF 00 00 00 00 00 00",
+    "calculationFormula": "physical = signed16(0xFF9C) × 0.1"
+  },
+  {
+    "id": "ch07-018",
+    "chapterId": "ch07",
+    "subchapterId": "ch07-s2",
+    "knowledgePointIds": [
+      "CAN Arbitration Trace"
+    ],
+    "type": "can",
+    "difficulty": 3,
+    "title": "CAN Arbitration Trace",
+    "question": "同一总线上标准数据帧 0x100、0x101 同时起发，0x101 输了仲裁但没有错误帧。解释为何正常。",
+    "options": [],
+    "correctAnswers": [
+      "首次不同标识符位上 0x100 发显性 0，0x101 发隐性 1；0x101 检测到显性后退出并转接收；这不是位错误而是正常仲裁"
+    ],
+    "explanation": "仲裁输方延后发送且不会破坏胜方帧。应用若需要最坏时延保证，应分析优先级竞争而非统计为总线误码。",
+    "optionExplanations": {},
+    "engineeringContext": "ADCU 工程训练：CAN Arbitration Trace。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "忽略题设适用条件：仲裁输方延后发送且不会破坏胜方帧。应用若需要最坏时延保证，应分析优先级竞争而非统计为总线误码。"
+    ],
+    "terminology": [
+      {
+        "term": "CAN Arbitration Trace",
+        "fullName": "CAN Arbitration Trace",
+        "definition": "仲裁输方延后发送且不会破坏胜方帧。应用若需要最坏时延保证，应分析优先级竞争而非统计为总线误码。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Kvaser: CAN protocol tutorial",
+        "url": "https://kvaser.com/can-protocol-tutorial/"
+      },
+      {
+        "title": "Kvaser: CAN frame types",
+        "url": "https://kvaser.com/canlib-webhelp/page_user_guide_can_frame_types_types.htm"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch07-019"
+    ],
+    "tags": [
+      "CAN Arbitration Trace",
+      "can",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "首次不同标识符位上 0x100 发显性 0，0x101 发隐性 1",
+      "0x101 检测到显性后退出并转接收",
+      "这不是位错误而是正常仲裁"
+    ],
+    "traceData": "simultaneous pending standard DATA IDs: 0x100, 0x101"
+  },
+  {
+    "id": "ch07-019",
+    "chapterId": "ch07",
+    "subchapterId": "ch07-s3",
+    "knowledgePointIds": [
+      "Termination Diagnosis"
+    ],
+    "type": "troubleshooting",
+    "difficulty": 3,
+    "title": "Termination Diagnosis",
+    "question": "教学高速线性 CAN：两端各 120 Ω，其余无明显并联通路。断电测 CAN_H 到 CAN_L 为约 120 Ω，优先怀疑什么？",
+    "options": [],
+    "correctAnswers": [
+      "一个端接缺失或连接被断开；分别隔离端点测量并检查线束；先确认断电和其他通路，不能仅凭一次读数断言故障位置"
+    ],
+    "explanation": "两只 120 Ω 并联应约 60 Ω；测得 120 Ω 提供线索而非定位结论。测量条件和拓扑必须与题设一致。",
+    "optionExplanations": {},
+    "engineeringContext": "ADCU 工程训练：Termination Diagnosis。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "忽略题设适用条件：测得 120 Ω 提供线索而非定位结论。测量条件和拓扑必须与题设一致。"
+    ],
+    "terminology": [
+      {
+        "term": "Termination Diagnosis",
+        "fullName": "Termination Diagnosis",
+        "definition": "两只 120 Ω 并联应约 60 Ω"
+      }
+    ],
+    "references": [
+      {
+        "title": "Kvaser: CAN protocol tutorial",
+        "url": "https://kvaser.com/can-protocol-tutorial/"
+      },
+      {
+        "title": "Kvaser: CAN frame types",
+        "url": "https://kvaser.com/canlib-webhelp/page_user_guide_can_frame_types_types.htm"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch07-020"
+    ],
+    "tags": [
+      "Termination Diagnosis",
+      "troubleshooting",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "一个端接缺失或连接被断开",
+      "分别隔离端点测量并检查线束",
+      "先确认断电和其他通路，不能仅凭一次读数断言故障位置"
+    ]
+  },
+  {
+    "id": "ch07-020",
+    "chapterId": "ch07",
+    "subchapterId": "ch07-s3",
+    "knowledgePointIds": [
+      "Bus-off Recovery Policy"
+    ],
+    "type": "scenario",
+    "difficulty": 4,
+    "title": "Bus-off Recovery Policy",
+    "question": "控制器已满足协议恢复条件，但应用仍不允许通信，这一定是缺陷吗？",
+    "options": [],
+    "correctAnswers": [
+      "不一定；软件可能按项目策略限制重启次数或等待许可；核查 controller 状态、驱动 restart 策略与系统恢复需求"
+    ],
+    "explanation": "协议允许重入不等于软件必须立即重启。区分物理故障解除、控制器恢复和应用重新请求通信。",
+    "optionExplanations": {},
+    "engineeringContext": "ADCU 工程训练：Bus-off Recovery Policy。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "忽略题设适用条件：协议允许重入不等于软件必须立即重启。区分物理故障解除、控制器恢复和应用重新请求通信。"
+    ],
+    "terminology": [
+      {
+        "term": "Bus-off Recovery Policy",
+        "fullName": "Bus-off Recovery Policy",
+        "definition": "协议允许重入不等于软件必须立即重启。区分物理故障解除、控制器恢复和应用重新请求通信。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux: SocketCAN restart behavior",
+        "url": "https://www.kernel.org/doc/html/latest/networking/can.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch07-021"
+    ],
+    "tags": [
+      "Bus-off Recovery Policy",
+      "scenario",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "不一定",
+      "软件可能按项目策略限制重启次数或等待许可",
+      "核查 controller 状态、驱动 restart 策略与系统恢复需求"
+    ]
+  },
+  {
+    "id": "ch07-021",
+    "chapterId": "ch07",
+    "subchapterId": "ch07-s3",
+    "knowledgePointIds": [
+      "SocketCAN Loopback"
+    ],
+    "type": "troubleshooting",
+    "difficulty": 3,
+    "title": "SocketCAN Loopback",
+    "question": "本机 candump 看到了自己发送的帧，是否足以证明外部目标 ECU 已接收？",
+    "options": [],
+    "correctAnswers": [
+      "不足以；SocketCAN 可能提供本地回环；需结合发送完成、总线抓包、ACK 与目标应用响应分层验证"
+    ],
+    "explanation": "本地观测和远端接收是不同证据。不能根据软件回环宣称物理线束、收发器或目标业务工作正常。",
+    "optionExplanations": {},
+    "engineeringContext": "ADCU 工程训练：SocketCAN Loopback。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "忽略题设适用条件：本地观测和远端接收是不同证据。不能根据软件回环宣称物理线束、收发器或目标业务工作正常。"
+    ],
+    "terminology": [
+      {
+        "term": "SocketCAN Loopback",
+        "fullName": "SocketCAN Loopback",
+        "definition": "本地观测和远端接收是不同证据。不能根据软件回环宣称物理线束、收发器或目标业务工作正常。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux: SocketCAN local loopback",
+        "url": "https://www.kernel.org/doc/html/latest/networking/can.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch07-022"
+    ],
+    "tags": [
+      "SocketCAN Loopback",
+      "troubleshooting",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "不足以",
+      "SocketCAN 可能提供本地回环",
+      "需结合发送完成、总线抓包、ACK 与目标应用响应分层验证"
+    ]
+  },
+  {
+    "id": "ch07-022",
+    "chapterId": "ch07",
+    "subchapterId": "ch07-s3",
+    "knowledgePointIds": [
+      "CAN FD Mixed Network"
+    ],
+    "type": "scenario",
+    "difficulty": 4,
+    "title": "CAN FD Mixed Network",
+    "question": "在存在不支持 CAN FD 的 Classical CAN controller 的网络中直接启用 FD 帧，为什么可能失败？",
+    "options": [],
+    "correctAnswers": [
+      "传统节点可能将 FD 格式解释为错误并发错误帧；需核查全网节点及 FD-tolerant 能力；使用受控分网、网关或经过验证的兼容方案"
+    ],
+    "explanation": "CAN FD 控制器能发 Classical CAN 不代表任意传统节点能容忍 FD 帧。收发器带宽和位时序也需检查。",
+    "optionExplanations": {},
+    "engineeringContext": "ADCU 工程训练：CAN FD Mixed Network。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "忽略题设适用条件：CAN FD 控制器能发 Classical CAN 不代表任意传统节点能容忍 FD 帧。收发器带宽和位时序也需检查。"
+    ],
+    "terminology": [
+      {
+        "term": "CAN FD Mixed Network",
+        "fullName": "CAN FD Mixed Network",
+        "definition": "CAN FD 控制器能发 Classical CAN 不代表任意传统节点能容忍 FD 帧。收发器带宽和位时序也需检查。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Kvaser: CAN FD migration",
+        "url": "https://kvaser.com/about-can/can-fd-2/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch07-023"
+    ],
+    "tags": [
+      "CAN FD Mixed Network",
+      "scenario",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "传统节点可能将 FD 格式解释为错误并发错误帧",
+      "需核查全网节点及 FD-tolerant 能力",
+      "使用受控分网、网关或经过验证的兼容方案"
+    ]
+  },
+  {
+    "id": "ch07-023",
+    "chapterId": "ch07",
+    "subchapterId": "ch07-s3",
+    "knowledgePointIds": [
+      "Restbus Simulation"
+    ],
+    "type": "short",
+    "difficulty": 3,
+    "title": "Restbus Simulation",
+    "question": "只模拟固定周期正常报文，为什么不足以验证 ADCU 的通信恢复？",
+    "options": [],
+    "correctAnswers": [
+      "缺少启动延迟、超时和无效值；缺少错误计数器、状态转换及总线负载边界；应基于接口和故障需求设计可重现扰动"
+    ],
+    "explanation": "Restbus 应重现相关环境行为，而非仅让 DUT 的输入一直正常。恢复验证需要有明确注入和预期结果。",
+    "optionExplanations": {},
+    "engineeringContext": "ADCU 工程训练：Restbus Simulation。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "忽略题设适用条件：Restbus 应重现相关环境行为，而非仅让 DUT 的输入一直正常。恢复验证需要有明确注入和预期结果。"
+    ],
+    "terminology": [
+      {
+        "term": "Restbus Simulation",
+        "fullName": "Restbus Simulation",
+        "definition": "Restbus 应重现相关环境行为，而非仅让 DUT 的输入一直正常。恢复验证需要有明确注入和预期结果。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Kvaser: CAN protocol tutorial",
+        "url": "https://kvaser.com/can-protocol-tutorial/"
+      },
+      {
+        "title": "Kvaser: CAN frame types",
+        "url": "https://kvaser.com/canlib-webhelp/page_user_guide_can_frame_types_types.htm"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch07-024"
+    ],
+    "tags": [
+      "Restbus Simulation",
+      "short",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "缺少启动延迟、超时和无效值",
+      "缺少错误计数器、状态转换及总线负载边界",
+      "应基于接口和故障需求设计可重现扰动"
+    ]
+  },
+  {
+    "id": "ch07-024",
+    "chapterId": "ch07",
+    "subchapterId": "ch07-s3",
+    "knowledgePointIds": [
+      "Bit Stuffing Exercise"
+    ],
+    "type": "can",
+    "difficulty": 3,
+    "title": "Bit Stuffing Exercise",
+    "question": "教学动态填充区段初始无历史位，原始片段 000000。写出填充后片段并解释。",
+    "options": [],
+    "correctAnswers": [
+      "0000010；前五个 0 后插入 1，第六个原始 0 接着发送；填充位不属于应用 payload"
+    ],
+    "explanation": "这里只练习该局部区段，不包含 CAN FD CRC 的固定填充、帧边界或完整帧 CRC。接收端按相同规则去填充。",
+    "optionExplanations": {},
+    "engineeringContext": "ADCU 工程训练：Bit Stuffing Exercise。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "忽略题设适用条件：这里只练习该局部区段，不包含 CAN FD CRC 的固定填充、帧边界或完整帧 CRC。接收端按相同规则去填充。"
+    ],
+    "terminology": [
+      {
+        "term": "Bit Stuffing Exercise",
+        "fullName": "Bit Stuffing Exercise",
+        "definition": "这里只练习该局部区段，不包含 CAN FD CRC 的固定填充、帧边界或完整帧 CRC。接收端按相同规则去填充。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Kvaser: CAN protocol tutorial",
+        "url": "https://kvaser.com/can-protocol-tutorial/"
+      },
+      {
+        "title": "Kvaser: CAN frame types",
+        "url": "https://kvaser.com/canlib-webhelp/page_user_guide_can_frame_types_types.htm"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch07-025"
+    ],
+    "tags": [
+      "Bit Stuffing Exercise",
+      "can",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "0000010",
+      "前五个 0 后插入 1，第六个原始 0 接着发送",
+      "填充位不属于应用 payload"
+    ],
+    "traceData": "Original data bit fragment: 000000"
+  },
+  {
+    "id": "ch07-025",
+    "chapterId": "ch07",
+    "subchapterId": "ch07-s3",
+    "knowledgePointIds": [
+      "LIN Checksum Version"
+    ],
+    "type": "troubleshooting",
+    "difficulty": 4,
+    "title": "LIN Checksum Version",
+    "question": "LIN 抓包中数据相同，某些 ID 的 checksum 算法却不同。如何避免误报？",
+    "options": [],
+    "correctAnswers": [
+      "核对 LIN 版本、帧 ID 类型与 LDF 配置；区分 classic 仅数据与 enhanced 含 PID 的算法及适用例外；使用已知向量验证工具配置"
+    ],
+    "explanation": "不能给全部帧统一套用 enhanced checksum，诊断帧等情况需按适用规范处理；先确认配置再判断 ECU 故障。",
+    "optionExplanations": {},
+    "engineeringContext": "ADCU 工程训练：LIN Checksum Version。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "忽略题设适用条件：先确认配置再判断 ECU 故障。"
+    ],
+    "terminology": [
+      {
+        "term": "LIN Checksum Version",
+        "fullName": "LIN Checksum Version",
+        "definition": "不能给全部帧统一套用 enhanced checksum，诊断帧等情况需按适用规范处理"
+      }
+    ],
+    "references": [
+      {
+        "title": "Microchip: LIN checksum modes",
+        "url": "https://onlinedocs.microchip.com/oxy/GUID-D6315DA4-4399-4D39-80F4-F1F66A173640-en-US-4/GUID-3C5E0112-DE30-4F38-A65C-84B378E658CE.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch07-001"
+    ],
+    "tags": [
+      "LIN Checksum Version",
+      "troubleshooting",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "核对 LIN 版本、帧 ID 类型与 LDF 配置",
+      "区分 classic 仅数据与 enhanced 含 PID 的算法及适用例外",
+      "使用已知向量验证工具配置"
+    ]
+  },
+  {
+    "id": "ch07-026",
+    "chapterId": "ch07",
+    "subchapterId": "ch07-s1",
+    "knowledgePointIds": [
+      "SOF"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "SOF",
+    "question": "CAN 帧中的 SOF 展开为何？",
+    "options": [
+      {
+        "id": "A",
+        "text": "Start Of Frame"
+      },
+      {
+        "id": "B",
+        "text": "Start Of Flashing"
+      },
+      {
+        "id": "C",
+        "text": "Status Of Failure"
+      },
+      {
+        "id": "D",
+        "text": "Service Offered Flag"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "SOF 表示帧起始；接收节点借助帧边界进入相应位时序处理，它不是应用数据的第一个字节。",
+    "optionExplanations": {
+      "A": "SOF 表示帧起始；接收节点借助帧边界进入相应位时序处理，它不是应用数据的第一个字节。",
+      "B": "刷写是上层过程，不是 CAN 帧起始字段。",
+      "C": "故障状态是诊断语义，不是该帧字段。",
+      "D": "服务发现标志不属于 CAN 的 SOF 全称。"
+    },
+    "engineeringContext": "读 CAN 位流时，应先区分帧结构与 payload，不能直接把起始显性位算入应用信号。",
+    "commonMistakes": [
+      "把“Start Of Flashing”当作答案：刷写是上层过程，不是 CAN 帧起始字段。"
+    ],
+    "terminology": [
+      {
+        "term": "SOF",
+        "fullName": "Start Of Frame",
+        "definition": "SOF 表示帧起始；接收节点借助帧边界进入相应位时序处理，它不是应用数据的第一个字节"
+      }
+    ],
+    "references": [
+      {
+        "title": "Kvaser: CAN protocol tutorial",
+        "url": "https://kvaser.com/can-protocol-tutorial/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch07-027"
+    ],
+    "tags": [
+      "SOF",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch07-027",
+    "chapterId": "ch07",
+    "subchapterId": "ch07-s1",
+    "knowledgePointIds": [
+      "EOF"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "EOF",
+    "question": "CAN 帧末尾的 EOF 属于什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "用于请求接收节点重新发送 payload 的字段"
+      },
+      {
+        "id": "B",
+        "text": "帧结束结构字段"
+      },
+      {
+        "id": "C",
+        "text": "诊断服务的成功返回 SID"
+      },
+      {
+        "id": "D",
+        "text": "由 OEM 任意定义的信号字符串"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "EOF 标识帧结束边界；它不是应用层任意长度的数据追加区。",
+    "optionExplanations": {
+      "A": "结束字段不承担这种通用请求语义。",
+      "B": "EOF 标识帧结束边界；它不是应用层任意长度的数据追加区。",
+      "C": "UDS SID 属于 CAN 载荷之上的诊断内容。",
+      "D": "EOF 是 CAN 帧结构，不是业务信号名称。"
+    },
+    "engineeringContext": "计算帧占用时间时，需要考虑帧结构与间隔，而非只数 payload。",
+    "commonMistakes": [
+      "把“诊断服务的成功返回 SID”当作答案：UDS SID 属于 CAN 载荷之上的诊断内容。"
+    ],
+    "terminology": [
+      {
+        "term": "EOF",
+        "fullName": "End Of Frame",
+        "definition": "EOF 标识帧结束边界；它不是应用层任意长度的数据追加区"
+      }
+    ],
+    "references": [
+      {
+        "title": "Kvaser: CAN protocol tutorial",
+        "url": "https://kvaser.com/can-protocol-tutorial/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch07-028"
+    ],
+    "tags": [
+      "EOF",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch07-028",
+    "chapterId": "ch07",
+    "subchapterId": "ch07-s1",
+    "knowledgePointIds": [
+      "RTR"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "RTR",
+    "question": "Classical CAN 中 RTR 主要用于区分什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "标称速率与数据速率切换"
+      },
+      {
+        "id": "B",
+        "text": "错误主动与错误被动状态"
+      },
+      {
+        "id": "C",
+        "text": "数据帧与远程帧"
+      },
+      {
+        "id": "D",
+        "text": "11-bit 与 29-bit 标识格式本身"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "RTR 是 Remote Transmission Request；Classical CAN 远程帧请求相应数据，不携带普通数据帧的 payload。CAN FD 不提供远程帧。",
+    "optionExplanations": {
+      "A": "BRS 属于 CAN FD 速率切换。",
+      "B": "错误状态由错误管理定义，RTR 不表示它。",
+      "C": "RTR 是 Remote Transmission Request；Classical CAN 远程帧请求相应数据，不携带普通数据帧的 payload。CAN FD 不提供远程帧。",
+      "D": "格式区别主要由 IDE 等结构表达。"
+    },
+    "engineeringContext": "检查旧 CAN 节点接口时，应确认是否实际使用 remote frame，而非把所有带 ID 的帧视作数据帧。",
+    "commonMistakes": [
+      "把“11-bit 与 29-bit 标识格式本身”当作答案：格式区别主要由 IDE 等结构表达。"
+    ],
+    "terminology": [
+      {
+        "term": "RTR",
+        "fullName": "Remote Transmission Request",
+        "definition": "RTR 是 Remote Transmission Request；Classical CAN 远程帧请求相应数据，不携带普通数据帧的 payload"
+      }
+    ],
+    "references": [
+      {
+        "title": "Kvaser: CAN frame types",
+        "url": "https://kvaser.com/canlib-webhelp/page_user_guide_can_frame_types_types.htm"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch07-029"
+    ],
+    "tags": [
+      "RTR",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch07-029",
+    "chapterId": "ch07",
+    "subchapterId": "ch07-s1",
+    "knowledgePointIds": [
+      "IDE"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "IDE",
+    "question": "CAN 中 IDE 字段与哪项信息直接相关？",
+    "options": [
+      {
+        "id": "A",
+        "text": "应用信号采用 Intel 还是 Motorola 编码"
+      },
+      {
+        "id": "B",
+        "text": "ECU 是否已执行安全启动"
+      },
+      {
+        "id": "C",
+        "text": "UDS 当前是否处于扩展会话"
+      },
+      {
+        "id": "D",
+        "text": "标识符扩展格式"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "IDE 用于区分基本/扩展帧格式相关结构；不能把它误作业务数据的 endian 标记。",
+    "optionExplanations": {
+      "A": "字节序由应用描述定义，不由 IDE 选择。",
+      "B": "安全启动状态不属于该帧格式位。",
+      "C": "诊断 extended session 与扩展 CAN ID 不同层。",
+      "D": "IDE 用于区分基本/扩展帧格式相关结构；不能把它误作业务数据的 endian 标记。"
+    },
+    "engineeringContext": "抓包显示 29-bit ID 时，应确保日志/驱动保留扩展格式标志。",
+    "commonMistakes": [
+      "把“应用信号采用 Intel 还是 Motorola 编码”当作答案：字节序由应用描述定义，不由 IDE 选择。"
+    ],
+    "terminology": [
+      {
+        "term": "IDE",
+        "fullName": "Identifier Extension",
+        "definition": "IDE 用于区分基本/扩展帧格式相关结构；不能把它误作业务数据的 endian 标记"
+      }
+    ],
+    "references": [
+      {
+        "title": "Kvaser: CAN frame types",
+        "url": "https://kvaser.com/canlib-webhelp/page_user_guide_can_frame_types_types.htm"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch07-030"
+    ],
+    "tags": [
+      "IDE",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch07-030",
+    "chapterId": "ch07",
+    "subchapterId": "ch07-s1",
+    "knowledgePointIds": [
+      "TEC"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "TEC",
+    "question": "CAN 错误管理中的 TEC 指什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "Transmit Error Counter，发送错误计数器"
+      },
+      {
+        "id": "B",
+        "text": "Total ECU Count，网络节点数量"
+      },
+      {
+        "id": "C",
+        "text": "Timer Event Clock，操作系统时钟"
+      },
+      {
+        "id": "D",
+        "text": "Transfer Exit Code，刷写退出码"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "TEC 是发送错误状态管理的一部分，按协议规则增减；不是简单地每遇到任意错误都加同一常数。",
+    "optionExplanations": {
+      "A": "TEC 是发送错误状态管理的一部分，按协议规则增减；不是简单地每遇到任意错误都加同一常数。",
+      "B": "节点数量与错误计数不同。",
+      "C": "计时器不定义 CAN 发送错误状态。",
+      "D": "刷写服务结果属于更高层。"
+    },
+    "engineeringContext": "分析 bus-off 前应采集 TEC/REC 和错误类型，再判断是 ACK、位时序还是物理故障。",
+    "commonMistakes": [
+      "把“Total ECU Count，网络节点数量”当作答案：节点数量与错误计数不同。"
+    ],
+    "terminology": [
+      {
+        "term": "TEC",
+        "fullName": "Transmit Error Counter",
+        "definition": "TEC 是发送错误状态管理的一部分，按协议规则增减；不是简单地每遇到任意错误都加同一常数"
+      }
+    ],
+    "references": [
+      {
+        "title": "Kvaser: CAN protocol tutorial",
+        "url": "https://kvaser.com/can-protocol-tutorial/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch07-031"
+    ],
+    "tags": [
+      "TEC",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch07-031",
+    "chapterId": "ch07",
+    "subchapterId": "ch07-s1",
+    "knowledgePointIds": [
+      "REC"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "REC",
+    "question": "CAN 错误管理中的 REC 指什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "全部成功接收应用帧的总数"
+      },
+      {
+        "id": "B",
+        "text": "Receive Error Counter，接收错误计数器"
+      },
+      {
+        "id": "C",
+        "text": "Received Ethernet Checksum"
+      },
+      {
+        "id": "D",
+        "text": "Reset Event Cause"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "REC 参与接收方向的错误管理；它与应用收包数和丢包统计不是同一个计数。",
+    "optionExplanations": {
+      "A": "REC 不是正常帧累计数量。",
+      "B": "REC 参与接收方向的错误管理；它与应用收包数和丢包统计不是同一个计数。",
+      "C": "CAN 的 REC 不是以太网校验字段。",
+      "D": "复位原因是另一个状态信息。"
+    },
+    "engineeringContext": "CAN 应用收到帧数减少时，不应直接把差值当作 REC。",
+    "commonMistakes": [
+      "把“Received Ethernet Checksum”当作答案：CAN 的 REC 不是以太网校验字段。"
+    ],
+    "terminology": [
+      {
+        "term": "REC",
+        "fullName": "Receive Error Counter",
+        "definition": "REC 参与接收方向的错误管理；它与应用收包数和丢包统计不是同一个计数"
+      }
+    ],
+    "references": [
+      {
+        "title": "Kvaser: CAN protocol tutorial",
+        "url": "https://kvaser.com/can-protocol-tutorial/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch07-032"
+    ],
+    "tags": [
+      "REC",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch07-032",
+    "chapterId": "ch07",
+    "subchapterId": "ch07-s1",
+    "knowledgePointIds": [
+      "FDF"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "FDF",
+    "question": "CAN FD 中 FDF 字段表示哪类格式信息？",
+    "options": [
+      {
+        "id": "A",
+        "text": "必然表示数据速率高于标称速率"
+      },
+      {
+        "id": "B",
+        "text": "表示诊断刷写已经结束"
+      },
+      {
+        "id": "C",
+        "text": "该帧采用 CAN FD 格式"
+      },
+      {
+        "id": "D",
+        "text": "必然表示 payload 长度为64 byte"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "FDF 区分 FD 格式；FD 帧不必一定启用数据相位速率切换，后者由 BRS 决定。",
+    "optionExplanations": {
+      "A": "BRS=0 的 FD 帧也存在。",
+      "B": "帧格式位不定义 UDS 升级状态。",
+      "C": "FDF 区分 FD 格式；FD 帧不必一定启用数据相位速率切换，后者由 BRS 决定。",
+      "D": "FD 支持多种数据长度，并非固定64。"
+    },
+    "engineeringContext": "分析 FD trace 时，应分别看 FDF、BRS 与 payload 长度，而不是把它们合并成一个开关。",
+    "commonMistakes": [
+      "把“必然表示 payload 长度为64 byte”当作答案：FD 支持多种数据长度，并非固定64。"
+    ],
+    "terminology": [
+      {
+        "term": "FDF",
+        "fullName": "FD Format",
+        "definition": "FDF 区分 FD 格式；FD 帧不必一定启用数据相位速率切换，后者由 BRS 决定"
+      }
+    ],
+    "references": [
+      {
+        "title": "Kvaser: CAN frame types",
+        "url": "https://kvaser.com/canlib-webhelp/page_user_guide_can_frame_types_types.htm"
+      },
+      {
+        "title": "Linux: SocketCAN",
+        "url": "https://docs.kernel.org/networking/can.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch07-033"
+    ],
+    "tags": [
+      "FDF",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch07-033",
+    "chapterId": "ch07",
+    "subchapterId": "ch07-s1",
+    "knowledgePointIds": [
+      "ESI"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "ESI",
+    "question": "CAN FD 的 ESI 主要反映什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "Ethernet Service Identifier"
+      },
+      {
+        "id": "B",
+        "text": "电源输入的精确电压值"
+      },
+      {
+        "id": "C",
+        "text": "应用信号采用有符号还是无符号"
+      },
+      {
+        "id": "D",
+        "text": "发送节点的错误主动/被动状态指示"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "ESI 是 Error State Indicator；它不替代全部错误日志，也不表示业务数据是否合理。",
+    "optionExplanations": {
+      "A": "这是 CAN FD 字段，不是 Ethernet 服务地址。",
+      "B": "一位错误状态不能编码完整电压值。",
+      "C": "业务信号类型由通信描述定义。",
+      "D": "ESI 是 Error State Indicator；它不替代全部错误日志，也不表示业务数据是否合理。"
+    },
+    "engineeringContext": "接收 FD 帧时，ESI 可辅助观察发送方错误状态，但根因仍需更多证据。",
+    "commonMistakes": [
+      "把“Ethernet Service Identifier”当作答案：这是 CAN FD 字段，不是 Ethernet 服务地址。"
+    ],
+    "terminology": [
+      {
+        "term": "ESI",
+        "fullName": "Error State Indicator",
+        "definition": "ESI 是 Error State Indicator；它不替代全部错误日志，也不表示业务数据是否合理"
+      }
+    ],
+    "references": [
+      {
+        "title": "Kvaser: CAN frame types",
+        "url": "https://kvaser.com/canlib-webhelp/page_user_guide_can_frame_types_types.htm"
+      },
+      {
+        "title": "Linux: SocketCAN",
+        "url": "https://docs.kernel.org/networking/can.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch07-034"
+    ],
+    "tags": [
+      "ESI",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch07-034",
+    "chapterId": "ch07",
+    "subchapterId": "ch07-s1",
+    "knowledgePointIds": [
+      "TQ"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "TQ",
+    "question": "CAN bit timing 中 TQ 是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "用于构成位时间段的时间量子"
+      },
+      {
+        "id": "B",
+        "text": "固定等于1 ms的应用周期"
+      },
+      {
+        "id": "C",
+        "text": "一帧 payload 的字节数"
+      },
+      {
+        "id": "D",
+        "text": "总线上所有节点的地址总和"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "TQ 为 Time Quantum；SYNC_SEG、TSEG1/TSEG2 等按该量子构成位时间，具体控制器配置限制需查手册。",
+    "optionExplanations": {
+      "A": "TQ 为 Time Quantum；SYNC_SEG、TSEG1/TSEG2 等按该量子构成位时间，具体控制器配置限制需查手册。",
+      "B": "TQ 与控制器时钟/分频相关，不是统一毫秒值。",
+      "C": "时间量子与载荷长度不同。",
+      "D": "CAN ID 也不是节点地址求和。"
+    },
+    "engineeringContext": "配置 CAN 波特率前，应统一时钟与实际分频参数，避免把寄存器编码值当作直接系数。",
+    "commonMistakes": [
+      "把“固定等于1 ms的应用周期”当作答案：TQ 与控制器时钟/分频相关，不是统一毫秒值。"
+    ],
+    "terminology": [
+      {
+        "term": "TQ",
+        "fullName": "Time Quantum",
+        "definition": "TQ 为 Time Quantum；SYNC_SEG、TSEG1/TSEG2 等按该量子构成位时间，具体控制器配置限制需查手册"
+      }
+    ],
+    "references": [
+      {
+        "title": "Kvaser: CAN protocol tutorial",
+        "url": "https://kvaser.com/can-protocol-tutorial/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch07-035"
+    ],
+    "tags": [
+      "TQ",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch07-035",
+    "chapterId": "ch07",
+    "subchapterId": "ch07-s1",
+    "knowledgePointIds": [
+      "BRP"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "BRP",
+    "question": "CAN 时序计算里的 BRP 通常起什么作用？",
+    "options": [
+      {
+        "id": "A",
+        "text": "自动扩展所有帧为64 byte"
+      },
+      {
+        "id": "B",
+        "text": "对控制器时钟分频以得到时间量子时基"
+      },
+      {
+        "id": "C",
+        "text": "只决定 CAN ID 的优先级"
+      },
+      {
+        "id": "D",
+        "text": "只改变每个信号的物理缩放 factor"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "BRP 是 Bit Rate Prescaler；寄存器字段可能采用减一等编码，计算时必须区分实际分频系数。",
+    "optionExplanations": {
+      "A": "DLC/格式决定帧数据长度。",
+      "B": "BRP 是 Bit Rate Prescaler；寄存器字段可能采用减一等编码，计算时必须区分实际分频系数。",
+      "C": "优先级由仲裁字段决定，不由分频。",
+      "D": "信号缩放与位时钟分频不同。"
+    },
+    "engineeringContext": "跨 SoC 移植 CAN 配置时，同样的寄存器值未必产生相同波特率。",
+    "commonMistakes": [
+      "把“只决定 CAN ID 的优先级”当作答案：优先级由仲裁字段决定，不由分频。"
+    ],
+    "terminology": [
+      {
+        "term": "BRP",
+        "fullName": "Bit Rate Prescaler",
+        "definition": "BRP 是 Bit Rate Prescaler；寄存器字段可能采用减一等编码，计算时必须区分实际分频系数"
+      }
+    ],
+    "references": [
+      {
+        "title": "Kvaser: CAN protocol tutorial",
+        "url": "https://kvaser.com/can-protocol-tutorial/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch07-036"
+    ],
+    "tags": [
+      "BRP",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch07-036",
+    "chapterId": "ch07",
+    "subchapterId": "ch07-s1",
+    "knowledgePointIds": [
+      "SJW"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "SJW",
+    "question": "CAN 时序中的 SJW 主要约束什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "指定DLC对应的payload长度"
+      },
+      {
+        "id": "B",
+        "text": "表示接收 FIFO 一定有多少帧"
+      },
+      {
+        "id": "C",
+        "text": "重同步时允许调整的时间宽度"
+      },
+      {
+        "id": "D",
+        "text": "定义所有报文统一发送周期"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "SJW 为 Synchronization Jump Width；它不是采样点本身，也不能无条件补偿任意传播延迟和时钟误差。",
+    "optionExplanations": {
+      "A": "DLC映射与SJW不同。",
+      "B": "FIFO深度是控制器资源，不是SJW。",
+      "C": "SJW 为 Synchronization Jump Width；它不是采样点本身，也不能无条件补偿任意传播延迟和时钟误差。",
+      "D": "应用周期不是位重同步宽度。"
+    },
+    "engineeringContext": "边界拓扑下的 CAN 误码应结合 TSEG、SJW、时钟偏差及线束传播做整体检查。",
+    "commonMistakes": [
+      "把“定义所有报文统一发送周期”当作答案：应用周期不是位重同步宽度。"
+    ],
+    "terminology": [
+      {
+        "term": "SJW",
+        "fullName": "Synchronization Jump Width",
+        "definition": "SJW 为 Synchronization Jump Width；它不是采样点本身，也不能无条件补偿任意传播延迟和时钟误差"
+      }
+    ],
+    "references": [
+      {
+        "title": "Kvaser: CAN protocol tutorial",
+        "url": "https://kvaser.com/can-protocol-tutorial/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch07-037"
+    ],
+    "tags": [
+      "SJW",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch07-037",
+    "chapterId": "ch07",
+    "subchapterId": "ch07-s1",
+    "knowledgePointIds": [
+      "DBC"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "DBC",
+    "question": "在 CAN 工程工具中，DBC 文件通常描述什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "必然包含完整 ECU C 源码和编译器"
+      },
+      {
+        "id": "B",
+        "text": "只能描述汽车外壳的机械尺寸"
+      },
+      {
+        "id": "C",
+        "text": "是CAN物理终端电阻的器件名"
+      },
+      {
+        "id": "D",
+        "text": "报文、信号位布局、缩放和取值等通信定义"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "DBC 将原始帧与应用信号解释联系起来；它不自动证明实际发送实现与文档一致。",
+    "optionExplanations": {
+      "A": "DBC 是通信数据库，不是全部软件工程。",
+      "B": "机械布局与通信信号格式不同。",
+      "C": "电阻是硬件元件，不是数据库文件。",
+      "D": "DBC 将原始帧与应用信号解释联系起来；它不自动证明实际发送实现与文档一致。"
+    },
+    "engineeringContext": "ADCU trace 解码结果异常时，应检查 DBC 版本、帧格式、起始位和有效性规则。",
+    "commonMistakes": [
+      "把“必然包含完整 ECU C 源码和编译器”当作答案：DBC 是通信数据库，不是全部软件工程。"
+    ],
+    "terminology": [
+      {
+        "term": "DBC",
+        "fullName": "CAN Database File",
+        "definition": "DBC 将原始帧与应用信号解释联系起来；它不自动证明实际发送实现与文档一致"
+      }
+    ],
+    "references": [
+      {
+        "title": "Kvaser: CAN protocol tutorial",
+        "url": "https://kvaser.com/can-protocol-tutorial/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch07-038"
+    ],
+    "tags": [
+      "DBC",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch07-038",
+    "chapterId": "ch07",
+    "subchapterId": "ch07-s1",
+    "knowledgePointIds": [
+      "LDF"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "LDF",
+    "question": "LIN 网络的 LDF 通常是什么文档？",
+    "options": [
+      {
+        "id": "A",
+        "text": "LIN Description File，描述节点、帧、信号和调度等配置"
+      },
+      {
+        "id": "B",
+        "text": "Linux Driver Firmware，内核固件二进制"
+      },
+      {
+        "id": "C",
+        "text": "Load Dump Filter，电源滤波器"
+      },
+      {
+        "id": "D",
+        "text": "仅CAN FD的DLC映射表"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "LDF 描述特定 LIN 网络的通信组织；不能把某个 LDF 的 ID、周期和校验配置当作所有 LIN 网络通用值。",
+    "optionExplanations": {
+      "A": "LDF 描述特定 LIN 网络的通信组织；不能把某个 LDF 的 ID、周期和校验配置当作所有 LIN 网络通用值。",
+      "B": "固件文件与 LIN 网络描述格式不同。",
+      "C": "电源瞬态保护不是 LDF 的通信含义。",
+      "D": "LDF 属于 LIN 描述，不是 FD 长度表。"
+    },
+    "engineeringContext": "集成传感器子网时，应固定 LDF 版本并验证 commander 的调度与 responder 数据行为。",
+    "commonMistakes": [
+      "把“Linux Driver Firmware，内核固件二进制”当作答案：固件文件与 LIN 网络描述格式不同。"
+    ],
+    "terminology": [
+      {
+        "term": "LDF",
+        "fullName": "LIN Description File",
+        "definition": "LDF 描述特定 LIN 网络的通信组织；不能把某个 LDF 的 ID、周期和校验配置当作所有 LIN 网络通用值"
+      }
+    ],
+    "references": [
+      {
+        "title": "Microchip: LIN protocol support on UART modules",
+        "url": "https://onlinedocs.microchip.com/oxy/GUID-FA73463A-EB90-493D-A558-196E2EA36553-en-US-1/GUID-E40384CE-AADE-42A4-B529-F5522A91CAF8.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch07-039"
+    ],
+    "tags": [
+      "LDF",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch07-039",
+    "chapterId": "ch07",
+    "subchapterId": "ch07-s1",
+    "knowledgePointIds": [
+      "LIN PID"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "LIN PID",
+    "question": "LIN PID 字节通常由什么组成？",
+    "options": [
+      {
+        "id": "A",
+        "text": "16-bit UDP端口"
+      },
+      {
+        "id": "B",
+        "text": "6-bit 标识符和2-bit奇偶保护位"
+      },
+      {
+        "id": "C",
+        "text": "8-bit应用数据，不含保护位"
+      },
+      {
+        "id": "D",
+        "text": "11-bit CAN标准标识符"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "PID 是 Protected Identifier；保护位用于检测标识符相关错误，不是把ID扩成任意8-bit业务地址。",
+    "optionExplanations": {
+      "A": "UDP端口不是LIN PID。",
+      "B": "PID 是 Protected Identifier；保护位用于检测标识符相关错误，不是把ID扩成任意8-bit业务地址。",
+      "C": "这忽略了PID的奇偶保护结构。",
+      "D": "LIN和CAN的标识结构不同。"
+    },
+    "engineeringContext": "读取LIN trace时，应区分6-bit ID与线上发送的PID，避免配置多出保护位。",
+    "commonMistakes": [
+      "把“8-bit应用数据，不含保护位”当作答案：这忽略了PID的奇偶保护结构。"
+    ],
+    "terminology": [
+      {
+        "term": "LIN PID",
+        "fullName": "LIN Protected Identifier",
+        "definition": "PID 是 Protected Identifier；保护位用于检测标识符相关错误，不是把ID扩成任意8-bit业务地址"
+      }
+    ],
+    "references": [
+      {
+        "title": "Microchip: LIN client PID validation",
+        "url": "https://onlinedocs.microchip.com/oxy/GUID-EBE53747-692E-4A56-B6E9-64B682F1ABBC-en-US-20/GUID-DD271013-EC41-4FBD-A5F3-ED41C1480087.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch07-040"
+    ],
+    "tags": [
+      "LIN PID",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch07-040",
+    "chapterId": "ch07",
+    "subchapterId": "ch07-s1",
+    "knowledgePointIds": [
+      "LIN Sync"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "LIN Sync",
+    "question": "LIN header 中常见的 Sync byte 是什么值，其作用是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "0xFF，表示本帧为CAN扩展ID"
+      },
+      {
+        "id": "B",
+        "text": "值完全由本帧第一个应用信号任意替代"
+      },
+      {
+        "id": "C",
+        "text": "0x55，用于接收端位速率同步"
+      },
+      {
+        "id": "D",
+        "text": "0x00，表示所有帧必须携带零数据"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "0x55 的交替位模式有利于同步；LIN header 还包含 Break 与 PID，Sync 本身不是应用数据。",
+    "optionExplanations": {
+      "A": "LIN同步与CAN扩展格式无关。",
+      "B": "同步字段不是应用自由载荷。",
+      "C": "0x55 的交替位模式有利于同步；LIN header 还包含 Break 与 PID，Sync 本身不是应用数据。",
+      "D": "Sync不是业务payload内容要求。"
+    },
+    "engineeringContext": "波特率不匹配的 LIN 调试应观察 Break、Sync 和 PID，而非只看校验失败计数。",
+    "commonMistakes": [
+      "把“0x00，表示所有帧必须携带零数据”当作答案：Sync不是业务payload内容要求。"
+    ],
+    "terminology": [
+      {
+        "term": "LIN Sync",
+        "fullName": "LIN Synchronization Field",
+        "definition": "0x55 的交替位模式有利于同步；LIN header 还包含 Break 与 PID，Sync 本身不是应用数据"
+      }
+    ],
+    "references": [
+      {
+        "title": "Microchip: LIN protocol support on UART modules",
+        "url": "https://onlinedocs.microchip.com/oxy/GUID-FA73463A-EB90-493D-A558-196E2EA36553-en-US-1/GUID-E40384CE-AADE-42A4-B529-F5522A91CAF8.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch07-041"
+    ],
+    "tags": [
+      "LIN Sync",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch07-041",
+    "chapterId": "ch07",
+    "subchapterId": "ch07-s2",
+    "knowledgePointIds": [
+      "DBC Motorola Bit Traversal"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "DBC Motorola Bit Traversal",
+    "question": "本题采用 DBC Motorola sawtooth 位编号，信号起始位是其 MSB。从同一字节 bit0 继续取下一位时通常转到哪里？",
+    "options": [
+      {
+        "id": "A",
+        "text": "前一字节 bit7"
+      },
+      {
+        "id": "B",
+        "text": "同一字节 bit7 并重读该字节"
+      },
+      {
+        "id": "C",
+        "text": "把起始位视作LSB并永久加1"
+      },
+      {
+        "id": "D",
+        "text": "下一字节的 bit7"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Motorola sawtooth 编号按字节内从高位到低位遍历，跨过 bit0 后到下一字节 bit7；不能简单把起始位连续递减到负数。",
+    "optionExplanations": {
+      "A": "这会逆转字节遍历方向。",
+      "B": "跨字节后应进入新字节，不是循环原字节。",
+      "C": "这是另一类Intel式遍历假设，不符合本题约定。",
+      "D": "Motorola sawtooth 编号按字节内从高位到低位遍历，跨过 bit0 后到下一字节 bit7；不能简单把起始位连续递减到负数。"
+    },
+    "engineeringContext": "跨字节信号解码应明确工具的start-bit约定，不能只写“大端”就省略位编号规则。",
+    "commonMistakes": [
+      "把“前一字节 bit7”当作答案：这会逆转字节遍历方向。"
+    ],
+    "terminology": [
+      {
+        "term": "DBC Motorola Bit Traversal",
+        "fullName": "DBC Motorola Sawtooth Bit Numbering",
+        "definition": "Motorola sawtooth 编号按字节内从高位到低位遍历，跨过 bit0 后到下一字节 bit7；不能简单把起始位连续递减到负数"
+      }
+    ],
+    "references": [
+      {
+        "title": "Kvaser: CAN protocol tutorial",
+        "url": "https://kvaser.com/can-protocol-tutorial/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch07-042"
+    ],
+    "tags": [
+      "DBC Motorola Bit Traversal",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch07-042",
+    "chapterId": "ch07",
+    "subchapterId": "ch07-s2",
+    "knowledgePointIds": [
+      "Classical Extended Arbitration"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Classical Extended Arbitration",
+    "question": "标准数据帧与扩展数据帧同时竞争，且前11位标识完全相同，通常谁先赢得仲裁？",
+    "options": [
+      {
+        "id": "A",
+        "text": "标准数据帧"
+      },
+      {
+        "id": "B",
+        "text": "扩展帧，因为29位总比11位优先"
+      },
+      {
+        "id": "C",
+        "text": "二者必然同时完整发完互不影响"
+      },
+      {
+        "id": "D",
+        "text": "只由payload第一个字节大小决定"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "共同前缀后，标准数据帧的显性 RTR 位与扩展格式的隐性 SRR 等结构使标准数据帧优先；不应只把29位ID当普通整数比较。",
+    "optionExplanations": {
+      "A": "共同前缀后，标准数据帧的显性 RTR 位与扩展格式的隐性 SRR 等结构使标准数据帧优先；不应只把29位ID当普通整数比较。",
+      "B": "位数多不代表优先级高。",
+      "C": "它们共享同一CAN仲裁过程。",
+      "D": "仲裁发生在payload之前的字段。"
+    },
+    "engineeringContext": "混合标准/扩展网络的优先级分析应逐位考虑仲裁字段。",
+    "commonMistakes": [
+      "把“扩展帧，因为29位总比11位优先”当作答案：位数多不代表优先级高。"
+    ],
+    "terminology": [
+      {
+        "term": "Classical Extended Arbitration",
+        "fullName": "Standard and Extended Arbitration",
+        "definition": "共同前缀后，标准数据帧的显性 RTR 位与扩展格式的隐性 SRR 等结构使标准数据帧优先；不应只把29位ID当普通整数比较"
+      }
+    ],
+    "references": [
+      {
+        "title": "Kvaser: CAN frame types",
+        "url": "https://kvaser.com/canlib-webhelp/page_user_guide_can_frame_types_types.htm"
+      },
+      {
+        "title": "Kvaser: CAN protocol tutorial",
+        "url": "https://kvaser.com/can-protocol-tutorial/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch07-043"
+    ],
+    "tags": [
+      "Classical Extended Arbitration",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch07-043",
+    "chapterId": "ch07",
+    "subchapterId": "ch07-s2",
+    "knowledgePointIds": [
+      "SocketCAN len vs Raw DLC"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "SocketCAN len vs Raw DLC",
+    "question": "Linux struct can_frame 的 len 字段在通常 API 语义中表示什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "只表示当前Linux线程数量"
+      },
+      {
+        "id": "B",
+        "text": "有效payload字节长度，而不是任意原始DLC编码"
+      },
+      {
+        "id": "C",
+        "text": "始终是原始4-bit DLC且9必定等于9 byte"
+      },
+      {
+        "id": "D",
+        "text": "是CAN ID中有效bit数量"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "SocketCAN 使用字节长度表示数据量；某些 Classical DLC 9–15 的保留编码需要额外信息，不能直接按长度15访问payload。",
+    "optionExplanations": {
+      "A": "线程资源与帧长度无关。",
+      "B": "SocketCAN 使用字节长度表示数据量；某些 Classical DLC 9–15 的保留编码需要额外信息，不能直接按长度15访问payload。",
+      "C": "Classical数据长度至多8，API语义也需核对。",
+      "D": "ID格式由其他标志表达。"
+    },
+    "engineeringContext": "从硬件寄存器迁移到SocketCAN时，应区分控制器原始DLC和API的len。",
+    "commonMistakes": [
+      "把“始终是原始4-bit DLC且9必定等于9 byte”当作答案：Classical数据长度至多8，API语义也需核对。"
+    ],
+    "terminology": [
+      {
+        "term": "SocketCAN len vs Raw DLC",
+        "fullName": "SocketCAN Payload Length",
+        "definition": "SocketCAN 使用字节长度表示数据量；某些 Classical DLC 9–15 的保留编码需要额外信息，不能直接按长度15访问payload"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux: SocketCAN",
+        "url": "https://docs.kernel.org/networking/can.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch07-044"
+    ],
+    "tags": [
+      "SocketCAN len vs Raw DLC",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch07-044",
+    "chapterId": "ch07",
+    "subchapterId": "ch07-s2",
+    "knowledgePointIds": [
+      "Listen-only Observation"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Listen-only Observation",
+    "question": "适用控制器的 listen-only/silent 监测模式通常为何适合被动观察？",
+    "options": [
+      {
+        "id": "A",
+        "text": "因为它可替代终端电阻并修复线束"
+      },
+      {
+        "id": "B",
+        "text": "因为它保证采到任何拓扑中的全部错误而不受带宽限制"
+      },
+      {
+        "id": "C",
+        "text": "避免主动发送ACK/错误等影响总线的行为，具体模式按控制器定义"
+      },
+      {
+        "id": "D",
+        "text": "因为它会自动充当所有接收ECU的ACK代理"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "被动监测减少对被测网络的干预；如果线上只有一个发射节点和silent观察器，观察器通常不提供正常ACK。",
+    "optionExplanations": {
+      "A": "监测模式不自动修复电气拓扑。",
+      "B": "采样点和仪器能力仍有限。",
+      "C": "被动监测减少对被测网络的干预；如果线上只有一个发射节点和silent观察器，观察器通常不提供正常ACK。",
+      "D": "silent通常正是为了避免这种主动干预。"
+    },
+    "engineeringContext": "测试工具加入总线后现象改变时，先检查它是否主动ACK或发送错误帧。",
+    "commonMistakes": [
+      "把“因为它会自动充当所有接收ECU的ACK代理”当作答案：silent通常正是为了避免这种主动干预。"
+    ],
+    "terminology": [
+      {
+        "term": "Listen-only Observation",
+        "fullName": "CAN Listen-only Mode",
+        "definition": "被动监测减少对被测网络的干预；如果线上只有一个发射节点和silent观察器，观察器通常不提供正常ACK"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux: SocketCAN",
+        "url": "https://docs.kernel.org/networking/can.html"
+      },
+      {
+        "title": "Kvaser: CAN protocol tutorial",
+        "url": "https://kvaser.com/can-protocol-tutorial/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch07-045"
+    ],
+    "tags": [
+      "Listen-only Observation",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch07-045",
+    "chapterId": "ch07",
+    "subchapterId": "ch07-s2",
+    "knowledgePointIds": [
+      "CAN Error Frame"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "CAN Error Frame",
+    "question": "CAN error frame 的主要目的是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "向UDS tester返回0x7F NRC"
+      },
+      {
+        "id": "B",
+        "text": "为应用提供任意64-byte日志区"
+      },
+      {
+        "id": "C",
+        "text": "保证发送节点无需任何重试或错误计数"
+      },
+      {
+        "id": "D",
+        "text": "通知网络当前传输存在协议错误，促使按协议处理"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "错误帧属于链路错误处理，不是OEM诊断DTC报文；反复错误可能导致计数上升及状态改变。",
+    "optionExplanations": {
+      "A": "UDS否定响应是更高层诊断payload。",
+      "B": "错误帧不是普通FD数据帧载荷。",
+      "C": "错误处理仍受协议状态管理约束。",
+      "D": "错误帧属于链路错误处理，不是OEM诊断DTC报文；反复错误可能导致计数上升及状态改变。"
+    },
+    "engineeringContext": "抓到error frame时，应先定位错误类型与发送/接收条件，而非按DBC解成普通业务信号。",
+    "commonMistakes": [
+      "把“向UDS tester返回0x7F NRC”当作答案：UDS否定响应是更高层诊断payload。"
+    ],
+    "terminology": [
+      {
+        "term": "CAN Error Frame",
+        "fullName": "CAN Error Frame",
+        "definition": "错误帧属于链路错误处理，不是OEM诊断DTC报文；反复错误可能导致计数上升及状态改变"
+      }
+    ],
+    "references": [
+      {
+        "title": "Kvaser: CAN frame types",
+        "url": "https://kvaser.com/canlib-webhelp/page_user_guide_can_frame_types_types.htm"
+      },
+      {
+        "title": "Kvaser: CAN protocol tutorial",
+        "url": "https://kvaser.com/can-protocol-tutorial/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch07-046"
+    ],
+    "tags": [
+      "CAN Error Frame",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch07-046",
+    "chapterId": "ch07",
+    "subchapterId": "ch07-s2",
+    "knowledgePointIds": [
+      "LIN Header and Response Publisher"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "LIN Header and Response Publisher",
+    "question": "LIN commander 发出 header 后，response 的发布者应该如何确定？",
+    "options": [
+      {
+        "id": "A",
+        "text": "由帧定义和调度决定，可由指定节点发布，包括commander自身的发布进程"
+      },
+      {
+        "id": "B",
+        "text": "所有responder无条件同时发布相同PID的响应"
+      },
+      {
+        "id": "C",
+        "text": "只能由总线上最小CAN ID的节点发布"
+      },
+      {
+        "id": "D",
+        "text": "一定永远由云服务器直接发布"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "LIN将header调度与response发布职责区分；不能简单认为header发出者必须接收每条response或每个responder都同时回答。",
+    "optionExplanations": {
+      "A": "LIN将header调度与response发布职责区分；不能简单认为header发出者必须接收每条response或每个responder都同时回答。",
+      "B": "会造成冲突，正常帧需明确发布者。",
+      "C": "LIN调度不使用CAN位仲裁机制。",
+      "D": "LIN是本地车载子网，云端不直接占用该线上时隙。"
+    },
+    "engineeringContext": "配置LDF时，应核查每帧唯一的数据发布者和其他订阅者。",
+    "commonMistakes": [
+      "把“所有responder无条件同时发布相同PID的响应”当作答案：会造成冲突，正常帧需明确发布者。"
+    ],
+    "terminology": [
+      {
+        "term": "LIN Header and Response Publisher",
+        "fullName": "LIN Header and Response",
+        "definition": "LIN将header调度与response发布职责区分；不能简单认为header发出者必须接收每条response或每个responder都同时回答"
+      }
+    ],
+    "references": [
+      {
+        "title": "Microchip: LIN protocol support on UART modules",
+        "url": "https://onlinedocs.microchip.com/oxy/GUID-FA73463A-EB90-493D-A558-196E2EA36553-en-US-1/GUID-E40384CE-AADE-42A4-B529-F5522A91CAF8.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch07-047"
+    ],
+    "tags": [
+      "LIN Header and Response Publisher",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch07-047",
+    "chapterId": "ch07",
+    "subchapterId": "ch07-s3",
+    "knowledgePointIds": [
+      "LIN PID Parity Calculation"
+    ],
+    "type": "calculation",
+    "difficulty": 3,
+    "title": "LIN PID Parity Calculation",
+    "question": "LIN帧ID为0x2A（6-bit）；按p0=ID0⊕ID1⊕ID2⊕ID4，p1=NOT(ID1⊕ID3⊕ID4⊕ID5)，PID高两位为p1,p0，求PID十进制值。（只输入数值，单位 decimal）",
+    "options": [],
+    "correctAnswers": [
+      "106"
+    ],
+    "explanation": "0x2A 的低6位为101010，按低位编号得p0=1、p1=0。PID=0x2A+0x40=0x6A=106，保护位不是任意校验和。",
+    "optionExplanations": {},
+    "engineeringContext": "工具有时显示ID、有时显示PID；配置过滤/诊断时必须确认字段是否已包含保护位。",
+    "commonMistakes": [
+      "0x2A 的低6位为101010，按低位编号得p0=1、p1=0；不能省略题设条件。"
+    ],
+    "terminology": [
+      {
+        "term": "LIN PID Parity Calculation",
+        "fullName": "Protected Identifier Parity Teaching Model",
+        "definition": "0x2A 的低6位为101010，按低位编号得p0=1、p1=0"
+      }
+    ],
+    "references": [
+      {
+        "title": "Microchip: LIN client PID validation",
+        "url": "https://onlinedocs.microchip.com/oxy/GUID-EBE53747-692E-4A56-B6E9-64B682F1ABBC-en-US-20/GUID-DD271013-EC41-4FBD-A5F3-ED41C1480087.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch07-048"
+    ],
+    "tags": [
+      "LIN PID Parity Calculation",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 150,
+    "version": "1.1.0",
+    "verificationStatus": "verified",
+    "numericAnswer": 106,
+    "tolerance": 1e-06,
+    "calculationFormula": "PID=ID+(p_0\\ll6)+(p_1\\ll7)"
+  },
+  {
+    "id": "ch07-048",
+    "chapterId": "ch07",
+    "subchapterId": "ch07-s3",
+    "knowledgePointIds": [
+      "Motorola Crossing Nibbles"
+    ],
+    "type": "can",
+    "difficulty": 3,
+    "title": "Motorola Crossing Nibbles",
+    "question": "教学报文data=AB CD，采用DBC Motorola sawtooth编号，start bit=3为MSB，length=8，无符号factor=1/offset=0。写出取位顺序与raw值。",
+    "options": [],
+    "correctAnswers": [
+      "先取第0字节bit3..0得到1011；再取第1字节bit7..4得到1100；合为0xBC=188"
+    ],
+    "explanation": "此信号并非从字节最高位对齐；仅把AB CD按整字节大端转数会得到错误结果。必须同时使用start bit与位序规则。",
+    "optionExplanations": {},
+    "engineeringContext": "ADCU数据库变更了start bit后，即使byte order没变也必须重新验证解码。",
+    "commonMistakes": [
+      "此信号并非从字节最高位对齐；仅把AB CD按整字节大端转数会得到错误结果；不能省略题设条件。"
+    ],
+    "terminology": [
+      {
+        "term": "Motorola Crossing Nibbles",
+        "fullName": "DBC Motorola Signal Extraction",
+        "definition": "此信号并非从字节最高位对齐；仅把AB CD按整字节大端转数会得到错误结果"
+      }
+    ],
+    "references": [
+      {
+        "title": "Kvaser: CAN protocol tutorial",
+        "url": "https://kvaser.com/can-protocol-tutorial/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch07-049"
+    ],
+    "tags": [
+      "Motorola Crossing Nibbles",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 150,
+    "version": "1.1.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "先取第0字节bit3..0得到1011",
+      "再取第1字节bit7..4得到1100",
+      "合为0xBC=188"
+    ],
+    "traceData": "CAN data: AB CD\nstart=3 (MSB), len=8, Motorola sawtooth, unsigned"
+  },
+  {
+    "id": "ch07-049",
+    "chapterId": "ch07",
+    "subchapterId": "ch07-s3",
+    "knowledgePointIds": [
+      "Arbitration Starvation vs Bus-off"
+    ],
+    "type": "troubleshooting",
+    "difficulty": 4,
+    "title": "Arbitration Starvation vs Bus-off",
+    "question": "低优先级报文长时间留在发送队列，TEC/REC未增长，也没有error frame，但总线有连续高优先级流量。为什么不能直接判定bus-off？",
+    "options": [],
+    "correctAnswers": [
+      "bus-off有协议错误状态证据；该现象可能是仲裁等待或负载/队列策略；检查控制器状态、排队时长和高优先级报文预算"
+    ],
+    "explanation": "仲裁失败是正常竞争，不等同发送协议错误。低优先级时限应结合流量模型与调度策略分析。",
+    "optionExplanations": {},
+    "engineeringContext": "ADCU高负载场景中，减少盲目重启控制器，优先验证报文时限与总线负载。",
+    "commonMistakes": [
+      "仲裁失败是正常竞争，不等同发送协议错误；不能省略题设条件。"
+    ],
+    "terminology": [
+      {
+        "term": "Arbitration Starvation vs Bus-off",
+        "fullName": "CAN Arbitration Starvation Diagnosis",
+        "definition": "仲裁失败是正常竞争，不等同发送协议错误"
+      }
+    ],
+    "references": [
+      {
+        "title": "Kvaser: CAN protocol tutorial",
+        "url": "https://kvaser.com/can-protocol-tutorial/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch07-050"
+    ],
+    "tags": [
+      "Arbitration Starvation vs Bus-off",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 150,
+    "version": "1.1.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "bus-off有协议错误状态证据",
+      "该现象可能是仲裁等待或负载/队列策略",
+      "检查控制器状态、排队时长和高优先级报文预算"
+    ]
+  },
+  {
+    "id": "ch07-050",
+    "chapterId": "ch07",
+    "subchapterId": "ch07-s3",
+    "knowledgePointIds": [
+      "LIN Schedule and Slow Response"
+    ],
+    "type": "troubleshooting",
+    "difficulty": 3,
+    "title": "LIN Schedule and Slow Response",
+    "question": "LIN某response偶尔覆盖下一header，LDF中周期看似正确。还应核查哪些时序和配置因素？",
+    "options": [],
+    "correctAnswers": [
+      "slot时长是否包含header/response及允许间隔；发布者响应延迟和数据长度；实际波特率与调度切换；抓取完整线级时序"
+    ],
+    "explanation": "网络周期是多个slot的整体计划，不证明每个slot内部都有足够时间。需要把协议时长和实现延迟映射到调度表。",
+    "optionExplanations": {},
+    "engineeringContext": "LIN子网挂入ADCU控制链时，不能只检查上层任务每周期是否被调用。",
+    "commonMistakes": [
+      "网络周期是多个slot的整体计划，不证明每个slot内部都有足够时间；不能省略题设条件。"
+    ],
+    "terminology": [
+      {
+        "term": "LIN Schedule and Slow Response",
+        "fullName": "LIN Slot Timing Investigation",
+        "definition": "网络周期是多个slot的整体计划，不证明每个slot内部都有足够时间"
+      }
+    ],
+    "references": [
+      {
+        "title": "Microchip: LIN protocol support on UART modules",
+        "url": "https://onlinedocs.microchip.com/oxy/GUID-FA73463A-EB90-493D-A558-196E2EA36553-en-US-1/GUID-E40384CE-AADE-42A4-B529-F5522A91CAF8.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch07-026"
+    ],
+    "tags": [
+      "LIN Schedule and Slow Response",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 150,
+    "version": "1.1.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "slot时长是否包含header/response及允许间隔",
+      "发布者响应延迟和数据长度",
+      "实际波特率与调度切换",
+      "抓取完整线级时序"
+    ]
+  }
+]

@@ -1,0 +1,14 @@
+{
+  "date": "2026-11-28",
+  "method": "Read official pages through the web research tool; local Python client reported certificate-chain errors. TLS verification was not disabled.",
+  "confirmedUrls": [
+    "https://developer.arm.com/community/arm-research/b/articles/posts/error-correlation-prediction-for-lockstep-processors-in-safety-critical-systems",
+    "https://jabil.com/capability/electronics.html",
+    "https://www.arm.com/architecture/cpu",
+    "https://www.infineon.com/applications/automotive/infotainment/telematics-control-unit",
+    "https://www.infineon.com/applications/automotive/zonal-architecture",
+    "https://www.mathworks.com/campaigns/offers/embedded-ai-cheat-sheet.html",
+    "https://www.nxp.com/docs/en/data-sheet/TJA1145.pdf",
+    "https://www.vehicle-certification-agency.gov.uk/connected-and-automated-vehicles/cyber-security-and-software-updating/"
+  ]
+}

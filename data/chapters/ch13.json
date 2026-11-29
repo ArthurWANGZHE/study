@@ -1,0 +1,3092 @@
+[
+  {
+    "id": "ch13-001",
+    "chapterId": "ch13",
+    "subchapterId": "ch13-s1",
+    "knowledgePointIds": [
+      "ISO-TP / Transport Protocol"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "ISO-TP / Transport Protocol",
+    "question": "Classical CAN 正常寻址，8 字节数据场、普通 1 字节 SF PCI 时，Single Frame 最多携带多少应用字节？",
+    "options": [
+      {
+        "id": "A",
+        "text": "7"
+      },
+      {
+        "id": "B",
+        "text": "8"
+      },
+      {
+        "id": "C",
+        "text": "6"
+      },
+      {
+        "id": "D",
+        "text": "64"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "本题限定 Classical CAN 普通正常寻址 SF：8-1=7 字节。CAN FD 与扩展寻址等格式不能沿用该数字。",
+    "optionExplanations": {
+      "A": "本题限定 Classical CAN 普通正常寻址 SF：8-1=7 字节。CAN FD 与扩展寻址等格式不能沿用该数字。",
+      "B": "需要为单帧 PCI 留 1 字节。",
+      "C": "6 是常见 First Frame 中剩余的负载量，不是本题 SF。",
+      "D": "这是 CAN FD 最大数据场量级，不适用于题设。"
+    },
+    "engineeringContext": "UDS 单帧长度判断。",
+    "commonMistakes": [
+      "脱离寻址与 CAN 类型直接记忆“最大 7”。"
+    ],
+    "terminology": [
+      {
+        "term": "ISO-TP / Transport Protocol",
+        "fullName": "ISO-TP / Transport Protocol",
+        "definition": "本题限定 Classical CAN 普通正常寻址 SF：8-1=7 字节。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux ISO 15765-2 documentation",
+        "url": "https://docs.kernel.org/networking/iso15765-2.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch13-002"
+    ],
+    "tags": [
+      "ISO-TP / Transport Protocol",
+      "ADCU"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch13-002",
+    "chapterId": "ch13",
+    "subchapterId": "ch13-s1",
+    "knowledgePointIds": [
+      "ISO-TP First Frame"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "ISO-TP First Frame",
+    "question": "First Frame 的核心作用是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "确认全部应用服务成功"
+      },
+      {
+        "id": "B",
+        "text": "设置 ECU 安全等级"
+      },
+      {
+        "id": "C",
+        "text": "取代所有 Consecutive Frame"
+      },
+      {
+        "id": "D",
+        "text": "声明多帧消息长度并开始传送数据"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "FF 建立多帧接收上下文，接收方通过 FC 调节后续发送，应用通常等待完整消息重组。",
+    "optionExplanations": {
+      "A": "FF 只是传输阶段。",
+      "B": "安全权限属于诊断应用。",
+      "C": "后续数据仍需 CF。",
+      "D": "FF 建立多帧接收上下文，接收方通过 FC 调节后续发送，应用通常等待完整消息重组。"
+    },
+    "engineeringContext": "诊断大响应分析。",
+    "commonMistakes": [
+      "把收到 FF 当成应用数据已经完整。"
+    ],
+    "terminology": [
+      {
+        "term": "ISO-TP First Frame",
+        "fullName": "ISO-TP First Frame",
+        "definition": "FF 建立多帧接收上下文，接收方通过 FC 调节后续发送，应用通常等待完整消息重组。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux ISO 15765-2 documentation",
+        "url": "https://docs.kernel.org/networking/iso15765-2.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch13-003"
+    ],
+    "tags": [
+      "ISO-TP First Frame",
+      "ADCU"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch13-003",
+    "chapterId": "ch13",
+    "subchapterId": "ch13-s1",
+    "knowledgePointIds": [
+      "ISO-TP Flow Control"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "ISO-TP Flow Control",
+    "question": "多帧传输中，Flow Control 通常由谁发给谁？",
+    "options": [
+      {
+        "id": "A",
+        "text": "所有总线节点广播确认"
+      },
+      {
+        "id": "B",
+        "text": "仅由 UDS 应用直接替代 PCI"
+      },
+      {
+        "id": "C",
+        "text": "接收方发给发送方"
+      },
+      {
+        "id": "D",
+        "text": "发送方发给自己"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "接收方用 FC 表达发送状态、Block Size 和 STmin 等信息，发送方遵守相应传输约束。",
+    "optionExplanations": {
+      "A": "不是 CAN ACK 的替代广播。",
+      "B": "FC 是传输层报文。",
+      "C": "接收方用 FC 表达发送状态、Block Size 和 STmin 等信息，发送方遵守相应传输约束。",
+      "D": "流控反映接收方处理能力。"
+    },
+    "engineeringContext": "FF 后无 CF 定位。",
+    "commonMistakes": [
+      "把 FC 与 CAN ACK 或 UDS response 混淆。"
+    ],
+    "terminology": [
+      {
+        "term": "ISO-TP Flow Control",
+        "fullName": "ISO-TP Flow Control",
+        "definition": "接收方用 FC 表达发送状态、Block Size 和 STmin 等信息，发送方遵守相应传输约束。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux ISO 15765-2 documentation",
+        "url": "https://docs.kernel.org/networking/iso15765-2.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch13-004"
+    ],
+    "tags": [
+      "ISO-TP Flow Control",
+      "ADCU"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch13-004",
+    "chapterId": "ch13",
+    "subchapterId": "ch13-s1",
+    "knowledgePointIds": [
+      "ISO-TP Block Size"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "ISO-TP Block Size",
+    "question": "BS=4 的 CTS 后，发送方发送 4 个 CF 且消息仍未完成，通常应做什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "把 CF 当成新 UDS 请求"
+      },
+      {
+        "id": "B",
+        "text": "等待下一次 Flow Control"
+      },
+      {
+        "id": "C",
+        "text": "无限继续发送"
+      },
+      {
+        "id": "D",
+        "text": "立即断电"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "按块发送为接收端提供继续控制机会，剩余数据需在后续 FC 允许后传输。",
+    "optionExplanations": {
+      "A": "它们仍属于原多帧消息。",
+      "B": "按块发送为接收端提供继续控制机会，剩余数据需在后续 FC 允许后传输。",
+      "C": "BS 是本次允许发送的 CF 块限制。",
+      "D": "与流控语义无关。"
+    },
+    "engineeringContext": "接收缓冲与流控测试。",
+    "commonMistakes": [
+      "把 BS 当作整条消息最多帧数。"
+    ],
+    "terminology": [
+      {
+        "term": "ISO-TP Block Size",
+        "fullName": "ISO-TP Block Size",
+        "definition": "按块发送为接收端提供继续控制机会，剩余数据需在后续 FC 允许后传输。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux ISO 15765-2 documentation",
+        "url": "https://docs.kernel.org/networking/iso15765-2.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch13-005"
+    ],
+    "tags": [
+      "ISO-TP Block Size",
+      "ADCU"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch13-005",
+    "chapterId": "ch13",
+    "subchapterId": "ch13-s1",
+    "knowledgePointIds": [
+      "ISO-TP STmin"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "ISO-TP STmin",
+    "question": "STmin 最直接约束什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "连续帧发送间隔的最小值"
+      },
+      {
+        "id": "B",
+        "text": "UDS 会话有效期"
+      },
+      {
+        "id": "C",
+        "text": "CAN 采样点"
+      },
+      {
+        "id": "D",
+        "text": "以太网 MTU"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "STmin 是接收方流控参数，不能当成最大允许端到端响应时间。具体编码包括毫秒及特定微秒范围。",
+    "optionExplanations": {
+      "A": "STmin 是接收方流控参数，不能当成最大允许端到端响应时间。具体编码包括毫秒及特定微秒范围。",
+      "B": "那是不同层级定时。",
+      "C": "采样点是位时序配置。",
+      "D": "与 CAN TP 帧间隔不同。"
+    },
+    "engineeringContext": "刷写吞吐调优。",
+    "commonMistakes": [
+      "降低 STmin 后忽略接收处理能力。"
+    ],
+    "terminology": [
+      {
+        "term": "ISO-TP STmin",
+        "fullName": "ISO-TP STmin",
+        "definition": "STmin 是接收方流控参数，不能当成最大允许端到端响应时间。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux ISO 15765-2 documentation",
+        "url": "https://docs.kernel.org/networking/iso15765-2.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch13-006"
+    ],
+    "tags": [
+      "ISO-TP STmin",
+      "ADCU"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch13-006",
+    "chapterId": "ch13",
+    "subchapterId": "ch13-s1",
+    "knowledgePointIds": [
+      "ISO-TP CF sequence"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "ISO-TP CF sequence",
+    "question": "普通 ISO-TP Consecutive Frame 的序列号占多少位？",
+    "options": [
+      {
+        "id": "A",
+        "text": "8"
+      },
+      {
+        "id": "B",
+        "text": "16"
+      },
+      {
+        "id": "C",
+        "text": "32"
+      },
+      {
+        "id": "D",
+        "text": "4"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "CF PCI 高半字节标识帧类型，低 4 位是序列号并按模 16 回绕。需结合上下文验证顺序。",
+    "optionExplanations": {
+      "A": "CF PCI 的低半字节为序列号。",
+      "B": "不是 16 位计数。",
+      "C": "不是 32 位计数。",
+      "D": "CF PCI 高半字节标识帧类型，低 4 位是序列号并按模 16 回绕。需结合上下文验证顺序。"
+    },
+    "engineeringContext": "CF 丢失/乱序检查。",
+    "commonMistakes": [
+      "把完整 PCI 字节当作线性不回绕计数。"
+    ],
+    "terminology": [
+      {
+        "term": "ISO-TP CF sequence",
+        "fullName": "ISO-TP CF sequence",
+        "definition": "CF PCI 高半字节标识帧类型，低 4 位是序列号并按模 16 回绕。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux ISO 15765-2 documentation",
+        "url": "https://docs.kernel.org/networking/iso15765-2.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch13-007"
+    ],
+    "tags": [
+      "ISO-TP CF sequence",
+      "ADCU"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch13-007",
+    "chapterId": "ch13",
+    "subchapterId": "ch13-s1",
+    "knowledgePointIds": [
+      "DoIP generic header"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "DoIP generic header",
+    "question": "DoIP 通用头长多少字节？",
+    "options": [
+      {
+        "id": "A",
+        "text": "4"
+      },
+      {
+        "id": "B",
+        "text": "64"
+      },
+      {
+        "id": "C",
+        "text": "8"
+      },
+      {
+        "id": "D",
+        "text": "16"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "DoIP 通用头由版本、反版本、Payload Type 和 Payload Length 构成，共 8 字节。",
+    "optionExplanations": {
+      "A": "仅版本与类型还不足完整 DoIP 头。",
+      "B": "不是 CAN FD 数据场大小。",
+      "C": "DoIP 通用头由版本、反版本、Payload Type 和 Payload Length 构成，共 8 字节。",
+      "D": "16 是 SOME/IP 常见固定头大小。"
+    },
+    "engineeringContext": "DoIP 流式解码。",
+    "commonMistakes": [
+      "混用 SOME/IP 和 DoIP 头格式。"
+    ],
+    "terminology": [
+      {
+        "term": "DoIP generic header",
+        "fullName": "DoIP generic header",
+        "definition": "DoIP 通用头由版本、反版本、Payload Type 和 Payload Length 构成，共 8 字节。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR Diagnostic over IP R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_DiagnosticOverIP.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch13-008"
+    ],
+    "tags": [
+      "DoIP generic header",
+      "ADCU"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch13-008",
+    "chapterId": "ch13",
+    "subchapterId": "ch13-s1",
+    "knowledgePointIds": [
+      "DoIP protocol inverse"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "DoIP protocol inverse",
+    "question": "教学报文选择 Protocol Version=0x02，其逐位取反版本字段为多少？",
+    "options": [
+      {
+        "id": "A",
+        "text": "0xFF"
+      },
+      {
+        "id": "B",
+        "text": "0xFD"
+      },
+      {
+        "id": "C",
+        "text": "0x02"
+      },
+      {
+        "id": "D",
+        "text": "0xFE"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "8 位逐位取反：0x02 XOR 0xFF = 0xFD。题设选择版本 0x02，不表示所有标准版本都强制使用同一个版本值。",
+    "optionExplanations": {
+      "A": "只有 0x00 的逐位取反为 0xFF。",
+      "B": "8 位逐位取反：0x02 XOR 0xFF = 0xFD。题设选择版本 0x02，不表示所有标准版本都强制使用同一个版本值。",
+      "C": "反版本不是版本本身。",
+      "D": "这是 0x01 的逐位取反。"
+    },
+    "engineeringContext": "通用头同步模式校验。",
+    "commonMistakes": [
+      "把版本号写成不可变平台常量。"
+    ],
+    "terminology": [
+      {
+        "term": "DoIP protocol inverse",
+        "fullName": "DoIP protocol inverse",
+        "definition": "8 位逐位取反：0x02 XOR 0xFF = 0xFD。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR Diagnostic over IP R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_DiagnosticOverIP.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch13-009"
+    ],
+    "tags": [
+      "DoIP protocol inverse",
+      "ADCU"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch13-009",
+    "chapterId": "ch13",
+    "subchapterId": "ch13-s1",
+    "knowledgePointIds": [
+      "DoIP acknowledgments"
+    ],
+    "type": "multiple",
+    "difficulty": 3,
+    "title": "DoIP acknowledgments",
+    "question": "哪些确认的层级区分是正确的？（多选）",
+    "options": [
+      {
+        "id": "A",
+        "text": "TCP ACK 反映字节流接收进度"
+      },
+      {
+        "id": "B",
+        "text": "DoIP diagnostic ACK 属于 DoIP 层"
+      },
+      {
+        "id": "C",
+        "text": "UDS 肯定响应表达该服务的成功语义"
+      },
+      {
+        "id": "D",
+        "text": "三种 ACK 都证明固件已通过 Secure Boot"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "B",
+      "C"
+    ],
+    "explanation": "传输交付、DoIP 消息接受和 UDS 服务结果必须分开记录。",
+    "optionExplanations": {
+      "A": "不包含 UDS 业务执行结果。",
+      "B": "不等于服务肯定响应。",
+      "C": "仍应根据服务内容确认结果范围。",
+      "D": "安全启动在重启验证链的独立阶段。"
+    },
+    "engineeringContext": "诊断工具状态显示。",
+    "commonMistakes": [
+      "任何一个 ACK 都显示“刷写全部成功”。"
+    ],
+    "terminology": [
+      {
+        "term": "DoIP acknowledgments",
+        "fullName": "DoIP acknowledgments",
+        "definition": "传输交付、DoIP 消息接受和 UDS 服务结果必须分开记录。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR Diagnostic over IP R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_DiagnosticOverIP.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch13-010"
+    ],
+    "tags": [
+      "DoIP acknowledgments",
+      "ADCU"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch13-010",
+    "chapterId": "ch13",
+    "subchapterId": "ch13-s2",
+    "knowledgePointIds": [
+      "DoIP connection sequence"
+    ],
+    "type": "multiple",
+    "difficulty": 3,
+    "title": "DoIP connection sequence",
+    "question": "常见 DoIP 诊断连接需要关注哪些阶段？（多选）",
+    "options": [
+      {
+        "id": "A",
+        "text": "IP 可达与车辆识别"
+      },
+      {
+        "id": "B",
+        "text": "TCP 建连及 Routing Activation"
+      },
+      {
+        "id": "C",
+        "text": "目标逻辑地址与诊断路由"
+      },
+      {
+        "id": "D",
+        "text": "跳过所有路由激活直接假定任意地址可诊断"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "B",
+      "C"
+    ],
+    "explanation": "按分层阶段采证据；TLS 与认证要求依版本/profile 和项目部署核对。",
+    "optionExplanations": {
+      "A": "先确认网络与候选实体。",
+      "B": "TCP 建立不代表诊断路由已允许。",
+      "C": "IP 可达仍可能路由至错误 ECU。",
+      "D": "路由访问存在协议和配置条件。"
+    },
+    "engineeringContext": "DoIP 测试台架。",
+    "commonMistakes": [
+      "把 Ping 成功等同于诊断通道建立。"
+    ],
+    "terminology": [
+      {
+        "term": "DoIP connection sequence",
+        "fullName": "DoIP connection sequence",
+        "definition": "按分层阶段采证据；TLS 与认证要求依版本/profile 和项目部署核对。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR Diagnostic over IP R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_DiagnosticOverIP.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch13-011"
+    ],
+    "tags": [
+      "DoIP connection sequence",
+      "ADCU"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch13-011",
+    "chapterId": "ch13",
+    "subchapterId": "ch13-s2",
+    "knowledgePointIds": [
+      "Extended addressing"
+    ],
+    "type": "boolean",
+    "difficulty": 2,
+    "title": "Extended addressing",
+    "question": "ISO-TP extended addressing 是指使用 29 位 CAN ID，因此与 CAN payload 字节无关。",
+    "options": [
+      {
+        "id": "A",
+        "text": "正确"
+      },
+      {
+        "id": "B",
+        "text": "错误"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "ISO-TP 扩展寻址格式使用额外地址字节；CAN 11/29 位标识符宽度是另一个维度。需分别配置 CAN ID 类型和 TP 地址格式。",
+    "optionExplanations": {
+      "A": "该断言不成立。ISO-TP 扩展寻址格式使用额外地址字节；CAN 11/29 位标识符宽度是另一个维度。需分别配置 CAN ID 类型和 TP 地址格式。",
+      "B": "ISO-TP 扩展寻址格式使用额外地址字节；CAN 11/29 位标识符宽度是另一个维度。需分别配置 CAN ID 类型和 TP 地址格式。"
+    },
+    "engineeringContext": "寻址模式集成。",
+    "commonMistakes": [
+      "把 Extended CAN ID 和 TP extended addressing 混同。"
+    ],
+    "terminology": [
+      {
+        "term": "Extended addressing",
+        "fullName": "Extended addressing",
+        "definition": "ISO-TP 扩展寻址格式使用额外地址字节；CAN 11/29 位标识符宽度是另一个维度。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux ISO 15765-2 documentation",
+        "url": "https://docs.kernel.org/networking/iso15765-2.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch13-012"
+    ],
+    "tags": [
+      "Extended addressing",
+      "ADCU"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch13-012",
+    "chapterId": "ch13",
+    "subchapterId": "ch13-s2",
+    "knowledgePointIds": [
+      "DoIP over TCP framing"
+    ],
+    "type": "boolean",
+    "difficulty": 3,
+    "title": "DoIP over TCP framing",
+    "question": "由于 DoIP 使用 TCP，客户端一次 recv 必然刚好对应一条 DoIP 消息。",
+    "options": [
+      {
+        "id": "A",
+        "text": "正确"
+      },
+      {
+        "id": "B",
+        "text": "错误"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "TCP 不保留应用边界。接收端需累积至少 8 字节通用头，再依据 Payload Length 处理半包和连续消息，并限制最大长度。",
+    "optionExplanations": {
+      "A": "该断言不成立。TCP 不保留应用边界。接收端需累积至少 8 字节通用头，再依据 Payload Length 处理半包和连续消息，并限制最大长度。",
+      "B": "TCP 不保留应用边界。接收端需累积至少 8 字节通用头，再依据 Payload Length 处理半包和连续消息，并限制最大长度。"
+    },
+    "engineeringContext": "DoIP 接收源码审查。",
+    "commonMistakes": [
+      "忽略拆包导致大报文偶发失败。"
+    ],
+    "terminology": [
+      {
+        "term": "DoIP over TCP framing",
+        "fullName": "DoIP over TCP framing",
+        "definition": "TCP 不保留应用边界。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR Diagnostic over IP R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_DiagnosticOverIP.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch13-013"
+    ],
+    "tags": [
+      "DoIP over TCP framing",
+      "ADCU"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch13-013",
+    "chapterId": "ch13",
+    "subchapterId": "ch13-s2",
+    "knowledgePointIds": [
+      "ISO-TP CF count"
+    ],
+    "type": "calculation",
+    "difficulty": 3,
+    "title": "ISO-TP CF count",
+    "question": "Classical CAN 正常寻址，20 字节 UDS 数据，FF 带 6 字节，每个 CF 最多 7 字节，需多少个 CF？",
+    "options": [],
+    "correctAnswers": [
+      "2"
+    ],
+    "explanation": "FF 后剩余 14 字节，每 CF 7 字节，需 2 个 CF。这里只数数据分片，不包含 FC；不适用 CAN FD 或额外地址开销。",
+    "optionExplanations": {},
+    "engineeringContext": "ISO-TP 分段练习。",
+    "commonMistakes": [
+      "把 FF、FC 与 CF 数量混为一个答案。"
+    ],
+    "terminology": [
+      {
+        "term": "ISO-TP CF count",
+        "fullName": "ISO-TP CF count",
+        "definition": "FF 后剩余 14 字节，每 CF 7 字节，需 2 个 CF。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux ISO 15765-2 documentation",
+        "url": "https://docs.kernel.org/networking/iso15765-2.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch13-014"
+    ],
+    "tags": [
+      "ISO-TP CF count",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "numericAnswer": 2,
+    "tolerance": 0.001,
+    "calculationFormula": "CF=ceil((20-6)/7)"
+  },
+  {
+    "id": "ch13-014",
+    "chapterId": "ch13",
+    "subchapterId": "ch13-s2",
+    "knowledgePointIds": [
+      "DoIP frame size"
+    ],
+    "type": "calculation",
+    "difficulty": 3,
+    "title": "DoIP frame size",
+    "question": "教学 DoIP diagnostic message：源逻辑地址2字节、目标逻辑地址2字节、UDS3字节，含通用头的消息总长是多少字节？",
+    "options": [],
+    "correctAnswers": [
+      "15"
+    ],
+    "explanation": "Payload Length 为 7；通用头 8 字节，加起来 15。以太网/IP/TCP 头不计入本题。",
+    "optionExplanations": {},
+    "engineeringContext": "分层长度验证。",
+    "commonMistakes": [
+      "Payload Length 内错误加入 8 字节通用头。"
+    ],
+    "terminology": [
+      {
+        "term": "DoIP frame size",
+        "fullName": "DoIP frame size",
+        "definition": "Payload Length 为 7；通用头 8 字节，加起来 15。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR Diagnostic over IP R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_DiagnosticOverIP.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch13-015"
+    ],
+    "tags": [
+      "DoIP frame size",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "numericAnswer": 15,
+    "tolerance": 0.001,
+    "calculationFormula": "Total=8+2+2+3"
+  },
+  {
+    "id": "ch13-015",
+    "chapterId": "ch13",
+    "subchapterId": "ch13-s2",
+    "knowledgePointIds": [
+      "ISO-TP trace decode"
+    ],
+    "type": "can",
+    "difficulty": 3,
+    "title": "ISO-TP trace decode",
+    "question": "Classical CAN 正常寻址 trace：10 14 AA BB CC DD EE FF → 30 00 05 → 21 01 02 03 04 05 06 07。解释三帧。",
+    "options": [],
+    "correctAnswers": [
+      "10 14 为 FF，声明总应用长度 0x14=20，首帧携带 6 字节；30 00 05 为 CTS，BS=0 表示本次不按固定块等待额外 FC，STmin=5 ms；21 为序列号1的 CF。仍需下一 CF 才凑齐 20 字节。"
+    ],
+    "explanation": "10 14 为 FF，声明总应用长度 0x14=20，首帧携带 6 字节；30 00 05 为 CTS，BS=0 表示本次不按固定块等待额外 FC，STmin=5 ms；21 为序列号1的 CF。仍需下一 CF 才凑齐 20 字节。",
+    "optionExplanations": {},
+    "engineeringContext": "CAN ID/填充未展示的教学 trace。",
+    "commonMistakes": [
+      "把 BS=0 当成禁止发送。"
+    ],
+    "terminology": [
+      {
+        "term": "ISO-TP trace decode",
+        "fullName": "ISO-TP trace decode",
+        "definition": "10 14 为 FF，声明总应用长度 0x14=20，首帧携带 6 字节；30 00 05 为 CTS，BS=0 表示本次不按固定块等待额外 FC，STmin=5 ms；21 为序列号1的 CF。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux ISO 15765-2 documentation",
+        "url": "https://docs.kernel.org/networking/iso15765-2.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch13-016"
+    ],
+    "tags": [
+      "ISO-TP trace decode",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "FF长度/首段",
+      "FC参数",
+      "CF序号和未完成状态"
+    ],
+    "traceData": "10 14 AA BB CC DD EE FF\n30 00 05\n21 01 02 03 04 05 06 07"
+  },
+  {
+    "id": "ch13-016",
+    "chapterId": "ch13",
+    "subchapterId": "ch13-s2",
+    "knowledgePointIds": [
+      "Missing FC diagnosis"
+    ],
+    "type": "troubleshooting",
+    "difficulty": 4,
+    "title": "Missing FC diagnosis",
+    "question": "发送 FF 后没有 CF，也看不到 FC，优先排查什么？",
+    "options": [],
+    "correctAnswers": [
+      "核对接收端是否识别 FF、RX/TX CAN ID 与寻址字节、声明长度和缓冲能力；检查接收状态与 FC 发送路径。若 FC 未上线，不能直接说发送方违反 STmin。"
+    ],
+    "explanation": "核对接收端是否识别 FF、RX/TX CAN ID 与寻址字节、声明长度和缓冲能力；检查接收状态与 FC 发送路径。若 FC 未上线，不能直接说发送方违反 STmin。",
+    "optionExplanations": {},
+    "engineeringContext": "大 DID 响应停在首帧。",
+    "commonMistakes": [
+      "只延长 UDS P2 而忽略传输阻塞。"
+    ],
+    "terminology": [
+      {
+        "term": "Missing FC diagnosis",
+        "fullName": "Missing FC diagnosis",
+        "definition": "核对接收端是否识别 FF、RX/TX CAN ID 与寻址字节、声明长度和缓冲能力；检查接收状态与 FC 发送路径。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux ISO 15765-2 documentation",
+        "url": "https://docs.kernel.org/networking/iso15765-2.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch13-017"
+    ],
+    "tags": [
+      "Missing FC diagnosis",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "接收与寻址",
+      "缓冲/长度",
+      "FC路径证据"
+    ]
+  },
+  {
+    "id": "ch13-017",
+    "chapterId": "ch13",
+    "subchapterId": "ch13-s2",
+    "knowledgePointIds": [
+      "CF sequence gap"
+    ],
+    "type": "can",
+    "difficulty": 4,
+    "title": "CF sequence gap",
+    "question": "ISO-TP CF 序列从 0x21 直接跳到 0x23，应如何处理和取证？",
+    "options": [],
+    "correctAnswers": [
+      "在同一重组上下文中这是序号缺口，需按所用栈的错误策略中止/报告传输，不能拼接成看似完整 UDS。对比双端 CAN trace 和接收队列，区分线上丢帧与观测丢帧。"
+    ],
+    "explanation": "在同一重组上下文中这是序号缺口，需按所用栈的错误策略中止/报告传输，不能拼接成看似完整 UDS。对比双端 CAN trace 和接收队列，区分线上丢帧与观测丢帧。",
+    "optionExplanations": {},
+    "engineeringContext": "刷写偶发失败。",
+    "commonMistakes": [
+      "以为 CAN 有 CRC 就不会发生应用可见缺段。"
+    ],
+    "terminology": [
+      {
+        "term": "CF sequence gap",
+        "fullName": "CF sequence gap",
+        "definition": "在同一重组上下文中这是序号缺口，需按所用栈的错误策略中止/报告传输，不能拼接成看似完整 UDS。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux ISO 15765-2 documentation",
+        "url": "https://docs.kernel.org/networking/iso15765-2.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch13-018"
+    ],
+    "tags": [
+      "CF sequence gap",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "识别缺口",
+      "不盲目拼接",
+      "双端/观测证据"
+    ],
+    "traceData": "CF:21 ...\nCF:23 ..."
+  },
+  {
+    "id": "ch13-018",
+    "chapterId": "ch13",
+    "subchapterId": "ch13-s2",
+    "knowledgePointIds": [
+      "STmin microsecond encoding"
+    ],
+    "type": "short",
+    "difficulty": 3,
+    "title": "STmin microsecond encoding",
+    "question": "为什么不能把 FC 的 STmin=0xF3 直接理解为 243 ms？",
+    "options": [],
+    "correctAnswers": [
+      "该字段有分段编码，0xF1 至 0xF9 表示 100 至 900 微秒，因此 0xF3 为 300 微秒；其他保留编码按规范处理。定时精度和实际发送能力需另外验证。"
+    ],
+    "explanation": "该字段有分段编码，0xF1 至 0xF9 表示 100 至 900 微秒，因此 0xF3 为 300 微秒；其他保留编码按规范处理。定时精度和实际发送能力需另外验证。",
+    "optionExplanations": {},
+    "engineeringContext": "ISO-TP 工具解码。",
+    "commonMistakes": [
+      "把所有字段都按无符号毫秒直接显示。"
+    ],
+    "terminology": [
+      {
+        "term": "STmin microsecond encoding",
+        "fullName": "STmin microsecond encoding",
+        "definition": "该字段有分段编码，0xF1 至 0xF9 表示 100 至 900 微秒，因此 0xF3 为 300 微秒；其他保留编码按规范处理。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux ISO 15765-2 documentation",
+        "url": "https://docs.kernel.org/networking/iso15765-2.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch13-019"
+    ],
+    "tags": [
+      "STmin microsecond encoding",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "特殊编码范围",
+      "0xF3=300us",
+      "实现时序验证"
+    ]
+  },
+  {
+    "id": "ch13-019",
+    "chapterId": "ch13",
+    "subchapterId": "ch13-s3",
+    "knowledgePointIds": [
+      "ISO-TP socket payload"
+    ],
+    "type": "code",
+    "difficulty": 2,
+    "title": "ISO-TP socket payload",
+    "question": "Linux CAN_ISOTP socket 的 write/read 通常是否要求应用自行加 PCI？",
+    "options": [],
+    "correctAnswers": [
+      "通常不需要，应用传送/接收的是 ISO-TP 应用负载，CAN ID/地址与 PCI 由栈按绑定和选项处理。它与 CAN_RAW 的使用方式不同；用错接口会导致双重封装。"
+    ],
+    "explanation": "通常不需要，应用传送/接收的是 ISO-TP 应用负载，CAN ID/地址与 PCI 由栈按绑定和选项处理。它与 CAN_RAW 的使用方式不同；用错接口会导致双重封装。",
+    "optionExplanations": {},
+    "engineeringContext": "Linux 诊断工具开发。",
+    "commonMistakes": [
+      "把手工 ISO-TP 帧直接 write 给 CAN_ISOTP。"
+    ],
+    "terminology": [
+      {
+        "term": "ISO-TP socket payload",
+        "fullName": "ISO-TP socket payload",
+        "definition": "通常不需要，应用传送/接收的是 ISO-TP 应用负载，CAN ID/地址与 PCI 由栈按绑定和选项处理。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux ISO 15765-2 documentation",
+        "url": "https://docs.kernel.org/networking/iso15765-2.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch13-020"
+    ],
+    "tags": [
+      "ISO-TP socket payload",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "应用负载接口",
+      "配置与栈封装",
+      "区别CAN_RAW"
+    ],
+    "codeBlock": "s = socket(PF_CAN, SOCK_DGRAM, CAN_ISOTP);\n// bind rx_id/tx_id, then write UDS payload",
+    "language": "c"
+  },
+  {
+    "id": "ch13-020",
+    "chapterId": "ch13",
+    "subchapterId": "ch13-s3",
+    "knowledgePointIds": [
+      "DoIP header decode"
+    ],
+    "type": "ethernet",
+    "difficulty": 3,
+    "title": "DoIP header decode",
+    "question": "解析 02 FD 80 01 00 00 00 07 0E 00 10 01 22 F1 90。解释头和 UDS。",
+    "options": [],
+    "correctAnswers": [
+      "版本02与反版本FD匹配，Payload Type 0x8001 为诊断消息，Payload Length=7；源地址0x0E00、目标0x1001，UDS 为22 F1 90。地址仅是教学假设，DID含义应按适用定义核对。"
+    ],
+    "explanation": "版本02与反版本FD匹配，Payload Type 0x8001 为诊断消息，Payload Length=7；源地址0x0E00、目标0x1001，UDS 为22 F1 90。地址仅是教学假设，DID含义应按适用定义核对。",
+    "optionExplanations": {},
+    "engineeringContext": "十六进制 DoIP 解码。",
+    "commonMistakes": [
+      "把逻辑地址解释成 IPv4 地址。"
+    ],
+    "terminology": [
+      {
+        "term": "DoIP header decode",
+        "fullName": "DoIP header decode",
+        "definition": "版本02与反版本FD匹配，Payload Type 0x8001 为诊断消息，Payload Length=7；源地址0x0E00、目标0x1001，UDS 为22 F1 90。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR Diagnostic over IP R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_DiagnosticOverIP.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch13-021"
+    ],
+    "tags": [
+      "DoIP header decode",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "通用头字段",
+      "逻辑地址",
+      "UDS与总长15"
+    ],
+    "packetData": "02 FD 80 01 00 00 00 07 0E 00 10 01 22 F1 90"
+  },
+  {
+    "id": "ch13-021",
+    "chapterId": "ch13",
+    "subchapterId": "ch13-s3",
+    "knowledgePointIds": [
+      "DoIP logical routing"
+    ],
+    "type": "troubleshooting",
+    "difficulty": 4,
+    "title": "DoIP logical routing",
+    "question": "DoIP gateway TCP 已建立，目标 ECU 诊断仍无响应，如何分层排查？",
+    "options": [],
+    "correctAnswers": [
+      "先验证 Routing Activation 与 tester 源地址授权，再核对目标逻辑地址映射、网关到后端 CAN/以太网路径和 ECU 状态。记录 DoIP ACK/NACK、后端 TP 和 UDS 时间线，不把前端连通当成后端可达。"
+    ],
+    "explanation": "先验证 Routing Activation 与 tester 源地址授权，再核对目标逻辑地址映射、网关到后端 CAN/以太网路径和 ECU 状态。记录 DoIP ACK/NACK、后端 TP 和 UDS 时间线，不把前端连通当成后端可达。",
+    "optionExplanations": {},
+    "engineeringContext": "DoIP 转 CAN 网关。",
+    "commonMistakes": [
+      "把网关 IP 地址当成所有后端 ECU 地址。"
+    ],
+    "terminology": [
+      {
+        "term": "DoIP logical routing",
+        "fullName": "DoIP logical routing",
+        "definition": "先验证 Routing Activation 与 tester 源地址授权，再核对目标逻辑地址映射、网关到后端 CAN/以太网路径和 ECU 状态。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR Diagnostic over IP R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_DiagnosticOverIP.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch13-022"
+    ],
+    "tags": [
+      "DoIP logical routing",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "路由激活",
+      "地址与后端",
+      "分层确认"
+    ]
+  },
+  {
+    "id": "ch13-022",
+    "chapterId": "ch13",
+    "subchapterId": "ch13-s3",
+    "knowledgePointIds": [
+      "DoIP Alive Check"
+    ],
+    "type": "short",
+    "difficulty": 3,
+    "title": "DoIP Alive Check",
+    "question": "DoIP Alive Check 与 UDS TesterPresent 分别验证什么，能否相互替代？",
+    "options": [],
+    "correctAnswers": [
+      "Alive Check 关联 DoIP 连接/诊断客户端存活管理，TesterPresent 属于 UDS 会话活动。两者层级和状态不同，除非项目有明确映射，不能用一种消息替代另一种定时维护。"
+    ],
+    "explanation": "Alive Check 关联 DoIP 连接/诊断客户端存活管理，TesterPresent 属于 UDS 会话活动。两者层级和状态不同，除非项目有明确映射，不能用一种消息替代另一种定时维护。",
+    "optionExplanations": {},
+    "engineeringContext": "长连接诊断客户端。",
+    "commonMistakes": [
+      "有 TCP keepalive 就永远不会丢诊断会话。"
+    ],
+    "terminology": [
+      {
+        "term": "DoIP Alive Check",
+        "fullName": "DoIP Alive Check",
+        "definition": "Alive Check 关联 DoIP 连接/诊断客户端存活管理，TesterPresent 属于 UDS 会话活动。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR Diagnostic over IP R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_DiagnosticOverIP.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch13-023"
+    ],
+    "tags": [
+      "DoIP Alive Check",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "连接与会话层级",
+      "不同定时状态",
+      "项目映射边界"
+    ]
+  },
+  {
+    "id": "ch13-023",
+    "chapterId": "ch13",
+    "subchapterId": "ch13-s3",
+    "knowledgePointIds": [
+      "Functional ISO-TP limitation"
+    ],
+    "type": "short",
+    "difficulty": 4,
+    "title": "Functional ISO-TP limitation",
+    "question": "功能寻址请求为什么不能不加分析地复用物理寻址的多帧接收流程？",
+    "options": [],
+    "correctAnswers": [
+      "功能寻址可能有多个接收方，流控与响应竞争需要特殊规则和支持限制。应核对所用 ISO-TP 版本、栈选项与服务寻址限制，禁止用一个物理地址上下文盲目重组多个服务器的数据。"
+    ],
+    "explanation": "功能寻址可能有多个接收方，流控与响应竞争需要特殊规则和支持限制。应核对所用 ISO-TP 版本、栈选项与服务寻址限制，禁止用一个物理地址上下文盲目重组多个服务器的数据。",
+    "optionExplanations": {},
+    "engineeringContext": "多 ECU 功能请求设计。",
+    "commonMistakes": [
+      "把物理寻址代码仅改一个 CAN ID 就投入使用。"
+    ],
+    "terminology": [
+      {
+        "term": "Functional ISO-TP limitation",
+        "fullName": "Functional ISO-TP limitation",
+        "definition": "功能寻址可能有多个接收方，流控与响应竞争需要特殊规则和支持限制。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux ISO 15765-2 documentation",
+        "url": "https://docs.kernel.org/networking/iso15765-2.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch13-024"
+    ],
+    "tags": [
+      "Functional ISO-TP limitation",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "一对多问题",
+      "版本/栈限制",
+      "独立响应上下文"
+    ]
+  },
+  {
+    "id": "ch13-024",
+    "chapterId": "ch13",
+    "subchapterId": "ch13-s3",
+    "knowledgePointIds": [
+      "Transport timeout layering"
+    ],
+    "type": "requirement",
+    "difficulty": 4,
+    "title": "Transport timeout layering",
+    "question": "UDS P2 超时和 ISO-TP 等待 FC 超时应如何分别报告？",
+    "options": [],
+    "correctAnswers": [
+      "为每层记录清晰的起止事件、等待对象和错误原因。FC 超时是传输无法继续，UDS P2 是应用响应时序维度；对齐时间线后上报真实首个故障，避免全部归为“ECU无响应”。"
+    ],
+    "explanation": "为每层记录清晰的起止事件、等待对象和错误原因。FC 超时是传输无法继续，UDS P2 是应用响应时序维度；对齐时间线后上报真实首个故障，避免全部归为“ECU无响应”。",
+    "optionExplanations": {},
+    "engineeringContext": "诊断工具日志设计。",
+    "commonMistakes": [
+      "一个通用 timeout 字符串覆盖所有失败。"
+    ],
+    "terminology": [
+      {
+        "term": "Transport timeout layering",
+        "fullName": "Transport timeout layering",
+        "definition": "为每层记录清晰的起止事件、等待对象和错误原因。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux ISO 15765-2 documentation",
+        "url": "https://docs.kernel.org/networking/iso15765-2.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch13-025"
+    ],
+    "tags": [
+      "Transport timeout layering",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "分层计时",
+      "首个故障",
+      "可诊断错误信息"
+    ]
+  },
+  {
+    "id": "ch13-025",
+    "chapterId": "ch13",
+    "subchapterId": "ch13-s3",
+    "knowledgePointIds": [
+      "DoIP length hardening"
+    ],
+    "type": "code",
+    "difficulty": 5,
+    "title": "DoIP length hardening",
+    "question": "DoIP 头声称 Payload Length=0xFFFFFFF0，但配置最大消息只有 64 KiB。接收端应如何处理？",
+    "options": [],
+    "correctAnswers": [
+      "先在分配和加法前校验声明长度、消息类型最小长度与配置上限，按协议错误策略拒绝并清理连接状态。不能直接分配近 4 GiB 或发生整数溢出后按小缓冲读取。"
+    ],
+    "explanation": "先在分配和加法前校验声明长度、消息类型最小长度与配置上限，按协议错误策略拒绝并清理连接状态。不能直接分配近 4 GiB 或发生整数溢出后按小缓冲读取。",
+    "optionExplanations": {},
+    "engineeringContext": "外部诊断输入安全。",
+    "commonMistakes": [
+      "TCP可靠所以相信一切应用长度。"
+    ],
+    "terminology": [
+      {
+        "term": "DoIP length hardening",
+        "fullName": "DoIP length hardening",
+        "definition": "先在分配和加法前校验声明长度、消息类型最小长度与配置上限，按协议错误策略拒绝并清理连接状态。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR Diagnostic over IP R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_DiagnosticOverIP.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch13-001"
+    ],
+    "tags": [
+      "DoIP length hardening",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "分配前检查",
+      "加法溢出",
+      "有界拒绝与状态清理"
+    ],
+    "codeBlock": "uint32_t n = read_be32(header + 4);\n// unsafe: malloc(n + 8) without bound checks",
+    "language": "c"
+  },
+  {
+    "id": "ch13-026",
+    "chapterId": "ch13",
+    "subchapterId": "ch13-s1",
+    "knowledgePointIds": [
+      "SF"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "SF · Single Frame",
+    "question": "ISO-TP 中 SF 的英文全称及基本用途是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "Single Frame，单帧承载可放入该帧容量的完整传输payload"
+      },
+      {
+        "id": "B",
+        "text": "Start Flag，只表示CAN SOF"
+      },
+      {
+        "id": "C",
+        "text": "Security Frame，固定传加密密钥"
+      },
+      {
+        "id": "D",
+        "text": "Segment Forward，通知网关转发全部网络"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "SF是Single Frame。其可用容量取决于CAN/CAN FD、寻址格式及PCI编码，不能只凭SF名称假设所有网络均为7 byte。",
+    "optionExplanations": {
+      "A": "SF是Single Frame。其可用容量取决于CAN/CAN FD、寻址格式及PCI编码，不能只凭SF名称假设所有网络均为7 byte。",
+      "B": "SOF是CAN位级帧边界，不是ISO-TP SF。",
+      "C": "SF不规定payload必须是安全密钥。",
+      "D": "这不是ISO-TP帧类型名称。"
+    },
+    "engineeringContext": "按传输层帧类型判断一个短UDS请求是否已完整接收。",
+    "commonMistakes": [
+      "将“Start Flag，只表示CAN SOF”当作答案：SOF是CAN位级帧边界，不是ISO-TP SF。"
+    ],
+    "terminology": [
+      {
+        "term": "SF",
+        "fullName": "Single Frame",
+        "definition": "SF是Single Frame。其可用容量取决于CAN/CAN FD、寻址格式及PCI编码，不能只凭SF名称假设所有网络均为7 byte。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux kernel ISO 15765-2",
+        "url": "https://docs.kernel.org/networking/iso15765-2.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch13-027"
+    ],
+    "tags": [
+      "SF",
+      "ADCU",
+      "基础扩展"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch13-027",
+    "chapterId": "ch13",
+    "subchapterId": "ch13-s1",
+    "knowledgePointIds": [
+      "CF"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "CF · Consecutive Frame",
+    "question": "ISO-TP 的 CF 全称和用途是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "Control Flag，固定为Flow Control"
+      },
+      {
+        "id": "B",
+        "text": "Consecutive Frame，携带多帧传输的后续数据片段"
+      },
+      {
+        "id": "C",
+        "text": "CAN Filter，配置硬件验收过滤器"
+      },
+      {
+        "id": "D",
+        "text": "Confirmed Fault，已确认DTC"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "CF是Consecutive Frame，带有序号等PCI信息并承载后续数据；接收端需结合当前传输上下文重组，不能把每个CF当完整UDS请求。",
+    "optionExplanations": {
+      "A": "CF和FC是不同帧类型。",
+      "B": "CF是Consecutive Frame，带有序号等PCI信息并承载后续数据；接收端需结合当前传输上下文重组，不能把每个CF当完整UDS请求。",
+      "C": "过滤器配置不是ISO-TP数据帧类型。",
+      "D": "DTC状态与传输分段不是同一语境。"
+    },
+    "engineeringContext": "分析长DID响应时把FF声明长度、FC与CF序列关联起来。",
+    "commonMistakes": [
+      "将“Control Flag，固定为Flow Control”当作答案：CF和FC是不同帧类型。"
+    ],
+    "terminology": [
+      {
+        "term": "CF",
+        "fullName": "Consecutive Frame",
+        "definition": "CF是Consecutive Frame，带有序号等PCI信息并承载后续数据；接收端需结合当前传输上下文重组，不能把每个CF当完整UDS请求。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux kernel ISO 15765-2",
+        "url": "https://docs.kernel.org/networking/iso15765-2.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch13-028"
+    ],
+    "tags": [
+      "CF",
+      "ADCU",
+      "基础扩展"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch13-028",
+    "chapterId": "ch13",
+    "subchapterId": "ch13-s1",
+    "knowledgePointIds": [
+      "PCI"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "PCI · Protocol Control Information",
+    "question": "ISO-TP 中 PCI 的主要作用是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "直接替代所有UDS SID字段"
+      },
+      {
+        "id": "B",
+        "text": "表示PCIe插槽的电气连接"
+      },
+      {
+        "id": "C",
+        "text": "携带传输帧类型、长度或序号等协议控制信息"
+      },
+      {
+        "id": "D",
+        "text": "携带所有OEM的固定VIN"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "PCI是Protocol Control Information，随SF/FF/CF/FC类型具有不同解释。解析时必须先识别帧类型和寻址格式。",
+    "optionExplanations": {
+      "A": "PCI属于传输层，UDS SID属于其payload。",
+      "B": "这是同缩写的不同技术语境。",
+      "C": "PCI是Protocol Control Information，随SF/FF/CF/FC类型具有不同解释。解析时必须先识别帧类型和寻址格式。",
+      "D": "PCI不是固定业务记录内容。"
+    },
+    "engineeringContext": "避免把CAN数据第一个字节永远当成UDS服务码。",
+    "commonMistakes": [
+      "将“直接替代所有UDS SID字段”当作答案：PCI属于传输层，UDS SID属于其payload。"
+    ],
+    "terminology": [
+      {
+        "term": "PCI",
+        "fullName": "Protocol Control Information",
+        "definition": "PCI是Protocol Control Information，随SF/FF/CF/FC类型具有不同解释。解析时必须先识别帧类型和寻址格式。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux kernel ISO 15765-2",
+        "url": "https://docs.kernel.org/networking/iso15765-2.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch13-029"
+    ],
+    "tags": [
+      "PCI",
+      "ADCU",
+      "基础扩展"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch13-029",
+    "chapterId": "ch13",
+    "subchapterId": "ch13-s1",
+    "knowledgePointIds": [
+      "FS"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "FS · ISO-TP Flow Status",
+    "question": "ISO-TP Flow Control 的 FS 字段最直接表达什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "CPU当前时钟频率"
+      },
+      {
+        "id": "B",
+        "text": "每个UDS DID的访问权限"
+      },
+      {
+        "id": "C",
+        "text": "网关的Ethernet MAC地址"
+      },
+      {
+        "id": "D",
+        "text": "接收端对当前多帧接收的流控状态"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "FS为Flow Status，可指示继续发送、等待或溢出等状态；发送方不能只看到FC类型就无视具体FS继续发数据。",
+    "optionExplanations": {
+      "A": "FS不是处理器频率遥测。",
+      "B": "访问权限是诊断层条件。",
+      "C": "流控状态不是链路地址。",
+      "D": "FS为Flow Status，可指示继续发送、等待或溢出等状态；发送方不能只看到FC类型就无视具体FS继续发数据。"
+    },
+    "engineeringContext": "刷写吞吐异常时检查FC中FS、BS与STmin，不只计算CF数量。",
+    "commonMistakes": [
+      "将“CPU当前时钟频率”当作答案：FS不是处理器频率遥测。"
+    ],
+    "terminology": [
+      {
+        "term": "FS",
+        "fullName": "ISO-TP Flow Status",
+        "definition": "FS为Flow Status，可指示继续发送、等待或溢出等状态；发送方不能只看到FC类型就无视具体FS继续发数据。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux kernel ISO 15765-2",
+        "url": "https://docs.kernel.org/networking/iso15765-2.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch13-030"
+    ],
+    "tags": [
+      "FS",
+      "ADCU",
+      "基础扩展"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch13-030",
+    "chapterId": "ch13",
+    "subchapterId": "ch13-s1",
+    "knowledgePointIds": [
+      "CTS"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "CTS · Clear To Send",
+    "question": "ISO-TP FC 中 CTS 最贴切的英文含义是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "Clear To Send，允许按所给流控参数继续发送"
+      },
+      {
+        "id": "B",
+        "text": "Checksum Transfer Success，整个镜像已验证"
+      },
+      {
+        "id": "C",
+        "text": "Close Transport Session，必须立即断开"
+      },
+      {
+        "id": "D",
+        "text": "CAN Timing Synchronization，只校准采样点"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "CTS是接收端允许继续的流控状态，仍应遵守BS、STmin及超时；它不是最终业务确认。",
+    "optionExplanations": {
+      "A": "CTS是接收端允许继续的流控状态，仍应遵守BS、STmin及超时；它不是最终业务确认。",
+      "B": "CTS不证明传输完成，更不证明镜像验证成功。",
+      "C": "CTS的含义与停止传输相反。",
+      "D": "FC流控不配置CAN位时序。"
+    },
+    "engineeringContext": "收到CTS后发送刷写数据片段，但仍等待后续传输和UDS服务结果。",
+    "commonMistakes": [
+      "将“Checksum Transfer Success，整个镜像已验证”当作答案：CTS不证明传输完成，更不证明镜像验证成功。"
+    ],
+    "terminology": [
+      {
+        "term": "CTS",
+        "fullName": "Clear To Send",
+        "definition": "CTS是接收端允许继续的流控状态，仍应遵守BS、STmin及超时；它不是最终业务确认。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux kernel ISO 15765-2",
+        "url": "https://docs.kernel.org/networking/iso15765-2.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch13-031"
+    ],
+    "tags": [
+      "CTS",
+      "ADCU",
+      "基础扩展"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch13-031",
+    "chapterId": "ch13",
+    "subchapterId": "ch13-s1",
+    "knowledgePointIds": [
+      "WAIT"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "WAIT · ISO-TP Flow Control Wait",
+    "question": "ISO-TP FC WAIT 的意图是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "发送方可忽略并连续高速发送"
+      },
+      {
+        "id": "B",
+        "text": "接收端要求发送方暂缓，而非宣告UDS服务已成功"
+      },
+      {
+        "id": "C",
+        "text": "所有接收栈必然支持无限个WAIT"
+      },
+      {
+        "id": "D",
+        "text": "等同UDS的ResponsePending报文"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "WAIT是传输流控语义。具体栈能力须单独核对，例如Linux ISO-TP文档说明其接收路径不发送wait frames，不能把教学协议状态当所有实现均支持。",
+    "optionExplanations": {
+      "A": "忽略等待会破坏接收端容量/处理约束。",
+      "B": "WAIT是传输流控语义。具体栈能力须单独核对，例如Linux ISO-TP文档说明其接收路径不发送wait frames，不能把教学协议状态当所有实现均支持。",
+      "C": "WAIT支持与数量限制依规范/实现配置，不可无限假定。",
+      "D": "WAIT在ISO-TP，0x78在UDS，层级不同。"
+    },
+    "engineeringContext": "评价客户传输栈时分别确认协议能力和具体操作系统实现限制。",
+    "commonMistakes": [
+      "将“发送方可忽略并连续高速发送”当作答案：忽略等待会破坏接收端容量/处理约束。"
+    ],
+    "terminology": [
+      {
+        "term": "WAIT",
+        "fullName": "ISO-TP Flow Control Wait",
+        "definition": "WAIT是传输流控语义。具体栈能力须单独核对，例如Linux ISO-TP文档说明其接收路径不发送wait frames，不能把教学协议状态当所有实现均支持。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux kernel ISO 15765-2",
+        "url": "https://docs.kernel.org/networking/iso15765-2.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch13-032"
+    ],
+    "tags": [
+      "WAIT",
+      "ADCU",
+      "基础扩展"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch13-032",
+    "chapterId": "ch13",
+    "subchapterId": "ch13-s1",
+    "knowledgePointIds": [
+      "OVFLW"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "OVFLW · ISO-TP Flow Control Overflow",
+    "question": "接收端返回FC Overflow状态，最合理的发送端理解是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "整段Flash已经写成功"
+      },
+      {
+        "id": "B",
+        "text": "只需把UDS SID加0x40就能成功"
+      },
+      {
+        "id": "C",
+        "text": "接收方无法按当前传输接收，不能继续当作CTS发送"
+      },
+      {
+        "id": "D",
+        "text": "报文中出现了CAN ACK位"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "FC溢出反映当前传输接收无法接受，应按栈错误处理及项目恢复策略终止/恢复；不得把任意FC都当作发送许可。",
+    "optionExplanations": {
+      "A": "Overflow是接收能力/传输失败相关信息。",
+      "B": "修改应用服务码不能修复接收容量问题。",
+      "C": "FC溢出反映当前传输接收无法接受，应按栈错误处理及项目恢复策略终止/恢复；不得把任意FC都当作发送许可。",
+      "D": "CAN ACK在下层，非FC状态语义。"
+    },
+    "engineeringContext": "大诊断响应或下载请求超过缓冲预算时核对FF长度与接收资源。",
+    "commonMistakes": [
+      "将“整段Flash已经写成功”当作答案：Overflow是接收能力/传输失败相关信息。"
+    ],
+    "terminology": [
+      {
+        "term": "OVFLW",
+        "fullName": "ISO-TP Flow Control Overflow",
+        "definition": "FC溢出反映当前传输接收无法接受，应按栈错误处理及项目恢复策略终止/恢复；不得把任意FC都当作发送许可。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux kernel ISO 15765-2",
+        "url": "https://docs.kernel.org/networking/iso15765-2.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch13-033"
+    ],
+    "tags": [
+      "OVFLW",
+      "ADCU",
+      "基础扩展"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch13-033",
+    "chapterId": "ch13",
+    "subchapterId": "ch13-s1",
+    "knowledgePointIds": [
+      "N_Bs"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "N_Bs · ISO-TP Sender Wait-for-Flow-Control Timeout",
+    "question": "ISO-TP发送侧等待Flow Control的超时通常关联哪个定时概念？",
+    "options": [
+      {
+        "id": "A",
+        "text": "UDS S3会话超时"
+      },
+      {
+        "id": "B",
+        "text": "SOME/IP SD TTL"
+      },
+      {
+        "id": "C",
+        "text": "Ethernet PHY Link Training Timeout"
+      },
+      {
+        "id": "D",
+        "text": "N_Bs"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "N_Bs关联发送端等待流控，具体数值和起止条件应依据采用的ISO-TP规范及栈配置。不能用一个通用“诊断超时”覆盖所有层。",
+    "optionExplanations": {
+      "A": "S3维护诊断会话，不是ISO-TP等待FC。",
+      "B": "SD TTL管理服务发现条目寿命。",
+      "C": "PHY建链与ISO-TP流控不同层。",
+      "D": "N_Bs关联发送端等待流控，具体数值和起止条件应依据采用的ISO-TP规范及栈配置。不能用一个通用“诊断超时”覆盖所有层。"
+    },
+    "engineeringContext": "出现FF后没有继续CF时，记录等待FC的起点、实际FC到达与N_Bs配置。",
+    "commonMistakes": [
+      "将“UDS S3会话超时”当作答案：S3维护诊断会话，不是ISO-TP等待FC。"
+    ],
+    "terminology": [
+      {
+        "term": "N_Bs",
+        "fullName": "ISO-TP Sender Wait-for-Flow-Control Timeout",
+        "definition": "N_Bs关联发送端等待流控，具体数值和起止条件应依据采用的ISO-TP规范及栈配置。不能用一个通用“诊断超时”覆盖所有层。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux kernel ISO 15765-2",
+        "url": "https://docs.kernel.org/networking/iso15765-2.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch13-034"
+    ],
+    "tags": [
+      "N_Bs",
+      "ADCU",
+      "基础扩展"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch13-034",
+    "chapterId": "ch13",
+    "subchapterId": "ch13-s1",
+    "knowledgePointIds": [
+      "N_Cr"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "N_Cr · ISO-TP Receiver Wait-for-Consecutive-Frame Timeout",
+    "question": "ISO-TP接收侧等待后续Consecutive Frame的超时通常关联什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "N_Cr"
+      },
+      {
+        "id": "B",
+        "text": "NRC 0x31"
+      },
+      {
+        "id": "C",
+        "text": "CAN FD DLC"
+      },
+      {
+        "id": "D",
+        "text": "TCP接收窗口"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "N_Cr关注接收方等待后续CF的时间。超时可能来自发送调度、总线错误或流控处理，必须结合两端trace分析。",
+    "optionExplanations": {
+      "A": "N_Cr关注接收方等待后续CF的时间。超时可能来自发送调度、总线错误或流控处理，必须结合两端trace分析。",
+      "B": "NRC是UDS响应代码，不是传输层定时器。",
+      "C": "DLC编码帧数据长度，不是等待定时。",
+      "D": "这里是CAN ISO-TP接收定时，不是TCP流控。"
+    },
+    "engineeringContext": "多帧响应在中途停止时区分等待CF超时与UDS处理超时。",
+    "commonMistakes": [
+      "将“NRC 0x31”当作答案：NRC是UDS响应代码，不是传输层定时器。"
+    ],
+    "terminology": [
+      {
+        "term": "N_Cr",
+        "fullName": "ISO-TP Receiver Wait-for-Consecutive-Frame Timeout",
+        "definition": "N_Cr关注接收方等待后续CF的时间。超时可能来自发送调度、总线错误或流控处理，必须结合两端trace分析。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux kernel ISO 15765-2",
+        "url": "https://docs.kernel.org/networking/iso15765-2.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch13-035"
+    ],
+    "tags": [
+      "N_Cr",
+      "ADCU",
+      "基础扩展"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch13-035",
+    "chapterId": "ch13",
+    "subchapterId": "ch13-s1",
+    "knowledgePointIds": [
+      "DoIP"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "DoIP · Diagnostic communication over Internet Protocol",
+    "question": "车载诊断 DoIP 的含义是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "把每个CAN帧自动变为以太网广播"
+      },
+      {
+        "id": "B",
+        "text": "通过IP网络承载的诊断通信机制"
+      },
+      {
+        "id": "C",
+        "text": "仅指TCP三次握手"
+      },
+      {
+        "id": "D",
+        "text": "直接替代所有UDS服务语义"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "DoIP属于ISO 13400体系，含车辆识别、路由激活和诊断消息等交互。不能把IP可达直接当作诊断路由已授权。",
+    "optionExplanations": {
+      "A": "DoIP并不是无条件的原始CAN广播封装。",
+      "B": "DoIP属于ISO 13400体系，含车辆识别、路由激活和诊断消息等交互。不能把IP可达直接当作诊断路由已授权。",
+      "C": "TCP连接只是其通信基础之一。",
+      "D": "DoIP承载/路由诊断数据，UDS应用服务仍需分别实现。"
+    },
+    "engineeringContext": "排查ADCU以太网诊断时将IP、DoIP与UDS分别取证。",
+    "commonMistakes": [
+      "将“把每个CAN帧自动变为以太网广播”当作答案：DoIP并不是无条件的原始CAN广播封装。"
+    ],
+    "terminology": [
+      {
+        "term": "DoIP",
+        "fullName": "Diagnostic communication over Internet Protocol",
+        "definition": "DoIP属于ISO 13400体系，含车辆识别、路由激活和诊断消息等交互。不能把IP可达直接当作诊断路由已授权。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR Diagnostic over IP R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_DiagnosticOverIP.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch13-036"
+    ],
+    "tags": [
+      "DoIP",
+      "ADCU",
+      "基础扩展"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch13-036",
+    "chapterId": "ch13",
+    "subchapterId": "ch13-s1",
+    "knowledgePointIds": [
+      "EID"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "EID · Entity Identifier",
+    "question": "DoIP车辆识别中的 EID 全称是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "Ethernet Interrupt Delay"
+      },
+      {
+        "id": "B",
+        "text": "Extended Image Download"
+      },
+      {
+        "id": "C",
+        "text": "Entity Identifier"
+      },
+      {
+        "id": "D",
+        "text": "ECU Input Driver"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "EID是Entity Identifier，用于实体识别。在所引AUTOSAR版本中可按配置使用MAC或配置EID，不能假定永远等同IP地址。",
+    "optionExplanations": {
+      "A": "这不是DoIP识别字段的名称。",
+      "B": "镜像下载不是EID身份字段。",
+      "C": "EID是Entity Identifier，用于实体识别。在所引AUTOSAR版本中可按配置使用MAC或配置EID，不能假定永远等同IP地址。",
+      "D": "驱动模块不等于实体标识。"
+    },
+    "engineeringContext": "多DoIP实体发现时同时记录EID、逻辑地址和网络endpoint。",
+    "commonMistakes": [
+      "将“Ethernet Interrupt Delay”当作答案：这不是DoIP识别字段的名称。"
+    ],
+    "terminology": [
+      {
+        "term": "EID",
+        "fullName": "Entity Identifier",
+        "definition": "EID是Entity Identifier，用于实体识别。在所引AUTOSAR版本中可按配置使用MAC或配置EID，不能假定永远等同IP地址。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR Diagnostic over IP R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_DiagnosticOverIP.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch13-037"
+    ],
+    "tags": [
+      "EID",
+      "ADCU",
+      "基础扩展"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch13-037",
+    "chapterId": "ch13",
+    "subchapterId": "ch13-s1",
+    "knowledgePointIds": [
+      "GID"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "GID · Group Identifier",
+    "question": "DoIP车辆识别中的 GID 主要是哪类标识？",
+    "options": [
+      {
+        "id": "A",
+        "text": "每个TCP segment的序号"
+      },
+      {
+        "id": "B",
+        "text": "SOME/IP Getter编号"
+      },
+      {
+        "id": "C",
+        "text": "Flash擦除扇区的物理地址"
+      },
+      {
+        "id": "D",
+        "text": "Group Identifier，组标识"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "GID是Group Identifier，其生成和同步方式由适用规范及项目配置确定。不能把“组”简单等同一个固定VLAN或CAN总线。",
+    "optionExplanations": {
+      "A": "TCP序号不是车辆识别组字段。",
+      "B": "DoIP和SOME/IP使用不同标识空间。",
+      "C": "存储地址不属于车辆识别GID语义。",
+      "D": "GID是Group Identifier，其生成和同步方式由适用规范及项目配置确定。不能把“组”简单等同一个固定VLAN或CAN总线。"
+    },
+    "engineeringContext": "多个DoIP实体属于同一车辆时核查组身份的一致性来源。",
+    "commonMistakes": [
+      "将“每个TCP segment的序号”当作答案：TCP序号不是车辆识别组字段。"
+    ],
+    "terminology": [
+      {
+        "term": "GID",
+        "fullName": "Group Identifier",
+        "definition": "GID是Group Identifier，其生成和同步方式由适用规范及项目配置确定。不能把“组”简单等同一个固定VLAN或CAN总线。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR Diagnostic over IP R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_DiagnosticOverIP.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch13-038"
+    ],
+    "tags": [
+      "GID",
+      "ADCU",
+      "基础扩展"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch13-038",
+    "chapterId": "ch13",
+    "subchapterId": "ch13-s1",
+    "knowledgePointIds": [
+      "VIN"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "VIN · Vehicle Identification Number",
+    "question": "DoIP车辆识别语境中的 VIN 全称是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "Vehicle Identification Number"
+      },
+      {
+        "id": "B",
+        "text": "Virtual Interface Name"
+      },
+      {
+        "id": "C",
+        "text": "Voltage Input Node"
+      },
+      {
+        "id": "D",
+        "text": "Version Integrity Nonce"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "VIN是车辆识别号，用于车辆身份语境。它与网络临时IP、EID、逻辑地址属于不同字段，不能互相直接替代。",
+    "optionExplanations": {
+      "A": "VIN是车辆识别号，用于车辆身份语境。它与网络临时IP、EID、逻辑地址属于不同字段，不能互相直接替代。",
+      "B": "网络虚拟接口名称不是车辆VIN。",
+      "C": "电源输入节点不等于车辆识别号。",
+      "D": "版本完整性随机数不是VIN。"
+    },
+    "engineeringContext": "诊断工具发现多台测试车辆时，用项目授权的车辆身份信息避免连错目标。",
+    "commonMistakes": [
+      "将“Virtual Interface Name”当作答案：网络虚拟接口名称不是车辆VIN。"
+    ],
+    "terminology": [
+      {
+        "term": "VIN",
+        "fullName": "Vehicle Identification Number",
+        "definition": "VIN是车辆识别号，用于车辆身份语境。它与网络临时IP、EID、逻辑地址属于不同字段，不能互相直接替代。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR Diagnostic over IP R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_DiagnosticOverIP.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch13-039"
+    ],
+    "tags": [
+      "VIN",
+      "ADCU",
+      "基础扩展"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch13-039",
+    "chapterId": "ch13",
+    "subchapterId": "ch13-s2",
+    "knowledgePointIds": [
+      "Extended Addressing SF Capacity"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Extended Addressing SF Capacity · ISO-TP Extended Addressing Overhead",
+    "question": "Classical CAN 8-byte数据区，题设使用1-byte扩展地址、1-byte普通SF PCI，最多剩多少byte传输payload？",
+    "options": [
+      {
+        "id": "A",
+        "text": "7"
+      },
+      {
+        "id": "B",
+        "text": "6"
+      },
+      {
+        "id": "C",
+        "text": "8"
+      },
+      {
+        "id": "D",
+        "text": "64"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "8−1−1=6 byte。寻址额外字节消耗CAN数据区，因此不能把normal addressing的SF容量不加修改地用于扩展寻址。",
+    "optionExplanations": {
+      "A": "7忽略了本题明确存在的额外地址字节。",
+      "B": "8−1−1=6 byte。寻址额外字节消耗CAN数据区，因此不能把normal addressing的SF容量不加修改地用于扩展寻址。",
+      "C": "8忽略全部协议开销。",
+      "D": "本题是Classical CAN 8-byte帧，不是最大CAN FD帧。"
+    },
+    "engineeringContext": "为不同客户诊断寻址格式配置接收缓冲与帧解析器。",
+    "commonMistakes": [
+      "将“7”当作答案：7忽略了本题明确存在的额外地址字节。"
+    ],
+    "terminology": [
+      {
+        "term": "Extended Addressing SF Capacity",
+        "fullName": "ISO-TP Extended Addressing Overhead",
+        "definition": "8−1−1=6 byte。寻址额外字节消耗CAN数据区，因此不能把normal addressing的SF容量不加修改地用于扩展寻址。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux kernel ISO 15765-2",
+        "url": "https://docs.kernel.org/networking/iso15765-2.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch13-040"
+    ],
+    "tags": [
+      "Extended Addressing SF Capacity",
+      "ADCU",
+      "接口分析"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch13-040",
+    "chapterId": "ch13",
+    "subchapterId": "ch13-s2",
+    "knowledgePointIds": [
+      "BS Zero"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "BS Zero · ISO-TP Block Size Zero",
+    "question": "FC CTS中的BS=0在ISO-TP多帧传输中，最合理的解释是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "禁止发送任何CF"
+      },
+      {
+        "id": "B",
+        "text": "每发一个CF就必须再次等待FC"
+      },
+      {
+        "id": "C",
+        "text": "该流控不再按固定CF块数要求中途再次FC，仍须遵守其他约束"
+      },
+      {
+        "id": "D",
+        "text": "自动取消STmin和总线限制"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "BS=0不等于零吞吐，也不表示无限制满速。发送侧仍应遵守STmin及其他协议/实现条件。",
+    "optionExplanations": {
+      "A": "零在此不表示禁止发送。",
+      "B": "这是特定有限块大小语义，不是BS=0。",
+      "C": "BS=0不等于零吞吐，也不表示无限制满速。发送侧仍应遵守STmin及其他协议/实现条件。",
+      "D": "BS不消除分离时间、错误和调度等约束。"
+    },
+    "engineeringContext": "提高诊断传输性能时避免只看BS而忽略接收处理和最小帧间隔。",
+    "commonMistakes": [
+      "将“禁止发送任何CF”当作答案：零在此不表示禁止发送。"
+    ],
+    "terminology": [
+      {
+        "term": "BS Zero",
+        "fullName": "ISO-TP Block Size Zero",
+        "definition": "BS=0不等于零吞吐，也不表示无限制满速。发送侧仍应遵守STmin及其他协议/实现条件。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux kernel ISO 15765-2",
+        "url": "https://docs.kernel.org/networking/iso15765-2.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch13-041"
+    ],
+    "tags": [
+      "BS Zero",
+      "ADCU",
+      "接口分析"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch13-041",
+    "chapterId": "ch13",
+    "subchapterId": "ch13-s2",
+    "knowledgePointIds": [
+      "SocketCAN ISO-TP IDs"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "SocketCAN ISO-TP IDs · Linux ISO-TP Socket TX/RX Identifier Binding",
+    "question": "在Linux ISO-TP socket绑定中，tx_id与rx_id最准确的关系是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "tx_id永远必须小于rx_id"
+      },
+      {
+        "id": "B",
+        "text": "两者必须与本机IPv4最后一段相同"
+      },
+      {
+        "id": "C",
+        "text": "rx_id只是发送完成回调编号"
+      },
+      {
+        "id": "D",
+        "text": "分别指定该socket发送与接收使用的CAN标识"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Linux ISO-TP通过接口索引、发送及接收标识绑定通信。对端通常要按相反方向配对，不能机械复制同一方向配置。",
+    "optionExplanations": {
+      "A": "两者大小关系由项目分配，不是这种socket语义要求。",
+      "B": "CAN ID与IP地址不是同一命名空间。",
+      "C": "rx_id用于接收标识配置，不是回调handle。",
+      "D": "Linux ISO-TP通过接口索引、发送及接收标识绑定通信。对端通常要按相反方向配对，不能机械复制同一方向配置。"
+    },
+    "engineeringContext": "台架上双端socket互测时逐项核对ifindex、tx/rx ID及寻址选项。",
+    "commonMistakes": [
+      "将“tx_id永远必须小于rx_id”当作答案：两者大小关系由项目分配，不是这种socket语义要求。"
+    ],
+    "terminology": [
+      {
+        "term": "SocketCAN ISO-TP IDs",
+        "fullName": "Linux ISO-TP Socket TX/RX Identifier Binding",
+        "definition": "Linux ISO-TP通过接口索引、发送及接收标识绑定通信。对端通常要按相反方向配对，不能机械复制同一方向配置。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux kernel ISO 15765-2",
+        "url": "https://docs.kernel.org/networking/iso15765-2.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch13-042"
+    ],
+    "tags": [
+      "SocketCAN ISO-TP IDs",
+      "ADCU",
+      "接口分析"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch13-042",
+    "chapterId": "ch13",
+    "subchapterId": "ch13-s2",
+    "knowledgePointIds": [
+      "CAN FD ISO-TP Length Encoding"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "CAN FD ISO-TP Length Encoding · ISO-TP on CAN FD",
+    "question": "将Classical CAN ISO-TP解析器用于CAN FD时，哪项必须重新核对？",
+    "options": [
+      {
+        "id": "A",
+        "text": "CAN数据长度、SF/FF长度编码及寻址开销等适用规则"
+      },
+      {
+        "id": "B",
+        "text": "只要CAN ID相同，全部字节解释永远相同"
+      },
+      {
+        "id": "C",
+        "text": "CAN FD完全不支持ISO-TP"
+      },
+      {
+        "id": "D",
+        "text": "所有SF payload仍固定只能7 byte"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "CAN FD ISO-TP不能只扩展数组而保留所有Classical假设。应使用匹配版本/配置的长度编码和传输能力。",
+    "optionExplanations": {
+      "A": "CAN FD ISO-TP不能只扩展数组而保留所有Classical假设。应使用匹配版本/配置的长度编码和传输能力。",
+      "B": "CAN FD和更大payload可能使用不同长度编码路径。",
+      "C": "Linux及适用ISO-TP规范支持CAN FD语境。",
+      "D": "这把Classical普通SF的限制错误外推。"
+    },
+    "engineeringContext": "升级到CAN FD诊断时增添短长度、扩展长度和边界帧测试向量。",
+    "commonMistakes": [
+      "将“只要CAN ID相同，全部字节解释永远相同”当作答案：CAN FD和更大payload可能使用不同长度编码路径。"
+    ],
+    "terminology": [
+      {
+        "term": "CAN FD ISO-TP Length Encoding",
+        "fullName": "ISO-TP on CAN FD",
+        "definition": "CAN FD ISO-TP不能只扩展数组而保留所有Classical假设。应使用匹配版本/配置的长度编码和传输能力。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux kernel ISO 15765-2",
+        "url": "https://docs.kernel.org/networking/iso15765-2.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch13-043"
+    ],
+    "tags": [
+      "CAN FD ISO-TP Length Encoding",
+      "ADCU",
+      "接口分析"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch13-043",
+    "chapterId": "ch13",
+    "subchapterId": "ch13-s2",
+    "knowledgePointIds": [
+      "Padding Validation"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Padding Validation · ISO-TP Frame Padding Validation",
+    "question": "ISO-TP接收栈配置了padding长度/内容检查，收到不匹配填充时，何种结论合理？",
+    "options": [
+      {
+        "id": "A",
+        "text": "一定会被UDS解释成NRC 0x33"
+      },
+      {
+        "id": "B",
+        "text": "可能在传输层被拒绝，需核对双方padding配置及帧长度"
+      },
+      {
+        "id": "C",
+        "text": "只要CAN CRC正确，上层必须接受"
+      },
+      {
+        "id": "D",
+        "text": "任意更改DID即可绕过问题"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "CRC、传输格式和应用语义是不同检查。应先确认实际线上长度、填充及ISO-TP栈错误，而非只等UDS否定响应。",
+    "optionExplanations": {
+      "A": "传输层失败未必把请求交给UDS，也不等于安全拒绝。",
+      "B": "CRC、传输格式和应用语义是不同检查。应先确认实际线上长度、填充及ISO-TP栈错误，而非只等UDS否定响应。",
+      "C": "链路完整性不代表传输格式满足配置。",
+      "D": "DID业务与padding约定是不同边界。"
+    },
+    "engineeringContext": "供应商诊断工具与ECU配置不同导致“CAN已收但应用无请求”的联调。",
+    "commonMistakes": [
+      "将“一定会被UDS解释成NRC 0x33”当作答案：传输层失败未必把请求交给UDS，也不等于安全拒绝。"
+    ],
+    "terminology": [
+      {
+        "term": "Padding Validation",
+        "fullName": "ISO-TP Frame Padding Validation",
+        "definition": "CRC、传输格式和应用语义是不同检查。应先确认实际线上长度、填充及ISO-TP栈错误，而非只等UDS否定响应。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux kernel ISO 15765-2",
+        "url": "https://docs.kernel.org/networking/iso15765-2.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch13-044"
+    ],
+    "tags": [
+      "Padding Validation",
+      "ADCU",
+      "接口分析"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch13-044",
+    "chapterId": "ch13",
+    "subchapterId": "ch13-s2",
+    "knowledgePointIds": [
+      "DoIP UDP Discovery"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "DoIP UDP Discovery · DoIP Vehicle Identification Transport",
+    "question": "在所引DoIP规范的基本使用中，车辆识别请求/公告主要与哪种传输交互相关？",
+    "options": [
+      {
+        "id": "A",
+        "text": "全部识别请求都必须先完成UDS安全解锁"
+      },
+      {
+        "id": "B",
+        "text": "只能通过CAN Error Frame发出"
+      },
+      {
+        "id": "C",
+        "text": "UDP发现交互，而诊断数据通常经已建立的TCP连接传送"
+      },
+      {
+        "id": "D",
+        "text": "车辆公告就是TCP三次握手中的SYN"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "DoIP的发现与诊断通信用途分工不同。UDP公告可见只证明部分发现路径可用，不证明TCP连接和路由激活已成功。",
+    "optionExplanations": {
+      "A": "发现与UDS授权是不同阶段，不能如此概括。",
+      "B": "DoIP是在IP网络上的诊断机制。",
+      "C": "DoIP的发现与诊断通信用途分工不同。UDP公告可见只证明部分发现路径可用，不证明TCP连接和路由激活已成功。",
+      "D": "DoIP消息与TCP控制位不是同一协议结构。"
+    },
+    "engineeringContext": "诊断工具能发现车辆却不能连接时，分别检查UDP发现与TCP/路由激活。",
+    "commonMistakes": [
+      "将“全部识别请求都必须先完成UDS安全解锁”当作答案：发现与UDS授权是不同阶段，不能如此概括。"
+    ],
+    "terminology": [
+      {
+        "term": "DoIP UDP Discovery",
+        "fullName": "DoIP Vehicle Identification Transport",
+        "definition": "DoIP的发现与诊断通信用途分工不同。UDP公告可见只证明部分发现路径可用，不证明TCP连接和路由激活已成功。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR Diagnostic over IP R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_DiagnosticOverIP.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch13-045"
+    ],
+    "tags": [
+      "DoIP UDP Discovery",
+      "ADCU",
+      "接口分析"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch13-045",
+    "chapterId": "ch13",
+    "subchapterId": "ch13-s2",
+    "knowledgePointIds": [
+      "Logical Address vs IP"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Logical Address vs IP · DoIP Logical Address and IP Address",
+    "question": "DoIP目标逻辑地址与目标网络IP地址的区别，哪项准确？",
+    "options": [
+      {
+        "id": "A",
+        "text": "两者总是同一数值的不同显示进制"
+      },
+      {
+        "id": "B",
+        "text": "逻辑地址一定是Ethernet MAC的末两字节"
+      },
+      {
+        "id": "C",
+        "text": "IP正确就无需核查逻辑目标"
+      },
+      {
+        "id": "D",
+        "text": "IP用于网络可达性，逻辑地址用于DoIP诊断实体/路由标识"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "一个DoIP网关网络endpoint可路由到多个诊断实体。知道IP不等于知道UDS目标，必须核对项目逻辑地址映射。",
+    "optionExplanations": {
+      "A": "逻辑地址和IP地址有不同字段及分配规则。",
+      "B": "不能假定固定推导关系。",
+      "C": "网关可能承载多个诊断目标，逻辑地址仍决定路由。",
+      "D": "一个DoIP网关网络endpoint可路由到多个诊断实体。知道IP不等于知道UDS目标，必须核对项目逻辑地址映射。"
+    },
+    "engineeringContext": "向网关TCP端口连接成功后，验证实际报文的源/目标逻辑地址。",
+    "commonMistakes": [
+      "将“两者总是同一数值的不同显示进制”当作答案：逻辑地址和IP地址有不同字段及分配规则。"
+    ],
+    "terminology": [
+      {
+        "term": "Logical Address vs IP",
+        "fullName": "DoIP Logical Address and IP Address",
+        "definition": "一个DoIP网关网络endpoint可路由到多个诊断实体。知道IP不等于知道UDS目标，必须核对项目逻辑地址映射。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR Diagnostic over IP R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_DiagnosticOverIP.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch13-046"
+    ],
+    "tags": [
+      "Logical Address vs IP",
+      "ADCU",
+      "接口分析"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch13-046",
+    "chapterId": "ch13",
+    "subchapterId": "ch13-s2",
+    "knowledgePointIds": [
+      "Routing Activation Boundary"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Routing Activation Boundary · DoIP Routing Activation Authorization Boundary",
+    "question": "DoIP Routing Activation成功，可否直接证明随后任意UDS写操作都已授权？",
+    "options": [
+      {
+        "id": "A",
+        "text": "不能；路由激活与UDS会话/安全/业务访问条件不同"
+      },
+      {
+        "id": "B",
+        "text": "能，因为TCP连接可替代全部诊断安全条件"
+      },
+      {
+        "id": "C",
+        "text": "能，逻辑地址天然编码所有服务权限"
+      },
+      {
+        "id": "D",
+        "text": "只要DoIP ACK到达，镜像就已经验签成功"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "DoIP激活建立/允许诊断路由，具体UDS操作还需通过该服务器的访问条件与项目安全策略。不要把多层确认压缩为一个“成功”位。",
+    "optionExplanations": {
+      "A": "DoIP激活建立/允许诊断路由，具体UDS操作还需通过该服务器的访问条件与项目安全策略。不要把多层确认压缩为一个“成功”位。",
+      "B": "传输建立不等于应用授权。",
+      "C": "地址标识不自动授予所有业务操作。",
+      "D": "DoIP确认与镜像验证属于不同阶段。"
+    },
+    "engineeringContext": "ADCU刷写时分别记录路由激活、诊断会话、鉴权和下载授权证据。",
+    "commonMistakes": [
+      "将“能，因为TCP连接可替代全部诊断安全条件”当作答案：传输建立不等于应用授权。"
+    ],
+    "terminology": [
+      {
+        "term": "Routing Activation Boundary",
+        "fullName": "DoIP Routing Activation Authorization Boundary",
+        "definition": "DoIP激活建立/允许诊断路由，具体UDS操作还需通过该服务器的访问条件与项目安全策略。不要把多层确认压缩为一个“成功”位。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR Diagnostic over IP R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_DiagnosticOverIP.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch13-047"
+    ],
+    "tags": [
+      "Routing Activation Boundary",
+      "ADCU",
+      "接口分析"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch13-047",
+    "chapterId": "ch13",
+    "subchapterId": "ch13-s2",
+    "knowledgePointIds": [
+      "TCP Coalesced DoIP Messages"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "TCP Coalesced DoIP Messages · DoIP over TCP Stream Framing",
+    "question": "一次recv得到两个连续完整DoIP消息时，正确解析策略是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "只解析第一条并丢掉剩余字节"
+      },
+      {
+        "id": "B",
+        "text": "循环按通用头声明长度提取消息，保留尚未完整的尾部字节"
+      },
+      {
+        "id": "C",
+        "text": "强制把两条消息合成一个UDS payload"
+      },
+      {
+        "id": "D",
+        "text": "认为TCP必须损坏，因为一次recv只能一条"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "TCP是字节流，DoIP通用头提供应用层长度。需同时处理粘连、半包与最大长度限制，不能以recv调用次数计消息数。",
+    "optionExplanations": {
+      "A": "会丢弃合法的后续消息。",
+      "B": "TCP是字节流，DoIP通用头提供应用层长度。需同时处理粘连、半包与最大长度限制，不能以recv调用次数计消息数。",
+      "C": "DoIP消息边界不能因recv合并而消失。",
+      "D": "TCP不保证应用消息边界。"
+    },
+    "engineeringContext": "高吞吐DoIP刷写期间验证接收循环不会漏掉同次recv中的ACK/响应消息。",
+    "commonMistakes": [
+      "将“只解析第一条并丢掉剩余字节”当作答案：会丢弃合法的后续消息。"
+    ],
+    "terminology": [
+      {
+        "term": "TCP Coalesced DoIP Messages",
+        "fullName": "DoIP over TCP Stream Framing",
+        "definition": "TCP是字节流，DoIP通用头提供应用层长度。需同时处理粘连、半包与最大长度限制，不能以recv调用次数计消息数。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR Diagnostic over IP R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_DiagnosticOverIP.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch13-048"
+    ],
+    "tags": [
+      "TCP Coalesced DoIP Messages",
+      "ADCU",
+      "接口分析"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch13-048",
+    "chapterId": "ch13",
+    "subchapterId": "ch13-s3",
+    "knowledgePointIds": [
+      "DoIP Address Prefix Size"
+    ],
+    "type": "calculation",
+    "difficulty": 3,
+    "title": "DoIP Address Prefix Size · DoIP Diagnostic Message Address Overhead",
+    "question": "教学消息：DoIP通用头8 byte，诊断payload包含2-byte源逻辑地址、2-byte目标逻辑地址与20-byte UDS数据。不计TCP/IP/Ethernet，总DoIP消息多少byte？",
+    "options": [],
+    "correctAnswers": [
+      "32"
+    ],
+    "explanation": "诊断payload为24 byte，加8 byte通用头总32 byte。Length字段应为24，不是总长32；UDS数据仍为20。",
+    "optionExplanations": {},
+    "engineeringContext": "核对DoIP抓包中的Length、逻辑地址与UDS边界。",
+    "commonMistakes": [
+      "把源/目标地址误算入UDS长度，或把Length当含通用头的总长。"
+    ],
+    "terminology": [
+      {
+        "term": "DoIP Address Prefix Size",
+        "fullName": "DoIP Diagnostic Message Address Overhead",
+        "definition": "诊断payload为24 byte，加8 byte通用头总32 byte。Length字段应为24，不是总长32；UDS数据仍为20。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR Diagnostic over IP R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_DiagnosticOverIP.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch13-049"
+    ],
+    "tags": [
+      "DoIP Address Prefix Size",
+      "ADCU",
+      "接口分析"
+    ],
+    "estimatedTime": 150,
+    "version": "1.1.0",
+    "verificationStatus": "verified",
+    "numericAnswer": 32,
+    "tolerance": 1e-06,
+    "calculationFormula": "L=8+2+2+20=32\\;byte"
+  },
+  {
+    "id": "ch13-049",
+    "chapterId": "ch13",
+    "subchapterId": "ch13-s3",
+    "knowledgePointIds": [
+      "ISO-TP Wait Capability"
+    ],
+    "type": "requirement",
+    "difficulty": 4,
+    "title": "ISO-TP Wait Capability · ISO-TP Protocol vs Linux Implementation Capability",
+    "question": "接收应用在Linux ISO-TP上设计“缓冲不足时连续发WAIT直至处理完成”，未检查内核能力。你如何评审？",
+    "options": [],
+    "correctAnswers": [
+      "区分协议概念与具体栈能力；核对所用内核版本文档/实现，Linux文档说明接收时不发送wait frames；重新设计FF到达时资源准备、最大PDU及拒绝/流控策略，并做资源不足测试。"
+    ],
+    "explanation": "标准存在某状态不意味着每个栈都提供该能力。接收资源策略必须基于实际实现，不能靠应用假设无限WAIT来补救容量缺口。",
+    "optionExplanations": {},
+    "engineeringContext": "将用户态诊断服务从自研栈迁移到Linux ISO-TP。",
+    "commonMistakes": [
+      "只增加应用层等待循环，以为内核会自动发出所有协议流控状态。"
+    ],
+    "terminology": [
+      {
+        "term": "ISO-TP Wait Capability",
+        "fullName": "ISO-TP Protocol vs Linux Implementation Capability",
+        "definition": "标准存在某状态不意味着每个栈都提供该能力。接收资源策略必须基于实际实现，不能靠应用假设无限WAIT来补救容量缺口。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux kernel ISO 15765-2",
+        "url": "https://docs.kernel.org/networking/iso15765-2.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch13-050"
+    ],
+    "tags": [
+      "ISO-TP Wait Capability",
+      "ADCU",
+      "接口分析"
+    ],
+    "estimatedTime": 150,
+    "version": "1.1.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "明确协议与实现能力不同",
+      "引用并核对实际内核能力",
+      "设计接收前资源预算和不足处理",
+      "覆盖大PDU及并发资源紧张测试"
+    ]
+  },
+  {
+    "id": "ch13-050",
+    "chapterId": "ch13",
+    "subchapterId": "ch13-s3",
+    "knowledgePointIds": [
+      "DoIP Duplicate Tester Address"
+    ],
+    "type": "troubleshooting",
+    "difficulty": 4,
+    "title": "DoIP Duplicate Tester Address · DoIP Tester Logical Address and Connection Identity",
+    "question": "两台测试工具误用相同tester逻辑地址并同时连接网关，出现连接竞争。提出定位和修正措施，不能只改TCP端口。",
+    "options": [],
+    "correctAnswers": [
+      "记录各TCP连接、源IP/端口和路由激活请求中的tester逻辑地址；核查网关对重复源地址及已有连接的处理；给工具分配相容身份，验证Alive Check/连接清理与重连策略。"
+    ],
+    "explanation": "TCP五元组不同不代表DoIP应用身份唯一。具体重复地址处理按适用DoIP版本和网关实现检查，不能把端口差异当身份冲突已解决。",
+    "optionExplanations": {},
+    "engineeringContext": "共享ADCU台架上自动化刷写与手工诊断工具同时接入。",
+    "commonMistakes": [
+      "只随机换客户端端口，仍保留冲突的tester逻辑地址。"
+    ],
+    "terminology": [
+      {
+        "term": "DoIP Duplicate Tester Address",
+        "fullName": "DoIP Tester Logical Address and Connection Identity",
+        "definition": "TCP五元组不同不代表DoIP应用身份唯一。具体重复地址处理按适用DoIP版本和网关实现检查，不能把端口差异当身份冲突已解决。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR Diagnostic over IP R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_DiagnosticOverIP.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch13-026"
+    ],
+    "tags": [
+      "DoIP Duplicate Tester Address",
+      "ADCU",
+      "接口分析"
+    ],
+    "estimatedTime": 150,
+    "version": "1.1.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "同时收集网络连接与DoIP身份",
+      "核查激活响应和重复地址策略",
+      "修正工具身份配置",
+      "测试异常退出、连接清理及重连"
+    ]
+  }
+]

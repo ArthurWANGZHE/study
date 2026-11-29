@@ -1,0 +1,291 @@
+{
+  "total": 30,
+  "passed": 30,
+  "checks": [
+    {
+      "chapter": "ch06",
+      "name": "UDP封装占线预算",
+      "computed": 132800,
+      "expected": 132800,
+      "unit": "bit/s",
+      "model": "100byte业务、IPv4无选项、无VLAN，计FCS及前导/间隔",
+      "passed": true
+    },
+    {
+      "chapter": "ch06",
+      "name": "单方向时间占比",
+      "computed": 0.1328,
+      "expected": 0.1328,
+      "unit": "percent",
+      "model": "按100Mbit/s MAC时间模型",
+      "passed": true
+    },
+    {
+      "chapter": "ch06",
+      "name": "端序与缩放",
+      "computed": 426.0,
+      "expected": 426,
+      "unit": "degC",
+      "model": "unsigned16 LE，factor0.1 offset-40，范围另查",
+      "passed": true
+    },
+    {
+      "chapter": "ch06",
+      "name": "测量年龄",
+      "computed": 36,
+      "expected": 36,
+      "unit": "ms",
+      "model": "同一可比较时基",
+      "passed": true
+    },
+    {
+      "chapter": "ch07",
+      "name": "CAN位速率",
+      "computed": 500000.0,
+      "expected": 500000,
+      "unit": "bit/s",
+      "model": "实际BRP10、Sync1、TSEG1=13、TSEG2=2",
+      "passed": true
+    },
+    {
+      "chapter": "ch07",
+      "name": "CAN采样点",
+      "computed": 87.5,
+      "expected": 87.5,
+      "unit": "percent",
+      "model": "常见TQ位模型",
+      "passed": true
+    },
+    {
+      "chapter": "ch07",
+      "name": "CAN总线负载",
+      "computed": 26.0,
+      "expected": 26,
+      "unit": "percent",
+      "model": "130bit平均占用已含题设统计开销，无重传",
+      "passed": true
+    },
+    {
+      "chapter": "ch07",
+      "name": "LIN Classic校验",
+      "computed": 238,
+      "expected": 238,
+      "unit": "byte",
+      "model": "end-around carry加和取反",
+      "passed": true
+    },
+    {
+      "chapter": "ch08",
+      "name": "IPv4子网",
+      "computed": [
+        "192.0.2.128",
+        "192.0.2.191"
+      ],
+      "expected": [
+        "192.0.2.128",
+        "192.0.2.191"
+      ],
+      "unit": "address",
+      "model": "普通/26直连路由",
+      "passed": true
+    },
+    {
+      "chapter": "ch08",
+      "name": "VLAN字段",
+      "computed": [
+        5,
+        0,
+        100
+      ],
+      "expected": [
+        5,
+        0,
+        100
+      ],
+      "unit": "PCP/DEI/VID",
+      "model": "单802.1Q标签",
+      "passed": true
+    },
+    {
+      "chapter": "ch08",
+      "name": "UDP业务偏移",
+      "computed": 46,
+      "expected": 46,
+      "unit": "byte offset",
+      "model": "单VLAN、IPv4 IHL5",
+      "passed": true
+    },
+    {
+      "chapter": "ch08",
+      "name": "VLAN帧含FCS长",
+      "computed": 150,
+      "expected": 150,
+      "unit": "byte",
+      "model": "IPv4总长128",
+      "passed": true
+    },
+    {
+      "chapter": "ch08",
+      "name": "UDP非分片容量",
+      "computed": 1472,
+      "expected": 1472,
+      "unit": "byte",
+      "model": "IP MTU1500、IPv4最小首部",
+      "passed": true
+    },
+    {
+      "chapter": "ch08",
+      "name": "TCP累计确认",
+      "computed": 1201,
+      "expected": 1201,
+      "unit": "sequence number",
+      "model": "无乱序且收到200byte，无FIN",
+      "passed": true
+    },
+    {
+      "chapter": "ch08",
+      "name": "网络剩余预算",
+      "computed": 1.0,
+      "expected": 1,
+      "unit": "ms",
+      "model": "明确串行预算模型",
+      "passed": true
+    },
+    {
+      "chapter": "ch09",
+      "name": "SOMEIP完整长度",
+      "computed": 20,
+      "expected": 20,
+      "unit": "byte",
+      "model": "Length含RequestID起剩余字段",
+      "passed": true
+    },
+    {
+      "chapter": "ch09",
+      "name": "SOMEIP负载",
+      "computed": 42,
+      "expected": 42,
+      "unit": "uint32",
+      "model": "教学接口明确大端单uint32",
+      "passed": true
+    },
+    {
+      "chapter": "ch09",
+      "name": "订阅首次截止",
+      "computed": 2.2,
+      "expected": 2.2,
+      "unit": "s",
+      "model": "不刷新订阅",
+      "passed": true
+    },
+    {
+      "chapter": "ch09",
+      "name": "订阅续租截止",
+      "computed": 4,
+      "expected": 4,
+      "unit": "s",
+      "model": "t2.0续订确认TTL2s",
+      "passed": true
+    },
+    {
+      "chapter": "ch10",
+      "name": "周期门控等待",
+      "computed": 9,
+      "expected": 9,
+      "unit": "ms",
+      "model": "COM t0/10/20采样，t1更新",
+      "passed": true
+    },
+    {
+      "chapter": "ch11",
+      "name": "普通CanNm睡眠时刻",
+      "computed": 1000,
+      "expected": 1000,
+      "unit": "ms",
+      "model": "Ready、本地已释放、无PN/协调/StayInPbs/发送确认",
+      "passed": true
+    },
+    {
+      "chapter": "ch12",
+      "name": "DID温度",
+      "computed": 50.0,
+      "expected": 50,
+      "unit": "degC",
+      "model": "本章教学DID分辨率0.1无偏移",
+      "passed": true
+    },
+    {
+      "chapter": "ch12",
+      "name": "P2Star",
+      "computed": 5000,
+      "expected": 5000,
+      "unit": "ms",
+      "model": "相应会话响应中10ms单位",
+      "passed": true
+    },
+    {
+      "chapter": "ch13",
+      "name": "20byte ISO-TP CF数",
+      "computed": 2,
+      "expected": 2,
+      "unit": "CF",
+      "model": "ClassicalCAN8、normaladdress、12bitFF",
+      "passed": true
+    },
+    {
+      "chapter": "ch13",
+      "name": "37byte ISO-TP CF数",
+      "computed": 5,
+      "expected": 5,
+      "unit": "CF",
+      "model": "同上",
+      "passed": true
+    },
+    {
+      "chapter": "ch13",
+      "name": "37byte ISO-TP FC数",
+      "computed": 3,
+      "expected": 3,
+      "unit": "FC",
+      "model": "BS2且包括初次FC，不含wait",
+      "passed": true
+    },
+    {
+      "chapter": "ch13",
+      "name": "37byte末CF有效数据",
+      "computed": 3,
+      "expected": 3,
+      "unit": "byte",
+      "model": "前4个CF各7byte",
+      "passed": true
+    },
+    {
+      "chapter": "ch13",
+      "name": "DoIP消息长度",
+      "computed": 15,
+      "expected": 15,
+      "unit": "byte",
+      "model": "8001负载4byte地址+3byteUDS",
+      "passed": true
+    },
+    {
+      "chapter": "ch14",
+      "name": "镜像传输块数",
+      "computed": 16,
+      "expected": 16,
+      "unit": "blocks",
+      "model": "无额外TransferData参数，最大请求长258",
+      "passed": true
+    },
+    {
+      "chapter": "ch14",
+      "name": "镜像槽超额",
+      "computed": 4,
+      "expected": 4,
+      "unit": "KiB",
+      "model": "尾部16KiB独占，展开镜像完整入槽",
+      "passed": true
+    }
+  ],
+  "note": "Independent arithmetic/byte parsing plus author/peer review of the stated teaching assumptions; not a standards compliance test."
+}

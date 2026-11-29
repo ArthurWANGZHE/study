@@ -1,0 +1,3091 @@
+[
+  {
+    "id": "ch14-001",
+    "chapterId": "ch14",
+    "subchapterId": "ch14-s1",
+    "knowledgePointIds": [
+      "RequestDownload vs TransferData"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "RequestDownload vs TransferData",
+    "question": "UDS 刷写中，0x34 与 0x36 的基本职责区别是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "0x34 协商下载，0x36 传送数据块"
+      },
+      {
+        "id": "B",
+        "text": "二者都是 ECUReset"
+      },
+      {
+        "id": "C",
+        "text": "0x34只发送CAN ACK"
+      },
+      {
+        "id": "D",
+        "text": "0x36只验证TLS证书"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "RequestDownload 建立下载参数与允许块长度等上下文，TransferData 执行实际块传输；擦除与镜像校验可能通过独立流程完成。",
+    "optionExplanations": {
+      "A": "RequestDownload 建立下载参数与允许块长度等上下文，TransferData 执行实际块传输；擦除与镜像校验可能通过独立流程完成。",
+      "B": "复位对应0x11，不是这两个服务。",
+      "C": "它是UDS服务而非CAN确认。",
+      "D": "传输块服务不等于TLS认证。"
+    },
+    "engineeringContext": "刷写时序阅读。",
+    "commonMistakes": [
+      "把 RequestDownload 肯定响应当镜像已经写完。"
+    ],
+    "terminology": [
+      {
+        "term": "RequestDownload vs TransferData",
+        "fullName": "RequestDownload vs TransferData",
+        "definition": "RequestDownload 建立下载参数与允许块长度等上下文，TransferData 执行实际块传输；擦除与镜像校验可能通过独立流程完成。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR Diagnostic Communication Manager R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_DiagnosticCommunicationManager.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch14-002"
+    ],
+    "tags": [
+      "RequestDownload vs TransferData",
+      "ADCU"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch14-002",
+    "chapterId": "ch14",
+    "subchapterId": "ch14-s1",
+    "knowledgePointIds": [
+      "TransferExit"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "TransferExit",
+    "question": "RequestTransferExit 的成功响应最直接说明什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "所有芯片都已完成安全启动"
+      },
+      {
+        "id": "B",
+        "text": "无需做镜像校验"
+      },
+      {
+        "id": "C",
+        "text": "后续依赖必然兼容"
+      },
+      {
+        "id": "D",
+        "text": "该传输结束请求按服务约定成功处理"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "结束传输不等于全部升级验收。需区分写入、镜像验证、依赖检查、启动和健康确认。",
+    "optionExplanations": {
+      "A": "重启与安全启动是后续阶段。",
+      "B": "是否及如何校验须按流程定义。",
+      "C": "兼容性不是单个传输服务自动保证。",
+      "D": "结束传输不等于全部升级验收。需区分写入、镜像验证、依赖检查、启动和健康确认。"
+    },
+    "engineeringContext": "刷写工具成功判据。",
+    "commonMistakes": [
+      "收到0x77立刻显示整车升级完成。"
+    ],
+    "terminology": [
+      {
+        "term": "TransferExit",
+        "fullName": "TransferExit",
+        "definition": "结束传输不等于全部升级验收。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR Diagnostic Communication Manager R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_DiagnosticCommunicationManager.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch14-003"
+    ],
+    "tags": [
+      "TransferExit",
+      "ADCU"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch14-003",
+    "chapterId": "ch14",
+    "subchapterId": "ch14-s1",
+    "knowledgePointIds": [
+      "Hash vs signature"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Hash vs signature",
+    "question": "对抗攻击者篡改固件时，仅随镜像附上可一同替换的 SHA-256 值是否足够？",
+    "options": [
+      {
+        "id": "A",
+        "text": "足够，因为文件扩展名是bin"
+      },
+      {
+        "id": "B",
+        "text": "只要走CAN就足够"
+      },
+      {
+        "id": "C",
+        "text": "不足，还需可信的真实性验证机制"
+      },
+      {
+        "id": "D",
+        "text": "足够，因为哈希天然保密"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "哈希检测内容差异，数字签名等机制将内容与可信发布者绑定；密钥管理和信任根仍需设计。",
+    "optionExplanations": {
+      "A": "扩展名没有真实性保证。",
+      "B": "传输总线类型不构成固件认证。",
+      "C": "哈希检测内容差异，数字签名等机制将内容与可信发布者绑定；密钥管理和信任根仍需设计。",
+      "D": "哈希不依赖秘密，攻击者可重算。"
+    },
+    "engineeringContext": "安全刷写设计。",
+    "commonMistakes": [
+      "把完整性摘要当成发布者认证。"
+    ],
+    "terminology": [
+      {
+        "term": "Hash vs signature",
+        "fullName": "Hash vs signature",
+        "definition": "哈希检测内容差异，数字签名等机制将内容与可信发布者绑定；密钥管理和信任根仍需设计。"
+      }
+    ],
+    "references": [
+      {
+        "title": "MCUboot image design",
+        "url": "https://docs.mcuboot.com/design.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch14-004"
+    ],
+    "tags": [
+      "Hash vs signature",
+      "ADCU"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch14-004",
+    "chapterId": "ch14",
+    "subchapterId": "ch14-s1",
+    "knowledgePointIds": [
+      "A/B update"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "A/B update",
+    "question": "A/B 分区升级的常见设计目标是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "新镜像必然没有软件bug"
+      },
+      {
+        "id": "B",
+        "text": "在升级或试启动失败时保留可恢复的旧镜像"
+      },
+      {
+        "id": "C",
+        "text": "任何时候都无需额外Flash"
+      },
+      {
+        "id": "D",
+        "text": "不需要考虑电源中断"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "A/B 提供镜像冗余基础；是否能恢复仍取决于切换原子性、验证和确认策略。",
+    "optionExplanations": {
+      "A": "分区机制不证明功能正确。",
+      "B": "A/B 提供镜像冗余基础；是否能恢复仍取决于切换原子性、验证和确认策略。",
+      "C": "双镜像通常需要额外存储及元数据。",
+      "D": "切换元数据和写入仍需断电设计。"
+    },
+    "engineeringContext": "ADCU OTA容错。",
+    "commonMistakes": [
+      "有两个分区就声称断电绝不变砖。"
+    ],
+    "terminology": [
+      {
+        "term": "A/B update",
+        "fullName": "A/B update",
+        "definition": "A/B 提供镜像冗余基础；是否能恢复仍取决于切换原子性、验证和确认策略。"
+      }
+    ],
+    "references": [
+      {
+        "title": "MCUboot image design",
+        "url": "https://docs.mcuboot.com/design.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch14-005"
+    ],
+    "tags": [
+      "A/B update",
+      "ADCU"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch14-005",
+    "chapterId": "ch14",
+    "subchapterId": "ch14-s1",
+    "knowledgePointIds": [
+      "Anti-rollback"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Anti-rollback",
+    "question": "Anti-rollback 主要防止什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "未经授权降到已知较旧安全状态的软件"
+      },
+      {
+        "id": "B",
+        "text": "所有新版本功能故障"
+      },
+      {
+        "id": "C",
+        "text": "传输层丢包"
+      },
+      {
+        "id": "D",
+        "text": "任何合法应急恢复"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "防回滚依赖可信版本/安全计数和策略，不应与运行失败后的受控恢复回退混为一谈。",
+    "optionExplanations": {
+      "A": "防回滚依赖可信版本/安全计数和策略，不应与运行失败后的受控恢复回退混为一谈。",
+      "B": "新版本仍可能有缺陷。",
+      "C": "丢包由传输和重试等机制处理。",
+      "D": "安全策略可设计受控恢复，但必须授权并验证。"
+    },
+    "engineeringContext": "安全更新策略。",
+    "commonMistakes": [
+      "把功能回退和攻击性降级当成同一个无条件操作。"
+    ],
+    "terminology": [
+      {
+        "term": "Anti-rollback",
+        "fullName": "Anti-rollback",
+        "definition": "防回滚依赖可信版本/安全计数和策略，不应与运行失败后的受控恢复回退混为一谈。"
+      }
+    ],
+    "references": [
+      {
+        "title": "MCUboot image design",
+        "url": "https://docs.mcuboot.com/design.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch14-006"
+    ],
+    "tags": [
+      "Anti-rollback",
+      "ADCU"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch14-006",
+    "chapterId": "ch14",
+    "subchapterId": "ch14-s1",
+    "knowledgePointIds": [
+      "Delta update precondition"
+    ],
+    "type": "single",
+    "difficulty": 3,
+    "title": "Delta update precondition",
+    "question": "应用差分包前为何要核对基线镜像身份？",
+    "options": [
+      {
+        "id": "A",
+        "text": "差分包总能作用任意版本"
+      },
+      {
+        "id": "B",
+        "text": "文件名相同就足够"
+      },
+      {
+        "id": "C",
+        "text": "只看蓄电池颜色"
+      },
+      {
+        "id": "D",
+        "text": "差分转换依赖特定的原始内容"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "验证基线哈希/版本后应用差分，再验证完整输出镜像，避免把“补丁执行成功”当作最终镜像正确。",
+    "optionExplanations": {
+      "A": "基线不同可能产生错误镜像。",
+      "B": "文件名不能证明内容一致。",
+      "C": "与镜像基线无关。",
+      "D": "验证基线哈希/版本后应用差分，再验证完整输出镜像，避免把“补丁执行成功”当作最终镜像正确。"
+    },
+    "engineeringContext": "节省下载量的OTA。",
+    "commonMistakes": [
+      "仅验证补丁包而不验证重建结果。"
+    ],
+    "terminology": [
+      {
+        "term": "Delta update precondition",
+        "fullName": "Delta update precondition",
+        "definition": "验证基线哈希/版本后应用差分，再验证完整输出镜像，避免把“补丁执行成功”当作最终镜像正确。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Uptane standard 1.0.0",
+        "url": "https://uptane.org/docs/1.0.0/standard/uptane-standard"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch14-007"
+    ],
+    "tags": [
+      "Delta update precondition",
+      "ADCU"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch14-007",
+    "chapterId": "ch14",
+    "subchapterId": "ch14-s1",
+    "knowledgePointIds": [
+      "Programming preconditions"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Programming preconditions",
+    "question": "刷写所需电压范围和允许车速应从哪里获取？",
+    "options": [
+      {
+        "id": "A",
+        "text": "任意网络教程的示例值"
+      },
+      {
+        "id": "B",
+        "text": "从UDS SID高四位直接算出"
+      },
+      {
+        "id": "C",
+        "text": "项目/OEM编程与电源安全需求"
+      },
+      {
+        "id": "D",
+        "text": "所有ECU固定同一电压和车速阈值"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "UDS提供服务机制，编程前提涉及硬件、功能安全、能源和OEM策略；阈值必须有明确依据。",
+    "optionExplanations": {
+      "A": "示例不能构成项目验收规范。",
+      "B": "SID不编码此类业务阈值。",
+      "C": "UDS提供服务机制，编程前提涉及硬件、功能安全、能源和OEM策略；阈值必须有明确依据。",
+      "D": "具体硬件和项目约束不同。"
+    },
+    "engineeringContext": "维修刷写前提检查。",
+    "commonMistakes": [
+      "把教学电压数值写成行业强制标准。"
+    ],
+    "terminology": [
+      {
+        "term": "Programming preconditions",
+        "fullName": "Programming preconditions",
+        "definition": "UDS提供服务机制，编程前提涉及硬件、功能安全、能源和OEM策略；阈值必须有明确依据。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR Diagnostic Communication Manager R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_DiagnosticCommunicationManager.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch14-008"
+    ],
+    "tags": [
+      "Programming preconditions",
+      "ADCU"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch14-008",
+    "chapterId": "ch14",
+    "subchapterId": "ch14-s1",
+    "knowledgePointIds": [
+      "Image confirmation"
+    ],
+    "type": "single",
+    "difficulty": 3,
+    "title": "Image confirmation",
+    "question": "试启动新镜像后为何需要健康确认，不能在跳转前就无条件标记成功？",
+    "options": [
+      {
+        "id": "A",
+        "text": "确认只用于改变下载速度"
+      },
+      {
+        "id": "B",
+        "text": "要检测新镜像能否完成关键启动和健康检查"
+      },
+      {
+        "id": "C",
+        "text": "跳转指令本身证明全部业务正常"
+      },
+      {
+        "id": "D",
+        "text": "文件大小相等即可证明正常"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "确认点需在足够的启动/健康证据后设置，同时有界，避免坏镜像被永久确认。",
+    "optionExplanations": {
+      "A": "它是更新状态管理而非带宽控制。",
+      "B": "确认点需在足够的启动/健康证据后设置，同时有界，避免坏镜像被永久确认。",
+      "C": "跳转后仍可能崩溃或卡死。",
+      "D": "大小不证明内容或运行健康。"
+    },
+    "engineeringContext": "MCUboot式试启动教学模型。",
+    "commonMistakes": [
+      "过早确认导致自动回退机制失效。"
+    ],
+    "terminology": [
+      {
+        "term": "Image confirmation",
+        "fullName": "Image confirmation",
+        "definition": "确认点需在足够的启动/健康证据后设置，同时有界，避免坏镜像被永久确认。"
+      }
+    ],
+    "references": [
+      {
+        "title": "MCUboot image design",
+        "url": "https://docs.mcuboot.com/design.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch14-009"
+    ],
+    "tags": [
+      "Image confirmation",
+      "ADCU"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch14-009",
+    "chapterId": "ch14",
+    "subchapterId": "ch14-s1",
+    "knowledgePointIds": [
+      "Power-loss resilient update"
+    ],
+    "type": "multiple",
+    "difficulty": 4,
+    "title": "Power-loss resilient update",
+    "question": "断电恢复设计应考虑哪些状态？（多选）",
+    "options": [
+      {
+        "id": "A",
+        "text": "擦除/写入中途"
+      },
+      {
+        "id": "B",
+        "text": "元数据/启动槽切换中途"
+      },
+      {
+        "id": "C",
+        "text": "试启动未确认"
+      },
+      {
+        "id": "D",
+        "text": "只在下载开始前测一次供电即可覆盖全部断电"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "B",
+      "C"
+    ],
+    "explanation": "故障注入应覆盖每个持久化状态边界；冗余和原子提交必须结合介质特性验证。",
+    "optionExplanations": {
+      "A": "旧数据已破坏而新镜像未完整时需恢复路径。",
+      "B": "切换状态必须可判定并防止双坏。",
+      "C": "应有受控回退或恢复机制。",
+      "D": "供电中断可发生在任意更新阶段。"
+    },
+    "engineeringContext": "OTA断电测试矩阵。",
+    "commonMistakes": [
+      "仅把拔线前后成功启动作为全部覆盖。"
+    ],
+    "terminology": [
+      {
+        "term": "Power-loss resilient update",
+        "fullName": "Power-loss resilient update",
+        "definition": "故障注入应覆盖每个持久化状态边界；冗余和原子提交必须结合介质特性验证。"
+      }
+    ],
+    "references": [
+      {
+        "title": "MCUboot image design",
+        "url": "https://docs.mcuboot.com/design.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch14-010"
+    ],
+    "tags": [
+      "Power-loss resilient update",
+      "ADCU"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch14-010",
+    "chapterId": "ch14",
+    "subchapterId": "ch14-s2",
+    "knowledgePointIds": [
+      "Flashing success evidence"
+    ],
+    "type": "multiple",
+    "difficulty": 3,
+    "title": "Flashing success evidence",
+    "question": "声明刷写完整成功时，哪些证据常需纳入项目验收？（多选）",
+    "options": [
+      {
+        "id": "A",
+        "text": "传输和写入结果"
+      },
+      {
+        "id": "B",
+        "text": "镜像真实性/完整性与依赖检查"
+      },
+      {
+        "id": "C",
+        "text": "重启版本及关键健康状态"
+      },
+      {
+        "id": "D",
+        "text": "只要最后一个TCP ACK到达就足够"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "B",
+      "C"
+    ],
+    "explanation": "按项目定义把各阶段成功串成可追踪的更新状态，保留失败原因。",
+    "optionExplanations": {
+      "A": "证明数据已按流程交付与写入。",
+      "B": "证明可接受镜像及兼容组合。",
+      "C": "证明新软件实际运行且达到验收条件。",
+      "D": "该确认不涵盖以上业务与启动结果。"
+    },
+    "engineeringContext": "刷写工具报告设计。",
+    "commonMistakes": [
+      "把单一底层ACK标成升级成功。"
+    ],
+    "terminology": [
+      {
+        "term": "Flashing success evidence",
+        "fullName": "Flashing success evidence",
+        "definition": "按项目定义把各阶段成功串成可追踪的更新状态，保留失败原因。"
+      }
+    ],
+    "references": [
+      {
+        "title": "MCUboot image design",
+        "url": "https://docs.mcuboot.com/design.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch14-011"
+    ],
+    "tags": [
+      "Flashing success evidence",
+      "ADCU"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch14-011",
+    "chapterId": "ch14",
+    "subchapterId": "ch14-s2",
+    "knowledgePointIds": [
+      "Secure Boot vs programming"
+    ],
+    "type": "boolean",
+    "difficulty": 2,
+    "title": "Secure Boot vs programming",
+    "question": "Flash写入校验通过，足以证明Secure Boot将接受该镜像。",
+    "options": [
+      {
+        "id": "A",
+        "text": "正确"
+      },
+      {
+        "id": "B",
+        "text": "错误"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "写入校验与启动真实性、版本、布局及依赖验证不同。镜像可能完整但签名不可信、目标不匹配或被防回滚拒绝。",
+    "optionExplanations": {
+      "A": "该断言不成立。写入校验与启动真实性、版本、布局及依赖验证不同。镜像可能完整但签名不可信、目标不匹配或被防回滚拒绝。",
+      "B": "写入校验与启动真实性、版本、布局及依赖验证不同。镜像可能完整但签名不可信、目标不匹配或被防回滚拒绝。"
+    },
+    "engineeringContext": "刷写后不启动故障。",
+    "commonMistakes": [
+      "把CRC正确与安全启动通过等同。"
+    ],
+    "terminology": [
+      {
+        "term": "Secure Boot vs programming",
+        "fullName": "Secure Boot vs programming",
+        "definition": "写入校验与启动真实性、版本、布局及依赖验证不同。"
+      }
+    ],
+    "references": [
+      {
+        "title": "MCUboot image design",
+        "url": "https://docs.mcuboot.com/design.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch14-012"
+    ],
+    "tags": [
+      "Secure Boot vs programming",
+      "ADCU"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch14-012",
+    "chapterId": "ch14",
+    "subchapterId": "ch14-s2",
+    "knowledgePointIds": [
+      "OTA full vs delta"
+    ],
+    "type": "boolean",
+    "difficulty": 2,
+    "title": "OTA full vs delta",
+    "question": "完整镜像包与差分包都应在安装后验证最终目标镜像，而不能只看下载文件传输成功。",
+    "options": [
+      {
+        "id": "A",
+        "text": "正确"
+      },
+      {
+        "id": "B",
+        "text": "错误"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "下载完整性不等于最终存储内容正确，差分还依赖基线和转换。验证目标镜像并遵循签名/信任策略，才能进入受控激活。",
+    "optionExplanations": {
+      "A": "下载完整性不等于最终存储内容正确，差分还依赖基线和转换。验证目标镜像并遵循签名/信任策略，才能进入受控激活。",
+      "B": "否定该断言会忽略：下载完整性不等于最终存储内容正确，差分还依赖基线和转换。验证目标镜像并遵循签名/信任策略，才能进入受控激活。"
+    },
+    "engineeringContext": "更新验证边界。",
+    "commonMistakes": [
+      "传输完成就跳过最终镜像验证。"
+    ],
+    "terminology": [
+      {
+        "term": "OTA full vs delta",
+        "fullName": "OTA full vs delta",
+        "definition": "下载完整性不等于最终存储内容正确，差分还依赖基线和转换。"
+      }
+    ],
+    "references": [
+      {
+        "title": "MCUboot image design",
+        "url": "https://docs.mcuboot.com/design.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch14-013"
+    ],
+    "tags": [
+      "OTA full vs delta",
+      "ADCU"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch14-013",
+    "chapterId": "ch14",
+    "subchapterId": "ch14-s2",
+    "knowledgePointIds": [
+      "TransferData block count"
+    ],
+    "type": "calculation",
+    "difficulty": 3,
+    "title": "TransferData block count",
+    "question": "教学模型：镜像1024字节，每个TransferData可携带250字节纯镜像数据（SID/BSC已另计），需要多少块？",
+    "options": [],
+    "correctAnswers": [
+      "5"
+    ],
+    "explanation": "4块只能传1000字节，还剩24字节，因此需要5块。真实最大块长度的定义需确认是否包含SID和BSC。",
+    "optionExplanations": {},
+    "engineeringContext": "下载进度计算。",
+    "commonMistakes": [
+      "用整除向下取整漏掉最后短块。"
+    ],
+    "terminology": [
+      {
+        "term": "TransferData block count",
+        "fullName": "TransferData block count",
+        "definition": "4块只能传1000字节，还剩24字节，因此需要5块。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR Diagnostic Communication Manager R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_DiagnosticCommunicationManager.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch14-014"
+    ],
+    "tags": [
+      "TransferData block count",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "numericAnswer": 5,
+    "tolerance": 0.001,
+    "calculationFormula": "Blocks=ceil(1024/250)"
+  },
+  {
+    "id": "ch14-014",
+    "chapterId": "ch14",
+    "subchapterId": "ch14-s2",
+    "knowledgePointIds": [
+      "Flashing lower-bound duration"
+    ],
+    "type": "calculation",
+    "difficulty": 3,
+    "title": "Flashing lower-bound duration",
+    "question": "教学模型：镜像2 MiB，有效应用吞吐256 KiB/s，不计擦除校验重启，理想传输耗时多少秒？",
+    "options": [],
+    "correctAnswers": [
+      "8"
+    ],
+    "explanation": "2 MiB=2048 KiB，2048/256=8 s。这是有效应用吞吐假设，不能用总线标称bitrate直接代替。",
+    "optionExplanations": {},
+    "engineeringContext": "刷写性能预算。",
+    "commonMistakes": [
+      "混用MiB、MB、bit和byte。"
+    ],
+    "terminology": [
+      {
+        "term": "Flashing lower-bound duration",
+        "fullName": "Flashing lower-bound duration",
+        "definition": "2 MiB=2048 KiB，2048/256=8 s。"
+      }
+    ],
+    "references": [
+      {
+        "title": "MCUboot image design",
+        "url": "https://docs.mcuboot.com/design.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch14-015"
+    ],
+    "tags": [
+      "Flashing lower-bound duration",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "numericAnswer": 8,
+    "tolerance": 0.001,
+    "calculationFormula": "T=(2*1024 KiB)/(256 KiB/s)"
+  },
+  {
+    "id": "ch14-015",
+    "chapterId": "ch14",
+    "subchapterId": "ch14-s2",
+    "knowledgePointIds": [
+      "Programming sequence"
+    ],
+    "type": "scenario",
+    "difficulty": 3,
+    "title": "Programming sequence",
+    "question": "描述一个常见UDS编程流程，并说明哪些步骤不能宣称所有ECU固定相同。",
+    "options": [],
+    "correctAnswers": [
+      "常见流程包含前提检查、会话/授权、擦除、下载协商、数据传输、传输结束、镜像/依赖验证、复位与版本健康确认。具体顺序、RID、算法、时间和是否使用各步骤由项目规范确定。"
+    ],
+    "explanation": "常见流程包含前提检查、会话/授权、擦除、下载协商、数据传输、传输结束、镜像/依赖验证、复位与版本健康确认。具体顺序、RID、算法、时间和是否使用各步骤由项目规范确定。",
+    "optionExplanations": {},
+    "engineeringContext": "编程流程教学模型。",
+    "commonMistakes": [
+      "把一个供应商刷写脚本作为所有OEM标准时序。"
+    ],
+    "terminology": [
+      {
+        "term": "Programming sequence",
+        "fullName": "Programming sequence",
+        "definition": "常见流程包含前提检查、会话/授权、擦除、下载协商、数据传输、传输结束、镜像/依赖验证、复位与版本健康确认。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR Diagnostic Communication Manager R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_DiagnosticCommunicationManager.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch14-016"
+    ],
+    "tags": [
+      "Programming sequence",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "主要阶段",
+      "项目差异",
+      "重启验收"
+    ]
+  },
+  {
+    "id": "ch14-016",
+    "chapterId": "ch14",
+    "subchapterId": "ch14-s2",
+    "knowledgePointIds": [
+      "Block Sequence Counter"
+    ],
+    "type": "short",
+    "difficulty": 3,
+    "title": "Block Sequence Counter",
+    "question": "TransferData的BSC与ISO-TP CF序号有什么区别？",
+    "options": [],
+    "correctAnswers": [
+      "BSC是UDS传输数据块的序号，CF序号是单个ISO-TP消息内部的分片顺序；一个UDS块可能由多个CF承载。应分别维护两层状态与重传规则，不能互相替代。"
+    ],
+    "explanation": "BSC是UDS传输数据块的序号，CF序号是单个ISO-TP消息内部的分片顺序；一个UDS块可能由多个CF承载。应分别维护两层状态与重传规则，不能互相替代。",
+    "optionExplanations": {},
+    "engineeringContext": "CAN刷写解码。",
+    "commonMistakes": [
+      "把每个CF都当成新的TransferData块。"
+    ],
+    "terminology": [
+      {
+        "term": "Block Sequence Counter",
+        "fullName": "Block Sequence Counter",
+        "definition": "BSC是UDS传输数据块的序号，CF序号是单个ISO-TP消息内部的分片顺序；一个UDS块可能由多个CF承载。"
+      }
+    ],
+    "references": [
+      {
+        "title": "AUTOSAR Diagnostic Communication Manager R22-11",
+        "url": "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_DiagnosticCommunicationManager.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch14-017"
+    ],
+    "tags": [
+      "Block Sequence Counter",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "应用块/传输分片区别",
+      "一块可多帧",
+      "状态与重传分开"
+    ]
+  },
+  {
+    "id": "ch14-017",
+    "chapterId": "ch14",
+    "subchapterId": "ch14-s2",
+    "knowledgePointIds": [
+      "Interrupted download recovery"
+    ],
+    "type": "troubleshooting",
+    "difficulty": 4,
+    "title": "Interrupted download recovery",
+    "question": "刷写中掉电后ECU只进入bootloader，不能启动应用。应如何制定恢复而不扩大损坏？",
+    "options": [],
+    "correctAnswers": [
+      "先确认供电稳定、bootloader与恢复通道可用，再读取更新状态/分区和错误原因；按已验证流程重传或选回有效镜像，保护信任根和恢复代码。不能盲目擦除所有分区。"
+    ],
+    "explanation": "先确认供电稳定、bootloader与恢复通道可用，再读取更新状态/分区和错误原因；按已验证流程重传或选回有效镜像，保护信任根和恢复代码。不能盲目擦除所有分区。",
+    "optionExplanations": {},
+    "engineeringContext": "失败刷写恢复。",
+    "commonMistakes": [
+      "遇到无法启动就擦除包括bootloader的全部Flash。"
+    ],
+    "terminology": [
+      {
+        "term": "Interrupted download recovery",
+        "fullName": "Interrupted download recovery",
+        "definition": "先确认供电稳定、bootloader与恢复通道可用，再读取更新状态/分区和错误原因；按已验证流程重传或选回有效镜像，保护信任根和恢复代码。"
+      }
+    ],
+    "references": [
+      {
+        "title": "MCUboot image design",
+        "url": "https://docs.mcuboot.com/design.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch14-018"
+    ],
+    "tags": [
+      "Interrupted download recovery",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "恢复通道",
+      "状态证据",
+      "保护关键区域"
+    ]
+  },
+  {
+    "id": "ch14-018",
+    "chapterId": "ch14",
+    "subchapterId": "ch14-s2",
+    "knowledgePointIds": [
+      "Sleep inhibition ownership"
+    ],
+    "type": "requirement",
+    "difficulty": 4,
+    "title": "Sleep inhibition ownership",
+    "question": "升级时禁止休眠应如何管理，才能防止失败后永久耗电？",
+    "options": [],
+    "correctAnswers": [
+      "使用有所有者与生命周期的升级保留请求，定义正常完成、取消、通信断开、超时和进程崩溃后的释放/接管规则。与电源管理确认状态，故障时先保证写入安全再退出保留。"
+    ],
+    "explanation": "使用有所有者与生命周期的升级保留请求，定义正常完成、取消、通信断开、超时和进程崩溃后的释放/接管规则。与电源管理确认状态，故障时先保证写入安全再退出保留。",
+    "optionExplanations": {},
+    "engineeringContext": "OTA与Power Management联调。",
+    "commonMistakes": [
+      "只加一个全局禁止休眠位却不设计清除路径。"
+    ],
+    "terminology": [
+      {
+        "term": "Sleep inhibition ownership",
+        "fullName": "Sleep inhibition ownership",
+        "definition": "使用有所有者与生命周期的升级保留请求，定义正常完成、取消、通信断开、超时和进程崩溃后的释放/接管规则。"
+      }
+    ],
+    "references": [
+      {
+        "title": "MCUboot image design",
+        "url": "https://docs.mcuboot.com/design.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch14-019"
+    ],
+    "tags": [
+      "Sleep inhibition ownership",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "保留所有者",
+      "所有退出路径",
+      "安全释放时机"
+    ]
+  },
+  {
+    "id": "ch14-019",
+    "chapterId": "ch14",
+    "subchapterId": "ch14-s3",
+    "knowledgePointIds": [
+      "Multiple ECU compatibility"
+    ],
+    "type": "scenario",
+    "difficulty": 5,
+    "title": "Multiple ECU compatibility",
+    "question": "两个ECU各自签名有效，但更新一半后功能异常，可能是什么问题？",
+    "options": [],
+    "correctAnswers": [
+      "单镜像真实性不保证版本组合兼容。检查依赖清单、接口版本和激活事务，设计下载/安装/激活分阶段与失败回退，避免部分包生效导致mix-and-match状态。"
+    ],
+    "explanation": "单镜像真实性不保证版本组合兼容。检查依赖清单、接口版本和激活事务，设计下载/安装/激活分阶段与失败回退，避免部分包生效导致mix-and-match状态。",
+    "optionExplanations": {},
+    "engineeringContext": "多ECU协同升级。",
+    "commonMistakes": [
+      "每个包签名通过就认为整车组合正确。"
+    ],
+    "terminology": [
+      {
+        "term": "Multiple ECU compatibility",
+        "fullName": "Multiple ECU compatibility",
+        "definition": "单镜像真实性不保证版本组合兼容。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Uptane threat model",
+        "url": "https://uptane.org/docs/1.0.0/standard/uptane-standard"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch14-020"
+    ],
+    "tags": [
+      "Multiple ECU compatibility",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "签名与兼容分开",
+      "依赖和激活",
+      "部分更新恢复"
+    ]
+  },
+  {
+    "id": "ch14-020",
+    "chapterId": "ch14",
+    "subchapterId": "ch14-s3",
+    "knowledgePointIds": [
+      "Anti-rollback commit timing"
+    ],
+    "type": "short",
+    "difficulty": 5,
+    "title": "Anti-rollback commit timing",
+    "question": "为什么安全计数器递增与新镜像健康确认之间必须有明确策略？",
+    "options": [],
+    "correctAnswers": [
+      "若在新镜像可恢复性未确认前不可逆提高计数，旧镜像可能被拒绝，破坏预期回退；若随意推迟又可能留下攻击窗口。结合信任存储、恢复镜像和确认边界设计，并做断电注入验证。"
+    ],
+    "explanation": "若在新镜像可恢复性未确认前不可逆提高计数，旧镜像可能被拒绝，破坏预期回退；若随意推迟又可能留下攻击窗口。结合信任存储、恢复镜像和确认边界设计，并做断电注入验证。",
+    "optionExplanations": {},
+    "engineeringContext": "受信任计数器更新设计。",
+    "commonMistakes": [
+      "把普通版本号修改等同于可靠安全计数提交。"
+    ],
+    "terminology": [
+      {
+        "term": "Anti-rollback commit timing",
+        "fullName": "Anti-rollback commit timing",
+        "definition": "若在新镜像可恢复性未确认前不可逆提高计数，旧镜像可能被拒绝，破坏预期回退；若随意推迟又可能留下攻击窗口。"
+      }
+    ],
+    "references": [
+      {
+        "title": "MCUboot image design",
+        "url": "https://docs.mcuboot.com/design.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch14-021"
+    ],
+    "tags": [
+      "Anti-rollback commit timing",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "不可逆状态影响",
+      "可恢复性与安全权衡",
+      "断电边界验证"
+    ]
+  },
+  {
+    "id": "ch14-021",
+    "chapterId": "ch14",
+    "subchapterId": "ch14-s3",
+    "knowledgePointIds": [
+      "OTA campaign vs ECU install"
+    ],
+    "type": "requirement",
+    "difficulty": 3,
+    "title": "OTA campaign vs ECU install",
+    "question": "OTA Campaign显示“已下发”能否作为单台ECU安装成功的证明？",
+    "options": [],
+    "correctAnswers": [
+      "不能。云端分发、车端下载、校验、安装、激活和健康确认是不同状态。报告需绑定车辆/ECU身份、目标版本、阶段时间与可验证结果，支持重复回报和离线恢复。"
+    ],
+    "explanation": "不能。云端分发、车端下载、校验、安装、激活和健康确认是不同状态。报告需绑定车辆/ECU身份、目标版本、阶段时间与可验证结果，支持重复回报和离线恢复。",
+    "optionExplanations": {},
+    "engineeringContext": "OTA状态看板。",
+    "commonMistakes": [
+      "用服务器发送成功代替ECU运行证据。"
+    ],
+    "terminology": [
+      {
+        "term": "OTA campaign vs ECU install",
+        "fullName": "OTA campaign vs ECU install",
+        "definition": "不能。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Uptane deployment best practices",
+        "url": "https://uptane.org/papers/V2.1.0_uptane_deploy.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch14-022"
+    ],
+    "tags": [
+      "OTA campaign vs ECU install",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "分发与安装区分",
+      "身份/版本/阶段",
+      "幂等与恢复"
+    ]
+  },
+  {
+    "id": "ch14-022",
+    "chapterId": "ch14",
+    "subchapterId": "ch14-s3",
+    "knowledgePointIds": [
+      "Flash wear and retry"
+    ],
+    "type": "troubleshooting",
+    "difficulty": 4,
+    "title": "Flash wear and retry",
+    "question": "失败后无限重擦写同一个Flash扇区有哪些风险，如何约束？",
+    "options": [],
+    "correctAnswers": [
+      "Flash擦写寿命和耗时有限，无限重试会放大磨损、供电风险和卡死。需按器件资料设置有界重试、错误分类和恢复路径，记录累计失败，不把硬件异常靠无限循环掩盖。"
+    ],
+    "explanation": "Flash擦写寿命和耗时有限，无限重试会放大磨损、供电风险和卡死。需按器件资料设置有界重试、错误分类和恢复路径，记录累计失败，不把硬件异常靠无限循环掩盖。",
+    "optionExplanations": {},
+    "engineeringContext": "Flash驱动异常策略。",
+    "commonMistakes": [
+      "假定NOR/NAND具有无限擦写次数。"
+    ],
+    "terminology": [
+      {
+        "term": "Flash wear and retry",
+        "fullName": "Flash wear and retry",
+        "definition": "Flash擦写寿命和耗时有限，无限重试会放大磨损、供电风险和卡死。"
+      }
+    ],
+    "references": [
+      {
+        "title": "MCUboot image design",
+        "url": "https://docs.mcuboot.com/design.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch14-023"
+    ],
+    "tags": [
+      "Flash wear and retry",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "寿命与耗时",
+      "有界重试",
+      "错误分类及恢复"
+    ]
+  },
+  {
+    "id": "ch14-023",
+    "chapterId": "ch14",
+    "subchapterId": "ch14-s3",
+    "knowledgePointIds": [
+      "Verification TOCTOU"
+    ],
+    "type": "code",
+    "difficulty": 4,
+    "title": "Verification TOCTOU",
+    "question": "新镜像签名验证后仍可被非授权任务修改，安全启动链存在哪类问题？",
+    "options": [],
+    "correctAnswers": [
+      "验证与使用之间的内容可能变化，构成TOCTOU风险。需保护镜像存储与元数据、约束写权限，并在信任边界要求的时点验证实际执行内容，不能仅缓存一次“已验证”标志。"
+    ],
+    "explanation": "验证与使用之间的内容可能变化，构成TOCTOU风险。需保护镜像存储与元数据、约束写权限，并在信任边界要求的时点验证实际执行内容，不能仅缓存一次“已验证”标志。",
+    "optionExplanations": {},
+    "engineeringContext": "Bootloader与应用权限审查。",
+    "commonMistakes": [
+      "验证一次就永久信任可改写存储。"
+    ],
+    "terminology": [
+      {
+        "term": "Verification TOCTOU",
+        "fullName": "Verification TOCTOU",
+        "definition": "验证与使用之间的内容可能变化，构成TOCTOU风险。"
+      }
+    ],
+    "references": [
+      {
+        "title": "MCUboot image design",
+        "url": "https://docs.mcuboot.com/design.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch14-024"
+    ],
+    "tags": [
+      "Verification TOCTOU",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "验证到使用窗口",
+      "存储/权限保护",
+      "可信执行内容"
+    ],
+    "codeBlock": "verify_signature(slot);\nallow_untrusted_write(slot);\nboot(slot);",
+    "language": "c"
+  },
+  {
+    "id": "ch14-024",
+    "chapterId": "ch14",
+    "subchapterId": "ch14-s3",
+    "knowledgePointIds": [
+      "LiDAR firmware update"
+    ],
+    "type": "scenario",
+    "difficulty": 4,
+    "title": "LiDAR firmware update",
+    "question": "外部LiDAR升级与ADCU本体升级并行时，应评审哪些系统风险？",
+    "options": [],
+    "correctAnswers": [
+      "核对通信和供电带宽、升级接口依赖、重启时传感器可用性、版本兼容与失败恢复。明确车辆功能降级/禁止条件，避免ADCU重启切断LiDAR写入，按设备厂商流程验收版本健康。"
+    ],
+    "explanation": "核对通信和供电带宽、升级接口依赖、重启时传感器可用性、版本兼容与失败恢复。明确车辆功能降级/禁止条件，避免ADCU重启切断LiDAR写入，按设备厂商流程验收版本健康。",
+    "optionExplanations": {},
+    "engineeringContext": "跨设备升级编排。",
+    "commonMistakes": [
+      "把外设升级当成普通文件复制。"
+    ],
+    "terminology": [
+      {
+        "term": "LiDAR firmware update",
+        "fullName": "LiDAR firmware update",
+        "definition": "核对通信和供电带宽、升级接口依赖、重启时传感器可用性、版本兼容与失败恢复。"
+      }
+    ],
+    "references": [
+      {
+        "title": "MCUboot image design",
+        "url": "https://docs.mcuboot.com/design.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch14-025"
+    ],
+    "tags": [
+      "LiDAR firmware update",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "供电/通信依赖",
+      "功能可用性",
+      "设备恢复与验收"
+    ]
+  },
+  {
+    "id": "ch14-025",
+    "chapterId": "ch14",
+    "subchapterId": "ch14-s3",
+    "knowledgePointIds": [
+      "OTA test matrix"
+    ],
+    "type": "requirement",
+    "difficulty": 4,
+    "title": "OTA test matrix",
+    "question": "为A/B更新列出至少三种必须验证的异常边界，并给出成功判据。",
+    "options": [],
+    "correctAnswers": [
+      "测试下载截断、非活动槽写入中断、启动槽提交中断、新镜像试启动失败和版本依赖不匹配。成功判据是设备能选择有效可信镜像或进入受控恢复，并报告可定位状态，不要求所有场景都强行运行新版本。"
+    ],
+    "explanation": "测试下载截断、非活动槽写入中断、启动槽提交中断、新镜像试启动失败和版本依赖不匹配。成功判据是设备能选择有效可信镜像或进入受控恢复，并报告可定位状态，不要求所有场景都强行运行新版本。",
+    "optionExplanations": {},
+    "engineeringContext": "教学A/B状态机故障注入。",
+    "commonMistakes": [
+      "只测正常更新一次就声明断电安全。"
+    ],
+    "terminology": [
+      {
+        "term": "OTA test matrix",
+        "fullName": "OTA test matrix",
+        "definition": "测试下载截断、非活动槽写入中断、启动槽提交中断、新镜像试启动失败和版本依赖不匹配。"
+      }
+    ],
+    "references": [
+      {
+        "title": "MCUboot image design",
+        "url": "https://docs.mcuboot.com/design.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch14-001"
+    ],
+    "tags": [
+      "OTA test matrix",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "多阶段异常",
+      "有效可信/恢复判据",
+      "错误可追踪"
+    ]
+  },
+  {
+    "id": "ch14-026",
+    "chapterId": "ch14",
+    "subchapterId": "ch14-s1",
+    "knowledgePointIds": [
+      "FOTA"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "FOTA · Firmware Over-The-Air",
+    "question": "FOTA 的英文全称是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "Firmware Over-The-Air"
+      },
+      {
+        "id": "B",
+        "text": "Flash Only Test Automation"
+      },
+      {
+        "id": "C",
+        "text": "Functional Ownership Transfer API"
+      },
+      {
+        "id": "D",
+        "text": "Fast Optical Trace Analysis"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "FOTA表示Firmware Over-The-Air，强调固件更新的远程交付。空中传输只是更新链的一部分，安装、验证、激活及恢复仍需设计。",
+    "optionExplanations": {
+      "A": "FOTA表示Firmware Over-The-Air，强调固件更新的远程交付。空中传输只是更新链的一部分，安装、验证、激活及恢复仍需设计。",
+      "B": "这不是OTA升级语境中FOTA的通常展开。",
+      "C": "功能所有权API不是固件空中升级名称。",
+      "D": "光学trace分析与本题升级术语不同。"
+    },
+    "engineeringContext": "客户说“支持FOTA”时，追问覆盖哪些固件、安装前提和失败恢复路径。",
+    "commonMistakes": [
+      "将“Flash Only Test Automation”当作答案：这不是OTA升级语境中FOTA的通常展开。"
+    ],
+    "terminology": [
+      {
+        "term": "FOTA",
+        "fullName": "Firmware Over-The-Air",
+        "definition": "FOTA表示Firmware Over-The-Air，强调固件更新的远程交付。空中传输只是更新链的一部分，安装、验证、激活及恢复仍需设计。"
+      }
+    ],
+    "references": [
+      {
+        "title": "MCUboot bootloader design",
+        "url": "https://docs.mcuboot.com/design.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch14-027"
+    ],
+    "tags": [
+      "FOTA",
+      "ADCU",
+      "基础扩展"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch14-027",
+    "chapterId": "ch14",
+    "subchapterId": "ch14-s1",
+    "knowledgePointIds": [
+      "SOTA"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "SOTA · Software Over-The-Air",
+    "question": "车载升级语境中 SOTA 通常怎样展开？",
+    "options": [
+      {
+        "id": "A",
+        "text": "Session Only Transfer Acknowledgment"
+      },
+      {
+        "id": "B",
+        "text": "Software Over-The-Air"
+      },
+      {
+        "id": "C",
+        "text": "Secure Output Timing Algorithm"
+      },
+      {
+        "id": "D",
+        "text": "Signal Over Temperature Alarm"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "SOTA表示Software Over-The-Air。FOTA/SOTA的产品边界在不同组织可能有约定差异，交付时应明确软件对象和范围，不能只凭缩写假设功能清单。",
+    "optionExplanations": {
+      "A": "诊断会话确认不是该术语的展开。",
+      "B": "SOTA表示Software Over-The-Air。FOTA/SOTA的产品边界在不同组织可能有约定差异，交付时应明确软件对象和范围，不能只凭缩写假设功能清单。",
+      "C": "安全输出定时算法并非SOTA。",
+      "D": "过温告警属于其他业务语境。"
+    },
+    "engineeringContext": "在ADCU发布说明中逐项列出应用、底层固件和配套配置是否纳入升级。",
+    "commonMistakes": [
+      "将“Session Only Transfer Acknowledgment”当作答案：诊断会话确认不是该术语的展开。"
+    ],
+    "terminology": [
+      {
+        "term": "SOTA",
+        "fullName": "Software Over-The-Air",
+        "definition": "SOTA表示Software Over-The-Air。FOTA/SOTA的产品边界在不同组织可能有约定差异，交付时应明确软件对象和范围，不能只凭缩写假设功能清单。"
+      }
+    ],
+    "references": [
+      {
+        "title": "MCUboot bootloader design",
+        "url": "https://docs.mcuboot.com/design.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch14-028"
+    ],
+    "tags": [
+      "SOTA",
+      "ADCU",
+      "基础扩展"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch14-028",
+    "chapterId": "ch14",
+    "subchapterId": "ch14-s1",
+    "knowledgePointIds": [
+      "Bootloader"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Bootloader · System Bootloader",
+    "question": "升级架构中的 bootloader 主要是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "必须与任意应用运行在同一用户进程"
+      },
+      {
+        "id": "B",
+        "text": "物理Flash芯片本身"
+      },
+      {
+        "id": "C",
+        "text": "在启动阶段执行加载、验证、选择或转交应用等任务的软件"
+      },
+      {
+        "id": "D",
+        "text": "互联网升级服务器的唯一名称"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Bootloader负责启动链中的特定任务，具体是否支持诊断刷写、A/B或签名验证取决于实现。不能仅凭名称假定完整升级能力。",
+    "optionExplanations": {
+      "A": "引导阶段与用户态进程不能这样直接等同。",
+      "B": "bootloader是软件，Flash是可能的存储介质。",
+      "C": "Bootloader负责启动链中的特定任务，具体是否支持诊断刷写、A/B或签名验证取决于实现。不能仅凭名称假定完整升级能力。",
+      "D": "云端分发服务与目标ECU引导软件不同。"
+    },
+    "engineeringContext": "画清ROM、二级引导和应用的职责与可恢复路径。",
+    "commonMistakes": [
+      "将“必须与任意应用运行在同一用户进程”当作答案：引导阶段与用户态进程不能这样直接等同。"
+    ],
+    "terminology": [
+      {
+        "term": "Bootloader",
+        "fullName": "System Bootloader",
+        "definition": "Bootloader负责启动链中的特定任务，具体是否支持诊断刷写、A/B或签名验证取决于实现。不能仅凭名称假定完整升级能力。"
+      }
+    ],
+    "references": [
+      {
+        "title": "MCUboot bootloader design",
+        "url": "https://docs.mcuboot.com/design.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch14-029"
+    ],
+    "tags": [
+      "Bootloader",
+      "ADCU",
+      "基础扩展"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch14-029",
+    "chapterId": "ch14",
+    "subchapterId": "ch14-s1",
+    "knowledgePointIds": [
+      "Flash Driver"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Flash Driver · Flash Memory Programming Driver",
+    "question": "刷写流程中的 Flash Driver 更接近哪项？",
+    "options": [
+      {
+        "id": "A",
+        "text": "选择面向整个车队的OTA活动名单"
+      },
+      {
+        "id": "B",
+        "text": "决定所有客户需求优先级"
+      },
+      {
+        "id": "C",
+        "text": "自动为任何镜像签署OEM私钥签名"
+      },
+      {
+        "id": "D",
+        "text": "执行Flash器件擦除、编程及相关状态检查的底层驱动"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Flash Driver处理器件级操作。它和下载传输、镜像真实性验证及版本依赖检查属于不同职责，驱动完成并非完整更新成功。",
+    "optionExplanations": {
+      "A": "这是升级活动管理职责。",
+      "B": "需求管理不是器件驱动功能。",
+      "C": "驱动不应承担任意镜像签名授权。",
+      "D": "Flash Driver处理器件级操作。它和下载传输、镜像真实性验证及版本依赖检查属于不同职责，驱动完成并非完整更新成功。"
+    },
+    "engineeringContext": "分析刷写失败时区分通信下载错误与器件擦写返回错误。",
+    "commonMistakes": [
+      "将“选择面向整个车队的OTA活动名单”当作答案：这是升级活动管理职责。"
+    ],
+    "terminology": [
+      {
+        "term": "Flash Driver",
+        "fullName": "Flash Memory Programming Driver",
+        "definition": "Flash Driver处理器件级操作。它和下载传输、镜像真实性验证及版本依赖检查属于不同职责，驱动完成并非完整更新成功。"
+      }
+    ],
+    "references": [
+      {
+        "title": "MCUboot bootloader design",
+        "url": "https://docs.mcuboot.com/design.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch14-030"
+    ],
+    "tags": [
+      "Flash Driver",
+      "ADCU",
+      "基础扩展"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch14-030",
+    "chapterId": "ch14",
+    "subchapterId": "ch14-s1",
+    "knowledgePointIds": [
+      "Erase Block"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Erase Block · Flash Erase Block / Sector",
+    "question": "Flash 的 erase block / sector 表达什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "器件按规定一次擦除所作用的物理区域"
+      },
+      {
+        "id": "B",
+        "text": "任意单bit都保证可独立擦除"
+      },
+      {
+        "id": "C",
+        "text": "UDS TransferData固定的业务包长"
+      },
+      {
+        "id": "D",
+        "text": "一条TCP连接占用的端口范围"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "擦除粒度是Flash几何约束，未必等于写入粒度、镜像分区或诊断数据块。实际大小与约束应查器件和驱动规格。",
+    "optionExplanations": {
+      "A": "擦除粒度是Flash几何约束，未必等于写入粒度、镜像分区或诊断数据块。实际大小与约束应查器件和驱动规格。",
+      "B": "擦除粒度由器件定义，不能任意按位擦除。",
+      "C": "传输块长与物理擦除粒度是不同边界。",
+      "D": "存储几何与socket端口无关。"
+    },
+    "engineeringContext": "规划分区时避免擦除一个升级对象时破坏同一擦除块里的其他数据。",
+    "commonMistakes": [
+      "将“任意单bit都保证可独立擦除”当作答案：擦除粒度由器件定义，不能任意按位擦除。"
+    ],
+    "terminology": [
+      {
+        "term": "Erase Block",
+        "fullName": "Flash Erase Block / Sector",
+        "definition": "擦除粒度是Flash几何约束，未必等于写入粒度、镜像分区或诊断数据块。实际大小与约束应查器件和驱动规格。"
+      }
+    ],
+    "references": [
+      {
+        "title": "MCUboot bootloader design",
+        "url": "https://docs.mcuboot.com/design.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch14-031"
+    ],
+    "tags": [
+      "Erase Block",
+      "ADCU",
+      "基础扩展"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch14-031",
+    "chapterId": "ch14",
+    "subchapterId": "ch14-s1",
+    "knowledgePointIds": [
+      "Programming Granularity"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Programming Granularity · Flash Programming Unit",
+    "question": "Flash programming unit 与 erase block 的关系，哪项最准确？",
+    "options": [
+      {
+        "id": "A",
+        "text": "两者必须永远等长"
+      },
+      {
+        "id": "B",
+        "text": "分别描述编程和擦除操作的粒度，应独立核对器件要求"
+      },
+      {
+        "id": "C",
+        "text": "programming unit就是CAN DLC"
+      },
+      {
+        "id": "D",
+        "text": "只要地址存在，就无需检查对齐"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "编程单位、擦除块和通信块长属于不同层。刷写器常需缓存与对齐处理来桥接这些边界，并保留最终尾块处理规则。",
+    "optionExplanations": {
+      "A": "不同操作通常有不同几何约束，不能强行假设相等。",
+      "B": "编程单位、擦除块和通信块长属于不同层。刷写器常需缓存与对齐处理来桥接这些边界，并保留最终尾块处理规则。",
+      "C": "物理存储单位不由CAN帧长度决定。",
+      "D": "驱动可能要求地址/长度对齐及合法写入范围。"
+    },
+    "engineeringContext": "把分段下载数据写入Flash时检查地址对齐、尾块和分区边界。",
+    "commonMistakes": [
+      "将“两者必须永远等长”当作答案：不同操作通常有不同几何约束，不能强行假设相等。"
+    ],
+    "terminology": [
+      {
+        "term": "Programming Granularity",
+        "fullName": "Flash Programming Unit",
+        "definition": "编程单位、擦除块和通信块长属于不同层。刷写器常需缓存与对齐处理来桥接这些边界，并保留最终尾块处理规则。"
+      }
+    ],
+    "references": [
+      {
+        "title": "MCUboot bootloader design",
+        "url": "https://docs.mcuboot.com/design.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch14-032"
+    ],
+    "tags": [
+      "Programming Granularity",
+      "ADCU",
+      "基础扩展"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch14-032",
+    "chapterId": "ch14",
+    "subchapterId": "ch14-s1",
+    "knowledgePointIds": [
+      "Wear Leveling"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Wear Leveling · Nonvolatile Memory Wear Leveling",
+    "question": "Wear leveling 的主要目标是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "使Flash擦写寿命变为无限"
+      },
+      {
+        "id": "B",
+        "text": "用CRC替代所有签名验证"
+      },
+      {
+        "id": "C",
+        "text": "分散存储写擦负载，避免少数物理区域过早耗损"
+      },
+      {
+        "id": "D",
+        "text": "自动消除所有掉电一致性要求"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Wear leveling是磨损均衡策略。器件/管理层是否提供、如何影响空间和写放大应按具体实现评估。",
+    "optionExplanations": {
+      "A": "分散负载不能消除有限耐久性。",
+      "B": "磨损与真实性属于不同问题。",
+      "C": "Wear leveling是磨损均衡策略。器件/管理层是否提供、如何影响空间和写放大应按具体实现评估。",
+      "D": "寿命管理并不自动解决事务恢复。"
+    },
+    "engineeringContext": "升级状态频繁写同一位置时，核查元数据介质与寿命设计。",
+    "commonMistakes": [
+      "将“使Flash擦写寿命变为无限”当作答案：分散负载不能消除有限耐久性。"
+    ],
+    "terminology": [
+      {
+        "term": "Wear Leveling",
+        "fullName": "Nonvolatile Memory Wear Leveling",
+        "definition": "Wear leveling是磨损均衡策略。器件/管理层是否提供、如何影响空间和写放大应按具体实现评估。"
+      }
+    ],
+    "references": [
+      {
+        "title": "MCUboot bootloader design",
+        "url": "https://docs.mcuboot.com/design.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch14-033"
+    ],
+    "tags": [
+      "Wear Leveling",
+      "ADCU",
+      "基础扩展"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch14-033",
+    "chapterId": "ch14",
+    "subchapterId": "ch14-s1",
+    "knowledgePointIds": [
+      "CRC"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "CRC · Cyclic Redundancy Check",
+    "question": "升级数据传输中的 CRC 英文全称是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "Cryptographic Root Certificate"
+      },
+      {
+        "id": "B",
+        "text": "Control Request Counter"
+      },
+      {
+        "id": "C",
+        "text": "CAN Recovery Channel"
+      },
+      {
+        "id": "D",
+        "text": "Cyclic Redundancy Check"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "CRC是Cyclic Redundancy Check，可用于检测特定位错误模式，但不提供抵御主动攻击者的真实性认证。其覆盖范围及多项式必须明确。",
+    "optionExplanations": {
+      "A": "根证书属于安全信任体系，非CRC。",
+      "B": "请求计数器不是循环冗余校验。",
+      "C": "总线恢复通道不是CRC名称。",
+      "D": "CRC是Cyclic Redundancy Check，可用于检测特定位错误模式，但不提供抵御主动攻击者的真实性认证。其覆盖范围及多项式必须明确。"
+    },
+    "engineeringContext": "传输完整性检查与镜像签名验证分别设计，避免只用CRC宣称安全刷写。",
+    "commonMistakes": [
+      "将“Cryptographic Root Certificate”当作答案：根证书属于安全信任体系，非CRC。"
+    ],
+    "terminology": [
+      {
+        "term": "CRC",
+        "fullName": "Cyclic Redundancy Check",
+        "definition": "CRC是Cyclic Redundancy Check，可用于检测特定位错误模式，但不提供抵御主动攻击者的真实性认证。其覆盖范围及多项式必须明确。"
+      }
+    ],
+    "references": [
+      {
+        "title": "MCUboot bootloader design",
+        "url": "https://docs.mcuboot.com/design.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch14-034"
+    ],
+    "tags": [
+      "CRC",
+      "ADCU",
+      "基础扩展"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch14-034",
+    "chapterId": "ch14",
+    "subchapterId": "ch14-s1",
+    "knowledgePointIds": [
+      "Update Metadata"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Update Metadata · Software Update Metadata",
+    "question": "升级 metadata 与镜像 payload 的主要区别是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "metadata描述版本、目标、长度/哈希或授权等属性，payload是待安装内容"
+      },
+      {
+        "id": "B",
+        "text": "metadata必定不需要可信校验"
+      },
+      {
+        "id": "C",
+        "text": "payload永远只是纯文本版本号"
+      },
+      {
+        "id": "D",
+        "text": "metadata与payload可任意来自不同版本"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Metadata提供解释和授权更新内容所需信息；其格式与可信验证由升级体系决定，不能把元数据当无安全影响的备注。",
+    "optionExplanations": {
+      "A": "Metadata提供解释和授权更新内容所需信息；其格式与可信验证由升级体系决定，不能把元数据当无安全影响的备注。",
+      "B": "攻击者篡改目标/版本元数据也会造成危险。",
+      "C": "payload可为二进制镜像或差分等实际内容。",
+      "D": "二者应有一致的身份与完整性关联。"
+    },
+    "engineeringContext": "分发镜像时同时校验目标硬件、版本和文件摘要是否属于同一发布包。",
+    "commonMistakes": [
+      "将“metadata必定不需要可信校验”当作答案：攻击者篡改目标/版本元数据也会造成危险。"
+    ],
+    "terminology": [
+      {
+        "term": "Update Metadata",
+        "fullName": "Software Update Metadata",
+        "definition": "Metadata提供解释和授权更新内容所需信息；其格式与可信验证由升级体系决定，不能把元数据当无安全影响的备注。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Uptane Standard 2.1.0",
+        "url": "https://uptane.org/docs/2.1.0/standard/uptane-standard"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch14-035"
+    ],
+    "tags": [
+      "Update Metadata",
+      "ADCU",
+      "基础扩展"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch14-035",
+    "chapterId": "ch14",
+    "subchapterId": "ch14-s1",
+    "knowledgePointIds": [
+      "Primary ECU"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Primary ECU · Uptane Primary ECU",
+    "question": "在Uptane框架语境中，Primary ECU 的典型角色是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "全车唯一具有CPU的ECU"
+      },
+      {
+        "id": "B",
+        "text": "与更新服务器交互并向Secondary等组件分发更新相关内容"
+      },
+      {
+        "id": "C",
+        "text": "所有动力控制功能的统一所有者"
+      },
+      {
+        "id": "D",
+        "text": "可以省略所有Secondary身份与验证"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Uptane的Primary/Secondary是更新架构角色。Primary可承担下载与转发等任务，但不能据此把所有信任校验都无条件取消。",
+    "optionExplanations": {
+      "A": "Primary是更新框架角色，不代表其他ECU没有CPU。",
+      "B": "Uptane的Primary/Secondary是更新架构角色。Primary可承担下载与转发等任务，但不能据此把所有信任校验都无条件取消。",
+      "C": "框架角色不等于整车功能域分工。",
+      "D": "各参与者仍须满足框架验证和安全要求。"
+    },
+    "engineeringContext": "将ADCU或网关规划为更新协调节点时明确其对下游ECU的职责。",
+    "commonMistakes": [
+      "将“全车唯一具有CPU的ECU”当作答案：Primary是更新框架角色，不代表其他ECU没有CPU。"
+    ],
+    "terminology": [
+      {
+        "term": "Primary ECU",
+        "fullName": "Uptane Primary ECU",
+        "definition": "Uptane的Primary/Secondary是更新架构角色。Primary可承担下载与转发等任务，但不能据此把所有信任校验都无条件取消。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Uptane Standard 2.1.0",
+        "url": "https://uptane.org/docs/2.1.0/standard/uptane-standard"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch14-036"
+    ],
+    "tags": [
+      "Primary ECU",
+      "ADCU",
+      "基础扩展"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch14-036",
+    "chapterId": "ch14",
+    "subchapterId": "ch14-s1",
+    "knowledgePointIds": [
+      "Secondary ECU"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Secondary ECU · Uptane Secondary ECU",
+    "question": "Uptane中的Secondary ECU最贴切的理解是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "一定是不具备任何非易失性存储的传感器"
+      },
+      {
+        "id": "B",
+        "text": "与Primary共享一个固定IP地址的别称"
+      },
+      {
+        "id": "C",
+        "text": "在该更新框架中接受相关更新并按其能力/规则验证安装的目标ECU角色"
+      },
+      {
+        "id": "D",
+        "text": "只需要信任收到的任意字节，无需身份关联"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Secondary角色与ECU算力、验证能力和通信方式相关，但其具体要求须按Uptane实现类别理解，不等于“完全不用验证”。",
+    "optionExplanations": {
+      "A": "角色并不强制这种硬件限制。",
+      "B": "网络地址不定义更新角色。",
+      "C": "Secondary角色与ECU算力、验证能力和通信方式相关，但其具体要求须按Uptane实现类别理解，不等于“完全不用验证”。",
+      "D": "框架强调验证与目标绑定，不允许这种无条件信任。"
+    },
+    "engineeringContext": "对低资源传感器升级时明确其信任假设与Primary间的接口合同。",
+    "commonMistakes": [
+      "将“一定是不具备任何非易失性存储的传感器”当作答案：角色并不强制这种硬件限制。"
+    ],
+    "terminology": [
+      {
+        "term": "Secondary ECU",
+        "fullName": "Uptane Secondary ECU",
+        "definition": "Secondary角色与ECU算力、验证能力和通信方式相关，但其具体要求须按Uptane实现类别理解，不等于“完全不用验证”。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Uptane Standard 2.1.0",
+        "url": "https://uptane.org/docs/2.1.0/standard/uptane-standard"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch14-037"
+    ],
+    "tags": [
+      "Secondary ECU",
+      "ADCU",
+      "基础扩展"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch14-037",
+    "chapterId": "ch14",
+    "subchapterId": "ch14-s1",
+    "knowledgePointIds": [
+      "Image Version"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Image Version · Firmware Image Version",
+    "question": "固件镜像版本号与安全防回滚计数器应如何看待？",
+    "options": [
+      {
+        "id": "A",
+        "text": "显示版本字符串较大就自动证明防回滚安全"
+      },
+      {
+        "id": "B",
+        "text": "两者都必定是TCP序号"
+      },
+      {
+        "id": "C",
+        "text": "安全计数器永远无需断电保存"
+      },
+      {
+        "id": "D",
+        "text": "它们可能关联但语义不同，不能未经设计就互相替代"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "发布版本描述软件发布身份，安全版本/计数器参与信任策略。比较方式、可信来源与提交时机需要明确。",
+    "optionExplanations": {
+      "A": "字符串可被改写，防回滚需可信比较与存储策略。",
+      "B": "版本和安全计数器不是传输序号。",
+      "C": "是否持久可信影响跨复位防回滚。",
+      "D": "发布版本描述软件发布身份，安全版本/计数器参与信任策略。比较方式、可信来源与提交时机需要明确。"
+    },
+    "engineeringContext": "将客户版本显示与Bootloader安全版本检查分别纳入升级验收。",
+    "commonMistakes": [
+      "将“显示版本字符串较大就自动证明防回滚安全”当作答案：字符串可被改写，防回滚需可信比较与存储策略。"
+    ],
+    "terminology": [
+      {
+        "term": "Image Version",
+        "fullName": "Firmware Image Version",
+        "definition": "发布版本描述软件发布身份，安全版本/计数器参与信任策略。比较方式、可信来源与提交时机需要明确。"
+      }
+    ],
+    "references": [
+      {
+        "title": "MCUboot bootloader design",
+        "url": "https://docs.mcuboot.com/design.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch14-038"
+    ],
+    "tags": [
+      "Image Version",
+      "ADCU",
+      "基础扩展"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch14-038",
+    "chapterId": "ch14",
+    "subchapterId": "ch14-s1",
+    "knowledgePointIds": [
+      "Recovery Image"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Recovery Image · Firmware Recovery Image",
+    "question": "升级设计中的 recovery image 主要承担什么用途？",
+    "options": [
+      {
+        "id": "A",
+        "text": "在正常启动/更新失败时提供受控恢复路径"
+      },
+      {
+        "id": "B",
+        "text": "允许绕过一切身份验证安装任意软件"
+      },
+      {
+        "id": "C",
+        "text": "保证所有物理Flash损坏都可无条件修复"
+      },
+      {
+        "id": "D",
+        "text": "仅作为GUI背景图片"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "恢复镜像或恢复模式用于维持可恢复性。它本身也需要完整性、兼容性和访问控制，不应成为安全升级的后门。",
+    "optionExplanations": {
+      "A": "恢复镜像或恢复模式用于维持可恢复性。它本身也需要完整性、兼容性和访问控制，不应成为安全升级的后门。",
+      "B": "恢复路径仍是攻击面，需保护信任边界。",
+      "C": "恢复也依赖硬件和剩余可用资源。",
+      "D": "这里的image是固件/软件映像，不是装饰图。"
+    },
+    "engineeringContext": "评审ADCU失去正常应用后的刷写可达性与安全恢复能力。",
+    "commonMistakes": [
+      "将“允许绕过一切身份验证安装任意软件”当作答案：恢复路径仍是攻击面，需保护信任边界。"
+    ],
+    "terminology": [
+      {
+        "term": "Recovery Image",
+        "fullName": "Firmware Recovery Image",
+        "definition": "恢复镜像或恢复模式用于维持可恢复性。它本身也需要完整性、兼容性和访问控制，不应成为安全升级的后门。"
+      }
+    ],
+    "references": [
+      {
+        "title": "MCUboot bootloader design",
+        "url": "https://docs.mcuboot.com/design.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch14-039"
+    ],
+    "tags": [
+      "Recovery Image",
+      "ADCU",
+      "基础扩展"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch14-039",
+    "chapterId": "ch14",
+    "subchapterId": "ch14-s2",
+    "knowledgePointIds": [
+      "Readback Verification"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Readback Verification · Flash Readback Verification",
+    "question": "写入后 readback verification 最直接验证什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "证明新软件业务功能全部正确"
+      },
+      {
+        "id": "B",
+        "text": "读回内容是否符合预期写入数据/摘要，取决于定义的校验范围"
+      },
+      {
+        "id": "C",
+        "text": "证明签名者私钥从未泄露"
+      },
+      {
+        "id": "D",
+        "text": "证明OTA活动全车队已完成"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "读回校验可发现部分编程/地址等错误，但覆盖范围和缓存路径需定义。它与签名认证及启动确认处于不同验证层。",
+    "optionExplanations": {
+      "A": "内容一致性不替代运行时功能测试。",
+      "B": "读回校验可发现部分编程/地址等错误，但覆盖范围和缓存路径需定义。它与签名认证及启动确认处于不同验证层。",
+      "C": "读回不是密钥生命周期审计。",
+      "D": "本机存储验证不等于全车队部署状态。"
+    },
+    "engineeringContext": "在Flash驱动验证中区分真实介质读回、缓存数据及最终启动表现。",
+    "commonMistakes": [
+      "将“证明新软件业务功能全部正确”当作答案：内容一致性不替代运行时功能测试。"
+    ],
+    "terminology": [
+      {
+        "term": "Readback Verification",
+        "fullName": "Flash Readback Verification",
+        "definition": "读回校验可发现部分编程/地址等错误，但覆盖范围和缓存路径需定义。它与签名认证及启动确认处于不同验证层。"
+      }
+    ],
+    "references": [
+      {
+        "title": "MCUboot bootloader design",
+        "url": "https://docs.mcuboot.com/design.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch14-040"
+    ],
+    "tags": [
+      "Readback Verification",
+      "ADCU",
+      "接口分析"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch14-040",
+    "chapterId": "ch14",
+    "subchapterId": "ch14-s2",
+    "knowledgePointIds": [
+      "Erase Boundary Preservation"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Erase Boundary Preservation · Flash Erase Boundary Isolation",
+    "question": "新分区边界不按器件擦除块对齐，最主要的评审风险是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "CAN arbitration必然失败"
+      },
+      {
+        "id": "B",
+        "text": "所有UDS NRC都变为0x78"
+      },
+      {
+        "id": "C",
+        "text": "擦除目标分区可能同时破坏相邻共享擦除块的数据"
+      },
+      {
+        "id": "D",
+        "text": "仅导致版本字符串颜色不同"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "擦除作用于物理粒度，逻辑分区边界不能自动限制擦除电路。应重新布局或明确安全保留/恢复机制，并验证掉电分支。",
+    "optionExplanations": {
+      "A": "分区布局不是CAN位仲裁输入。",
+      "B": "存储破坏不会以此固定反馈。",
+      "C": "擦除作用于物理粒度，逻辑分区边界不能自动限制擦除电路。应重新布局或明确安全保留/恢复机制，并验证掉电分支。",
+      "D": "真实风险涉及数据完整性与可恢复性。"
+    },
+    "engineeringContext": "保护Bootloader、校准和安全元数据不受应用升级擦除影响。",
+    "commonMistakes": [
+      "将“CAN arbitration必然失败”当作答案：分区布局不是CAN位仲裁输入。"
+    ],
+    "terminology": [
+      {
+        "term": "Erase Boundary Preservation",
+        "fullName": "Flash Erase Boundary Isolation",
+        "definition": "擦除作用于物理粒度，逻辑分区边界不能自动限制擦除电路。应重新布局或明确安全保留/恢复机制，并验证掉电分支。"
+      }
+    ],
+    "references": [
+      {
+        "title": "MCUboot bootloader design",
+        "url": "https://docs.mcuboot.com/design.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch14-041"
+    ],
+    "tags": [
+      "Erase Boundary Preservation",
+      "ADCU",
+      "接口分析"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch14-041",
+    "chapterId": "ch14",
+    "subchapterId": "ch14-s2",
+    "knowledgePointIds": [
+      "Target Hardware Binding"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Target Hardware Binding · Software Update Target Compatibility",
+    "question": "两个ECU软件文件名相同但硬件revision不同，升级器最合理的处理是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "文件名相同即可强制安装"
+      },
+      {
+        "id": "B",
+        "text": "只比较下载链路是CAN还是DoIP"
+      },
+      {
+        "id": "C",
+        "text": "只要CRC正确就一定适用于任意ECU"
+      },
+      {
+        "id": "D",
+        "text": "依据可信的目标硬件/变体兼容规则判断，而非只比较文件名"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "完整性与适配性是不同检查。包身份应绑定目标硬件、变体及依赖；签名正确也不代表允许安装到所有设备。",
+    "optionExplanations": {
+      "A": "名称不能证明引脚、电源、存储及驱动兼容。",
+      "B": "传输方式不决定镜像目标硬件。",
+      "C": "完整但错误目标的镜像仍可能危险。",
+      "D": "完整性与适配性是不同检查。包身份应绑定目标硬件、变体及依赖；签名正确也不代表允许安装到所有设备。"
+    },
+    "engineeringContext": "ADCU多硬件变体共用升级平台时，建立明确目标匹配和拒绝证据。",
+    "commonMistakes": [
+      "将“文件名相同即可强制安装”当作答案：名称不能证明引脚、电源、存储及驱动兼容。"
+    ],
+    "terminology": [
+      {
+        "term": "Target Hardware Binding",
+        "fullName": "Software Update Target Compatibility",
+        "definition": "完整性与适配性是不同检查。包身份应绑定目标硬件、变体及依赖；签名正确也不代表允许安装到所有设备。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Uptane Standard 2.1.0",
+        "url": "https://uptane.org/docs/2.1.0/standard/uptane-standard"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch14-042"
+    ],
+    "tags": [
+      "Target Hardware Binding",
+      "ADCU",
+      "接口分析"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch14-042",
+    "chapterId": "ch14",
+    "subchapterId": "ch14-s2",
+    "knowledgePointIds": [
+      "Metadata Expiry"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Metadata Expiry · Software Update Metadata Expiration",
+    "question": "升级元数据含可信有效期时，该机制主要针对什么风险？",
+    "options": [
+      {
+        "id": "A",
+        "text": "限制过期元数据被长期重放/冻结利用的窗口"
+      },
+      {
+        "id": "B",
+        "text": "自动消除下载链路所有位错误"
+      },
+      {
+        "id": "C",
+        "text": "保证电池电压始终稳定"
+      },
+      {
+        "id": "D",
+        "text": "允许把系统时钟任意回拨以延长有效期"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "有效期检查依赖可信时间等假设，与版本回滚检查互补。必须设计时间来源不可用或异常时的明确处理，不能静默跳过。",
+    "optionExplanations": {
+      "A": "有效期检查依赖可信时间等假设，与版本回滚检查互补。必须设计时间来源不可用或异常时的明确处理，不能静默跳过。",
+      "B": "有效期不是位错误检测算法。",
+      "C": "时间验证不控制供电。",
+      "D": "可信时间假设被破坏会削弱有效期检查。"
+    },
+    "engineeringContext": "车辆长期离线后重连更新，检查时间可信性和元数据刷新流程。",
+    "commonMistakes": [
+      "将“自动消除下载链路所有位错误”当作答案：有效期不是位错误检测算法。"
+    ],
+    "terminology": [
+      {
+        "term": "Metadata Expiry",
+        "fullName": "Software Update Metadata Expiration",
+        "definition": "有效期检查依赖可信时间等假设，与版本回滚检查互补。必须设计时间来源不可用或异常时的明确处理，不能静默跳过。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Uptane Standard 2.1.0",
+        "url": "https://uptane.org/docs/2.1.0/standard/uptane-standard"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch14-043"
+    ],
+    "tags": [
+      "Metadata Expiry",
+      "ADCU",
+      "接口分析"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch14-043",
+    "chapterId": "ch14",
+    "subchapterId": "ch14-s2",
+    "knowledgePointIds": [
+      "Staged Rollout"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Staged Rollout · Software Update Staged Rollout",
+    "question": "OTA采用小批量到大批量的分阶段部署，主要工程收益是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "保证任何新缺陷永远不出现"
+      },
+      {
+        "id": "B",
+        "text": "在扩大影响前收集失败与运行证据，控制问题传播范围"
+      },
+      {
+        "id": "C",
+        "text": "自动替代镜像签名验证"
+      },
+      {
+        "id": "D",
+        "text": "允许忽略车辆变体和版本依赖"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "分阶段部署需要明确准入、监测、暂停和恢复条件。仅把车辆分批而不定义质量门槛，难以发挥风险控制作用。",
+    "optionExplanations": {
+      "A": "分阶段只能降低影响范围，不能证明无缺陷。",
+      "B": "分阶段部署需要明确准入、监测、暂停和恢复条件。仅把车辆分批而不定义质量门槛，难以发挥风险控制作用。",
+      "C": "发布节奏与真实性验证不同。",
+      "D": "每阶段仍需正确目标与依赖筛选。"
+    },
+    "engineeringContext": "用台架、内部车及小规模车队形成逐级放量证据。",
+    "commonMistakes": [
+      "将“保证任何新缺陷永远不出现”当作答案：分阶段只能降低影响范围，不能证明无缺陷。"
+    ],
+    "terminology": [
+      {
+        "term": "Staged Rollout",
+        "fullName": "Software Update Staged Rollout",
+        "definition": "分阶段部署需要明确准入、监测、暂停和恢复条件。仅把车辆分批而不定义质量门槛，难以发挥风险控制作用。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Uptane Standard 2.1.0",
+        "url": "https://uptane.org/docs/2.1.0/standard/uptane-standard"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch14-044"
+    ],
+    "tags": [
+      "Staged Rollout",
+      "ADCU",
+      "接口分析"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch14-044",
+    "chapterId": "ch14",
+    "subchapterId": "ch14-s2",
+    "knowledgePointIds": [
+      "Update Status Journal"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Update Status Journal · Crash-consistent Update Progress Record",
+    "question": "升级进度日志若在掉电后要指导恢复，最重要的要求是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "每一步只打印UART但不保存任何状态"
+      },
+      {
+        "id": "B",
+        "text": "只要文件名叫journal就自动原子"
+      },
+      {
+        "id": "C",
+        "text": "可辨别已提交状态与中间写入，并经验证支持一致恢复"
+      },
+      {
+        "id": "D",
+        "text": "任何新状态都必须先标记为最终成功"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "恢复依赖持久状态及其写入顺序。校验、冗余、提交标记等策略需结合介质原子粒度与掉电模型验证。",
+    "optionExplanations": {
+      "A": "掉电会丢失易失日志，不能据此恢复。",
+      "B": "命名不提供事务性或介质写入保证。",
+      "C": "恢复依赖持久状态及其写入顺序。校验、冗余、提交标记等策略需结合介质原子粒度与掉电模型验证。",
+      "D": "过早提交会使恢复路径信任未完成动作。"
+    },
+    "engineeringContext": "设计Bootloader升级阶段记录时列出每个写入中断点的可恢复解释。",
+    "commonMistakes": [
+      "将“每一步只打印UART但不保存任何状态”当作答案：掉电会丢失易失日志，不能据此恢复。"
+    ],
+    "terminology": [
+      {
+        "term": "Update Status Journal",
+        "fullName": "Crash-consistent Update Progress Record",
+        "definition": "恢复依赖持久状态及其写入顺序。校验、冗余、提交标记等策略需结合介质原子粒度与掉电模型验证。"
+      }
+    ],
+    "references": [
+      {
+        "title": "MCUboot bootloader design",
+        "url": "https://docs.mcuboot.com/design.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch14-045"
+    ],
+    "tags": [
+      "Update Status Journal",
+      "ADCU",
+      "接口分析"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch14-045",
+    "chapterId": "ch14",
+    "subchapterId": "ch14-s2",
+    "knowledgePointIds": [
+      "Trial Boot"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Trial Boot · Test Boot Before Permanent Confirmation",
+    "question": "新镜像先trial/test boot再永久确认，主要想区分什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "传输结束与CAN CRC生成两个帧字段"
+      },
+      {
+        "id": "B",
+        "text": "IP地址和UDP端口的编码"
+      },
+      {
+        "id": "C",
+        "text": "有签名就自动跳过任何启动验证"
+      },
+      {
+        "id": "D",
+        "text": "镜像可尝试启动与已满足项目确认条件这两个阶段"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "试启动可保留失败回退机会；确认条件必须能代表所需健康状态，而非仅进入main函数。具体回退机制依Bootloader实现。",
+    "optionExplanations": {
+      "A": "试启动属于启动/确认阶段。",
+      "B": "这不是试启动的目的。",
+      "C": "签名验证不代替运行时可用性确认。",
+      "D": "试启动可保留失败回退机会；确认条件必须能代表所需健康状态，而非仅进入main函数。具体回退机制依Bootloader实现。"
+    },
+    "engineeringContext": "在ADCU新版本启动后，以关键服务和监督结果作为明确的确认输入。",
+    "commonMistakes": [
+      "将“传输结束与CAN CRC生成两个帧字段”当作答案：试启动属于启动/确认阶段。"
+    ],
+    "terminology": [
+      {
+        "term": "Trial Boot",
+        "fullName": "Test Boot Before Permanent Confirmation",
+        "definition": "试启动可保留失败回退机会；确认条件必须能代表所需健康状态，而非仅进入main函数。具体回退机制依Bootloader实现。"
+      }
+    ],
+    "references": [
+      {
+        "title": "MCUboot bootloader design",
+        "url": "https://docs.mcuboot.com/design.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch14-046"
+    ],
+    "tags": [
+      "Trial Boot",
+      "ADCU",
+      "接口分析"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch14-046",
+    "chapterId": "ch14",
+    "subchapterId": "ch14-s2",
+    "knowledgePointIds": [
+      "Compression vs Delta"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Compression vs Delta · Compressed Image / Delta Update",
+    "question": "压缩完整镜像与差分升级包的关键区别是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "压缩主要改变表示大小；差分恢复目标通常依赖指定基线内容"
+      },
+      {
+        "id": "B",
+        "text": "压缩包一律不需要完整性验证"
+      },
+      {
+        "id": "C",
+        "text": "差分包可对任意版本基线直接应用"
+      },
+      {
+        "id": "D",
+        "text": "压缩包本质上就是任意旧版到新版的补丁"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "压缩与差分可同时使用但不能混淆。升级元数据应明确解压/应用次序、基线、空间和最终验证对象。",
+    "optionExplanations": {
+      "A": "压缩与差分可同时使用但不能混淆。升级元数据应明确解压/应用次序、基线、空间和最终验证对象。",
+      "B": "两者都需要可信完整性和真实性检查。",
+      "C": "差分通常要求匹配基线，不能随意套用。",
+      "D": "压缩算法与版本差分是不同概念。"
+    },
+    "engineeringContext": "对存储紧张的ADCU规划下载缓存和解包工作区时分别预算。",
+    "commonMistakes": [
+      "将“压缩包一律不需要完整性验证”当作答案：两者都需要可信完整性和真实性检查。"
+    ],
+    "terminology": [
+      {
+        "term": "Compression vs Delta",
+        "fullName": "Compressed Image / Delta Update",
+        "definition": "压缩与差分可同时使用但不能混淆。升级元数据应明确解压/应用次序、基线、空间和最终验证对象。"
+      }
+    ],
+    "references": [
+      {
+        "title": "MCUboot bootloader design",
+        "url": "https://docs.mcuboot.com/design.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch14-047"
+    ],
+    "tags": [
+      "Compression vs Delta",
+      "ADCU",
+      "接口分析"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch14-047",
+    "chapterId": "ch14",
+    "subchapterId": "ch14-s2",
+    "knowledgePointIds": [
+      "Transfer Retry Idempotency"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Transfer Retry Idempotency · Flashing Block Retry Idempotency",
+    "question": "发生通信超时后重发可能有副作用的刷写操作，为什么要核对幂等/重试规则？",
+    "options": [
+      {
+        "id": "A",
+        "text": "超时必然证明ECU没有收到任何数据"
+      },
+      {
+        "id": "B",
+        "text": "原操作可能已执行但响应丢失，盲重发可能产生重复副作用"
+      },
+      {
+        "id": "C",
+        "text": "任何服务都由TCP自动保证业务只执行一次"
+      },
+      {
+        "id": "D",
+        "text": "把超时阈值设为无限就消除了状态不确定"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "重试设计应区分传输块重复、擦除、激活等不同阶段。明确事务标识、重复响应和状态查询，才能从不确定结果中安全恢复。",
+    "optionExplanations": {
+      "A": "可能只是响应丢失或处理延迟。",
+      "B": "重试设计应区分传输块重复、擦除、激活等不同阶段。明确事务标识、重复响应和状态查询，才能从不确定结果中安全恢复。",
+      "C": "TCP可靠传输不提供所有应用操作恰好一次语义。",
+      "D": "无限等待不建立可靠恢复机制。"
+    },
+    "engineeringContext": "DoIP刷写响应丢失时，按项目协议判断查询或重试，不无条件重启整套擦除。",
+    "commonMistakes": [
+      "将“超时必然证明ECU没有收到任何数据”当作答案：可能只是响应丢失或处理延迟。"
+    ],
+    "terminology": [
+      {
+        "term": "Transfer Retry Idempotency",
+        "fullName": "Flashing Block Retry Idempotency",
+        "definition": "重试设计应区分传输块重复、擦除、激活等不同阶段。明确事务标识、重复响应和状态查询，才能从不确定结果中安全恢复。"
+      }
+    ],
+    "references": [
+      {
+        "title": "MCUboot bootloader design",
+        "url": "https://docs.mcuboot.com/design.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch14-048"
+    ],
+    "tags": [
+      "Transfer Retry Idempotency",
+      "ADCU",
+      "接口分析"
+    ],
+    "estimatedTime": 45,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch14-048",
+    "chapterId": "ch14",
+    "subchapterId": "ch14-s3",
+    "knowledgePointIds": [
+      "Erase Sector Coverage"
+    ],
+    "type": "calculation",
+    "difficulty": 3,
+    "title": "Erase Sector Coverage · Flash Sector Coverage Calculation",
+    "question": "教学器件擦除块4 KiB。要更新从擦除块边界起连续10 KiB的区域，擦除必须覆盖整块且不计其他对象，至少擦除多少块？",
+    "options": [],
+    "correctAnswers": [
+      "3"
+    ],
+    "explanation": "10/4=2.5，需向上取整为3块，即覆盖12 KiB。多覆盖的2 KiB是否有其他数据必须另行保护；不能因题设忽略对象就外推到真实布局。",
+    "optionExplanations": {},
+    "engineeringContext": "计算升级镜像擦除范围并检查邻接数据保护。",
+    "commonMistakes": [
+      "向下取整为2块留下未擦区域，或忽略第三块上其他数据可能被擦除。"
+    ],
+    "terminology": [
+      {
+        "term": "Erase Sector Coverage",
+        "fullName": "Flash Sector Coverage Calculation",
+        "definition": "10/4=2.5，需向上取整为3块，即覆盖12 KiB。多覆盖的2 KiB是否有其他数据必须另行保护；不能因题设忽略对象就外推到真实布局。"
+      }
+    ],
+    "references": [
+      {
+        "title": "MCUboot bootloader design",
+        "url": "https://docs.mcuboot.com/design.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch14-049"
+    ],
+    "tags": [
+      "Erase Sector Coverage",
+      "ADCU",
+      "接口分析"
+    ],
+    "estimatedTime": 150,
+    "version": "1.1.0",
+    "verificationStatus": "verified",
+    "numericAnswer": 3,
+    "tolerance": 1e-06,
+    "calculationFormula": "N=\\lceil10/4\\rceil=3"
+  },
+  {
+    "id": "ch14-049",
+    "chapterId": "ch14",
+    "subchapterId": "ch14-s3",
+    "knowledgePointIds": [
+      "Brownout During Status Commit"
+    ],
+    "type": "troubleshooting",
+    "difficulty": 4,
+    "title": "Brownout During Status Commit · Crash-consistent Firmware Activation Metadata",
+    "question": "教学A/B升级已写完候选镜像，写“新slot有效”标记时掉电，重启读到部分写入的标记。提出状态设计与故障注入验证。",
+    "options": [],
+    "correctAnswers": [
+      "用可检验且按介质约束设计的提交协议区分未提交、有效候选和已确认；避免单个无校验脆弱标志唯一决定启动；在每个写入阶段注入掉电并验证总能选可信可启动路径或进入受控恢复。"
+    ],
+    "explanation": "A/B只提供分区资源，不自动保证元数据原子性。镜像、标记和确认的顺序与掉电解释必须联合设计，不能只验证正常升级。",
+    "optionExplanations": {},
+    "engineeringContext": "ADCU升级最后阶段的掉电保护验收。",
+    "commonMistakes": [
+      "只认为另一slot存在就足够，忽略选择元数据损坏导致两slot均不可达。"
+    ],
+    "terminology": [
+      {
+        "term": "Brownout During Status Commit",
+        "fullName": "Crash-consistent Firmware Activation Metadata",
+        "definition": "A/B只提供分区资源，不自动保证元数据原子性。镜像、标记和确认的顺序与掉电解释必须联合设计，不能只验证正常升级。"
+      }
+    ],
+    "references": [
+      {
+        "title": "MCUboot bootloader design",
+        "url": "https://docs.mcuboot.com/design.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch14-050"
+    ],
+    "tags": [
+      "Brownout During Status Commit",
+      "ADCU",
+      "接口分析"
+    ],
+    "estimatedTime": 150,
+    "version": "1.1.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "定义标记的有效性与提交状态",
+      "结合介质原子写粒度和校验",
+      "保护可恢复的已知有效路径",
+      "覆盖写前/写中/写后掉电与重启重复"
+    ]
+  },
+  {
+    "id": "ch14-050",
+    "chapterId": "ch14",
+    "subchapterId": "ch14-s3",
+    "knowledgePointIds": [
+      "Recovery Authorization Policy"
+    ],
+    "type": "requirement",
+    "difficulty": 4,
+    "title": "Recovery Authorization Policy · Secure Firmware Recovery Authorization",
+    "question": "正常应用与网络认证服务都损坏时，恢复接口拟“临时接受任意镜像以免变砖”。如何设计兼顾可恢复性与信任边界？",
+    "options": [],
+    "correctAnswers": [
+      "为恢复路径配置独立可用的可信验证/授权机制和受限操作范围，验证目标兼容与安全版本；规定认证服务失效时的受控降级和维修流程，不以任意镜像写入作为默认恢复。"
+    ],
+    "explanation": "恢复可达性与任意内容可安装不是同一目标。恢复路径自身必须有明确威胁模型、信任根及失效处理，否则会绕过正常升级的安全边界。",
+    "optionExplanations": {},
+    "engineeringContext": "安全启动失效后仍需现场维修的ADCU恢复架构评审。",
+    "commonMistakes": [
+      "将“紧急情况”作为永久绕过签名和目标校验的隐含后门。"
+    ],
+    "terminology": [
+      {
+        "term": "Recovery Authorization Policy",
+        "fullName": "Secure Firmware Recovery Authorization",
+        "definition": "恢复可达性与任意内容可安装不是同一目标。恢复路径自身必须有明确威胁模型、信任根及失效处理，否则会绕过正常升级的安全边界。"
+      }
+    ],
+    "references": [
+      {
+        "title": "MCUboot bootloader design",
+        "url": "https://docs.mcuboot.com/design.html"
+      },
+      {
+        "title": "Uptane Standard 2.1.0",
+        "url": "https://uptane.org/docs/2.1.0/standard/uptane-standard"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch14-026"
+    ],
+    "tags": [
+      "Recovery Authorization Policy",
+      "ADCU",
+      "接口分析"
+    ],
+    "estimatedTime": 150,
+    "version": "1.1.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "区分恢复通信可用与安装授权",
+      "定义独立可信验证或受控维修机制",
+      "核查目标/版本和操作边界",
+      "测试正常认证依赖失效及非法镜像拒绝"
+    ]
+  }
+]

@@ -1,0 +1,11 @@
+import { describe,it,expect } from 'vitest';
+import { labs,dlcLength,decodeSignal,subnet,stuff,bytes } from './labs';
+describe('independent protocol vectors',()=>{
+ it('checks all FD DLC values',()=>expect(Array.from({length:16},(_,i)=>dlcLength(i))).toEqual([0,1,2,3,4,5,6,7,8,12,16,20,24,32,48,64]));
+ it('decodes Intel, Motorola sawtooth, signed and boundary errors',()=>{expect(decodeSignal([0x34,0x12],0,16)).toBe(4660);expect(decodeSignal([0x12,0x34],7,16,true)).toBe(4660);expect(decodeSignal([0xff,0xff],0,16,false,true)).toBe(-1);expect(()=>decodeSignal([1],7,16,true)).toThrow();});
+ it('computes subnet boundaries independently including /0 /31 /32',()=>{expect(subnet('192.168.1.130',25)).toMatchObject({network:'192.168.1.128',broadcast:'192.168.1.255',traditionalUsable:126});expect(subnet('10.0.0.1',0).broadcast).toBe('255.255.255.255');expect(subnet('10.0.0.0',31).traditionalUsable).toBe(2);expect(subnet('10.0.0.1',32).addressCount).toBe(1);expect(()=>subnet('300.1.1.1',24)).toThrow();});
+ it('counts inserted stuff bits and validates input',()=>{expect(stuff('00000')).toEqual({result:'00000[1]',insertions:1});expect(stuff('101010').insertions).toBe(0);expect(()=>stuff('012')).toThrow();expect(()=>bytes('G1')).toThrow();});
+ it('runs every lab default model without missing implementation',()=>{expect(labs).toHaveLength(24);for(const lab of labs)expect(lab.run(Object.fromEntries(lab.fields.map(f=>[f.key,f.value])))).toBeDefined();});
+ it('distinguishes ISO-TP segmentation and DoIP header consistency',()=>{const tp=labs.find(l=>l.id==='isotp')!;expect(tp.run({data:'01 02 03 04 05 06 07 08'})).toEqual(['10 08 01 02 03 04 05 06','21 07 08']);const doip=labs.find(l=>l.id==='doip')!;expect(doip.run({data:'02 FD 80 01 00 00 00 06'})).toMatchObject({inverseValid:true,payloadLength:6,totalLength:14});});
+ it('recognizes high-range UDS positive SIDs without accepting malformed lab input',()=>{expect(labs.find(l=>l.id==='uds')!.run({data:'C5 01'})).toMatchObject({interpretation:'可能为 0x85 服务的正响应；需要结合请求上下文确认'});expect(()=>labs.find(l=>l.id==='vlan')!.run({tci:'A064ZZ'})).toThrow();expect(()=>labs.find(l=>l.id==='dtc')!.run({status:'2Fgarbage'})).toThrow();expect(()=>labs.find(l=>l.id==='hysteresis')!.run({samples:'',low:'1',high:'2',count:'2'})).toThrow();});
+});

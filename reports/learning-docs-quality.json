@@ -1,0 +1,345 @@
+{
+  "chapters": [
+    {
+      "chapter": "ch06",
+      "characters": 6378,
+      "sections": [
+        "1. 学习目标与前置知识",
+        "2. 位、字节、数值与编码",
+        "3. 信号、消息与协议约定",
+        "4. 用分层理解封装与解封装",
+        "5. 拓扑、方向与转发设备",
+        "6. MAC、IP、端口与通信范围",
+        "7. TCP、UDP与应用通信模式",
+        "8. 周期、延迟、抖动与超时",
+        "9. 带宽、吞吐量与通信保护",
+        "10. 过程示例：算清一条 UDP 数据的长度",
+        "11. 过程示例：端序、缩放与年龄共同决定可用性",
+        "12. 工程排查：把“收不到”变成可验证的问题",
+        "13. 自检与关联练习",
+        "14. 官方参考与阅读顺序"
+      ],
+      "codeExamples": 1,
+      "tables": 2,
+      "references": [
+        "https://www.rfc-editor.org/rfc/rfc791.html",
+        "https://www.rfc-editor.org/rfc/rfc826.html",
+        "https://www.rfc-editor.org/rfc/rfc8200.html",
+        "https://www.rfc-editor.org/rfc/rfc768.html",
+        "https://www.rfc-editor.org/rfc/rfc9293.html",
+        "https://www.autosar.org/fileadmin/standards/R22-11/FO/AUTOSAR_PRS_E2EProtocol.pdf"
+      ],
+      "sourceDomains": [
+        "www.autosar.org",
+        "www.rfc-editor.org"
+      ]
+    },
+    {
+      "chapter": "ch07",
+      "characters": 7521,
+      "sections": [
+        "1. 学习目标与阅读准备",
+        "2. 控制器、收发器与物理总线",
+        "3. Classical CAN 帧字段应该怎样读",
+        "4. 仲裁：发送时也在观察总线",
+        "5. 位填充与位时序",
+        "6. 过程示例：计算位速率与采样点",
+        "7. 错误检测与错误限制",
+        "8. CAN FD：更长负载与两个时序集合",
+        "9. DBC：从字节定位到物理量",
+        "10. 过程示例：总线负载与最坏延迟不是同一个数",
+        "11. LIN：调度表决定何时通信",
+        "12. 从 Trace 开始的故障排查",
+        "13. 自检与关联练习",
+        "14. 官方与原厂参考"
+      ],
+      "codeExamples": 2,
+      "tables": 3,
+      "references": [
+        "https://kvaser.com/can-protocol-tutorial/",
+        "https://www.can-cia.org/can-knowledge/can-fd-the-basic-idea",
+        "https://docs.kernel.org/networking/can.html#setting-the-can-bit-timing",
+        "https://docs.kernel.org/networking/can.html#starting-and-stopping-the-can-network-device",
+        "https://docs.kernel.org/networking/can.html#transmitter-delay-compensation",
+        "https://developerhelp.microchip.com/xwiki/bin/view/applications/lin/data-link-layer/",
+        "https://onlinedocs.microchip.com/oxy/GUID-D6315DA4-4399-4D39-80F4-F1F66A173640-en-US-4/GUID-3C5E0112-DE30-4F38-A65C-84B378E658CE.html",
+        "https://docs.kernel.org/networking/can.html"
+      ],
+      "sourceDomains": [
+        "developerhelp.microchip.com",
+        "docs.kernel.org",
+        "kvaser.com",
+        "onlinedocs.microchip.com",
+        "www.can-cia.org"
+      ]
+    },
+    {
+      "chapter": "ch08",
+      "characters": 8821,
+      "sections": [
+        "1. 学习目标与路径",
+        "2. T1 家族：单对双绞线不等于同一种物理层",
+        "3. MAC、PHY、MDI和管理接口",
+        "4. 从复位到 Link Up，再到休眠唤醒",
+        "5. 以太网帧与 VLAN 字段",
+        "6. 交换机如何学习与转发",
+        "7. 过程示例：子网判断决定 ARP 谁",
+        "8. ARP、DHCP与 Ping 各能证明什么",
+        "9. TCP连接、序列号与UDP边界",
+        "10. MTU与分片：长度预算从哪一层开始",
+        "11. gPTP、QoS与TSN：先对时，再谈预算",
+        "12. 过程示例：从VLAN首部逐层定位UDP负载",
+        "13. 工具与观测位置",
+        "14. 典型排查与学后自检",
+        "15. 官方参考与版本边界"
+      ],
+      "codeExamples": 2,
+      "tables": 1,
+      "references": [
+        "https://www.ti.com/en-us/product-category/interface/ethernet-ics/ethernet-phys",
+        "https://www.microchip.com/en-us/product/LAN8670",
+        "https://www.ti.com/product/DP83TC812R-Q1",
+        "https://opensig.org/tech-committee/tc10-automotive-ethernet-sleep-wake-up/",
+        "https://docs.kernel.org/networking/bridge.html#vlan",
+        "https://docs.kernel.org/networking/bridge.html",
+        "https://www.rfc-editor.org/rfc/rfc791.html",
+        "https://www.rfc-editor.org/rfc/rfc826.html",
+        "https://www.rfc-editor.org/rfc/rfc8200.html",
+        "https://www.rfc-editor.org/rfc/rfc2131.html",
+        "https://www.rfc-editor.org/rfc/rfc9293.html",
+        "https://www.rfc-editor.org/rfc/rfc768.html",
+        "https://www.ieee802.org/1/files/public/docs2026/admin-tsn-summary-0326-v01.pdf",
+        "https://www.kernel.org/doc/html/latest/networking/timestamping.html",
+        "https://www.wireshark.org/docs/wsug_html_chunked/ChWorkBuildDisplayFilterSection.html",
+        "https://docs.kernel.org/networking/segmentation-offloads.html",
+        "https://onlinedocs.microchip.com/oxy/GUID-A0DA1BB3-0829-43C6-B522-8768164504F1-en-US-14/index.html",
+        "https://www.wireshark.org/docs/wsug_html_chunked/ChapterIntroduction.html"
+      ],
+      "sourceDomains": [
+        "docs.kernel.org",
+        "onlinedocs.microchip.com",
+        "opensig.org",
+        "www.ieee802.org",
+        "www.kernel.org",
+        "www.microchip.com",
+        "www.rfc-editor.org",
+        "www.ti.com",
+        "www.wireshark.org"
+      ]
+    },
+    {
+      "chapter": "ch09",
+      "characters": 6147,
+      "sections": [
+        "1. 从信号通信过渡到服务通信",
+        "2. 先认清服务、实例和端点",
+        "3. Method、Event、Field 怎样选择",
+        "4. 普通 SOME/IP 首部怎么读",
+        "5. 示例一：逐字节解码一次调用",
+        "6. TCP、UDP与消息边界",
+        "7. 序列化：相同C类型名不等于相同线上格式",
+        "8. Service Discovery建立可用关系",
+        "9. Eventgroup、订阅与TTL",
+        "10. SOME/IP-TP解决什么问题",
+        "11. E2E、可靠性和安全分别补哪一层",
+        "12. 按证据定位“发现了但不能用”",
+        "13. 易混淆点与自检"
+      ],
+      "codeExamples": 1,
+      "tables": 3,
+      "references": [
+        "https://www.autosar.org/fileadmin/standards/R21-11/FO/AUTOSAR_PRS_SOMEIPProtocol.pdf",
+        "https://www.rfc-editor.org/rfc/rfc9293.html",
+        "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_SOMEIPTransformer.pdf",
+        "https://www.autosar.org/fileadmin/standards/R21-11/FO/AUTOSAR_PRS_SOMEIPServiceDiscoveryProtocol.pdf",
+        "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_ServiceDiscovery.pdf",
+        "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_SOMEIPTransportProtocol.pdf",
+        "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_E2ELibrary.pdf"
+      ],
+      "sourceDomains": [
+        "www.autosar.org",
+        "www.rfc-editor.org"
+      ]
+    },
+    {
+      "chapter": "ch10",
+      "characters": 6575,
+      "sections": [
+        "1. 平台标准解决什么问题",
+        "2. Classic与Adaptive的基本区别",
+        "3. Classic三层结构与MCAL",
+        "4. SWC、端口、Runnable与RTE",
+        "5. 通信栈模块按职责记忆",
+        "6. 示例一：车速从Runnable到CAN",
+        "7. 诊断栈：DCM、DEM与FiM",
+        "8. 状态与执行支持模块",
+        "9. 非易失存储：接受请求不等于保存完成",
+        "10. ARXML、ECU Extract和生成流程",
+        "11. Adaptive：ARA和功能集群",
+        "12. 集成问题按四张表定位",
+        "13. 章节自检与练习顺序"
+      ],
+      "codeExamples": 2,
+      "tables": 2,
+      "references": [
+        "https://www.autosar.org/standards/classic-platform/",
+        "https://www.autosar.org/standards/adaptive-platform",
+        "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_EXP_LayeredSoftwareArchitecture.pdf",
+        "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_TR_Methodology.pdf",
+        "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_COM.pdf",
+        "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_PDURouter.pdf",
+        "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_DiagnosticCommunicationManager.pdf",
+        "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_DiagnosticEventManager.pdf",
+        "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_FunctionInhibitionManager.pdf",
+        "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_WatchdogManager.pdf",
+        "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_BSWModeManager.pdf",
+        "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_NVRAMManager.pdf",
+        "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_FlashEEPROMEmulation.pdf",
+        "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_TPS_ECUConfiguration.pdf",
+        "https://www.autosar.org/fileadmin/standards/R22-11/AP/AUTOSAR_EXP_PlatformDesign.pdf"
+      ],
+      "sourceDomains": [
+        "www.autosar.org"
+      ]
+    },
+    {
+      "chapter": "ch11",
+      "characters": 5990,
+      "sections": [
+        "1. 通信、网络管理与电源是三条状态线",
+        "2. 谁提出需求，谁执行动作",
+        "3. CanNm模式与状态必须分层理解",
+        "4. Network Request与Release不是断电命令",
+        "5. NM定时器分别观察什么",
+        "6. 示例一：从最后NM到睡眠的时间线",
+        "7. 读NM PDU先找到配置布局",
+        "8. Partial Networking与PNC",
+        "9. 选择性唤醒需要硬件与软件共同成立",
+        "10. UDP NM与以太网电源状态",
+        "11. 示例二：定位“释放后仍不睡”",
+        "12. 与ECU休眠、唤醒流程对齐",
+        "13. 易混淆点与课后自检"
+      ],
+      "codeExamples": 2,
+      "tables": 3,
+      "references": [
+        "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_COMManager.pdf",
+        "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_NetworkManagementInterface.pdf",
+        "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_CANNetworkManagement.pdf",
+        "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_EXP_ModeManagementGuide.pdf",
+        "https://www.ti.com/lit/ds/symlink/tcan1145-q1.pdf",
+        "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_UDPNetworkManagement.pdf",
+        "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_ECUStateManager.pdf"
+      ],
+      "sourceDomains": [
+        "www.autosar.org",
+        "www.ti.com"
+      ]
+    },
+    {
+      "chapter": "ch12",
+      "characters": 6012,
+      "sections": [
+        "1. 学习目标与阅读顺序",
+        "2. UDS解决什么问题",
+        "3. SID、子功能、DID与RID",
+        "4. 正响应、负响应与抑制位",
+        "5. 物理寻址与功能寻址",
+        "6. 会话、权限与服务矩阵",
+        "7. 时间：P2、P2*与S3分别管什么",
+        "8. 常用服务按任务分类",
+        "9. 示例一：从DID字节得到物理量",
+        "10. 示例二：DTC、状态与快照",
+        "11. NRC应形成排查分支",
+        "12. 建立可复现的诊断排查流程",
+        "13. 学完后再自检与练习",
+        "14. 官方参考与使用范围"
+      ],
+      "codeExamples": 1,
+      "tables": 5,
+      "references": [
+        "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_DiagnosticCommunicationManager.pdf",
+        "https://www.iso.org/standard/87962.html",
+        "https://www.iso.org/standard/72439.html",
+        "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_DiagnosticEventManager.pdf"
+      ],
+      "sourceDomains": [
+        "www.autosar.org",
+        "www.iso.org"
+      ]
+    },
+    {
+      "chapter": "ch13",
+      "characters": 6434,
+      "sections": [
+        "1. 学习目标与协议分层",
+        "2. ISO-TP为什么需要自己的消息边界",
+        "3. SF、FF和CF的字节布局",
+        "4. FC：流控状态、BS与STmin",
+        "5. 示例一：完整重组20字节PDU",
+        "6. ISO-TP定时器：定位等待发生在哪一侧",
+        "7. 寻址格式与CAN FD边界",
+        "8. 从CAN路径切换到DoIP路径",
+        "9. DoIP通用首部与逻辑地址",
+        "10. 示例二：把一条DoIP请求算清楚",
+        "11. 路由激活、Alive Check与三层确认",
+        "12. 按最后一个成功阶段排查",
+        "13. 学完后再自检与练习",
+        "14. 官方参考与使用范围"
+      ],
+      "codeExamples": 2,
+      "tables": 5,
+      "references": [
+        "https://docs.kernel.org/networking/iso15765-2.html",
+        "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_DiagnosticOverIP.pdf",
+        "https://www.rfc-editor.org/rfc/rfc9293.html",
+        "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_CANTransportLayer.pdf"
+      ],
+      "sourceDomains": [
+        "docs.kernel.org",
+        "www.autosar.org",
+        "www.rfc-editor.org"
+      ]
+    },
+    {
+      "chapter": "ch14",
+      "characters": 6508,
+      "sections": [
+        "1. 学习目标与完整升级视角",
+        "2. Bootloader、Application与Flash Driver的职责",
+        "3. 先建立升级状态机",
+        "4. 编程前置条件与资源生命周期",
+        "5. UDS刷写是服务组合，不是一条万能脚本",
+        "6. 示例一：从RequestDownload计算传输块",
+        "7. 块计数、重试与断点续传",
+        "8. CRC、Hash、签名与加密各回答什么",
+        "9. 分区、A/B与掉电一致性",
+        "10. 示例二：容量与断电点分析",
+        "11. 试运行确认、回滚与反回滚",
+        "12. OTA包与多ECU协调",
+        "13. 异常排查与验收证据",
+        "14. 学完后再自检、练习与参考"
+      ],
+      "codeExamples": 3,
+      "tables": 3,
+      "references": [
+        "https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_DiagnosticCommunicationManager.pdf",
+        "https://github.com/mercedes-benz/ardep/blob/main/scripts/ardep_commands/uds_dfu.py",
+        "https://docs.mcuboot.com/design.html",
+        "https://docs.zephyrproject.org/latest/doxygen/html/mcuboot_8h.html",
+        "https://uptane.org/docs/2.0.0/standard/uptane-standard",
+        "https://docs.mcuboot.com/imgtool.html"
+      ],
+      "sourceDomains": [
+        "docs.mcuboot.com",
+        "docs.zephyrproject.org",
+        "github.com",
+        "uptane.org",
+        "www.autosar.org"
+      ]
+    }
+  ],
+  "totalCharacters": 60386,
+  "errors": [],
+  "note": "Structure and rendering checks complement author/source review; these do not certify all technical claims or replace project-specific specifications."
+}

@@ -1,0 +1,3203 @@
+[
+  {
+    "id": "ch02-001",
+    "chapterId": "ch02",
+    "subchapterId": "ch02-s1",
+    "knowledgePointIds": [
+      "SoC"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "SoC",
+    "question": "System on Chip 最准确的描述是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "在单芯片上集成处理器及多种系统功能"
+      },
+      {
+        "id": "B",
+        "text": "装在同一 PCB 上的所有器件"
+      },
+      {
+        "id": "C",
+        "text": "任何单独电阻"
+      },
+      {
+        "id": "D",
+        "text": "只可能含一个 CPU core"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "SoC 描述系统功能集成；具体是否集成 GPU、NPU、PHY 或存储控制器需看型号。",
+    "optionExplanations": {
+      "A": "SoC 描述系统功能集成；具体是否集成 GPU、NPU、PHY 或存储控制器需看型号。",
+      "B": "PCB 集成不是单芯片集成。",
+      "C": "电阻不构成系统计算芯片。",
+      "D": "SoC 可集成多个处理器核和加速器。"
+    },
+    "engineeringContext": "ADCU 工程训练：SoC。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "误选“装在同一 PCB 上的所有器件”：PCB 集成不是单芯片集成。"
+    ],
+    "terminology": [
+      {
+        "term": "SoC",
+        "fullName": "System on Chip",
+        "definition": "SoC 描述系统功能集成"
+      }
+    ],
+    "references": [
+      {
+        "title": "Arm: CPU architecture",
+        "url": "https://www.arm.com/architecture/cpu"
+      },
+      {
+        "title": "Linux: Dynamic DMA mapping guide",
+        "url": "https://www.kernel.org/doc/html/latest/core-api/dma-api-howto.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch02-002"
+    ],
+    "tags": [
+      "SoC",
+      "single",
+      "ADCU"
+    ],
+    "estimatedTime": 45,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch02-002",
+    "chapterId": "ch02",
+    "subchapterId": "ch02-s1",
+    "knowledgePointIds": [
+      "Die / Package"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Die / Package",
+    "question": "Die 与 Package 的关系是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "Die 就是编译后的 ELF 文件"
+      },
+      {
+        "id": "B",
+        "text": "Die 是硅裸片，Package 提供封装与外部连接"
+      },
+      {
+        "id": "C",
+        "text": "两者都表示整块 PCB"
+      },
+      {
+        "id": "D",
+        "text": "Package 必定只有一个 core"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "一个封装可包含一个或多个裸片；不要把封装数量直接当作处理器核数量。",
+    "optionExplanations": {
+      "A": "ELF 是软件文件格式。",
+      "B": "一个封装可包含一个或多个裸片；不要把封装数量直接当作处理器核数量。",
+      "C": "PCB 是电路板，与裸片和封装不同。",
+      "D": "核数由裸片设计决定。"
+    },
+    "engineeringContext": "ADCU 工程训练：Die / Package。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "误选“两者都表示整块 PCB”：PCB 是电路板，与裸片和封装不同。"
+    ],
+    "terminology": [
+      {
+        "term": "Die / Package",
+        "fullName": "Die / Package",
+        "definition": "一个封装可包含一个或多个裸片"
+      }
+    ],
+    "references": [
+      {
+        "title": "Arm: CPU architecture",
+        "url": "https://www.arm.com/architecture/cpu"
+      },
+      {
+        "title": "Linux: Dynamic DMA mapping guide",
+        "url": "https://www.kernel.org/doc/html/latest/core-api/dma-api-howto.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch02-003"
+    ],
+    "tags": [
+      "Die / Package",
+      "single",
+      "ADCU"
+    ],
+    "estimatedTime": 45,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch02-003",
+    "chapterId": "ch02",
+    "subchapterId": "ch02-s1",
+    "knowledgePointIds": [
+      "Cortex Profiles"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Cortex Profiles",
+    "question": "哪一组与 Arm 处理器家族的典型定位相符？",
+    "options": [
+      {
+        "id": "A",
+        "text": "Cortex-M 是显卡家族"
+      },
+      {
+        "id": "B",
+        "text": "Cortex-A 只能执行裸机单线程"
+      },
+      {
+        "id": "C",
+        "text": "Cortex-A：应用；Cortex-R：实时；Cortex-M：微控制器"
+      },
+      {
+        "id": "D",
+        "text": "所有 Cortex-R 都没有任何实时需求"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "A、R、M 对应不同架构配置与使用重点；具体功能仍需查对应核手册。",
+    "optionExplanations": {
+      "A": "M 不是 GPU 系列。",
+      "B": "A 可以运行复杂操作系统，不限于此。",
+      "C": "A、R、M 对应不同架构配置与使用重点；具体功能仍需查对应核手册。",
+      "D": "与 R profile 的定位相反。"
+    },
+    "engineeringContext": "ADCU 工程训练：Cortex Profiles。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "误选“所有 Cortex-R 都没有任何实时需求”：与 R profile 的定位相反。"
+    ],
+    "terminology": [
+      {
+        "term": "Cortex Profiles",
+        "fullName": "Cortex Profiles",
+        "definition": "A、R、M 对应不同架构配置与使用重点"
+      }
+    ],
+    "references": [
+      {
+        "title": "Arm: CPU architecture",
+        "url": "https://www.arm.com/architecture/cpu"
+      },
+      {
+        "title": "Linux: Dynamic DMA mapping guide",
+        "url": "https://www.kernel.org/doc/html/latest/core-api/dma-api-howto.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch02-004"
+    ],
+    "tags": [
+      "Cortex Profiles",
+      "single",
+      "ADCU"
+    ],
+    "estimatedTime": 45,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch02-004",
+    "chapterId": "ch02",
+    "subchapterId": "ch02-s1",
+    "knowledgePointIds": [
+      "DMA"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "DMA",
+    "question": "DMA 主要减少哪一类 CPU 工作？",
+    "options": [
+      {
+        "id": "A",
+        "text": "自动替代所有算法计算"
+      },
+      {
+        "id": "B",
+        "text": "自动保证所有缓存一致"
+      },
+      {
+        "id": "C",
+        "text": "不再需要任何内存地址"
+      },
+      {
+        "id": "D",
+        "text": "在内存和外设之间逐字节搬运数据"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "DMA 执行配置后的数据传输；CPU 仍需负责映射、同步、完成事件和错误处理。",
+    "optionExplanations": {
+      "A": "数据搬运不等于算法实现。",
+      "B": "一致性取决于硬件和 DMA API 使用。",
+      "C": "DMA 必须使用设备可访问的地址。",
+      "D": "DMA 执行配置后的数据传输；CPU 仍需负责映射、同步、完成事件和错误处理。"
+    },
+    "engineeringContext": "ADCU 工程训练：DMA。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "误选“自动替代所有算法计算”：数据搬运不等于算法实现。"
+    ],
+    "terminology": [
+      {
+        "term": "DMA",
+        "fullName": "Direct Memory Access",
+        "definition": "DMA 执行配置后的数据传输"
+      }
+    ],
+    "references": [
+      {
+        "title": "Arm: CPU architecture",
+        "url": "https://www.arm.com/architecture/cpu"
+      },
+      {
+        "title": "Linux: Dynamic DMA mapping guide",
+        "url": "https://www.kernel.org/doc/html/latest/core-api/dma-api-howto.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch02-005"
+    ],
+    "tags": [
+      "DMA",
+      "single",
+      "ADCU"
+    ],
+    "estimatedTime": 45,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch02-005",
+    "chapterId": "ch02",
+    "subchapterId": "ch02-s1",
+    "knowledgePointIds": [
+      "MMU / IOMMU"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "MMU / IOMMU",
+    "question": "IOMMU 与 CPU MMU 的关键对象差异是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "IOMMU 面向设备 DMA 地址转换与隔离"
+      },
+      {
+        "id": "B",
+        "text": "IOMMU 是显示器亮度控制器"
+      },
+      {
+        "id": "C",
+        "text": "CPU MMU 只处理以太网帧"
+      },
+      {
+        "id": "D",
+        "text": "两者都只是温度传感器"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "CPU MMU 服务处理器地址空间；IOMMU 对设备发起的访问提供映射或保护，具体能力由平台决定。",
+    "optionExplanations": {
+      "A": "CPU MMU 服务处理器地址空间；IOMMU 对设备发起的访问提供映射或保护，具体能力由平台决定。",
+      "B": "其对象是设备内存访问。",
+      "C": "MMU 处理 CPU 地址转换。",
+      "D": "与内存管理无关。"
+    },
+    "engineeringContext": "ADCU 工程训练：MMU / IOMMU。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "误选“IOMMU 是显示器亮度控制器”：其对象是设备内存访问。"
+    ],
+    "terminology": [
+      {
+        "term": "MMU / IOMMU",
+        "fullName": "MMU / IOMMU",
+        "definition": "CPU MMU 服务处理器地址空间"
+      }
+    ],
+    "references": [
+      {
+        "title": "Arm: CPU architecture",
+        "url": "https://www.arm.com/architecture/cpu"
+      },
+      {
+        "title": "Linux: Dynamic DMA mapping guide",
+        "url": "https://www.kernel.org/doc/html/latest/core-api/dma-api-howto.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch02-006"
+    ],
+    "tags": [
+      "MMU / IOMMU",
+      "single",
+      "ADCU"
+    ],
+    "estimatedTime": 45,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch02-006",
+    "chapterId": "ch02",
+    "subchapterId": "ch02-s1",
+    "knowledgePointIds": [
+      "TCM"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "TCM",
+    "question": "为何将关键实时数据放入 TCM 可能有利？",
+    "options": [
+      {
+        "id": "A",
+        "text": "存入 TCM 后无须考虑任何总线竞争"
+      },
+      {
+        "id": "B",
+        "text": "访问路径更可预测，但仍需核对该平台时序"
+      },
+      {
+        "id": "C",
+        "text": "容量永远比 DDR 大"
+      },
+      {
+        "id": "D",
+        "text": "掉电后必定保留数据"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "TCM 为紧耦合存储，常用于对可预测性有要求的代码或数据；并非所有平台都提供相同结构。",
+    "optionExplanations": {
+      "A": "系统仍存在其他资源与执行路径。",
+      "B": "TCM 为紧耦合存储，常用于对可预测性有要求的代码或数据；并非所有平台都提供相同结构。",
+      "C": "TCM 常较小，容量取决于实现。",
+      "D": "TCM 通常是易失性存储。"
+    },
+    "engineeringContext": "ADCU 工程训练：TCM。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "误选“容量永远比 DDR 大”：TCM 常较小，容量取决于实现。"
+    ],
+    "terminology": [
+      {
+        "term": "TCM",
+        "fullName": "Tightly Coupled Memory",
+        "definition": "TCM 为紧耦合存储，常用于对可预测性有要求的代码或数据"
+      }
+    ],
+    "references": [
+      {
+        "title": "Arm: CPU architecture",
+        "url": "https://www.arm.com/architecture/cpu"
+      },
+      {
+        "title": "Linux: Dynamic DMA mapping guide",
+        "url": "https://www.kernel.org/doc/html/latest/core-api/dma-api-howto.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch02-007"
+    ],
+    "tags": [
+      "TCM",
+      "single",
+      "ADCU"
+    ],
+    "estimatedTime": 45,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch02-007",
+    "chapterId": "ch02",
+    "subchapterId": "ch02-s1",
+    "knowledgePointIds": [
+      "ECC"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "ECC",
+    "question": "ECC 的主要作用是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "保证软件不会越界"
+      },
+      {
+        "id": "B",
+        "text": "自动修复所有永久短路"
+      },
+      {
+        "id": "C",
+        "text": "根据编码冗余检测并在能力范围内纠正存储错误"
+      },
+      {
+        "id": "D",
+        "text": "加密所有内存数据"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "ECC 的检测纠错能力由码型决定；不能把常见 SECDED 直接等同于纠正任意多位错误。",
+    "optionExplanations": {
+      "A": "合法编码的数据也可能被软件写错。",
+      "B": "硬件故障可能超出纠错能力。",
+      "C": "ECC 的检测纠错能力由码型决定；不能把常见 SECDED 直接等同于纠正任意多位错误。",
+      "D": "纠错码不等同于密码学加密。"
+    },
+    "engineeringContext": "ADCU 工程训练：ECC。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "误选“加密所有内存数据”：纠错码不等同于密码学加密。"
+    ],
+    "terminology": [
+      {
+        "term": "ECC",
+        "fullName": "Error Correcting Code",
+        "definition": "ECC 的检测纠错能力由码型决定"
+      }
+    ],
+    "references": [
+      {
+        "title": "Arm: CPU architecture",
+        "url": "https://www.arm.com/architecture/cpu"
+      },
+      {
+        "title": "Linux: Dynamic DMA mapping guide",
+        "url": "https://www.kernel.org/doc/html/latest/core-api/dma-api-howto.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch02-008"
+    ],
+    "tags": [
+      "ECC",
+      "single",
+      "ADCU"
+    ],
+    "estimatedTime": 45,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch02-008",
+    "chapterId": "ch02",
+    "subchapterId": "ch02-s1",
+    "knowledgePointIds": [
+      "Lockstep"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Lockstep",
+    "question": "双核 lockstep 的典型目的是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "获得独立双线程两倍吞吐"
+      },
+      {
+        "id": "B",
+        "text": "自动证明整个 ECU 达到 ASIL D"
+      },
+      {
+        "id": "C",
+        "text": "取代所有内存保护"
+      },
+      {
+        "id": "D",
+        "text": "比较冗余执行结果以发现计算差异"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "锁步通过冗余与比较支持故障检测；不是把两个核的算力简单相加。",
+    "optionExplanations": {
+      "A": "冗余执行通常处理相同工作。",
+      "B": "系统安全还依赖架构、诊断覆盖和流程。",
+      "C": "锁步不覆盖全部存储故障。",
+      "D": "锁步通过冗余与比较支持故障检测；不是把两个核的算力简单相加。"
+    },
+    "engineeringContext": "ADCU 工程训练：Lockstep。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "误选“获得独立双线程两倍吞吐”：冗余执行通常处理相同工作。"
+    ],
+    "terminology": [
+      {
+        "term": "Lockstep",
+        "fullName": "Lockstep",
+        "definition": "锁步通过冗余与比较支持故障检测"
+      }
+    ],
+    "references": [
+      {
+        "title": "Arm: CPU architecture",
+        "url": "https://www.arm.com/architecture/cpu"
+      },
+      {
+        "title": "Linux: Dynamic DMA mapping guide",
+        "url": "https://www.kernel.org/doc/html/latest/core-api/dma-api-howto.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch02-009"
+    ],
+    "tags": [
+      "Lockstep",
+      "single",
+      "ADCU"
+    ],
+    "estimatedTime": 45,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch02-009",
+    "chapterId": "ch02",
+    "subchapterId": "ch02-s1",
+    "knowledgePointIds": [
+      "Mailbox IPC"
+    ],
+    "type": "single",
+    "difficulty": 3,
+    "title": "Mailbox IPC",
+    "question": "异构核共享内存后再发 mailbox 通知，为什么仍要考虑内存屏障？",
+    "options": [
+      {
+        "id": "A",
+        "text": "让数据可见性与通知顺序满足接收端预期"
+      },
+      {
+        "id": "B",
+        "text": "Mailbox 自动复制全部 DDR"
+      },
+      {
+        "id": "C",
+        "text": "volatile 总能完成跨核缓存同步"
+      },
+      {
+        "id": "D",
+        "text": "通知次数越多就不会有竞争"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "写共享数据、缓存维护与发通知必须按平台协议协调；通知到达不能证明缓存已同步。",
+    "optionExplanations": {
+      "A": "写共享数据、缓存维护与发通知必须按平台协议协调；通知到达不能证明缓存已同步。",
+      "B": "mailbox 常传事件或小数据，不替代共享内存。",
+      "C": "volatile 不提供完整硬件一致性语义。",
+      "D": "事件频率不能解决顺序和所有权。"
+    },
+    "engineeringContext": "ADCU 工程训练：Mailbox IPC。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "误选“Mailbox 自动复制全部 DDR”：mailbox 常传事件或小数据，不替代共享内存。"
+    ],
+    "terminology": [
+      {
+        "term": "Mailbox IPC",
+        "fullName": "Mailbox IPC",
+        "definition": "写共享数据、缓存维护与发通知必须按平台协议协调"
+      }
+    ],
+    "references": [
+      {
+        "title": "Arm: CPU architecture",
+        "url": "https://www.arm.com/architecture/cpu"
+      },
+      {
+        "title": "Linux: Dynamic DMA mapping guide",
+        "url": "https://www.kernel.org/doc/html/latest/core-api/dma-api-howto.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch02-010"
+    ],
+    "tags": [
+      "Mailbox IPC",
+      "single",
+      "ADCU"
+    ],
+    "estimatedTime": 45,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch02-010",
+    "chapterId": "ch02",
+    "subchapterId": "ch02-s2",
+    "knowledgePointIds": [
+      "TOPS / Latency"
+    ],
+    "type": "single",
+    "difficulty": 3,
+    "title": "TOPS / Latency",
+    "question": "同样标称 TOPS 的两块 NPU，模型端到端时延能否保证相同？",
+    "options": [
+      {
+        "id": "A",
+        "text": "所有模型时延都等于 1/TOPS"
+      },
+      {
+        "id": "B",
+        "text": "不能，还受精度、算子支持、内存和调度影响"
+      },
+      {
+        "id": "C",
+        "text": "可以，TOPS 是帧率的唯一决定因素"
+      },
+      {
+        "id": "D",
+        "text": "可以，只需同一外壳"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "TOPS 是特定条件下的运算吞吐指标；端到端性能必须以实际模型和数据链路测量。",
+    "optionExplanations": {
+      "A": "运算量、单位和实现差异均被忽略。",
+      "B": "TOPS 是特定条件下的运算吞吐指标；端到端性能必须以实际模型和数据链路测量。",
+      "C": "访存和未加速算子可能主导时延。",
+      "D": "外壳不决定计算图执行。"
+    },
+    "engineeringContext": "ADCU 工程训练：TOPS / Latency。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "误选“可以，TOPS 是帧率的唯一决定因素”：访存和未加速算子可能主导时延。"
+    ],
+    "terminology": [
+      {
+        "term": "TOPS / Latency",
+        "fullName": "TOPS / Latency",
+        "definition": "TOPS 是特定条件下的运算吞吐指标"
+      }
+    ],
+    "references": [
+      {
+        "title": "Arm: CPU architecture",
+        "url": "https://www.arm.com/architecture/cpu"
+      },
+      {
+        "title": "Linux: Dynamic DMA mapping guide",
+        "url": "https://www.kernel.org/doc/html/latest/core-api/dma-api-howto.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch02-011"
+    ],
+    "tags": [
+      "TOPS / Latency",
+      "single",
+      "ADCU"
+    ],
+    "estimatedTime": 45,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch02-011",
+    "chapterId": "ch02",
+    "subchapterId": "ch02-s2",
+    "knowledgePointIds": [
+      "Heterogeneous Computing"
+    ],
+    "type": "multiple",
+    "difficulty": 3,
+    "title": "Heterogeneous Computing",
+    "question": "【多选】异构 SoC 的资源分配需要考虑哪些信息？",
+    "options": [
+      {
+        "id": "A",
+        "text": "只看封装颜色"
+      },
+      {
+        "id": "B",
+        "text": "任务并行度、实时期限及支持算子"
+      },
+      {
+        "id": "C",
+        "text": "假定所有核使用完全相同缓存策略"
+      },
+      {
+        "id": "D",
+        "text": "数据传输成本及共享缓冲区所有权"
+      }
+    ],
+    "correctAnswers": [
+      "B",
+      "D"
+    ],
+    "explanation": "任务特性与设备访存/同步约束共同决定部署；器件名字和封装颜色无法替代执行分析。",
+    "optionExplanations": {
+      "A": "颜色不是执行资源指标。",
+      "B": "计算特征和时限决定适配性。",
+      "C": "异构设备可能不缓存一致。",
+      "D": "搬运和同步可能抵消加速收益。"
+    },
+    "engineeringContext": "ADCU 工程训练：Heterogeneous Computing。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "忽略题设适用条件：器件名字和封装颜色无法替代执行分析。"
+    ],
+    "terminology": [
+      {
+        "term": "Heterogeneous Computing",
+        "fullName": "Heterogeneous Computing",
+        "definition": "任务特性与设备访存/同步约束共同决定部署"
+      }
+    ],
+    "references": [
+      {
+        "title": "Arm: CPU architecture",
+        "url": "https://www.arm.com/architecture/cpu"
+      },
+      {
+        "title": "Linux: Dynamic DMA mapping guide",
+        "url": "https://www.kernel.org/doc/html/latest/core-api/dma-api-howto.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch02-012"
+    ],
+    "tags": [
+      "Heterogeneous Computing",
+      "multiple",
+      "ADCU"
+    ],
+    "estimatedTime": 45,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch02-012",
+    "chapterId": "ch02",
+    "subchapterId": "ch02-s2",
+    "knowledgePointIds": [
+      "Watchdog"
+    ],
+    "type": "boolean",
+    "difficulty": 2,
+    "title": "Watchdog",
+    "question": "【判断】只要任意线程持续喂狗，就能证明所有关键任务都健康。",
+    "options": [
+      {
+        "id": "A",
+        "text": "正确"
+      },
+      {
+        "id": "B",
+        "text": "错误"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "盲目喂狗只表明喂狗路径存活；应结合关键任务检查点、时序窗口和监督策略。",
+    "optionExplanations": {
+      "A": "后台喂狗线程可能掩盖关键任务死锁。",
+      "B": "系统健康需要对关键功能完成情况作监督。"
+    },
+    "engineeringContext": "ADCU 工程训练：Watchdog。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "忽略题设适用条件：应结合关键任务检查点、时序窗口和监督策略。"
+    ],
+    "terminology": [
+      {
+        "term": "Watchdog",
+        "fullName": "Watchdog",
+        "definition": "盲目喂狗只表明喂狗路径存活"
+      }
+    ],
+    "references": [
+      {
+        "title": "Arm: CPU architecture",
+        "url": "https://www.arm.com/architecture/cpu"
+      },
+      {
+        "title": "Linux: Dynamic DMA mapping guide",
+        "url": "https://www.kernel.org/doc/html/latest/core-api/dma-api-howto.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch02-013"
+    ],
+    "tags": [
+      "Watchdog",
+      "boolean",
+      "ADCU"
+    ],
+    "estimatedTime": 45,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch02-013",
+    "chapterId": "ch02",
+    "subchapterId": "ch02-s2",
+    "knowledgePointIds": [
+      "SRAM"
+    ],
+    "type": "fill",
+    "difficulty": 2,
+    "title": "SRAM",
+    "question": "片内某存储块在供电保持时无需像 DRAM 那样周期刷新，但断电会丢失内容。若候选为 SRAM、NOR Flash、EEPROM，请填写符合这些特征的器件类型。",
+    "options": [],
+    "correctAnswers": [
+      "sram"
+    ],
+    "explanation": "候选中 SRAM（Static Random Access Memory）符合条件；其存储单元在供电保持时不依赖 DRAM 式周期刷新，但仍是易失性存储。NOR Flash 与 EEPROM 是非易失性存储，不能据无需刷新这一项就把它们与 SRAM 混同。",
+    "optionExplanations": {},
+    "engineeringContext": "分析 AP 或 Safety Island 的上下电保留需求时，需要区分片内 SRAM 的数据保留电源与非易失性存储，避免误以为 warm reset 或断电后所有缓冲区都可复用。",
+    "commonMistakes": [
+      "把“无需 DRAM 式刷新”误认为“掉电不丢失”，忽视易失性和刷新方式是两个维度。"
+    ],
+    "terminology": [
+      {
+        "term": "SRAM",
+        "fullName": "Static Random Access Memory",
+        "definition": "候选中 SRAM（Static Random Access Memory）符合条件"
+      }
+    ],
+    "references": [
+      {
+        "title": "Arm: CPU architecture",
+        "url": "https://www.arm.com/architecture/cpu"
+      },
+      {
+        "title": "Linux: Dynamic DMA mapping guide",
+        "url": "https://www.kernel.org/doc/html/latest/core-api/dma-api-howto.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch02-014"
+    ],
+    "tags": [
+      "SRAM",
+      "fill",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.1",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch02-014",
+    "chapterId": "ch02",
+    "subchapterId": "ch02-s2",
+    "knowledgePointIds": [
+      "Memory Footprint"
+    ],
+    "type": "calculation",
+    "difficulty": 3,
+    "title": "Memory Footprint",
+    "question": "教学模型：四路各 1920×1080 的图像，每像素 2 byte，每路保留 3 帧。不计对齐和元数据，总缓冲区是多少 byte？（仅输入数值，单位 byte）",
+    "options": [],
+    "correctAnswers": [
+      "49766400"
+    ],
+    "explanation": "单帧 4147200 byte，12 个帧缓冲共 49766400 byte；实际分配还需计入 stride 和对齐。",
+    "optionExplanations": {},
+    "engineeringContext": "ADCU 工程训练：Memory Footprint。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "忽略题设适用条件：实际分配还需计入 stride 和对齐。"
+    ],
+    "terminology": [
+      {
+        "term": "Memory Footprint",
+        "fullName": "Memory Footprint",
+        "definition": "单帧 4147200 byte，12 个帧缓冲共 49766400 byte"
+      }
+    ],
+    "references": [
+      {
+        "title": "Arm: CPU architecture",
+        "url": "https://www.arm.com/architecture/cpu"
+      },
+      {
+        "title": "Linux: Dynamic DMA mapping guide",
+        "url": "https://www.kernel.org/doc/html/latest/core-api/dma-api-howto.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch02-015"
+    ],
+    "tags": [
+      "Memory Footprint",
+      "calculation",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "numericAnswer": 49766400,
+    "tolerance": 1e-06,
+    "calculationFormula": "M = 4 × 1920 × 1080 × 2 × 3"
+  },
+  {
+    "id": "ch02-015",
+    "chapterId": "ch02",
+    "subchapterId": "ch02-s2",
+    "knowledgePointIds": [
+      "DMA Transfer Time"
+    ],
+    "type": "calculation",
+    "difficulty": 3,
+    "title": "DMA Transfer Time",
+    "question": "理想 DMA 持续带宽 800 MB/s（十进制），搬运 4 MB，忽略启动成本。耗时多少 ms？（仅输入数值，单位 ms）",
+    "options": [],
+    "correctAnswers": [
+      "5"
+    ],
+    "explanation": "4 MB ÷ 800 MB/s=0.005 s=5 ms；共享总线竞争会增大实际耗时。",
+    "optionExplanations": {},
+    "engineeringContext": "ADCU 工程训练：DMA Transfer Time。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "忽略题设适用条件：共享总线竞争会增大实际耗时。"
+    ],
+    "terminology": [
+      {
+        "term": "DMA Transfer Time",
+        "fullName": "DMA Transfer Time",
+        "definition": "4 MB ÷ 800 MB/s=0.005 s=5 ms"
+      }
+    ],
+    "references": [
+      {
+        "title": "Arm: CPU architecture",
+        "url": "https://www.arm.com/architecture/cpu"
+      },
+      {
+        "title": "Linux: Dynamic DMA mapping guide",
+        "url": "https://www.kernel.org/doc/html/latest/core-api/dma-api-howto.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch02-016"
+    ],
+    "tags": [
+      "DMA Transfer Time",
+      "calculation",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "numericAnswer": 5,
+    "tolerance": 1e-06,
+    "calculationFormula": "t_ms = 4 / 800 × 1000"
+  },
+  {
+    "id": "ch02-016",
+    "chapterId": "ch02",
+    "subchapterId": "ch02-s2",
+    "knowledgePointIds": [
+      "CPU Utilization"
+    ],
+    "type": "calculation",
+    "difficulty": 3,
+    "title": "CPU Utilization",
+    "question": "教学周期调度：任务 A 每 10 ms 执行 2 ms，B 每 20 ms 执行 3 ms，单核且不计开销。利用率是多少百分比？（仅输入数值，单位 %）",
+    "options": [],
+    "correctAnswers": [
+      "35"
+    ],
+    "explanation": "利用率为 20%+15%=35%；利用率低于 100% 是必要资源检查，不能单独证明所有截止期可满足。",
+    "optionExplanations": {},
+    "engineeringContext": "ADCU 工程训练：CPU Utilization。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "忽略题设适用条件：利用率低于 100% 是必要资源检查，不能单独证明所有截止期可满足。"
+    ],
+    "terminology": [
+      {
+        "term": "CPU Utilization",
+        "fullName": "CPU Utilization",
+        "definition": "利用率为 20%+15%=35%"
+      }
+    ],
+    "references": [
+      {
+        "title": "Arm: CPU architecture",
+        "url": "https://www.arm.com/architecture/cpu"
+      },
+      {
+        "title": "Linux: Dynamic DMA mapping guide",
+        "url": "https://www.kernel.org/doc/html/latest/core-api/dma-api-howto.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch02-017"
+    ],
+    "tags": [
+      "CPU Utilization",
+      "calculation",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "numericAnswer": 35,
+    "tolerance": 1e-06,
+    "calculationFormula": "U = (2/10 + 3/20) × 100%"
+  },
+  {
+    "id": "ch02-017",
+    "chapterId": "ch02",
+    "subchapterId": "ch02-s2",
+    "knowledgePointIds": [
+      "Cache Coherency"
+    ],
+    "type": "troubleshooting",
+    "difficulty": 4,
+    "title": "Cache Coherency",
+    "question": "CPU 修改发送缓冲区后 DMA 发出了旧数据。给出三项优先核查。",
+    "options": [],
+    "correctAnswers": [
+      "核查 coherent/streaming DMA API 及方向；核查同步操作、cache line 对齐和所有权转移；确认设备读取的是正确 DMA 地址"
+    ],
+    "explanation": "DMA 设备地址不一定等于 CPU 虚拟地址。先确定映射类型，再根据平台 API 同步，避免仅添加任意延时。",
+    "optionExplanations": {},
+    "engineeringContext": "ADCU 工程训练：Cache Coherency。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "忽略题设适用条件：DMA 设备地址不一定等于 CPU 虚拟地址。先确定映射类型，再根据平台 API 同步，避免仅添加任意延时。"
+    ],
+    "terminology": [
+      {
+        "term": "Cache Coherency",
+        "fullName": "Cache Coherency",
+        "definition": "DMA 设备地址不一定等于 CPU 虚拟地址。先确定映射类型，再根据平台 API 同步，避免仅添加任意延时。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Arm: CPU architecture",
+        "url": "https://www.arm.com/architecture/cpu"
+      },
+      {
+        "title": "Linux: Dynamic DMA mapping guide",
+        "url": "https://www.kernel.org/doc/html/latest/core-api/dma-api-howto.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch02-018"
+    ],
+    "tags": [
+      "Cache Coherency",
+      "troubleshooting",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "核查 coherent/streaming DMA API 及方向",
+      "核查同步操作、cache line 对齐和所有权转移",
+      "确认设备读取的是正确 DMA 地址"
+    ]
+  },
+  {
+    "id": "ch02-018",
+    "chapterId": "ch02",
+    "subchapterId": "ch02-s2",
+    "knowledgePointIds": [
+      "External MCU / Safety Island"
+    ],
+    "type": "scenario",
+    "difficulty": 5,
+    "title": "External MCU / Safety Island",
+    "question": "比较外部 MCU 与集成 Safety Island 时，为何不能只比 CPU 主频？",
+    "options": [],
+    "correctAnswers": [
+      "比较电源、时钟、复位及故障独立性；比较接口延迟、监督能力和安全手册假设；结合系统安全分配与成本"
+    ],
+    "explanation": "集成可能降低通信开销，但共享基础设施也影响独立性；外置并不自动满足全部安全目标。",
+    "optionExplanations": {},
+    "engineeringContext": "ADCU 工程训练：External MCU / Safety Island。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "忽略题设适用条件：外置并不自动满足全部安全目标。"
+    ],
+    "terminology": [
+      {
+        "term": "External MCU / Safety Island",
+        "fullName": "External MCU / Safety Island",
+        "definition": "集成可能降低通信开销，但共享基础设施也影响独立性"
+      }
+    ],
+    "references": [
+      {
+        "title": "Arm: CPU architecture",
+        "url": "https://www.arm.com/architecture/cpu"
+      },
+      {
+        "title": "Linux: Dynamic DMA mapping guide",
+        "url": "https://www.kernel.org/doc/html/latest/core-api/dma-api-howto.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch02-019"
+    ],
+    "tags": [
+      "External MCU / Safety Island",
+      "scenario",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "比较电源、时钟、复位及故障独立性",
+      "比较接口延迟、监督能力和安全手册假设",
+      "结合系统安全分配与成本"
+    ]
+  },
+  {
+    "id": "ch02-019",
+    "chapterId": "ch02",
+    "subchapterId": "ch02-s3",
+    "knowledgePointIds": [
+      "NOR / NAND"
+    ],
+    "type": "short",
+    "difficulty": 3,
+    "title": "NOR / NAND",
+    "question": "启动代码选择 NOR，日志存储选择 NAND，设计评审应分别核查什么？",
+    "options": [],
+    "correctAnswers": [
+      "核查启动访问方式与 ROM 支持；核查 NAND ECC、坏块、擦写寿命及掉电行为；按实际器件规格验证"
+    ],
+    "explanation": "选择依据是访问和可靠性需求，而非笼统地说一种 Flash 永远更好；管理型存储也有自身控制器行为。",
+    "optionExplanations": {},
+    "engineeringContext": "ADCU 工程训练：NOR / NAND。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "忽略题设适用条件：管理型存储也有自身控制器行为。"
+    ],
+    "terminology": [
+      {
+        "term": "NOR / NAND",
+        "fullName": "NOR / NAND",
+        "definition": "选择依据是访问和可靠性需求，而非笼统地说一种 Flash 永远更好"
+      }
+    ],
+    "references": [
+      {
+        "title": "Arm: CPU architecture",
+        "url": "https://www.arm.com/architecture/cpu"
+      },
+      {
+        "title": "Linux: Dynamic DMA mapping guide",
+        "url": "https://www.kernel.org/doc/html/latest/core-api/dma-api-howto.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch02-020"
+    ],
+    "tags": [
+      "NOR / NAND",
+      "short",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "核查启动访问方式与 ROM 支持",
+      "核查 NAND ECC、坏块、擦写寿命及掉电行为",
+      "按实际器件规格验证"
+    ]
+  },
+  {
+    "id": "ch02-020",
+    "chapterId": "ch02",
+    "subchapterId": "ch02-s3",
+    "knowledgePointIds": [
+      "DVFS Timing"
+    ],
+    "type": "troubleshooting",
+    "difficulty": 4,
+    "title": "DVFS Timing",
+    "question": "开启 DVFS 后仅在低频时 CAN 接收任务超时，如何验证根因？",
+    "options": [],
+    "correctAnswers": [
+      "记录 CPU/总线频率和任务执行时间；比较最坏负载下的调度与中断延迟；在固定频率对照并检查超时计算时基"
+    ],
+    "explanation": "降频同时影响执行预算与部分时钟域。相关性需要时间对齐和对照试验，不应直接扩大全部超时。",
+    "optionExplanations": {},
+    "engineeringContext": "ADCU 工程训练：DVFS Timing。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "忽略题设适用条件：降频同时影响执行预算与部分时钟域。相关性需要时间对齐和对照试验，不应直接扩大全部超时。"
+    ],
+    "terminology": [
+      {
+        "term": "DVFS Timing",
+        "fullName": "DVFS Timing",
+        "definition": "降频同时影响执行预算与部分时钟域。相关性需要时间对齐和对照试验，不应直接扩大全部超时。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Arm: CPU architecture",
+        "url": "https://www.arm.com/architecture/cpu"
+      },
+      {
+        "title": "Linux: Dynamic DMA mapping guide",
+        "url": "https://www.kernel.org/doc/html/latest/core-api/dma-api-howto.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch02-021"
+    ],
+    "tags": [
+      "DVFS Timing",
+      "troubleshooting",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "记录 CPU/总线频率和任务执行时间",
+      "比较最坏负载下的调度与中断延迟",
+      "在固定频率对照并检查超时计算时基"
+    ]
+  },
+  {
+    "id": "ch02-021",
+    "chapterId": "ch02",
+    "subchapterId": "ch02-s3",
+    "knowledgePointIds": [
+      "IPC Ownership"
+    ],
+    "type": "code",
+    "difficulty": 4,
+    "title": "IPC Ownership",
+    "question": "共享环形队列的 producer 在 consumer 读完前覆写同一槽位。请说明缺失的协议。",
+    "options": [],
+    "correctAnswers": [
+      "缺失槽位所有权与可用性握手；用 head/tail 或序列号判断空间和数据；以 acquire/release 或平台等效同步保证发布顺序"
+    ],
+    "explanation": "共享内存不是自动消息队列。必须同时满足边界、顺序和生命周期约束。",
+    "optionExplanations": {},
+    "engineeringContext": "ADCU 工程训练：IPC Ownership。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "忽略题设适用条件：共享内存不是自动消息队列。必须同时满足边界、顺序和生命周期约束。"
+    ],
+    "terminology": [
+      {
+        "term": "IPC Ownership",
+        "fullName": "IPC Ownership",
+        "definition": "共享内存不是自动消息队列。必须同时满足边界、顺序和生命周期约束。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Arm: CPU architecture",
+        "url": "https://www.arm.com/architecture/cpu"
+      },
+      {
+        "title": "Linux: Dynamic DMA mapping guide",
+        "url": "https://www.kernel.org/doc/html/latest/core-api/dma-api-howto.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch02-022"
+    ],
+    "tags": [
+      "IPC Ownership",
+      "code",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "缺失槽位所有权与可用性握手",
+      "用 head/tail 或序列号判断空间和数据",
+      "以 acquire/release 或平台等效同步保证发布顺序"
+    ],
+    "codeBlock": "/* Teaching pseudocode: no ownership check */\nshared.slot = next_frame;\nmailbox_notify();",
+    "language": "c"
+  },
+  {
+    "id": "ch02-022",
+    "chapterId": "ch02",
+    "subchapterId": "ch02-s3",
+    "knowledgePointIds": [
+      "Reset Domains"
+    ],
+    "type": "scenario",
+    "difficulty": 4,
+    "title": "Reset Domains",
+    "question": "AP warm reset 后 FSI 仍运行，双方通信状态可能出什么问题？",
+    "options": [],
+    "correctAnswers": [
+      "FSI 可能持有旧会话或队列状态；AP 应重新握手并协商协议代次；检查共享内存初始化和复位域表"
+    ],
+    "explanation": "不同复位域的生存期不一致。使用 epoch/session 等机制识别旧消息，具体复位行为需看 TRM。",
+    "optionExplanations": {},
+    "engineeringContext": "ADCU 工程训练：Reset Domains。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "忽略题设适用条件：不同复位域的生存期不一致。使用 epoch/session 等机制识别旧消息，具体复位行为需看 TRM。"
+    ],
+    "terminology": [
+      {
+        "term": "Reset Domains",
+        "fullName": "Reset Domains",
+        "definition": "不同复位域的生存期不一致。使用 epoch/session 等机制识别旧消息，具体复位行为需看 TRM。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Arm: CPU architecture",
+        "url": "https://www.arm.com/architecture/cpu"
+      },
+      {
+        "title": "Linux: Dynamic DMA mapping guide",
+        "url": "https://www.kernel.org/doc/html/latest/core-api/dma-api-howto.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch02-023"
+    ],
+    "tags": [
+      "Reset Domains",
+      "scenario",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "FSI 可能持有旧会话或队列状态",
+      "AP 应重新握手并协商协议代次",
+      "检查共享内存初始化和复位域表"
+    ]
+  },
+  {
+    "id": "ch02-023",
+    "chapterId": "ch02",
+    "subchapterId": "ch02-s3",
+    "knowledgePointIds": [
+      "Latency / Throughput"
+    ],
+    "type": "short",
+    "difficulty": 2,
+    "title": "Latency / Throughput",
+    "question": "流水线每 10 ms 输出一帧，但单帧从进入到输出需 40 ms。分别写出帧率与单帧延迟。",
+    "options": [],
+    "correctAnswers": [
+      "稳态吞吐为 100 fps；端到端单帧延迟为 40 ms；二者衡量不同性能维度"
+    ],
+    "explanation": "流水线可让多个帧重叠处理；输出间隔不能直接用作单帧经历的总时间。",
+    "optionExplanations": {},
+    "engineeringContext": "ADCU 工程训练：Latency / Throughput。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "忽略题设适用条件：输出间隔不能直接用作单帧经历的总时间。"
+    ],
+    "terminology": [
+      {
+        "term": "Latency / Throughput",
+        "fullName": "Latency / Throughput",
+        "definition": "流水线可让多个帧重叠处理"
+      }
+    ],
+    "references": [
+      {
+        "title": "Arm: CPU architecture",
+        "url": "https://www.arm.com/architecture/cpu"
+      },
+      {
+        "title": "Linux: Dynamic DMA mapping guide",
+        "url": "https://www.kernel.org/doc/html/latest/core-api/dma-api-howto.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch02-024"
+    ],
+    "tags": [
+      "Latency / Throughput",
+      "short",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "稳态吞吐为 100 fps",
+      "端到端单帧延迟为 40 ms",
+      "二者衡量不同性能维度"
+    ]
+  },
+  {
+    "id": "ch02-024",
+    "chapterId": "ch02",
+    "subchapterId": "ch02-s3",
+    "knowledgePointIds": [
+      "Memory Protection"
+    ],
+    "type": "troubleshooting",
+    "difficulty": 4,
+    "title": "Memory Protection",
+    "question": "外设 DMA 越界改写 AP 的控制表。为何只给 AP 线程加 mutex 无法解决？",
+    "options": [],
+    "correctAnswers": [
+      "mutex 只约束遵守该锁的软件线程；应限制设备 DMA 地址范围并核查描述符；使用平台支持的 IOMMU/防火墙和错误上报"
+    ],
+    "explanation": "设备不参与普通线程锁。应从地址授权和描述符生命周期隔离非法访问。",
+    "optionExplanations": {},
+    "engineeringContext": "ADCU 工程训练：Memory Protection。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "忽略题设适用条件：设备不参与普通线程锁。应从地址授权和描述符生命周期隔离非法访问。"
+    ],
+    "terminology": [
+      {
+        "term": "Memory Protection",
+        "fullName": "Memory Protection",
+        "definition": "设备不参与普通线程锁。应从地址授权和描述符生命周期隔离非法访问。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Arm: CPU architecture",
+        "url": "https://www.arm.com/architecture/cpu"
+      },
+      {
+        "title": "Linux: Dynamic DMA mapping guide",
+        "url": "https://www.kernel.org/doc/html/latest/core-api/dma-api-howto.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch02-025"
+    ],
+    "tags": [
+      "Memory Protection",
+      "troubleshooting",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "mutex 只约束遵守该锁的软件线程",
+      "应限制设备 DMA 地址范围并核查描述符",
+      "使用平台支持的 IOMMU/防火墙和错误上报"
+    ]
+  },
+  {
+    "id": "ch02-025",
+    "chapterId": "ch02",
+    "subchapterId": "ch02-s3",
+    "knowledgePointIds": [
+      "Boot Storage Dependency"
+    ],
+    "type": "scenario",
+    "difficulty": 3,
+    "title": "Boot Storage Dependency",
+    "question": "系统在 DDR 初始化前读取放在 DDR 的启动配置而崩溃。如何调整依赖？",
+    "options": [],
+    "correctAnswers": [
+      "在可用的片内存储或已初始化介质放置早期配置；先完成 DDR 训练再访问 DDR；通过启动阶段图验证读写依赖"
+    ],
+    "explanation": "启动阶段必须只依赖当时可用资源；不能通过延时替代内存控制器初始化和训练成功证据。",
+    "optionExplanations": {},
+    "engineeringContext": "ADCU 工程训练：Boot Storage Dependency。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "忽略题设适用条件：不能通过延时替代内存控制器初始化和训练成功证据。"
+    ],
+    "terminology": [
+      {
+        "term": "Boot Storage Dependency",
+        "fullName": "Boot Storage Dependency",
+        "definition": "启动阶段必须只依赖当时可用资源"
+      }
+    ],
+    "references": [
+      {
+        "title": "Arm: CPU architecture",
+        "url": "https://www.arm.com/architecture/cpu"
+      },
+      {
+        "title": "Linux: Dynamic DMA mapping guide",
+        "url": "https://www.kernel.org/doc/html/latest/core-api/dma-api-howto.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch02-001"
+    ],
+    "tags": [
+      "Boot Storage Dependency",
+      "scenario",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "在可用的片内存储或已初始化介质放置早期配置",
+      "先完成 DDR 训练再访问 DDR",
+      "通过启动阶段图验证读写依赖"
+    ]
+  },
+  {
+    "id": "ch02-026",
+    "chapterId": "ch02",
+    "subchapterId": "ch02-s1",
+    "knowledgePointIds": [
+      "CPU"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "CPU",
+    "question": "CPU 的英文全称是哪项？",
+    "options": [
+      {
+        "id": "A",
+        "text": "Central Processing Unit"
+      },
+      {
+        "id": "B",
+        "text": "Central Power Unit"
+      },
+      {
+        "id": "C",
+        "text": "CAN Protocol Unit"
+      },
+      {
+        "id": "D",
+        "text": "Cache Protection Utility"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "CPU 是通用指令执行核心，可执行控制流和运算；不等同一个完整 SoC 或所有专用加速器。",
+    "optionExplanations": {
+      "A": "CPU 是通用指令执行核心，可执行控制流和运算；不等同一个完整 SoC 或所有专用加速器。",
+      "B": "电源控制与中央处理单元不同。",
+      "C": "CAN 协议控制器不是 CPU 的全称。",
+      "D": "缓存保护是机制，不是 CPU 名称。"
+    },
+    "engineeringContext": "性能分析时应把 CPU 线程时间与 GPU/NPU 任务时间分开统计。",
+    "commonMistakes": [
+      "把“Central Power Unit”当作答案：电源控制与中央处理单元不同。"
+    ],
+    "terminology": [
+      {
+        "term": "CPU",
+        "fullName": "Central Processing Unit",
+        "definition": "CPU 是通用指令执行核心，可执行控制流和运算；不等同一个完整 SoC 或所有专用加速器"
+      }
+    ],
+    "references": [
+      {
+        "title": "Arm: CPU architecture",
+        "url": "https://www.arm.com/architecture/cpu"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch02-027"
+    ],
+    "tags": [
+      "CPU",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch02-027",
+    "chapterId": "ch02",
+    "subchapterId": "ch02-s1",
+    "knowledgePointIds": [
+      "MCU"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "MCU",
+    "question": "MCU 与仅指处理核心的 CPU 相比，哪项描述更贴切？",
+    "options": [
+      {
+        "id": "A",
+        "text": "MCU 是机械继电器"
+      },
+      {
+        "id": "B",
+        "text": "通常集成处理器、存储及控制外设的微控制器"
+      },
+      {
+        "id": "C",
+        "text": "MCU 一定没有任何存储"
+      },
+      {
+        "id": "D",
+        "text": "MCU 必须使用独立显卡才能启动"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "MCU 通常面向嵌入式控制，常集成 Flash/RAM、定时器及串行外设；具体集成范围依器件。",
+    "optionExplanations": {
+      "A": "微控制器是可编程电子计算器件。",
+      "B": "MCU 通常面向嵌入式控制，常集成 Flash/RAM、定时器及串行外设；具体集成范围依器件。",
+      "C": "常见 MCU 集成存储，绝对否定不正确。",
+      "D": "显卡不是微控制器的一般必要资源。"
+    },
+    "engineeringContext": "选择外部安全 MCU 时，应审查外设与监督资源，而不能只看处理核心型号。",
+    "commonMistakes": [
+      "把“MCU 一定没有任何存储”当作答案：常见 MCU 集成存储，绝对否定不正确。"
+    ],
+    "terminology": [
+      {
+        "term": "MCU",
+        "fullName": "Microcontroller Unit",
+        "definition": "MCU 通常面向嵌入式控制，常集成 Flash/RAM、定时器及串行外设；具体集成范围依器件"
+      }
+    ],
+    "references": [
+      {
+        "title": "Arm: CPU architecture",
+        "url": "https://www.arm.com/architecture/cpu"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch02-028"
+    ],
+    "tags": [
+      "MCU",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch02-028",
+    "chapterId": "ch02",
+    "subchapterId": "ch02-s1",
+    "knowledgePointIds": [
+      "MPU"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "MPU",
+    "question": "芯片分类语境中的 MPU 通常展开为何？注意此处不是内存保护单元。",
+    "options": [
+      {
+        "id": "A",
+        "text": "Motor Power Unit，电机功率模块"
+      },
+      {
+        "id": "B",
+        "text": "Message Processing UDP，报文协议"
+      },
+      {
+        "id": "C",
+        "text": "Microprocessor Unit"
+      },
+      {
+        "id": "D",
+        "text": "Memory Protection Unit，此处只能解释为此义"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "MPU 在器件分类中表示微处理器；同一缩写也可表示 Memory Protection Unit，应根据上下文区分。",
+    "optionExplanations": {
+      "A": "电机功率级不是微处理器分类。",
+      "B": "该词组不是 MPU 的处理器分类全称。",
+      "C": "MPU 在器件分类中表示微处理器；同一缩写也可表示 Memory Protection Unit，应根据上下文区分。",
+      "D": "题目限定芯片分类，并明确排除内存保护语境。"
+    },
+    "engineeringContext": "采购器件清单和 CPU 技术手册可能使用不同的 MPU 含义，需求中应写清全称。",
+    "commonMistakes": [
+      "把“Memory Protection Unit，此处只能解释为此义”当作答案：题目限定芯片分类，并明确排除内存保护语境。"
+    ],
+    "terminology": [
+      {
+        "term": "MPU",
+        "fullName": "Microprocessor Unit",
+        "definition": "MPU 在器件分类中表示微处理器；同一缩写也可表示 Memory Protection Unit，应根据上下文区分"
+      }
+    ],
+    "references": [
+      {
+        "title": "Arm: CPU architecture",
+        "url": "https://www.arm.com/architecture/cpu"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch02-029"
+    ],
+    "tags": [
+      "MPU",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch02-029",
+    "chapterId": "ch02",
+    "subchapterId": "ch02-s1",
+    "knowledgePointIds": [
+      "GPU"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "GPU",
+    "question": "GPU 的传统名称及擅长的任务形式是哪项？",
+    "options": [
+      {
+        "id": "A",
+        "text": "General Power Unit，专用于电源转换"
+      },
+      {
+        "id": "B",
+        "text": "Global Positioning Unit，卫星导航接收机"
+      },
+      {
+        "id": "C",
+        "text": "Gateway Protection Unit，网关物理隔离器"
+      },
+      {
+        "id": "D",
+        "text": "Graphics Processing Unit，适于大量并行运算"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "GPU 最初面向图形，也可执行通用并行计算；是否适用具体网络或算子需看工具链和资源。",
+    "optionExplanations": {
+      "A": "GPU 是处理器类型，不是 DC/DC 转换器。",
+      "B": "定位接收机不是图形处理器。",
+      "C": "这不是 GPU 的通用全称。",
+      "D": "GPU 最初面向图形，也可执行通用并行计算；是否适用具体网络或算子需看工具链和资源。"
+    },
+    "engineeringContext": "ADCU 图像前处理迁移至 GPU 时，应同时测量拷贝、排队和执行时间。",
+    "commonMistakes": [
+      "把“General Power Unit，专用于电源转换”当作答案：GPU 是处理器类型，不是 DC/DC 转换器。"
+    ],
+    "terminology": [
+      {
+        "term": "GPU",
+        "fullName": "Graphics Processing Unit",
+        "definition": "GPU 最初面向图形，也可执行通用并行计算；是否适用具体网络或算子需看工具链和资源"
+      }
+    ],
+    "references": [
+      {
+        "title": "Arm: CPU architecture",
+        "url": "https://www.arm.com/architecture/cpu"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch02-030"
+    ],
+    "tags": [
+      "GPU",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch02-030",
+    "chapterId": "ch02",
+    "subchapterId": "ch02-s1",
+    "knowledgePointIds": [
+      "DSP"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "DSP",
+    "question": "DSP 在计算平台中的英文全称是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "Digital Signal Processor"
+      },
+      {
+        "id": "B",
+        "text": "Data Storage Partition"
+      },
+      {
+        "id": "C",
+        "text": "Diagnostic Session Protocol"
+      },
+      {
+        "id": "D",
+        "text": "Digital Supply Pin"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "DSP 面向数字信号运算，常支持高效乘加和流式处理；仍需软件、内存和工具链支持。",
+    "optionExplanations": {
+      "A": "DSP 面向数字信号运算，常支持高效乘加和流式处理；仍需软件、内存和工具链支持。",
+      "B": "存储分区不是处理器。",
+      "C": "诊断会话协议不定义 DSP 计算单元。",
+      "D": "供电引脚不是数字信号处理器。"
+    },
+    "engineeringContext": "处理雷达或音频链路时，应区分 DSP 运算负载与主 CPU 的调度负载。",
+    "commonMistakes": [
+      "把“Data Storage Partition”当作答案：存储分区不是处理器。"
+    ],
+    "terminology": [
+      {
+        "term": "DSP",
+        "fullName": "Digital Signal Processor",
+        "definition": "DSP 面向数字信号运算，常支持高效乘加和流式处理；仍需软件、内存和工具链支持"
+      }
+    ],
+    "references": [
+      {
+        "title": "Arm: CPU architecture",
+        "url": "https://www.arm.com/architecture/cpu"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch02-031"
+    ],
+    "tags": [
+      "DSP",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch02-031",
+    "chapterId": "ch02",
+    "subchapterId": "ch02-s1",
+    "knowledgePointIds": [
+      "NPU"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "NPU",
+    "question": "NPU 最常针对哪类工作负载提供专用计算资源？",
+    "options": [
+      {
+        "id": "A",
+        "text": "仅串口电平转换"
+      },
+      {
+        "id": "B",
+        "text": "神经网络推理等张量运算"
+      },
+      {
+        "id": "C",
+        "text": "模拟电源稳压"
+      },
+      {
+        "id": "D",
+        "text": "机械转向执行"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "NPU 是 Neural Processing Unit 的常见名称；受支持算子、精度和内存约束影响，不能保证任意模型都可完整映射。",
+    "optionExplanations": {
+      "A": "电平转换器不执行神经网络。",
+      "B": "NPU 是 Neural Processing Unit 的常见名称；受支持算子、精度和内存约束影响，不能保证任意模型都可完整映射。",
+      "C": "稳压属于电源管理，非神经处理器。",
+      "D": "执行器不是张量计算资源。"
+    },
+    "engineeringContext": "部署感知模型前应查看算子支持表，识别回落到 CPU 的分支。",
+    "commonMistakes": [
+      "把“模拟电源稳压”当作答案：稳压属于电源管理，非神经处理器。"
+    ],
+    "terminology": [
+      {
+        "term": "NPU",
+        "fullName": "Neural Processing Unit",
+        "definition": "NPU 是 Neural Processing Unit 的常见名称；受支持算子、精度和内存约束影响，不能保证任意模型都可完整映射"
+      }
+    ],
+    "references": [
+      {
+        "title": "Arm: CPU architecture",
+        "url": "https://www.arm.com/architecture/cpu"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch02-032"
+    ],
+    "tags": [
+      "NPU",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch02-032",
+    "chapterId": "ch02",
+    "subchapterId": "ch02-s1",
+    "knowledgePointIds": [
+      "FPGA"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "FPGA",
+    "question": "FPGA 相对固定功能 ASIC 的关键特征是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "芯片制造后所有逻辑连接永不可配置"
+      },
+      {
+        "id": "B",
+        "text": "只要写 C 就自动满足所有硬实时要求"
+      },
+      {
+        "id": "C",
+        "text": "可配置逻辑及互连资源可实现定制数字电路"
+      },
+      {
+        "id": "D",
+        "text": "只是一块无逻辑的可擦写存储器"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "FPGA 可在现场配置数字逻辑；设计仍需时序、资源及接口验证，不等同一般 CPU 程序的任意即时执行。",
+    "optionExplanations": {
+      "A": "这与 FPGA 可配置特性相反。",
+      "B": "实现和工具流程不自动保证时序收敛。",
+      "C": "FPGA 可在现场配置数字逻辑；设计仍需时序、资源及接口验证，不等同一般 CPU 程序的任意即时执行。",
+      "D": "配置存储服务于可编程逻辑，不是全部功能。"
+    },
+    "engineeringContext": "用 FPGA 做传感器桥接时，RTL、时钟域跨越和接口时序也是交付内容。",
+    "commonMistakes": [
+      "把“只是一块无逻辑的可擦写存储器”当作答案：配置存储服务于可编程逻辑，不是全部功能。"
+    ],
+    "terminology": [
+      {
+        "term": "FPGA",
+        "fullName": "Field-Programmable Gate Array",
+        "definition": "FPGA 可在现场配置数字逻辑；设计仍需时序、资源及接口验证，不等同一般 CPU 程序的任意即时执行"
+      }
+    ],
+    "references": [
+      {
+        "title": "Arm: CPU architecture",
+        "url": "https://www.arm.com/architecture/cpu"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch02-033"
+    ],
+    "tags": [
+      "FPGA",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch02-033",
+    "chapterId": "ch02",
+    "subchapterId": "ch02-s1",
+    "knowledgePointIds": [
+      "Core / Cluster"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Core / Cluster",
+    "question": "多核处理器资料中的 cluster 通常表示什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "一定等于一个单独寄存器"
+      },
+      {
+        "id": "B",
+        "text": "只指 PCB 上的连接器组"
+      },
+      {
+        "id": "C",
+        "text": "固定包含全球统一数量的核心"
+      },
+      {
+        "id": "D",
+        "text": "由若干处理核心及相关共享资源组成的组"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Core 是执行核心；cluster 是核心分组概念，共享缓存或一致性结构依具体微架构。",
+    "optionExplanations": {
+      "A": "寄存器比核心分组粒度小得多。",
+      "B": "处理器 cluster 是计算拓扑术语。",
+      "C": "cluster 的核数没有这种通用固定值。",
+      "D": "Core 是执行核心；cluster 是核心分组概念，共享缓存或一致性结构依具体微架构。"
+    },
+    "engineeringContext": "核绑定和共享缓存分析应查 cluster 拓扑，不能把 cluster 数直接当作核心数。",
+    "commonMistakes": [
+      "把“一定等于一个单独寄存器”当作答案：寄存器比核心分组粒度小得多。"
+    ],
+    "terminology": [
+      {
+        "term": "Core / Cluster",
+        "fullName": "CPU Core and Cluster",
+        "definition": "Core 是执行核心；cluster 是核心分组概念，共享缓存或一致性结构依具体微架构"
+      }
+    ],
+    "references": [
+      {
+        "title": "Arm: CPU architecture",
+        "url": "https://www.arm.com/architecture/cpu"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch02-034"
+    ],
+    "tags": [
+      "Core / Cluster",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch02-034",
+    "chapterId": "ch02",
+    "subchapterId": "ch02-s1",
+    "knowledgePointIds": [
+      "IP Core"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "IP Core",
+    "question": "SoC 集成图中的 IP core 最准确指什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "可复用的硬件功能设计模块"
+      },
+      {
+        "id": "B",
+        "text": "一个 IPv4 地址"
+      },
+      {
+        "id": "C",
+        "text": "烧录后的唯一固件文件"
+      },
+      {
+        "id": "D",
+        "text": "封装外壳的材料编号"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "IP core 在芯片设计中指可复用设计，例如 CPU 核、接口控制器等；此处 IP 不是 Internet Protocol 地址。",
+    "optionExplanations": {
+      "A": "IP core 在芯片设计中指可复用设计，例如 CPU 核、接口控制器等；此处 IP 不是 Internet Protocol 地址。",
+      "B": "网络地址是另一个 IP 语境。",
+      "C": "硬件设计模块与固件映像不同。",
+      "D": "材料编号不能定义功能设计模块。"
+    },
+    "engineeringContext": "读 SoC block diagram 时，应确认每个 IP 的控制寄存器、时钟和复位域。",
+    "commonMistakes": [
+      "把“一个 IPv4 地址”当作答案：网络地址是另一个 IP 语境。"
+    ],
+    "terminology": [
+      {
+        "term": "IP Core",
+        "fullName": "Intellectual Property Core",
+        "definition": "IP core 在芯片设计中指可复用设计，例如 CPU 核、接口控制器等；此处 IP 不是 Internet Protocol 地址"
+      }
+    ],
+    "references": [
+      {
+        "title": "Arm: CPU architecture",
+        "url": "https://www.arm.com/architecture/cpu"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch02-035"
+    ],
+    "tags": [
+      "IP Core",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch02-035",
+    "chapterId": "ch02",
+    "subchapterId": "ch02-s1",
+    "knowledgePointIds": [
+      "NoC"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "NoC",
+    "question": "NoC 连接的主要对象是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "仅指云端数据中心交换机"
+      },
+      {
+        "id": "B",
+        "text": "芯片内部的处理器、存储和外设 IP"
+      },
+      {
+        "id": "C",
+        "text": "仅整车不同 ECU 的线束"
+      },
+      {
+        "id": "D",
+        "text": "只连接电芯正负极"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Network on Chip 是片上互连结构；它与车辆 Ethernet 网络处于不同物理层次。",
+    "optionExplanations": {
+      "A": "云端网络不在该 SoC 内部。",
+      "B": "Network on Chip 是片上互连结构；它与车辆 Ethernet 网络处于不同物理层次。",
+      "C": "这是车载外部网络，不是片上互连。",
+      "D": "电池连接不是数字片上网络。"
+    },
+    "engineeringContext": "多个加速器同时访问 DDR 时，NoC 拥塞可能使标称算力无法转为低延迟。",
+    "commonMistakes": [
+      "把“仅整车不同 ECU 的线束”当作答案：这是车载外部网络，不是片上互连。"
+    ],
+    "terminology": [
+      {
+        "term": "NoC",
+        "fullName": "Network on Chip",
+        "definition": "Network on Chip 是片上互连结构；它与车辆 Ethernet 网络处于不同物理层次"
+      }
+    ],
+    "references": [
+      {
+        "title": "Arm: CPU architecture",
+        "url": "https://www.arm.com/architecture/cpu"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch02-036"
+    ],
+    "tags": [
+      "NoC",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch02-036",
+    "chapterId": "ch02",
+    "subchapterId": "ch02-s1",
+    "knowledgePointIds": [
+      "Register"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Register",
+    "question": "驱动访问外设控制寄存器时，Register 最符合哪一概念？",
+    "options": [
+      {
+        "id": "A",
+        "text": "总是可无限容量追加的队列"
+      },
+      {
+        "id": "B",
+        "text": "只是一种 Git 分支名称"
+      },
+      {
+        "id": "C",
+        "text": "具有特定硬件控制或状态语义的存储位置"
+      },
+      {
+        "id": "D",
+        "text": "一定是掉电保持的日志文件"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "寄存器读写可能有副作用，例如写一清零；不能把任意外设地址当作普通 RAM 缓冲区。",
+    "optionExplanations": {
+      "A": "寄存器是有明确位域和地址的硬件接口。",
+      "B": "版本控制对象不定义硬件状态寄存器。",
+      "C": "寄存器读写可能有副作用，例如写一清零；不能把任意外设地址当作普通 RAM 缓冲区。",
+      "D": "寄存器并不普遍具有非易失性。"
+    },
+    "engineeringContext": "分析中断状态位时，应查读清、写清和保留位规则再修改驱动。",
+    "commonMistakes": [
+      "把“一定是掉电保持的日志文件”当作答案：寄存器并不普遍具有非易失性。"
+    ],
+    "terminology": [
+      {
+        "term": "Register",
+        "fullName": "Processor/Peripheral Register",
+        "definition": "寄存器读写可能有副作用，例如写一清零；不能把任意外设地址当作普通 RAM 缓冲区"
+      }
+    ],
+    "references": [
+      {
+        "title": "Arm: CPU architecture",
+        "url": "https://www.arm.com/architecture/cpu"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch02-037"
+    ],
+    "tags": [
+      "Register",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch02-037",
+    "chapterId": "ch02",
+    "subchapterId": "ch02-s1",
+    "knowledgePointIds": [
+      "Cache"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Cache",
+    "question": "Cache 在计算机存储层次中的主要用途是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "提供所有掉电后永久数据保留"
+      },
+      {
+        "id": "B",
+        "text": "为所有 DMA 自动完成任何平台的同步"
+      },
+      {
+        "id": "C",
+        "text": "把所有外设访问都变成无副作用读写"
+      },
+      {
+        "id": "D",
+        "text": "保留近期或常用数据副本，降低平均访问成本"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Cache 利用访问局部性；命中率、一致性与失效行为影响实际性能，不保证每次都比任何内存快。",
+    "optionExplanations": {
+      "A": "普通 CPU Cache 是易失性的。",
+      "B": "DMA 一致性要按架构与 API 要求处理。",
+      "C": "外设寄存器常要求设备内存属性，不能随意缓存。",
+      "D": "Cache 利用访问局部性；命中率、一致性与失效行为影响实际性能，不保证每次都比任何内存快。"
+    },
+    "engineeringContext": "阅读感知任务的尾延迟时，应注意冷缓存与共享缓存竞争。",
+    "commonMistakes": [
+      "把“提供所有掉电后永久数据保留”当作答案：普通 CPU Cache 是易失性的。"
+    ],
+    "terminology": [
+      {
+        "term": "Cache",
+        "fullName": "Cache Memory",
+        "definition": "Cache 利用访问局部性；命中率、一致性与失效行为影响实际性能，不保证每次都比任何内存快"
+      }
+    ],
+    "references": [
+      {
+        "title": "Arm: CPU architecture",
+        "url": "https://www.arm.com/architecture/cpu"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch02-038"
+    ],
+    "tags": [
+      "Cache",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch02-038",
+    "chapterId": "ch02",
+    "subchapterId": "ch02-s1",
+    "knowledgePointIds": [
+      "DDR"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "DDR",
+    "question": "DDR 中 Double Data Rate 通常描述哪一传输特征？",
+    "options": [
+      {
+        "id": "A",
+        "text": "利用时钟两个边沿传输数据"
+      },
+      {
+        "id": "B",
+        "text": "每次访问都复制两份应用文件"
+      },
+      {
+        "id": "C",
+        "text": "所有数据在断电后双倍时间保留"
+      },
+      {
+        "id": "D",
+        "text": "每条指令都固定执行两周期"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "DDR 是 Double Data Rate；标称传输率常用 MT/s，不能在忽略总线宽度等条件下直接当作 GB/s。",
+    "optionExplanations": {
+      "A": "DDR 是 Double Data Rate；标称传输率常用 MT/s，不能在忽略总线宽度等条件下直接当作 GB/s。",
+      "B": "DDR 命名不表示文件副本策略。",
+      "C": "DRAM 仍依赖供电与刷新。",
+      "D": "存储接口传输率不等于 CPU 指令周期。"
+    },
+    "engineeringContext": "估算 ADCU DDR 带宽时，应区分时钟频率、传输率、通道数和实际效率。",
+    "commonMistakes": [
+      "把“每次访问都复制两份应用文件”当作答案：DDR 命名不表示文件副本策略。"
+    ],
+    "terminology": [
+      {
+        "term": "DDR",
+        "fullName": "Double Data Rate",
+        "definition": "DDR 是 Double Data Rate；标称传输率常用 MT/s，不能在忽略总线宽度等条件下直接当作 GB/s"
+      }
+    ],
+    "references": [
+      {
+        "title": "Arm: CPU architecture",
+        "url": "https://www.arm.com/architecture/cpu"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch02-039"
+    ],
+    "tags": [
+      "DDR",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch02-039",
+    "chapterId": "ch02",
+    "subchapterId": "ch02-s1",
+    "knowledgePointIds": [
+      "LPDDR"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "LPDDR",
+    "question": "LPDDR 名称中的 LP 主要表示什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "Logical Partition，软件分区格式"
+      },
+      {
+        "id": "B",
+        "text": "Low Power，低功耗取向"
+      },
+      {
+        "id": "C",
+        "text": "Large Package，封装尺寸必然更大"
+      },
+      {
+        "id": "D",
+        "text": "Long Persistence，掉电永久保存"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "LPDDR 是低功耗 DDR 类型；电压、代际和训练要求依器件，不能与任意 DDR 芯片引脚互换。",
+    "optionExplanations": {
+      "A": "存储芯片接口类别不是逻辑分区。",
+      "B": "LPDDR 是低功耗 DDR 类型；电压、代际和训练要求依器件，不能与任意 DDR 芯片引脚互换。",
+      "C": "LP 不是封装尺寸承诺。",
+      "D": "LPDDR 仍属易失性动态存储。"
+    },
+    "engineeringContext": "更换存储器物料需核查控制器支持、布线、供电与训练配置。",
+    "commonMistakes": [
+      "把“Large Package，封装尺寸必然更大”当作答案：LP 不是封装尺寸承诺。"
+    ],
+    "terminology": [
+      {
+        "term": "LPDDR",
+        "fullName": "Low Power Double Data Rate",
+        "definition": "LPDDR 是低功耗 DDR 类型；电压、代际和训练要求依器件，不能与任意 DDR 芯片引脚互换"
+      }
+    ],
+    "references": [
+      {
+        "title": "Arm: CPU architecture",
+        "url": "https://www.arm.com/architecture/cpu"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch02-040"
+    ],
+    "tags": [
+      "LPDDR",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch02-040",
+    "chapterId": "ch02",
+    "subchapterId": "ch02-s1",
+    "knowledgePointIds": [
+      "EEPROM"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "EEPROM",
+    "question": "EEPROM 的主要存储性质是哪项？",
+    "options": [
+      {
+        "id": "A",
+        "text": "只可读且永远无法修改"
+      },
+      {
+        "id": "B",
+        "text": "等同 CPU 一级缓存"
+      },
+      {
+        "id": "C",
+        "text": "可电擦写的非易失性存储"
+      },
+      {
+        "id": "D",
+        "text": "必须持续刷新才能保持每一位"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "EEPROM 断电后可保留数据，但写入寿命、粒度和掉电行为依具体器件；不能把它当作无限寿命 RAM。",
+    "optionExplanations": {
+      "A": "EEPROM 的名称包含可电擦写与可编程。",
+      "B": "其保持和写入特性与 Cache 不同。",
+      "C": "EEPROM 断电后可保留数据，但写入寿命、粒度和掉电行为依具体器件；不能把它当作无限寿命 RAM。",
+      "D": "这更接近 DRAM 的保持机制。"
+    },
+    "engineeringContext": "保存标定或少量配置时，需要考虑写频率和掉电更新的原子性。",
+    "commonMistakes": [
+      "把“必须持续刷新才能保持每一位”当作答案：这更接近 DRAM 的保持机制。"
+    ],
+    "terminology": [
+      {
+        "term": "EEPROM",
+        "fullName": "Electrically Erasable Programmable Read-Only Memory",
+        "definition": "EEPROM 断电后可保留数据，但写入寿命、粒度和掉电行为依具体器件；不能把它当作无限寿命 RAM"
+      }
+    ],
+    "references": [
+      {
+        "title": "Arm: CPU architecture",
+        "url": "https://www.arm.com/architecture/cpu"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch02-041"
+    ],
+    "tags": [
+      "EEPROM",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch02-041",
+    "chapterId": "ch02",
+    "subchapterId": "ch02-s2",
+    "knowledgePointIds": [
+      "eMMC"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "eMMC",
+    "question": "eMMC 与裸 NAND 相比，典型差异是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "主机必须直接使用每颗 NAND 的原始坏块表协议"
+      },
+      {
+        "id": "B",
+        "text": "eMMC 一定不使用 Flash"
+      },
+      {
+        "id": "C",
+        "text": "eMMC 就是只含指令运算的 CPU"
+      },
+      {
+        "id": "D",
+        "text": "封装内含存储控制器，向主机提供管理后的块接口"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "eMMC 集成 NAND 与控制逻辑，常由器件处理纠错、坏块与映射；主机仍须处理文件系统和掉电一致性。",
+    "optionExplanations": {
+      "A": "eMMC 的控制器抽象了裸 NAND 的许多管理细节。",
+      "B": "eMMC 通常以 NAND Flash 为存储介质。",
+      "C": "它是管理型存储设备。",
+      "D": "eMMC 集成 NAND 与控制逻辑，常由器件处理纠错、坏块与映射；主机仍须处理文件系统和掉电一致性。"
+    },
+    "engineeringContext": "同样写 4 KiB，Linux 块层完成并不自动证明业务数据已按所需耐久策略落盘。",
+    "commonMistakes": [
+      "把“主机必须直接使用每颗 NAND 的原始坏块表协议”当作答案：eMMC 的控制器抽象了裸 NAND 的许多管理细节。"
+    ],
+    "terminology": [
+      {
+        "term": "eMMC",
+        "fullName": "Embedded MultiMediaCard",
+        "definition": "eMMC 集成 NAND 与控制逻辑，常由器件处理纠错、坏块与映射；主机仍须处理文件系统和掉电一致性"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux: Core API",
+        "url": "https://www.kernel.org/doc/html/latest/core-api/index.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch02-042"
+    ],
+    "tags": [
+      "eMMC",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch02-042",
+    "chapterId": "ch02",
+    "subchapterId": "ch02-s2",
+    "knowledgePointIds": [
+      "Interrupt"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Interrupt",
+    "question": "硬件 interrupt 的基本作用是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "通知处理器存在需要处理的事件"
+      },
+      {
+        "id": "B",
+        "text": "强制让所有线程立刻同时结束"
+      },
+      {
+        "id": "C",
+        "text": "自动把任何内存变成非易失性"
+      },
+      {
+        "id": "D",
+        "text": "保证所有设备都使用相同优先级"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "中断为异步事件处理提供入口，但处理延迟取决于屏蔽、优先级与调度；产生中断不保证任务已完成。",
+    "optionExplanations": {
+      "A": "中断为异步事件处理提供入口，但处理延迟取决于屏蔽、优先级与调度；产生中断不保证任务已完成。",
+      "B": "中断不是无条件全线程终止命令。",
+      "C": "中断不改变存储介质。",
+      "D": "优先级配置和控制器设计决定中断行为。"
+    },
+    "engineeringContext": "CAN 接收中断计数正常时，还需检查从 ISR 到上层队列的处理是否及时。",
+    "commonMistakes": [
+      "把“强制让所有线程立刻同时结束”当作答案：中断不是无条件全线程终止命令。"
+    ],
+    "terminology": [
+      {
+        "term": "Interrupt",
+        "fullName": "Interrupt Request",
+        "definition": "中断为异步事件处理提供入口，但处理延迟取决于屏蔽、优先级与调度；产生中断不保证任务已完成"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux: Core API",
+        "url": "https://www.kernel.org/doc/html/latest/core-api/index.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch02-043"
+    ],
+    "tags": [
+      "Interrupt",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch02-043",
+    "chapterId": "ch02",
+    "subchapterId": "ch02-s2",
+    "knowledgePointIds": [
+      "AP"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "AP",
+    "question": "AP 在异构车载计算平台中通常指什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "所有 SoC 内唯一安全核心的强制名称"
+      },
+      {
+        "id": "B",
+        "text": "Application Processor，运行复杂应用/操作系统的处理器"
+      },
+      {
+        "id": "C",
+        "text": "Analog Pin，任意模拟引脚"
+      },
+      {
+        "id": "D",
+        "text": "Arbitration Priority，CAN 仲裁序号"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "AP 是应用处理器的常见称谓；它不天然包含安全岛或全部电源监督职责。",
+    "optionExplanations": {
+      "A": "AP 命名不等于安全职责分配。",
+      "B": "AP 是应用处理器的常见称谓；它不天然包含安全岛或全部电源监督职责。",
+      "C": "这是引脚描述，不是应用处理器。",
+      "D": "协议优先级不定义处理器角色。"
+    },
+    "engineeringContext": "AP Linux 重启后，外部 MCU 的电源监督逻辑可能继续运行，应检查两者的独立生命周期。",
+    "commonMistakes": [
+      "把“Analog Pin，任意模拟引脚”当作答案：这是引脚描述，不是应用处理器。"
+    ],
+    "terminology": [
+      {
+        "term": "AP",
+        "fullName": "Application Processor",
+        "definition": "AP 是应用处理器的常见称谓；它不天然包含安全岛或全部电源监督职责"
+      }
+    ],
+    "references": [
+      {
+        "title": "Arm: CPU architecture",
+        "url": "https://www.arm.com/architecture/cpu"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch02-044"
+    ],
+    "tags": [
+      "AP",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch02-044",
+    "chapterId": "ch02",
+    "subchapterId": "ch02-s2",
+    "knowledgePointIds": [
+      "FLOPS"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "FLOPS",
+    "question": "FLOPS 作为性能指标主要统计什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "单次应用请求的固定响应时间"
+      },
+      {
+        "id": "B",
+        "text": "网络数据帧的唯一计数单位"
+      },
+      {
+        "id": "C",
+        "text": "每秒浮点运算数量"
+      },
+      {
+        "id": "D",
+        "text": "每秒 Flash 擦写次数"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "FLOPS 是运算吞吐指标；需要指定精度和计数口径，不能直接等同帧率或端到端时延。",
+    "optionExplanations": {
+      "A": "这是时延，单位不是 operations/s。",
+      "B": "网络帧率与浮点运算量无直接恒等关系。",
+      "C": "FLOPS 是运算吞吐指标；需要指定精度和计数口径，不能直接等同帧率或端到端时延。",
+      "D": "Flash 寿命与浮点运算指标不同。"
+    },
+    "engineeringContext": "比较 CPU/GPU 推理性能时，须确认精度和有效算子，而不是只按峰值 FLOPS 排序。",
+    "commonMistakes": [
+      "把“每秒 Flash 擦写次数”当作答案：Flash 寿命与浮点运算指标不同。"
+    ],
+    "terminology": [
+      {
+        "term": "FLOPS",
+        "fullName": "Floating-Point Operations Per Second",
+        "definition": "FLOPS 是运算吞吐指标；需要指定精度和计数口径，不能直接等同帧率或端到端时延"
+      }
+    ],
+    "references": [
+      {
+        "title": "Arm: CPU architecture",
+        "url": "https://www.arm.com/architecture/cpu"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch02-045"
+    ],
+    "tags": [
+      "FLOPS",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch02-045",
+    "chapterId": "ch02",
+    "subchapterId": "ch02-s2",
+    "knowledgePointIds": [
+      "UFS"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "UFS",
+    "question": "UFS 名称对应哪种平台资源？",
+    "options": [
+      {
+        "id": "A",
+        "text": "通用功能安全等级"
+      },
+      {
+        "id": "B",
+        "text": "用户态故障状态机"
+      },
+      {
+        "id": "C",
+        "text": "低速模拟传感器输出格式"
+      },
+      {
+        "id": "D",
+        "text": "一种管理型 Flash 存储接口/设备体系"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Universal Flash Storage 是存储体系名称；并不表示内存地址可以像 SRAM 一样直接按字节任意改写。",
+    "optionExplanations": {
+      "A": "安全等级不是 UFS 的存储全称。",
+      "B": "这是可能的项目软件对象，不是通用存储接口。",
+      "C": "UFS 是数字存储链路。",
+      "D": "Universal Flash Storage 是存储体系名称；并不表示内存地址可以像 SRAM 一样直接按字节任意改写。"
+    },
+    "engineeringContext": "在启动和 OTA 分区评审中，UFS 控制器、块设备和文件系统属于不同层次。",
+    "commonMistakes": [
+      "把“通用功能安全等级”当作答案：安全等级不是 UFS 的存储全称。"
+    ],
+    "terminology": [
+      {
+        "term": "UFS",
+        "fullName": "Universal Flash Storage",
+        "definition": "Universal Flash Storage 是存储体系名称；并不表示内存地址可以像 SRAM 一样直接按字节任意改写"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux: Core API",
+        "url": "https://www.kernel.org/doc/html/latest/core-api/index.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch02-046"
+    ],
+    "tags": [
+      "UFS",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch02-046",
+    "chapterId": "ch02",
+    "subchapterId": "ch02-s2",
+    "knowledgePointIds": [
+      "Safety Island Integration Assumption"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Safety Island Integration Assumption",
+    "question": "看到 SoC 标有 Safety Island 时，可以直接推断哪项？",
+    "options": [
+      {
+        "id": "A",
+        "text": "存在某种安全相关子系统，具体职责仍须查安全手册和系统分配"
+      },
+      {
+        "id": "B",
+        "text": "它与 AP 绝不共享任何资源"
+      },
+      {
+        "id": "C",
+        "text": "整车功能自动达到最高 ASIL"
+      },
+      {
+        "id": "D",
+        "text": "所有厂商该子系统的软件接口完全一致"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Safety Island 是平台架构概念，不保证任意 AP 故障都可由该岛独立检测和恢复。",
+    "optionExplanations": {
+      "A": "Safety Island 是平台架构概念，不保证任意 AP 故障都可由该岛独立检测和恢复。",
+      "B": "共享资源与隔离程度由具体平台决定。",
+      "C": "芯片能力不能替代系统安全论证。",
+      "D": "接口和职责依平台而变。"
+    },
+    "engineeringContext": "接收 FSI 下电协调需求前，应检查独立电源、复位路径与可用通信资源。",
+    "commonMistakes": [
+      "把“它与 AP 绝不共享任何资源”当作答案：共享资源与隔离程度由具体平台决定。"
+    ],
+    "terminology": [
+      {
+        "term": "Safety Island Integration Assumption",
+        "fullName": "Safety Island Integration",
+        "definition": "Safety Island 是平台架构概念，不保证任意 AP 故障都可由该岛独立检测和恢复"
+      }
+    ],
+    "references": [
+      {
+        "title": "Arm: CPU architecture",
+        "url": "https://www.arm.com/architecture/cpu"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch02-047"
+    ],
+    "tags": [
+      "Safety Island Integration Assumption",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch02-047",
+    "chapterId": "ch02",
+    "subchapterId": "ch02-s3",
+    "knowledgePointIds": [
+      "Memory Bus Theoretical Bandwidth"
+    ],
+    "type": "calculation",
+    "difficulty": 3,
+    "title": "Memory Bus Theoretical Bandwidth",
+    "question": "教学接口每通道传输率 1600 MT/s、数据总线宽 32 bit，共两个独立通道。忽略协议和刷新开销，理论合计带宽多少 GB/s（十进制）？（只输入数值，单位 GB/s）",
+    "options": [],
+    "correctAnswers": [
+      "12.8"
+    ],
+    "explanation": "1600×10⁶ 次/s×4 byte/次×2=12.8×10⁹ byte/s，即 12.8 GB/s。MT/s 已包含双边沿传输，不应再额外乘 2。",
+    "optionExplanations": {},
+    "engineeringContext": "视频/加速器带宽预算应把峰值与实际可持续效率分开，并考虑 CPU 等并发访问。",
+    "commonMistakes": [
+      "1600×10⁶ 次/s×4 byte/次×2=12.8×10⁹ byte/s，即 12.8 GB/s；不能省略题设条件。"
+    ],
+    "terminology": [
+      {
+        "term": "Memory Bus Theoretical Bandwidth",
+        "fullName": "DDR Transfer-Rate Teaching Model",
+        "definition": "1600×10⁶ 次/s×4 byte/次×2=12.8×10⁹ byte/s，即 12.8 GB/s"
+      }
+    ],
+    "references": [
+      {
+        "title": "Arm: CPU architecture",
+        "url": "https://www.arm.com/architecture/cpu"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch02-048"
+    ],
+    "tags": [
+      "Memory Bus Theoretical Bandwidth",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 150,
+    "version": "1.1.0",
+    "verificationStatus": "verified",
+    "numericAnswer": 12.8,
+    "tolerance": 1e-06,
+    "calculationFormula": "B=1600\\times10^6\\times(32/8)\\times2/10^9"
+  },
+  {
+    "id": "ch02-048",
+    "chapterId": "ch02",
+    "subchapterId": "ch02-s3",
+    "knowledgePointIds": [
+      "DMA Buffer Lifetime"
+    ],
+    "type": "code",
+    "difficulty": 3,
+    "title": "DMA Buffer Lifetime",
+    "question": "驱动将摄像头缓冲区交给 DMA 后立刻 free，偶发出现相邻对象损坏。解释缺失的生命周期约束。",
+    "options": [],
+    "correctAnswers": [
+      "缓冲区必须保持有效直到设备完成访问；完成同步后再回收或重用；同时检查 DMA 映射和所有权的释放顺序"
+    ],
+    "explanation": "CPU 函数返回不代表设备事务结束。缓冲区生命周期必须覆盖异步设备访问，CPU 内存分配与设备完成事件需要衔接。",
+    "optionExplanations": {},
+    "engineeringContext": "零拷贝图像链路中，引用计数和完成 fence 应覆盖消费者使用期。",
+    "commonMistakes": [
+      "CPU 函数返回不代表设备事务结束；不能省略题设条件。"
+    ],
+    "terminology": [
+      {
+        "term": "DMA Buffer Lifetime",
+        "fullName": "DMA Buffer Lifetime",
+        "definition": "CPU 函数返回不代表设备事务结束"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux: DMA API guide",
+        "url": "https://www.kernel.org/doc/html/latest/core-api/dma-api-howto.html"
+      },
+      {
+        "title": "Linux: Buffer sharing and synchronization",
+        "url": "https://docs.kernel.org/driver-api/dma-buf.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch02-049"
+    ],
+    "tags": [
+      "DMA Buffer Lifetime",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 150,
+    "version": "1.1.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "缓冲区必须保持有效直到设备完成访问",
+      "完成同步后再回收或重用",
+      "同时检查 DMA 映射和所有权的释放顺序"
+    ],
+    "codeBlock": "dma_submit(buf);\nfree(buf); /* device may still be reading */",
+    "language": "c"
+  },
+  {
+    "id": "ch02-049",
+    "chapterId": "ch02",
+    "subchapterId": "ch02-s3",
+    "knowledgePointIds": [
+      "Memory Barrier vs Notification"
+    ],
+    "type": "troubleshooting",
+    "difficulty": 4,
+    "title": "Memory Barrier vs Notification",
+    "question": "生产者写共享消息后触发 mailbox；消费者偶尔看到新 doorbell 但读到旧字段。应核查哪两类顺序约束？",
+    "options": [],
+    "correctAnswers": [
+      "核查数据发布与 doorbell 写入的内存排序；核查跨核/设备缓存一致性及所需同步；核对双方所有权协议"
+    ],
+    "explanation": "通知只表明事件发生，不自动替代内存屏障或 cache 同步；应按平台互连和内存属性使用适当 API。",
+    "optionExplanations": {},
+    "engineeringContext": "AP 与 MCU/Safety Island 通过共享区交互时，必须在接口契约中定义可见性和发布顺序。",
+    "commonMistakes": [
+      "通知只表明事件发生，不自动替代内存屏障或 cache 同步；应按平台互连和内存属性使用适当 API；不能省略题设条件。"
+    ],
+    "terminology": [
+      {
+        "term": "Memory Barrier vs Notification",
+        "fullName": "Memory Ordering and Doorbell",
+        "definition": "通知只表明事件发生，不自动替代内存屏障或 cache 同步；应按平台互连和内存属性使用适当 API"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux: DMA API guide",
+        "url": "https://www.kernel.org/doc/html/latest/core-api/dma-api-howto.html"
+      },
+      {
+        "title": "Linux: Buffer sharing and synchronization",
+        "url": "https://docs.kernel.org/driver-api/dma-buf.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch02-050"
+    ],
+    "tags": [
+      "Memory Barrier vs Notification",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 150,
+    "version": "1.1.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "核查数据发布与 doorbell 写入的内存排序",
+      "核查跨核/设备缓存一致性及所需同步",
+      "核对双方所有权协议"
+    ]
+  },
+  {
+    "id": "ch02-050",
+    "chapterId": "ch02",
+    "subchapterId": "ch02-s3",
+    "knowledgePointIds": [
+      "Cache-Line False Sharing"
+    ],
+    "type": "scenario",
+    "difficulty": 3,
+    "title": "Cache-Line False Sharing",
+    "question": "两个线程分别修改不同计数器，却因计数器位于同一 cache line 而吞吐下降。这是否必然是数据竞争？",
+    "options": [],
+    "correctAnswers": [
+      "不必然是语言层面的数据竞争；可能是伪共享导致缓存行所有权往返；通过布局/对齐与性能计数器对照验证"
+    ],
+    "explanation": "不同变量若不存在未同步的同一对象访问，可没有 data race；但缓存一致性仍以 cache line 为粒度，引发额外流量。",
+    "optionExplanations": {},
+    "engineeringContext": "AP 多核统计线程优化应同时检查 correctness 与共享缓存行的代价。",
+    "commonMistakes": [
+      "不同变量若不存在未同步的同一对象访问，可没有 data race；但缓存一致性仍以 cache line 为粒度，引发额外流量；不能省略题设条件。"
+    ],
+    "terminology": [
+      {
+        "term": "Cache-Line False Sharing",
+        "fullName": "False Sharing",
+        "definition": "不同变量若不存在未同步的同一对象访问，可没有 data race；但缓存一致性仍以 cache line 为粒度，引发额外流量"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux: Locking lessons",
+        "url": "https://docs.kernel.org/locking/spinlocks.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch02-026"
+    ],
+    "tags": [
+      "Cache-Line False Sharing",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 150,
+    "version": "1.1.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "不必然是语言层面的数据竞争",
+      "可能是伪共享导致缓存行所有权往返",
+      "通过布局/对齐与性能计数器对照验证"
+    ]
+  }
+]

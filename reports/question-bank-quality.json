@@ -1,0 +1,115 @@
+{
+  "version": "1.1.0",
+  "total": 895,
+  "verified": 750,
+  "statusCounts": {
+    "verified": 750,
+    "needs_review": 145
+  },
+  "batchR03Count": 0,
+  "chapters": {
+    "ch01": 36,
+    "ch02": 36,
+    "ch03": 36,
+    "ch04": 37,
+    "ch05": 36,
+    "ch06": 39,
+    "ch07": 54,
+    "ch08": 59,
+    "ch09": 52,
+    "ch10": 40,
+    "ch11": 40,
+    "ch12": 63,
+    "ch13": 60,
+    "ch14": 56,
+    "ch15": 49,
+    "ch16": 39,
+    "ch17": 39,
+    "ch18": 42,
+    "ch19": 40,
+    "ch20": 42
+  },
+  "types": {
+    "single": 750,
+    "multiple": 74,
+    "boolean": 71
+  },
+  "difficulty": {
+    "1": 359,
+    "2": 406,
+    "3": 117,
+    "4": 13
+  },
+  "singleAnswerPositions": {
+    "A": 204,
+    "B": 180,
+    "C": 181,
+    "D": 185
+  },
+  "errors": [],
+  "warnings": [
+    "ch12-056: explanation shorter than 20 characters",
+    "ch12-057: explanation shorter than 20 characters",
+    "ch07-060: explanation shorter than 20 characters",
+    "ch08-068: explanation shorter than 20 characters",
+    "ch08-070: explanation shorter than 20 characters",
+    "ch08-074: explanation shorter than 20 characters",
+    "ch09-056: explanation shorter than 20 characters",
+    "ch09-058: explanation shorter than 20 characters",
+    "ch09-065: explanation shorter than 20 characters",
+    "ch14-064: explanation shorter than 20 characters",
+    "ch14-068: explanation shorter than 20 characters",
+    "ch15-055: explanation shorter than 20 characters",
+    "ch15-061: explanation shorter than 20 characters",
+    "ch10-055: explanation shorter than 20 characters",
+    "ch11-056: explanation shorter than 20 characters",
+    "ch06-054: explanation shorter than 20 characters",
+    "L1 differs from suggested share by >10 percentage points",
+    "L2 differs from suggested share by >10 percentage points",
+    "L3 differs from suggested share by >10 percentage points",
+    "L4 differs from suggested share by >10 percentage points"
+  ],
+  "similarPairs": [],
+  "choiceCalculationChecks": [
+    {
+      "id": "ch07-054",
+      "passed": true,
+      "computedAnswers": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "ch08-054",
+      "passed": true,
+      "computedAnswers": [
+        "A",
+        "D"
+      ]
+    },
+    {
+      "id": "ch13-054",
+      "passed": true,
+      "computedAnswers": [
+        "A",
+        "C"
+      ]
+    },
+    {
+      "id": "ch18-054",
+      "passed": true,
+      "computedAnswers": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "ch13-052",
+      "passed": true,
+      "computedAnswers": [
+        "A"
+      ]
+    }
+  ],
+  "note": "Active bank only: single/multiple/boolean. Historical chapter files are archival authoring sources and are not counted or loaded by the app. verified means author-reviewed sources/explicit teaching assumptions, not independent certification."
+}

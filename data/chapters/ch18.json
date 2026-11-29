@@ -1,0 +1,3145 @@
+[
+  {
+    "id": "ch18-001",
+    "chapterId": "ch18",
+    "subchapterId": "ch18-s1",
+    "knowledgePointIds": [
+      "Stakeholder vs System Requirement"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Stakeholder vs System Requirement",
+    "question": "客户说“车辆停车后不要耗尽电池”，系统工程师下一步最合理的工作是？",
+    "options": [
+      {
+        "id": "A",
+        "text": "澄清用例与约束，再形成可分配/验证的系统指标"
+      },
+      {
+        "id": "B",
+        "text": "直接规定全部 ECU 必须在 1 ms 断电"
+      },
+      {
+        "id": "C",
+        "text": "把原句原封不动当成唯一验收用例"
+      },
+      {
+        "id": "D",
+        "text": "认为非软件需求不需要处理"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "利益相关方期望表达目的，系统需求需要把目的转成明确边界、行为和可测准则，并保留来源与理由。",
+    "optionExplanations": {
+      "A": "需要停车时长、供电条件、负载、唤醒行为等上下文。",
+      "B": "未经分析的实现和数值可能破坏必要功能。",
+      "C": "原句缺少可重复验证条件。",
+      "D": "系统级需求覆盖软硬件和整车约束。"
+    },
+    "engineeringContext": "停车暗电流需结合周期唤醒、后运行及电池容量，而非只看单个睡眠瞬间。",
+    "commonMistakes": [
+      "未澄清场景便给出看似精确但无依据的数值。"
+    ],
+    "terminology": [
+      {
+        "term": "Stakeholder vs System Requirement",
+        "fullName": "Stakeholder Requirement / System Requirement",
+        "definition": "利益相关方期望表达目的，系统需求需要把目的转成明确边界、行为和可测准则，并保留来源与理由。"
+      }
+    ],
+    "references": [
+      {
+        "title": "NASA: How to Write a Good Requirement",
+        "url": "https://www.nasa.gov/reference/appendix-c-how-to-write-a-good-requirement/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch18-002"
+    ],
+    "tags": [
+      "Stakeholder vs System Requirement",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch18-002",
+    "chapterId": "ch18",
+    "subchapterId": "ch18-s1",
+    "knowledgePointIds": [
+      "Functional Requirement"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Functional Requirement",
+    "question": "下列哪条最直接描述功能需求？",
+    "options": [
+      {
+        "id": "A",
+        "text": "外壳最大质量 2 kg"
+      },
+      {
+        "id": "B",
+        "text": "软件必须使用特定编译器版本"
+      },
+      {
+        "id": "C",
+        "text": "界面风格必须符合品牌规范"
+      },
+      {
+        "id": "D",
+        "text": "收到有效关闭请求后，控制器将状态切换为项目定义的关机准备状态"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "功能需求描述系统做什么；性能、资源、环境和实现约束描述行为或方案受到什么限制。分类服务于分析和分配，并非目的本身。",
+    "optionExplanations": {
+      "A": "这是物理约束，不是所问功能行为。",
+      "B": "这是实现/环境约束。",
+      "C": "这是外观或使用约束，未直接描述所问控制功能。",
+      "D": "它描述触发下应执行的行为。"
+    },
+    "engineeringContext": "同一关机功能可同时关联响应时间、数据完整性及暗电流约束。",
+    "commonMistakes": [
+      "把所有带“必须”的句子都归为同类需求。"
+    ],
+    "terminology": [
+      {
+        "term": "Functional Requirement",
+        "fullName": "Functional Requirement",
+        "definition": "功能需求描述系统做什么；性能、资源、环境和实现约束描述行为或方案受到什么限制。"
+      }
+    ],
+    "references": [
+      {
+        "title": "NASA: How to Write a Good Requirement",
+        "url": "https://www.nasa.gov/reference/appendix-c-how-to-write-a-good-requirement/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch18-003"
+    ],
+    "tags": [
+      "Functional Requirement",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch18-003",
+    "chapterId": "ch18",
+    "subchapterId": "ch18-s1",
+    "knowledgePointIds": [
+      "Requirement Allocation"
+    ],
+    "type": "single",
+    "difficulty": 3,
+    "title": "Requirement Allocation",
+    "question": "系统级唤醒时间目标如何分配更合理？",
+    "options": [
+      {
+        "id": "A",
+        "text": "只要求最快的组件负责全部时延"
+      },
+      {
+        "id": "B",
+        "text": "只在量产后测一次，不做分配"
+      },
+      {
+        "id": "C",
+        "text": "按启动链和接口分配预算给电源、引导、通信和应用，并验证组合"
+      },
+      {
+        "id": "D",
+        "text": "把整个目标各复制一遍给所有供应商即可"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "需求分配要结合架构和依赖路径。串行、并行、触发相位、接口交付物以及裕量都影响最终时间。",
+    "optionExplanations": {
+      "A": "其他路径仍可能成为瓶颈。",
+      "B": "过晚发现不可达目标可能造成大范围返工。",
+      "C": "端到端目标需要各责任元素协调。",
+      "D": "每方分别达标不保证串行路径总时延达标。"
+    },
+    "engineeringContext": "AP 应用可用可能依赖 FSI 供电许可与以太网服务发现，需按关键路径分配。",
+    "commonMistakes": [
+      "把局部启动完成等同于对外服务可用。"
+    ],
+    "terminology": [
+      {
+        "term": "Requirement Allocation",
+        "fullName": "Requirement Allocation",
+        "definition": "需求分配要结合架构和依赖路径。"
+      }
+    ],
+    "references": [
+      {
+        "title": "NASA: How to Write a Good Requirement",
+        "url": "https://www.nasa.gov/reference/appendix-c-how-to-write-a-good-requirement/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch18-004"
+    ],
+    "tags": [
+      "Requirement Allocation",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch18-004",
+    "chapterId": "ch18",
+    "subchapterId": "ch18-s1",
+    "knowledgePointIds": [
+      "Verification vs Validation"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Verification vs Validation",
+    "question": "哪项最符合 Verification 与 Validation 的区别？",
+    "options": [
+      {
+        "id": "A",
+        "text": "所有测试通过就无需评价用户场景"
+      },
+      {
+        "id": "B",
+        "text": "验证确认符合规定需求，确认/有效性确认关注满足预期用途与用户需要"
+      },
+      {
+        "id": "C",
+        "text": "两者完全同义，文档可任意互换"
+      },
+      {
+        "id": "D",
+        "text": "Validation 只检查代码缩进"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "中文译名可能依组织不同，建议保留英文避免歧义。需求可被正确实现却未满足真正用户目的，这正需要两类活动互补。",
+    "optionExplanations": {
+      "A": "测试是否覆盖真实场景仍需分析。",
+      "B": "两者可使用不同层级的证据与方法。",
+      "C": "不同问题可能导致需求合规但产品不适用。",
+      "D": "缩进检查无法证明预期用途满足。"
+    },
+    "engineeringContext": "关机在规定时间内完成是合规证据；长期停车是否满足用户电池保障目标还需场景确认。",
+    "commonMistakes": [
+      "以需求测试通过率 100% 替代用户目的满足论证。"
+    ],
+    "terminology": [
+      {
+        "term": "Verification vs Validation",
+        "fullName": "Verification and Validation",
+        "definition": "中文译名可能依组织不同，建议保留英文避免歧义。"
+      }
+    ],
+    "references": [
+      {
+        "title": "NASA Systems Engineering Handbook: Product Realization",
+        "url": "https://www.nasa.gov/reference/5-0-product-realization/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch18-005"
+    ],
+    "tags": [
+      "Verification vs Validation",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch18-005",
+    "chapterId": "ch18",
+    "subchapterId": "ch18-s1",
+    "knowledgePointIds": [
+      "Acceptance Criteria"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Acceptance Criteria",
+    "question": "下列哪条验收准则最可测试？",
+    "options": [
+      {
+        "id": "A",
+        "text": "在给定温度/电压与有效唤醒条件下，事件 A 到服务 B 可用的时间不超过项目值 T"
+      },
+      {
+        "id": "B",
+        "text": "系统尽可能快地启动"
+      },
+      {
+        "id": "C",
+        "text": "表现应当非常稳定"
+      },
+      {
+        "id": "D",
+        "text": "尽量不出现问题"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "验收需明确条件、行为、时间和可观察结果；对于统计性指标还需样本、置信或允许失败规则。T 必须有项目来源，不能随意编造。",
+    "optionExplanations": {
+      "A": "定义了条件、可观测起止点和判据。",
+      "B": "尽可能快没有可重复判定标准。",
+      "C": "缺少工况、指标和统计准则。",
+      "D": "无法区分通过与失败。"
+    },
+    "engineeringContext": "不同团队可按同一准则复现启动时延，避免一方看 UART、一方看 SOME/IP 可用。",
+    "commonMistakes": [
+      "只写一个毫秒值而没有计时起止事件。"
+    ],
+    "terminology": [
+      {
+        "term": "Acceptance Criteria",
+        "fullName": "Acceptance Criteria",
+        "definition": "验收需明确条件、行为、时间和可观察结果；对于统计性指标还需样本、置信或允许失败规则。"
+      }
+    ],
+    "references": [
+      {
+        "title": "NASA: How to Write a Good Requirement",
+        "url": "https://www.nasa.gov/reference/appendix-c-how-to-write-a-good-requirement/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch18-006"
+    ],
+    "tags": [
+      "Acceptance Criteria",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch18-006",
+    "chapterId": "ch18",
+    "subchapterId": "ch18-s1",
+    "knowledgePointIds": [
+      "Atomic Requirement"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Atomic Requirement",
+    "question": "“控制器应记录故障、上传日志并更新界面”最明显的质量问题是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "不能出现任何专业术语"
+      },
+      {
+        "id": "B",
+        "text": "句子越长就越可测"
+      },
+      {
+        "id": "C",
+        "text": "需求必须直接包含全部 C 源码"
+      },
+      {
+        "id": "D",
+        "text": "混合多个可独立验证和分配的义务，宜拆分并维护关联"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "原子性便于状态管理、追溯、变更和验证。拆分后仍要描述共同触发与顺序，不能丢掉行为之间的协调关系。",
+    "optionExplanations": {
+      "A": "术语可以使用，但应定义一致。",
+      "B": "长度不能保证原子性与清晰性。",
+      "C": "需求层不应被不必要实现细节淹没。",
+      "D": "任一行为失败都可能导致难以归责的部分满足。"
+    },
+    "engineeringContext": "日志上传与本地记录可能分配给不同进程，失败条件和离线策略也不同。",
+    "commonMistakes": [
+      "认为一句话只要只有一个“应”就是原子需求。"
+    ],
+    "terminology": [
+      {
+        "term": "Atomic Requirement",
+        "fullName": "Atomic Requirement",
+        "definition": "原子性便于状态管理、追溯、变更和验证。"
+      }
+    ],
+    "references": [
+      {
+        "title": "NASA: How to Write a Good Requirement",
+        "url": "https://www.nasa.gov/reference/appendix-c-how-to-write-a-good-requirement/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch18-007"
+    ],
+    "tags": [
+      "Atomic Requirement",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch18-007",
+    "chapterId": "ch18",
+    "subchapterId": "ch18-s1",
+    "knowledgePointIds": [
+      "Shall / Should / May"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Shall / Should / May",
+    "question": "项目约定 Shall=强制、Should=建议、May=允许。要表达强制行为，哪种写法合适？",
+    "options": [
+      {
+        "id": "A",
+        "text": "任意互换三者以避免重复"
+      },
+      {
+        "id": "B",
+        "text": "只用“最好可以”表达关键安全行为"
+      },
+      {
+        "id": "C",
+        "text": "使用 Shall 并提供明确可验证行为"
+      },
+      {
+        "id": "D",
+        "text": "使用 May 却按强制条件验收"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "自然语言关键词需先在文档规则中定义。单个 Shall 不能弥补缺少条件、行为和判据，且引用外部规范时应遵循其自身用语。",
+    "optionExplanations": {
+      "A": "会破坏规范性含义。",
+      "B": "无法形成清晰强制义务。",
+      "C": "关键词应遵循本项目规范并保持一致。",
+      "D": "允许行为与强制验收冲突。"
+    },
+    "engineeringContext": "供应商接口规范中应避免将建议项误记为量产必须项。",
+    "commonMistakes": [
+      "以英文关键词替代需求质量审查。"
+    ],
+    "terminology": [
+      {
+        "term": "Shall / Should / May",
+        "fullName": "Normative Requirement Keywords",
+        "definition": "自然语言关键词需先在文档规则中定义。"
+      }
+    ],
+    "references": [
+      {
+        "title": "NASA: How to Write a Good Requirement",
+        "url": "https://www.nasa.gov/reference/appendix-c-how-to-write-a-good-requirement/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch18-008"
+    ],
+    "tags": [
+      "Shall / Should / May",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch18-008",
+    "chapterId": "ch18",
+    "subchapterId": "ch18-s1",
+    "knowledgePointIds": [
+      "Traceability"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Traceability",
+    "question": "双向追溯最重要的价值是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "要求所有文档复制同一段文字"
+      },
+      {
+        "id": "B",
+        "text": "能从来源查实现/验证，也能反查下游工作为何存在"
+      },
+      {
+        "id": "C",
+        "text": "只统计链接总数量"
+      },
+      {
+        "id": "D",
+        "text": "可取代内容一致性评审"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "有效追溯要有稳定标识、关系语义和版本，并检查上下游一致性。单纯“有链接”不能证明需求已被实现或充分验证。",
+    "optionExplanations": {
+      "A": "复制易漂移，不是追溯本身。",
+      "B": "有助于覆盖和变更影响分析。",
+      "C": "链接多不表示语义正确。",
+      "D": "存在链接仍可能连接了错误版本或无关内容。"
+    },
+    "engineeringContext": "客户修改唤醒过滤条件时，可沿链找到 FSI 状态机、配置和回归用例。",
+    "commonMistakes": [
+      "通过链接数量 KPI 认定覆盖率已充分。"
+    ],
+    "terminology": [
+      {
+        "term": "Traceability",
+        "fullName": "Bidirectional Traceability",
+        "definition": "有效追溯要有稳定标识、关系语义和版本，并检查上下游一致性。"
+      }
+    ],
+    "references": [
+      {
+        "title": "NASA: How to Write a Good Requirement",
+        "url": "https://www.nasa.gov/reference/appendix-c-how-to-write-a-good-requirement/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch18-009"
+    ],
+    "tags": [
+      "Traceability",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch18-009",
+    "chapterId": "ch18",
+    "subchapterId": "ch18-s1",
+    "knowledgePointIds": [
+      "Interface Requirement"
+    ],
+    "type": "single",
+    "difficulty": 3,
+    "title": "Interface Requirement",
+    "question": "跨 ECU 的 Shutdown Request / ACK 接口，最需要补充哪类约定？",
+    "options": [
+      {
+        "id": "A",
+        "text": "消息语义、有效性、时序、超时、重试及异常状态责任"
+      },
+      {
+        "id": "B",
+        "text": "只给变量名字即可"
+      },
+      {
+        "id": "C",
+        "text": "仅规定报文颜色"
+      },
+      {
+        "id": "D",
+        "text": "假设永不丢包，因此不写超时"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "接口需求应覆盖数据格式与语义、交互状态和异常处理。ACK 需说明确认“已收到”“已完成准备”还是“已关机”，否则会产生危险时序。",
+    "optionExplanations": {
+      "A": "接口双方需要一致合同。",
+      "B": "命名无法定义交互行为。",
+      "C": "这与协议语义无关。",
+      "D": "真实集成需明确定义故障和缺失情况。"
+    },
+    "engineeringContext": "AP ACK 如果只代表收到请求，FSI 不能据此立即切电。",
+    "commonMistakes": [
+      "双方都使用 ACK 一词就认定理解一致。"
+    ],
+    "terminology": [
+      {
+        "term": "Interface Requirement",
+        "fullName": "Interface Requirement",
+        "definition": "接口需求应覆盖数据格式与语义、交互状态和异常处理。"
+      }
+    ],
+    "references": [
+      {
+        "title": "NASA: How to Write a Good Requirement",
+        "url": "https://www.nasa.gov/reference/appendix-c-how-to-write-a-good-requirement/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch18-010"
+    ],
+    "tags": [
+      "Interface Requirement",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch18-010",
+    "chapterId": "ch18",
+    "subchapterId": "ch18-s2",
+    "knowledgePointIds": [
+      "Guard vs Event"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Guard vs Event",
+    "question": "状态机中 Event 与 Guard 的区别，哪个最准确？",
+    "options": [
+      {
+        "id": "A",
+        "text": "Guard 就是输出动作"
+      },
+      {
+        "id": "B",
+        "text": "Event 必须每秒发生一次"
+      },
+      {
+        "id": "C",
+        "text": "只要 Guard 为真就不需要定义任何调度/触发语义"
+      },
+      {
+        "id": "D",
+        "text": "Event 触发转换评估，Guard 是转换允许发生的条件"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "例如“收到 SleepRequest”是事件，“没有活跃刷写且电压有效”是 guard，“发送 Ready”是动作。须定义并发事件优先级和 guard 采样时刻。",
+    "optionExplanations": {
+      "A": "条件与副作用不应混淆。",
+      "B": "事件也可以异步触发。",
+      "C": "不同执行模型有不同转换评估时机，需要明确。",
+      "D": "两者需要与动作和状态一起定义。"
+    },
+    "engineeringContext": "电源状态机评审应把请求到达与允许入睡条件分开。",
+    "commonMistakes": [
+      "用一个布尔变量同时表示请求、许可和完成。"
+    ],
+    "terminology": [
+      {
+        "term": "Guard vs Event",
+        "fullName": "Guard Condition and Event",
+        "definition": "例如“收到 SleepRequest”是事件，“没有活跃刷写且电压有效”是 guard，“发送 Ready”是动作。"
+      }
+    ],
+    "references": [
+      {
+        "title": "NASA: How to Write a Good Requirement",
+        "url": "https://www.nasa.gov/reference/appendix-c-how-to-write-a-good-requirement/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch18-011"
+    ],
+    "tags": [
+      "Guard vs Event",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch18-011",
+    "chapterId": "ch18",
+    "subchapterId": "ch18-s2",
+    "knowledgePointIds": [
+      "Architecture Views"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Architecture Views",
+    "question": "功能、逻辑、物理架构视图的主要区别是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "物理架构只能画软件函数"
+      },
+      {
+        "id": "B",
+        "text": "功能架构必须先指定全部芯片型号"
+      },
+      {
+        "id": "C",
+        "text": "分别侧重功能职责、逻辑组织/交互、实际部署和物理连接"
+      },
+      {
+        "id": "D",
+        "text": "三者只是同一图片换颜色"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "多视图帮助分离问题关注点，并通过分配关系连接。架构理解需同时看到数据、控制、资源与部署，而不是只背模块名称。",
+    "optionExplanations": {
+      "A": "它还包括硬件、网络和部署。",
+      "B": "功能责任可以先于具体平台选择分析。",
+      "C": "视图应相互映射且一致。",
+      "D": "不同关注点用于不同分析和决策。"
+    },
+    "engineeringContext": "“健康监督”是功能；监督服务/组件是逻辑组织；外部 MCU/安全岛是可能物理分配。",
+    "commonMistakes": [
+      "看到芯片框图就认定所有软件功能边界已清楚。"
+    ],
+    "terminology": [
+      {
+        "term": "Architecture Views",
+        "fullName": "Functional, Logical and Physical Architecture",
+        "definition": "多视图帮助分离问题关注点，并通过分配关系连接。"
+      }
+    ],
+    "references": [
+      {
+        "title": "NASA: How to Write a Good Requirement",
+        "url": "https://www.nasa.gov/reference/appendix-c-how-to-write-a-good-requirement/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch18-012"
+    ],
+    "tags": [
+      "Architecture Views",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch18-012",
+    "chapterId": "ch18",
+    "subchapterId": "ch18-s2",
+    "knowledgePointIds": [
+      "Baseline Gap Analysis"
+    ],
+    "type": "multiple",
+    "difficulty": 3,
+    "title": "Baseline Gap Analysis",
+    "question": "复用既有电源管理基线时，合理的 Gap Analysis 应包含哪些内容？（多选）",
+    "options": [
+      {
+        "id": "A",
+        "text": "默认旧项目测试通过便满足所有新项目"
+      },
+      {
+        "id": "B",
+        "text": "逐项映射新客户要求与已有能力并记录匹配证据"
+      },
+      {
+        "id": "C",
+        "text": "分析平台、接口、时序和异常场景差异以及影响"
+      },
+      {
+        "id": "D",
+        "text": "只比较文档标题是否相同"
+      }
+    ],
+    "correctAnswers": [
+      "B",
+      "C"
+    ],
+    "explanation": "差距分析需分类已满足、部分满足、新增、冲突和待澄清，并记录设计/测试/配置影响。复用必须有适用性证据。",
+    "optionExplanations": {
+      "A": "适用条件和配置可能变化。",
+      "B": "需知道已有行为是否真正满足新语义。",
+      "C": "表面相同的名称可能有不同边界条件。",
+      "D": "标题相同无法证明语义一致。"
+    },
+    "engineeringContext": "两个项目都写 Sleep，前者关闭 AP 后保留 SRAM，后者完全断电，接口和恢复能力不同。",
+    "commonMistakes": [
+      "以词面搜索结果代替行为语义对比。"
+    ],
+    "terminology": [
+      {
+        "term": "Baseline Gap Analysis",
+        "fullName": "Baseline Gap Analysis",
+        "definition": "差距分析需分类已满足、部分满足、新增、冲突和待澄清，并记录设计/测试/配置影响。"
+      }
+    ],
+    "references": [
+      {
+        "title": "NASA: How to Write a Good Requirement",
+        "url": "https://www.nasa.gov/reference/appendix-c-how-to-write-a-good-requirement/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch18-013"
+    ],
+    "tags": [
+      "Baseline Gap Analysis",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch18-013",
+    "chapterId": "ch18",
+    "subchapterId": "ch18-s2",
+    "knowledgePointIds": [
+      "Requirement Review Evidence"
+    ],
+    "type": "multiple",
+    "difficulty": 3,
+    "title": "Requirement Review Evidence",
+    "question": "一条“所有报文都应及时处理”需求，评审时哪些问题应优先澄清？（多选）",
+    "options": [
+      {
+        "id": "A",
+        "text": "“所有”覆盖哪些报文、工况和负载？"
+      },
+      {
+        "id": "B",
+        "text": "“及时”的期限、起止点和超载行为是什么？"
+      },
+      {
+        "id": "C",
+        "text": "先选一个好看的流程图配色即可"
+      },
+      {
+        "id": "D",
+        "text": "只要实现者理解就不必记录"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "B"
+    ],
+    "explanation": "量词与模糊形容词常掩盖需求边界。评审应以用例、资源和风险为依据澄清，而非由测试团队自行猜测。",
+    "optionExplanations": {
+      "A": "范围不清会导致不可实现或测试遗漏。",
+      "B": "时序与异常行为需可测。",
+      "C": "视觉样式不能解决语义缺口。",
+      "D": "团队间需要共同可追踪的合同。"
+    },
+    "engineeringContext": "总线洪泛时不可能保证无限负载无延迟，必须定义可接受输入和服务策略。",
+    "commonMistakes": [
+      "把未声明的输入限制留在实现者口头知识中。"
+    ],
+    "terminology": [
+      {
+        "term": "Requirement Review Evidence",
+        "fullName": "Requirement Review Evidence",
+        "definition": "量词与模糊形容词常掩盖需求边界。"
+      }
+    ],
+    "references": [
+      {
+        "title": "NASA: How to Write a Good Requirement",
+        "url": "https://www.nasa.gov/reference/appendix-c-how-to-write-a-good-requirement/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch18-014"
+    ],
+    "tags": [
+      "Requirement Review Evidence",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch18-014",
+    "chapterId": "ch18",
+    "subchapterId": "ch18-s2",
+    "knowledgePointIds": [
+      "Timing Allocation"
+    ],
+    "type": "calculation",
+    "difficulty": 3,
+    "title": "Timing Allocation",
+    "question": "教学串行启动链目标 600 ms。电源 80 ms、Bootloader 140 ms、OS 220 ms，保留 40 ms 裕量。应用初始化最多分配多少 ms？",
+    "options": [],
+    "correctAnswers": [
+      "120"
+    ],
+    "explanation": "600−80−140−220−40=120 ms。假设四段完全串行；真实系统应画依赖图识别并行与关键路径，不能直接叠加不在同一路径的时间。",
+    "optionExplanations": {},
+    "engineeringContext": "用于客户启动时间需求初步分解，需要之后以平台实测迭代。",
+    "commonMistakes": [
+      "忘记保留裕量或把并行阶段重复计时。"
+    ],
+    "terminology": [
+      {
+        "term": "Timing Allocation",
+        "fullName": "Timing Budget Allocation",
+        "definition": "600−80−140−220−40=120 ms。"
+      }
+    ],
+    "references": [
+      {
+        "title": "NASA: How to Write a Good Requirement",
+        "url": "https://www.nasa.gov/reference/appendix-c-how-to-write-a-good-requirement/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch18-015"
+    ],
+    "tags": [
+      "Timing Allocation",
+      "ADCU",
+      "教学假设"
+    ],
+    "estimatedTime": 180,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "numericAnswer": 120,
+    "tolerance": 0.001,
+    "calculationFormula": "T_app = T_total - T_power - T_boot - T_OS - T_margin"
+  },
+  {
+    "id": "ch18-015",
+    "chapterId": "ch18",
+    "subchapterId": "ch18-s2",
+    "knowledgePointIds": [
+      "Requirement Coverage"
+    ],
+    "type": "calculation",
+    "difficulty": 3,
+    "title": "Requirement Coverage",
+    "question": "教学统计：80 条适用需求，60 条有已通过且有效的验证证据，另 10 条只有未执行用例。已验证覆盖率是多少百分数？",
+    "options": [],
+    "correctAnswers": [
+      "75"
+    ],
+    "explanation": "60/80×100%=75%。有用例但尚未执行/通过不算已有通过证据；分母为适用需求，不应随意删除困难需求来提高比例。",
+    "optionExplanations": {},
+    "engineeringContext": "项目报告需区分用例设计覆盖、执行覆盖与通过覆盖。",
+    "commonMistakes": [
+      "把存在用例链接的需求全算作已验证。"
+    ],
+    "terminology": [
+      {
+        "term": "Requirement Coverage",
+        "fullName": "Requirements Verification Coverage",
+        "definition": "60/80×100%=75%。"
+      }
+    ],
+    "references": [
+      {
+        "title": "NASA Systems Engineering Handbook: Product Realization",
+        "url": "https://www.nasa.gov/reference/5-0-product-realization/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch18-016"
+    ],
+    "tags": [
+      "Requirement Coverage",
+      "ADCU",
+      "教学假设"
+    ],
+    "estimatedTime": 180,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "numericAnswer": 75,
+    "tolerance": 0.001,
+    "calculationFormula": "coverage = verified_applicable_requirements / applicable_requirements × 100%"
+  },
+  {
+    "id": "ch18-016",
+    "chapterId": "ch18",
+    "subchapterId": "ch18-s2",
+    "knowledgePointIds": [
+      "Shutdown Requirement Rewrite"
+    ],
+    "type": "requirement",
+    "difficulty": 3,
+    "title": "Shutdown Requirement Rewrite",
+    "question": "改写教学需求：“KL15 关了之后快点关机，必要时别关。”无需提供行业通用数值。",
+    "options": [],
+    "correctAnswers": [
+      "应定义 KL15 来源/有效性与去抖、适用初始状态、触发边沿、进入关机准备的时限、允许阻止关机的条件/优先级/最长时限、Ready/ACK 语义、数据保存及超时强制策略；将每项行为拆分成可验证需求并关联场景。"
+    ],
+    "explanation": "应定义 KL15 来源/有效性与去抖、适用初始状态、触发边沿、进入关机准备的时限、允许阻止关机的条件/优先级/最长时限、Ready/ACK 语义、数据保存及超时强制策略；将每项行为拆分成可验证需求并关联场景。",
+    "optionExplanations": {},
+    "engineeringContext": "OTA、诊断和热保护可能同时影响关机决策，需要显式优先级。",
+    "commonMistakes": [
+      "保留“必要时”由开发自由解释。"
+    ],
+    "terminology": [
+      {
+        "term": "Shutdown Requirement Rewrite",
+        "fullName": "Shutdown Requirement Rewrite",
+        "definition": "应定义 KL15 来源/有效性与去抖、适用初始状态、触发边沿、进入关机准备的时限、允许阻止关机的条件/优先级/最长时限、Ready/ACK 语义、数据保存及超时强制策略；将每项行为拆分成可验证需求并关联场景。"
+      }
+    ],
+    "references": [
+      {
+        "title": "NASA: How to Write a Good Requirement",
+        "url": "https://www.nasa.gov/reference/appendix-c-how-to-write-a-good-requirement/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch18-017"
+    ],
+    "tags": [
+      "Shutdown Requirement Rewrite",
+      "ADCU",
+      "教学假设"
+    ],
+    "estimatedTime": 180,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "明确触发和前置状态",
+      "列出抑制条件与时限",
+      "定义接口及异常"
+    ]
+  },
+  {
+    "id": "ch18-017",
+    "chapterId": "ch18",
+    "subchapterId": "ch18-s2",
+    "knowledgePointIds": [
+      "Customer Clarification"
+    ],
+    "type": "scenario",
+    "difficulty": 4,
+    "title": "Customer Clarification",
+    "question": "客户要求“唤醒后 100 ms 内在线”。你需要澄清哪些问题才可估算差距？100 ms 是客户教学示例。",
+    "options": [],
+    "correctAnswers": [
+      "澄清唤醒源、起点是否为电气边沿/验证完成，在线是 Link Up、IP 可用、诊断可连还是应用服务可用；给定温压、休眠深度、软件基线、网络依赖及统计/最坏判据；明确失败反应。再与现有链路实测比较。"
+    ],
+    "explanation": "澄清唤醒源、起点是否为电气边沿/验证完成，在线是 Link Up、IP 可用、诊断可连还是应用服务可用；给定温压、休眠深度、软件基线、网络依赖及统计/最坏判据；明确失败反应。再与现有链路实测比较。",
+    "optionExplanations": {},
+    "engineeringContext": "以太网 Link Up 与 SOME/IP 服务可用之间可能仍有明显时间差。",
+    "commonMistakes": [
+      "用台架 ping 通时间回答所有“在线”需求。"
+    ],
+    "terminology": [
+      {
+        "term": "Customer Clarification",
+        "fullName": "Customer Requirements Clarification",
+        "definition": "澄清唤醒源、起点是否为电气边沿/验证完成，在线是 Link Up、IP 可用、诊断可连还是应用服务可用；给定温压、休眠深度、软件基线、网络依赖及统计/最坏判据；明确失败反应。"
+      }
+    ],
+    "references": [
+      {
+        "title": "NASA: How to Write a Good Requirement",
+        "url": "https://www.nasa.gov/reference/appendix-c-how-to-write-a-good-requirement/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch18-018"
+    ],
+    "tags": [
+      "Customer Clarification",
+      "ADCU",
+      "教学假设"
+    ],
+    "estimatedTime": 180,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "定义在线层级和时间边界",
+      "覆盖工况/状态",
+      "建立基线与判据"
+    ]
+  },
+  {
+    "id": "ch18-018",
+    "chapterId": "ch18",
+    "subchapterId": "ch18-s3",
+    "knowledgePointIds": [
+      "Change Impact"
+    ],
+    "type": "scenario",
+    "difficulty": 4,
+    "title": "Change Impact",
+    "question": "客户将 CAN 唤醒验证从“任意活动”改为“指定有效帧”。列出可能受影响的系统元素与测试。",
+    "options": [],
+    "correctAnswers": [
+      "需查收发器能力/PN 配置、控制器低功耗可用性、FSI/MCU 唤醒验证、AP 上电策略、通信矩阵及状态机；补测无效/非目标帧、噪声、丢帧、启动时间、暗电流和异常恢复。沿追溯链检查硬件是否支持，不能仅改一个过滤 ID。"
+    ],
+    "explanation": "需查收发器能力/PN 配置、控制器低功耗可用性、FSI/MCU 唤醒验证、AP 上电策略、通信矩阵及状态机；补测无效/非目标帧、噪声、丢帧、启动时间、暗电流和异常恢复。沿追溯链检查硬件是否支持，不能仅改一个过滤 ID。",
+    "optionExplanations": {},
+    "engineeringContext": "深睡状态下 AP 不运行，过滤位置与时序可能迫使架构变化。",
+    "commonMistakes": [
+      "假设休眠时所有正常接收过滤器仍可用。"
+    ],
+    "terminology": [
+      {
+        "term": "Change Impact",
+        "fullName": "Change Impact Analysis",
+        "definition": "需查收发器能力/PN 配置、控制器低功耗可用性、FSI/MCU 唤醒验证、AP 上电策略、通信矩阵及状态机；补测无效/非目标帧、噪声、丢帧、启动时间、暗电流和异常恢复。"
+      }
+    ],
+    "references": [
+      {
+        "title": "NASA: How to Write a Good Requirement",
+        "url": "https://www.nasa.gov/reference/appendix-c-how-to-write-a-good-requirement/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch18-019"
+    ],
+    "tags": [
+      "Change Impact",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 180,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "覆盖硬件能力和软件分配",
+      "覆盖负面及低功耗测试",
+      "利用追溯与能力证据"
+    ]
+  },
+  {
+    "id": "ch18-019",
+    "chapterId": "ch18",
+    "subchapterId": "ch18-s3",
+    "knowledgePointIds": [
+      "Conflicting Requirements"
+    ],
+    "type": "requirement",
+    "difficulty": 4,
+    "title": "Conflicting Requirements",
+    "question": "需求 A：“关机后不得发送任何帧”；需求 B：“关机后必须周期报告健康状态”。如何处理？",
+    "options": [],
+    "correctAnswers": [
+      "先确认“关机”的边界和状态定义、帧范围及报告通道是否相同，建立同一状态/条件下是否矛盾的证据。若确实冲突，提交澄清/变更并定义优先级或不同子状态，更新架构、追溯及测试，不能由实现静默选择一条。"
+    ],
+    "explanation": "先确认“关机”的边界和状态定义、帧范围及报告通道是否相同，建立同一状态/条件下是否矛盾的证据。若确实冲突，提交澄清/变更并定义优先级或不同子状态，更新架构、追溯及测试，不能由实现静默选择一条。",
+    "optionExplanations": {},
+    "engineeringContext": "项目中 Sleep、Shutdown、Off 常被不同团队混用。",
+    "commonMistakes": [
+      "凭需求顺序或发布时间自行猜哪条覆盖哪条。"
+    ],
+    "terminology": [
+      {
+        "term": "Conflicting Requirements",
+        "fullName": "Conflicting Requirements",
+        "definition": "先确认“关机”的边界和状态定义、帧范围及报告通道是否相同，建立同一状态/条件下是否矛盾的证据。"
+      }
+    ],
+    "references": [
+      {
+        "title": "NASA: How to Write a Good Requirement",
+        "url": "https://www.nasa.gov/reference/appendix-c-how-to-write-a-good-requirement/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch18-020"
+    ],
+    "tags": [
+      "Conflicting Requirements",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 180,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "统一术语和条件",
+      "记录冲突并澄清",
+      "更新下游及验收"
+    ]
+  },
+  {
+    "id": "ch18-020",
+    "chapterId": "ch18",
+    "subchapterId": "ch18-s3",
+    "knowledgePointIds": [
+      "ICD"
+    ],
+    "type": "short",
+    "difficulty": 3,
+    "title": "ICD",
+    "question": "AP 与 FSI 共享内存的温度消息 ICD 至少应说明哪些信息？",
+    "options": [],
+    "correctAnswers": [
+      "消息布局/字段类型、字节序、单位与缩放、有效范围/无效值、版本、发布周期与新鲜度、原子性/同步和缓存一致性、初始化/重启行为、错误检测与超时反应。物理地址或 struct 定义只是其中一部分。"
+    ],
+    "explanation": "消息布局/字段类型、字节序、单位与缩放、有效范围/无效值、版本、发布周期与新鲜度、原子性/同步和缓存一致性、初始化/重启行为、错误检测与超时反应。物理地址或 struct 定义只是其中一部分。",
+    "optionExplanations": {},
+    "engineeringContext": "结构体两端编译器 padding 或缓存处理不一致会让看似相同接口失效。",
+    "commonMistakes": [
+      "只共享 C 头文件就认定接口合同完备。"
+    ],
+    "terminology": [
+      {
+        "term": "ICD",
+        "fullName": "Interface Control Document",
+        "definition": "消息布局/字段类型、字节序、单位与缩放、有效范围/无效值、版本、发布周期与新鲜度、原子性/同步和缓存一致性、初始化/重启行为、错误检测与超时反应。"
+      }
+    ],
+    "references": [
+      {
+        "title": "NASA: How to Write a Good Requirement",
+        "url": "https://www.nasa.gov/reference/appendix-c-how-to-write-a-good-requirement/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch18-021"
+    ],
+    "tags": [
+      "ICD",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 180,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "数据语义完整",
+      "同步/一致性",
+      "生命周期和错误处理"
+    ]
+  },
+  {
+    "id": "ch18-021",
+    "chapterId": "ch18",
+    "subchapterId": "ch18-s3",
+    "knowledgePointIds": [
+      "Timing Measurement Semantics"
+    ],
+    "type": "requirement",
+    "difficulty": 3,
+    "title": "Timing Measurement Semantics",
+    "question": "需求写“收到报文后 20 ms 内处理”。指出至少四个计时语义问题。20 ms 仅为教学项目值。",
+    "options": [],
+    "correctAnswers": [
+      "收到是 PHY、驱动、协议栈还是应用入队？处理完成是解析、状态提交还是对外输出？使用哪个时钟、如何跨域对齐？是否包括排队/调度、重传、去抖？哪些负载工况及边界输入适用？应将可观测事件和测量误差写入验收设计。"
+    ],
+    "explanation": "收到是 PHY、驱动、协议栈还是应用入队？处理完成是解析、状态提交还是对外输出？使用哪个时钟、如何跨域对齐？是否包括排队/调度、重传、去抖？哪些负载工况及边界输入适用？应将可观测事件和测量误差写入验收设计。",
+    "optionExplanations": {},
+    "engineeringContext": "只测函数 CPU 执行时间会漏掉上游排队延迟。",
+    "commonMistakes": [
+      "把平均处理耗时当作端到端上限。"
+    ],
+    "terminology": [
+      {
+        "term": "Timing Measurement Semantics",
+        "fullName": "Timing Measurement Semantics",
+        "definition": "收到是 PHY、驱动、协议栈还是应用入队？处理完成是解析、状态提交还是对外输出？使用哪个时钟、如何跨域对齐？是否包括排队/调度、重传、去抖？哪些负载工况及边界输入适用？应将可观测事件和测量误差写入验收设计。"
+      }
+    ],
+    "references": [
+      {
+        "title": "NASA: How to Write a Good Requirement",
+        "url": "https://www.nasa.gov/reference/appendix-c-how-to-write-a-good-requirement/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch18-022"
+    ],
+    "tags": [
+      "Timing Measurement Semantics",
+      "ADCU",
+      "教学假设"
+    ],
+    "estimatedTime": 180,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "定义起止事件",
+      "定义时基/误差",
+      "定义负载和处理范围"
+    ]
+  },
+  {
+    "id": "ch18-022",
+    "chapterId": "ch18",
+    "subchapterId": "ch18-s3",
+    "knowledgePointIds": [
+      "Derived Requirement"
+    ],
+    "type": "short",
+    "difficulty": 3,
+    "title": "Derived Requirement",
+    "question": "为什么架构设计中产生的派生需求不能只有下游实现、没有来源/理由记录？",
+    "options": [],
+    "correctAnswers": [
+      "派生需求可能来自预算、接口、技术限制或安全措施，应记录父目标/架构决策、推导理由、假设和审批/评审关系。否则无法判断必要性、变更影响和上层冲突，也可能引入未经客户了解的新约束。"
+    ],
+    "explanation": "派生需求可能来自预算、接口、技术限制或安全措施，应记录父目标/架构决策、推导理由、假设和审批/评审关系。否则无法判断必要性、变更影响和上层冲突，也可能引入未经客户了解的新约束。",
+    "optionExplanations": {},
+    "engineeringContext": "为满足关机总时间而引入 AP ACK 上限，需要能追溯到预算及超时策略。",
+    "commonMistakes": [
+      "没有客户原句就认为派生需求无需管理。"
+    ],
+    "terminology": [
+      {
+        "term": "Derived Requirement",
+        "fullName": "Derived Requirement",
+        "definition": "派生需求可能来自预算、接口、技术限制或安全措施，应记录父目标/架构决策、推导理由、假设和审批/评审关系。"
+      }
+    ],
+    "references": [
+      {
+        "title": "NASA: How to Write a Good Requirement",
+        "url": "https://www.nasa.gov/reference/appendix-c-how-to-write-a-good-requirement/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch18-023"
+    ],
+    "tags": [
+      "Derived Requirement",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 180,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "说明派生来源",
+      "保留理由/假设",
+      "覆盖一致性和影响"
+    ]
+  },
+  {
+    "id": "ch18-023",
+    "chapterId": "ch18",
+    "subchapterId": "ch18-s3",
+    "knowledgePointIds": [
+      "State Machine Completeness"
+    ],
+    "type": "requirement",
+    "difficulty": 4,
+    "title": "State Machine Completeness",
+    "question": "一个电源状态机只画正常 Boot→Active→Sleep 三条箭头，评审应补充哪些内容？",
+    "options": [],
+    "correctAnswers": [
+      "补初始状态、事件/guard/动作、并发优先级、超时、取消/反向请求、无效输入、掉电和复位、重复请求、唤醒失败及安全反应。各状态输出与不变量应明确，并用场景/转换覆盖检查不可达、死锁和冲突。"
+    ],
+    "explanation": "补初始状态、事件/guard/动作、并发优先级、超时、取消/反向请求、无效输入、掉电和复位、重复请求、唤醒失败及安全反应。各状态输出与不变量应明确，并用场景/转换覆盖检查不可达、死锁和冲突。",
+    "optionExplanations": {},
+    "engineeringContext": "关机期间新唤醒、刷写抑制与低压复位常是系统集成缺陷来源。",
+    "commonMistakes": [
+      "把图上有所有状态名当作行为已经完整。"
+    ],
+    "terminology": [
+      {
+        "term": "State Machine Completeness",
+        "fullName": "State Machine Completeness",
+        "definition": "补初始状态、事件/guard/动作、并发优先级、超时、取消/反向请求、无效输入、掉电和复位、重复请求、唤醒失败及安全反应。"
+      }
+    ],
+    "references": [
+      {
+        "title": "NASA: How to Write a Good Requirement",
+        "url": "https://www.nasa.gov/reference/appendix-c-how-to-write-a-good-requirement/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch18-024"
+    ],
+    "tags": [
+      "State Machine Completeness",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 180,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "完整转换语义",
+      "异常/竞争场景",
+      "状态不变量和覆盖"
+    ]
+  },
+  {
+    "id": "ch18-024",
+    "chapterId": "ch18",
+    "subchapterId": "ch18-s3",
+    "knowledgePointIds": [
+      "Requirement Reuse Decision"
+    ],
+    "type": "scenario",
+    "difficulty": 4,
+    "title": "Requirement Reuse Decision",
+    "question": "旧基线有 95% 文本相似需求，新需求能否标记完全复用？给出审查准则。",
+    "options": [],
+    "correctAnswers": [
+      "文本相似不足。需比较触发、边界、状态、数值/单位、接口版本、异常行为、平台能力和验证工况，并查实现/配置与证据是否适用。记录完全匹配、配置适配、代码修改或待澄清及理由，保留稳定追溯。"
+    ],
+    "explanation": "文本相似不足。需比较触发、边界、状态、数值/单位、接口版本、异常行为、平台能力和验证工况，并查实现/配置与证据是否适用。记录完全匹配、配置适配、代码修改或待澄清及理由，保留稳定追溯。",
+    "optionExplanations": {},
+    "engineeringContext": "一个“不得”变成“应当”可能只有极少字符差异却反转行为。",
+    "commonMistakes": [
+      "以相似度阈值自动放行全部客户要求。"
+    ],
+    "terminology": [
+      {
+        "term": "Requirement Reuse Decision",
+        "fullName": "Requirement Reuse Decision",
+        "definition": "文本相似不足。"
+      }
+    ],
+    "references": [
+      {
+        "title": "NASA: How to Write a Good Requirement",
+        "url": "https://www.nasa.gov/reference/appendix-c-how-to-write-a-good-requirement/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch18-025"
+    ],
+    "tags": [
+      "Requirement Reuse Decision",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 180,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "语义比较而非文本分数",
+      "实现/证据适用性",
+      "分类并记录理由"
+    ]
+  },
+  {
+    "id": "ch18-025",
+    "chapterId": "ch18",
+    "subchapterId": "ch18-s3",
+    "knowledgePointIds": [
+      "Requirement Validation Review"
+    ],
+    "type": "short",
+    "difficulty": 3,
+    "title": "Requirement Validation Review",
+    "question": "需求已经写得可测，为什么仍可能需要与客户确认其必要性和正确性？",
+    "options": [],
+    "correctAnswers": [
+      "可测只说明能判定是否符合文字，不证明文字代表真实需要；可能错误理解场景、遗漏约束、规定过度实现或与其他目标冲突。需用用例、模型、原型或评审确认需求满足预期用途，再维护决策记录。"
+    ],
+    "explanation": "可测只说明能判定是否符合文字，不证明文字代表真实需要；可能错误理解场景、遗漏约束、规定过度实现或与其他目标冲突。需用用例、模型、原型或评审确认需求满足预期用途，再维护决策记录。",
+    "optionExplanations": {},
+    "engineeringContext": "系统严格满足错误的唤醒定义，仍可能让车辆在停车场耗尽电池。",
+    "commonMistakes": [
+      "把语法质量检查通过当成需求有效性已充分证明。"
+    ],
+    "terminology": [
+      {
+        "term": "Requirement Validation Review",
+        "fullName": "Requirement Validation Review",
+        "definition": "可测只说明能判定是否符合文字，不证明文字代表真实需要；可能错误理解场景、遗漏约束、规定过度实现或与其他目标冲突。"
+      }
+    ],
+    "references": [
+      {
+        "title": "NASA Systems Engineering Handbook: Product Realization",
+        "url": "https://www.nasa.gov/reference/5-0-product-realization/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch18-001"
+    ],
+    "tags": [
+      "Requirement Validation Review",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 180,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "区分可测与正确需要",
+      "列至少两种风险",
+      "用场景/证据确认"
+    ]
+  },
+  {
+    "id": "ch18-026",
+    "chapterId": "ch18",
+    "subchapterId": "ch18-s1",
+    "knowledgePointIds": [
+      "NFR Abbreviation"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "NFR Abbreviation",
+    "question": "NFR 通常展开为何，主要描述哪类内容？",
+    "options": [
+      {
+        "id": "A",
+        "text": "Network Frame Register，报文寄存器"
+      },
+      {
+        "id": "B",
+        "text": "New Firmware Release，仅固件发布名"
+      },
+      {
+        "id": "C",
+        "text": "No Functional Responsibility，无需功能责任"
+      },
+      {
+        "id": "D",
+        "text": "Non-functional Requirement，性能、资源或其他质量特性等方面的要求"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "非功能要求通常约束性能、可靠性、资源等特性；依然需要明确、可验证并分配到相应系统范围。",
+    "optionExplanations": {
+      "A": "这不是系统需求分类中的 NFR。",
+      "B": "发布标识不能替代非功能要求。",
+      "C": "非功能并不表示没有可验证责任。",
+      "D": "非功能要求通常约束性能、可靠性、资源等特性；依然需要明确、可验证并分配到相应系统范围。"
+    },
+    "engineeringContext": "ADCU 的峰值功耗、启动时延和内存上限应有可测条件，不能只列功能清单。",
+    "commonMistakes": [
+      "误把“Network Frame Register，报文寄存器”用于本概念：这不是系统需求分类中的 NFR。"
+    ],
+    "terminology": [
+      {
+        "term": "NFR Abbreviation",
+        "fullName": "Non-functional Requirement",
+        "definition": "非功能要求通常约束性能、可靠性、资源等特性；依然需要明确、可验证并分配到相应系统范围。"
+      }
+    ],
+    "references": [
+      {
+        "title": "NASA Systems Engineering: Writing Good Requirements",
+        "url": "https://www.nasa.gov/reference/appendix-c-how-to-write-a-good-requirement/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch18-027"
+    ],
+    "tags": [
+      "NFR Abbreviation",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch18-027",
+    "chapterId": "ch18",
+    "subchapterId": "ch18-s1",
+    "knowledgePointIds": [
+      "Design Constraint"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Design Constraint",
+    "question": "系统需求中的 Constraint 最接近什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "测试执行后观察到的日志行"
+      },
+      {
+        "id": "B",
+        "text": "开发者可以随时忽略的建议"
+      },
+      {
+        "id": "C",
+        "text": "限制可选方案或实现空间的约束条件"
+      },
+      {
+        "id": "D",
+        "text": "对任意设计都完全不产生限制的口号"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "约束可来自法规、既有平台、接口或资源等，但需说明来源和适用范围，避免无理由固定实现细节。",
+    "optionExplanations": {
+      "A": "观测结果与设计约束是不同对象。",
+      "B": "约束若纳入基线就需要受控满足或变更。",
+      "C": "约束可来自法规、既有平台、接口或资源等，但需说明来源和适用范围，避免无理由固定实现细节。",
+      "D": "没有限制含义就不是有效约束。"
+    },
+    "engineeringContext": "复用固定 SoC 与连接器时，这些边界会限制电源时序和接口选择，应显式记录。",
+    "commonMistakes": [
+      "误把“对任意设计都完全不产生限制的口号”用于本概念：没有限制含义就不是有效约束。"
+    ],
+    "terminology": [
+      {
+        "term": "Design Constraint",
+        "fullName": "Design Constraint",
+        "definition": "约束可来自法规、既有平台、接口或资源等，但需说明来源和适用范围，避免无理由固定实现细节。"
+      }
+    ],
+    "references": [
+      {
+        "title": "NASA Systems Engineering: System Design Processes",
+        "url": "https://www.nasa.gov/reference/4-0-system-design-processes/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch18-028"
+    ],
+    "tags": [
+      "Design Constraint",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch18-028",
+    "chapterId": "ch18",
+    "subchapterId": "ch18-s1",
+    "knowledgePointIds": [
+      "Precondition Meaning"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Precondition Meaning",
+    "question": "需求描述中的 Precondition 一般用于表达什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "代码仓库分支的默认名字"
+      },
+      {
+        "id": "B",
+        "text": "行为被要求执行前需成立的条件"
+      },
+      {
+        "id": "C",
+        "text": "行为执行完成后的结果"
+      },
+      {
+        "id": "D",
+        "text": "任何时刻随机出现的外部事件名称"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "前置条件给出要求适用的起点环境，与触发事件、行为和结果共同限定语义。",
+    "optionExplanations": {
+      "A": "分支名不构成行为前提。",
+      "B": "前置条件给出要求适用的起点环境，与触发事件、行为和结果共同限定语义。",
+      "C": "完成后的状态属于 postcondition 等概念。",
+      "D": "事件与先决条件应区分。"
+    },
+    "engineeringContext": "“在诊断会话已授权且供电有效时收到下载请求”应把已有状态与新到达事件分别表达。",
+    "commonMistakes": [
+      "误把“行为执行完成后的结果”用于本概念：完成后的状态属于 postcondition 等概念。"
+    ],
+    "terminology": [
+      {
+        "term": "Precondition Meaning",
+        "fullName": "Precondition",
+        "definition": "前置条件给出要求适用的起点环境，与触发事件、行为和结果共同限定语义。"
+      }
+    ],
+    "references": [
+      {
+        "title": "NASA Systems Engineering: Writing Good Requirements",
+        "url": "https://www.nasa.gov/reference/appendix-c-how-to-write-a-good-requirement/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch18-029"
+    ],
+    "tags": [
+      "Precondition Meaning",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch18-029",
+    "chapterId": "ch18",
+    "subchapterId": "ch18-s1",
+    "knowledgePointIds": [
+      "Trigger Meaning"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Trigger Meaning",
+    "question": "Trigger 在行为需求中最主要回答哪个问题？",
+    "options": [
+      {
+        "id": "A",
+        "text": "什么事件使该要求规定的行为开始适用或被触发"
+      },
+      {
+        "id": "B",
+        "text": "函数需要使用多少堆内存"
+      },
+      {
+        "id": "C",
+        "text": "该要求由哪位工程师编写"
+      },
+      {
+        "id": "D",
+        "text": "仅给出产品最终发布日期"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "触发应是可辨识事件或条件变化，并与评价时刻、前置状态和可观测行为建立关系。",
+    "optionExplanations": {
+      "A": "触发应是可辨识事件或条件变化，并与评价时刻、前置状态和可观测行为建立关系。",
+      "B": "这是资源约束，不是触发事件。",
+      "C": "作者信息不是运行触发。",
+      "D": "发布日期通常不定义运行行为触发。"
+    },
+    "engineeringContext": "收到 KL15 边沿、诊断命令或唤醒通知都可能是触发，但必须说明接口及去抖后的语义。",
+    "commonMistakes": [
+      "误把“函数需要使用多少堆内存”用于本概念：这是资源约束，不是触发事件。"
+    ],
+    "terminology": [
+      {
+        "term": "Trigger Meaning",
+        "fullName": "Trigger / Triggering Event",
+        "definition": "触发应是可辨识事件或条件变化，并与评价时刻、前置状态和可观测行为建立关系。"
+      }
+    ],
+    "references": [
+      {
+        "title": "NASA Systems Engineering: Writing Good Requirements",
+        "url": "https://www.nasa.gov/reference/appendix-c-how-to-write-a-good-requirement/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch18-030"
+    ],
+    "tags": [
+      "Trigger Meaning",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch18-030",
+    "chapterId": "ch18",
+    "subchapterId": "ch18-s1",
+    "knowledgePointIds": [
+      "FSM Action"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "FSM Action",
+    "question": "状态机 Transition 上的 Action 通常表示什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "仅表示转换许可条件"
+      },
+      {
+        "id": "B",
+        "text": "永远不允许发生的事件"
+      },
+      {
+        "id": "C",
+        "text": "源状态和目标状态必须相同"
+      },
+      {
+        "id": "D",
+        "text": "发生该转换时应执行的行为"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "动作可包括更新变量、发通知或调用接口；应明确动作顺序、错误处理及与状态更新的关系。",
+    "optionExplanations": {
+      "A": "许可条件通常属于 guard。",
+      "B": "动作不是禁止事件列表。",
+      "C": "动作不决定转换是否改变状态。",
+      "D": "动作可包括更新变量、发通知或调用接口；应明确动作顺序、错误处理及与状态更新的关系。"
+    },
+    "engineeringContext": "下电转换中的发送 ShutdownReady、刷写禁用与电源保持释放，不应只画一条无动作说明的线。",
+    "commonMistakes": [
+      "误把“仅表示转换许可条件”用于本概念：许可条件通常属于 guard。"
+    ],
+    "terminology": [
+      {
+        "term": "FSM Action",
+        "fullName": "Finite-state Machine Action",
+        "definition": "动作可包括更新变量、发通知或调用接口；应明确动作顺序、错误处理及与状态更新的关系。"
+      }
+    ],
+    "references": [
+      {
+        "title": "NASA Systems Engineering: System Design Processes",
+        "url": "https://www.nasa.gov/reference/4-0-system-design-processes/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch18-031"
+    ],
+    "tags": [
+      "FSM Action",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch18-031",
+    "chapterId": "ch18",
+    "subchapterId": "ch18-s1",
+    "knowledgePointIds": [
+      "State Transition"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "State Transition",
+    "question": "State Transition 在状态机中描述什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "只要变量改名就完成状态转换"
+      },
+      {
+        "id": "B",
+        "text": "必然要求切断全部电源"
+      },
+      {
+        "id": "C",
+        "text": "在规定事件和条件下从某状态到另一个状态的变化"
+      },
+      {
+        "id": "D",
+        "text": "只表示任意两条日志挨在一起"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "转换需连接状态、触发、guard 和动作；命名不同不能自动证明可达性或正确性。",
+    "optionExplanations": {
+      "A": "名称变动不等于系统行为变动。",
+      "B": "软件状态转换不一定涉及物理断电。",
+      "C": "转换需连接状态、触发、guard 和动作；命名不同不能自动证明可达性或正确性。",
+      "D": "日志顺序未必等于有效状态转换。"
+    },
+    "engineeringContext": "AP 启动完成事件是否允许从 Boot 转 Active，需同时检查安全监督和依赖模块状态。",
+    "commonMistakes": [
+      "误把“只表示任意两条日志挨在一起”用于本概念：日志顺序未必等于有效状态转换。"
+    ],
+    "terminology": [
+      {
+        "term": "State Transition",
+        "fullName": "State Transition",
+        "definition": "转换需连接状态、触发、guard 和动作；命名不同不能自动证明可达性或正确性。"
+      }
+    ],
+    "references": [
+      {
+        "title": "NASA Systems Engineering: System Design Processes",
+        "url": "https://www.nasa.gov/reference/4-0-system-design-processes/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch18-032"
+    ],
+    "tags": [
+      "State Transition",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch18-032",
+    "chapterId": "ch18",
+    "subchapterId": "ch18-s1",
+    "knowledgePointIds": [
+      "State Invariant"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "State Invariant",
+    "question": "状态不变量（State Invariant）主要表达什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "所有状态的标签必须相同"
+      },
+      {
+        "id": "B",
+        "text": "系统处于该状态时始终应满足的约束"
+      },
+      {
+        "id": "C",
+        "text": "只在某次随机采样成立的期望"
+      },
+      {
+        "id": "D",
+        "text": "仅在离开该状态后才成立的条件"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "不变量帮助发现即使转换本身合法、状态内部行为仍不一致的问题，需要定义观测与边界。",
+    "optionExplanations": {
+      "A": "命名规则不等同于行为约束。",
+      "B": "不变量帮助发现即使转换本身合法、状态内部行为仍不一致的问题，需要定义观测与边界。",
+      "C": "不变量应约束整个相关状态期间。",
+      "D": "那不属于该状态期间的不变量。"
+    },
+    "engineeringContext": "例如 Sleep 状态不得持续保持正常通信输出，是可以转成状态相关验证的要求。",
+    "commonMistakes": [
+      "误把“只在某次随机采样成立的期望”用于本概念：不变量应约束整个相关状态期间。"
+    ],
+    "terminology": [
+      {
+        "term": "State Invariant",
+        "fullName": "State Invariant",
+        "definition": "不变量帮助发现即使转换本身合法、状态内部行为仍不一致的问题，需要定义观测与边界。"
+      }
+    ],
+    "references": [
+      {
+        "title": "NASA Systems Engineering: System Design Processes",
+        "url": "https://www.nasa.gov/reference/4-0-system-design-processes/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch18-033"
+    ],
+    "tags": [
+      "State Invariant",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch18-033",
+    "chapterId": "ch18",
+    "subchapterId": "ch18-s1",
+    "knowledgePointIds": [
+      "Use Case Meaning"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Use Case Meaning",
+    "question": "Use Case 更关注哪类系统描述？",
+    "options": [
+      {
+        "id": "A",
+        "text": "参与者为达到目标而与系统交互的行为组织"
+      },
+      {
+        "id": "B",
+        "text": "某个函数的固定机器指令列表"
+      },
+      {
+        "id": "C",
+        "text": "仅是某次测试失败截图"
+      },
+      {
+        "id": "D",
+        "text": "只统计软件包大小"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "用例连接参与者、目标、前后条件及主/异常路径，有助于把客户意图转成可分析的系统交互。",
+    "optionExplanations": {
+      "A": "用例连接参与者、目标、前后条件及主/异常路径，有助于把客户意图转成可分析的系统交互。",
+      "B": "这属于较低层实现描述。",
+      "C": "截图是证据，不能替代用例目标与交互。",
+      "D": "软件大小不是用例交互目标。"
+    },
+    "engineeringContext": "刷写维护用例需要考虑测试仪、网关、目标 ECU 与电源状态，而不仅是 TransferData 函数。",
+    "commonMistakes": [
+      "误把“某个函数的固定机器指令列表”用于本概念：这属于较低层实现描述。"
+    ],
+    "terminology": [
+      {
+        "term": "Use Case Meaning",
+        "fullName": "Use Case",
+        "definition": "用例连接参与者、目标、前后条件及主/异常路径，有助于把客户意图转成可分析的系统交互。"
+      }
+    ],
+    "references": [
+      {
+        "title": "NASA Systems Engineering: System Design Processes",
+        "url": "https://www.nasa.gov/reference/4-0-system-design-processes/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch18-034"
+    ],
+    "tags": [
+      "Use Case Meaning",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch18-034",
+    "chapterId": "ch18",
+    "subchapterId": "ch18-s1",
+    "knowledgePointIds": [
+      "Scenario Meaning"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Scenario Meaning",
+    "question": "在一个 Use Case 下，Scenario 通常表示什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "产品所有需求的无序总和"
+      },
+      {
+        "id": "B",
+        "text": "唯一可能的正常路径且不允许异常"
+      },
+      {
+        "id": "C",
+        "text": "硬件 BOM 的全部料号"
+      },
+      {
+        "id": "D",
+        "text": "在特定条件下的一条具体交互/事件路径"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "场景可实例化正常、异常或边界行为，帮助暴露主流程叙述中未明确的顺序和条件。",
+    "optionExplanations": {
+      "A": "场景强调具体路径和条件。",
+      "B": "场景也可描述异常和恢复分支。",
+      "C": "物料清单不等同于运行交互路径。",
+      "D": "场景可实例化正常、异常或边界行为，帮助暴露主流程叙述中未明确的顺序和条件。"
+    },
+    "engineeringContext": "“刷写过程中 KL15 下降但 PowerHold 仍有效”是一条应单独分析的更新场景。",
+    "commonMistakes": [
+      "误把“产品所有需求的无序总和”用于本概念：场景强调具体路径和条件。"
+    ],
+    "terminology": [
+      {
+        "term": "Scenario Meaning",
+        "fullName": "Scenario",
+        "definition": "场景可实例化正常、异常或边界行为，帮助暴露主流程叙述中未明确的顺序和条件。"
+      }
+    ],
+    "references": [
+      {
+        "title": "NASA Systems Engineering: System Design Processes",
+        "url": "https://www.nasa.gov/reference/4-0-system-design-processes/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch18-035"
+    ],
+    "tags": [
+      "Scenario Meaning",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch18-035",
+    "chapterId": "ch18",
+    "subchapterId": "ch18-s1",
+    "knowledgePointIds": [
+      "Stakeholder Meaning"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Stakeholder Meaning",
+    "question": "系统工程中的 Stakeholder 应如何理解？",
+    "options": [
+      {
+        "id": "A",
+        "text": "只限付费购买芯片的一方"
+      },
+      {
+        "id": "B",
+        "text": "与产品无任何关系的随机进程"
+      },
+      {
+        "id": "C",
+        "text": "对系统有利益、需求或受其影响的相关方"
+      },
+      {
+        "id": "D",
+        "text": "仅限当前源代码作者"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "相关方识别决定需求来源的覆盖范围；只听单一开发角色容易遗漏运维、生产、用户和售后约束。",
+    "optionExplanations": {
+      "A": "供应关系不是唯一相关性。",
+      "B": "需有明确的系统利益或影响关系。",
+      "C": "相关方识别决定需求来源的覆盖范围；只听单一开发角色容易遗漏运维、生产、用户和售后约束。",
+      "D": "驾驶员、客户、维修和制造等也可成为相关方。"
+    },
+    "engineeringContext": "ADCU 售后故障导出功能的需求可能来自维修体系，而不仅来自驾驶功能团队。",
+    "commonMistakes": [
+      "误把“仅限当前源代码作者”用于本概念：驾驶员、客户、维修和制造等也可成为相关方。"
+    ],
+    "terminology": [
+      {
+        "term": "Stakeholder Meaning",
+        "fullName": "Stakeholder",
+        "definition": "相关方识别决定需求来源的覆盖范围；只听单一开发角色容易遗漏运维、生产、用户和售后约束。"
+      }
+    ],
+    "references": [
+      {
+        "title": "NASA Systems Engineering: System Design Processes",
+        "url": "https://www.nasa.gov/reference/4-0-system-design-processes/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch18-036"
+    ],
+    "tags": [
+      "Stakeholder Meaning",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch18-036",
+    "chapterId": "ch18",
+    "subchapterId": "ch18-s1",
+    "knowledgePointIds": [
+      "Requirement Rationale"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Requirement Rationale",
+    "question": "需求记录里的 Rationale 主要回答什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "必须用来隐藏未澄清的假设"
+      },
+      {
+        "id": "B",
+        "text": "为什么需要该要求，以及关键数值或选择的依据"
+      },
+      {
+        "id": "C",
+        "text": "取代应实现的规范性行为文本"
+      },
+      {
+        "id": "D",
+        "text": "只填写代码提交者姓名"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Rationale 支持评审、复用和变更分析，但应与规范性要求分开，使义务与解释均清晰。",
+    "optionExplanations": {
+      "A": "假设应明确，而不是藏在理由中。",
+      "B": "Rationale 支持评审、复用和变更分析，但应与规范性要求分开，使义务与解释均清晰。",
+      "C": "理由说明不能代替明确要求本身。",
+      "D": "作者姓名不能说明要求必要性。"
+    },
+    "engineeringContext": "关机 ACK 截止时间的依据应连接电源保持能力和安全/数据保存预算，避免后续随意照抄。",
+    "commonMistakes": [
+      "误把“取代应实现的规范性行为文本”用于本概念：理由说明不能代替明确要求本身。"
+    ],
+    "terminology": [
+      {
+        "term": "Requirement Rationale",
+        "fullName": "Requirement Rationale",
+        "definition": "Rationale 支持评审、复用和变更分析，但应与规范性要求分开，使义务与解释均清晰。"
+      }
+    ],
+    "references": [
+      {
+        "title": "NASA Systems Engineering: Writing Good Requirements",
+        "url": "https://www.nasa.gov/reference/appendix-c-how-to-write-a-good-requirement/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch18-037"
+    ],
+    "tags": [
+      "Requirement Rationale",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch18-037",
+    "chapterId": "ch18",
+    "subchapterId": "ch18-s1",
+    "knowledgePointIds": [
+      "Engineering Assumption"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Engineering Assumption",
+    "question": "工程需求中的 Assumption 需要如何处理？",
+    "options": [
+      {
+        "id": "A",
+        "text": "明确记录其内容、适用范围和需要确认/验证的责任"
+      },
+      {
+        "id": "B",
+        "text": "只要写为假设就永久不必核实"
+      },
+      {
+        "id": "C",
+        "text": "默认为客户已经正式承诺"
+      },
+      {
+        "id": "D",
+        "text": "让测试人员自行猜测即可"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "假设限制分析和设计结论的适用边界；它应可追踪，并有确认方式或关闭计划。",
+    "optionExplanations": {
+      "A": "假设限制分析和设计结论的适用边界；它应可追踪，并有确认方式或关闭计划。",
+      "B": "关键假设变化会使结论失效，需要追踪。",
+      "C": "未确认的假设不等于客户需求。",
+      "D": "隐含假设会导致结果不一致。"
+    },
+    "engineeringContext": "假设整车下电后仍能供电 2 秒，应由电源接口证据确认，不能只在软件估算中存在。",
+    "commonMistakes": [
+      "误把“只要写为假设就永久不必核实”用于本概念：关键假设变化会使结论失效，需要追踪。"
+    ],
+    "terminology": [
+      {
+        "term": "Engineering Assumption",
+        "fullName": "Engineering Assumption",
+        "definition": "假设限制分析和设计结论的适用边界；它应可追踪，并有确认方式或关闭计划。"
+      }
+    ],
+    "references": [
+      {
+        "title": "NASA Systems Engineering: System Design Processes",
+        "url": "https://www.nasa.gov/reference/4-0-system-design-processes/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch18-038"
+    ],
+    "tags": [
+      "Engineering Assumption",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch18-038",
+    "chapterId": "ch18",
+    "subchapterId": "ch18-s1",
+    "knowledgePointIds": [
+      "TBD and TBR"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "TBD and TBR",
+    "question": "需求中的 TBD/TBR 条目应被当作什么管理？",
+    "options": [
+      {
+        "id": "A",
+        "text": "已最终冻结且无需再评审的参数"
+      },
+      {
+        "id": "B",
+        "text": "任何团队可不留痕迹地任意填写"
+      },
+      {
+        "id": "C",
+        "text": "不可能影响设计和测试的备注"
+      },
+      {
+        "id": "D",
+        "text": "尚需确定或解决的受控开放项，需要责任人与关闭计划"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "TBD 通常表示待确定，TBR 表示待解决；组织应说明其约定与跟踪规则，不能把缩写当成完成标识。",
+    "optionExplanations": {
+      "A": "开放项不等于已确认基线内容。",
+      "B": "参数关闭应受版本与评审控制。",
+      "C": "关键时限或接口 TBD 会影响实现与验收。",
+      "D": "TBD 通常表示待确定，TBR 表示待解决；组织应说明其约定与跟踪规则，不能把缩写当成完成标识。"
+    },
+    "engineeringContext": "刷写断电恢复时限未定时，应评估其对 bootloader、测试台架与客户验收的阻塞影响。",
+    "commonMistakes": [
+      "误把“已最终冻结且无需再评审的参数”用于本概念：开放项不等于已确认基线内容。"
+    ],
+    "terminology": [
+      {
+        "term": "TBD and TBR",
+        "fullName": "To Be Determined and To Be Resolved",
+        "definition": "TBD 通常表示待确定，TBR 表示待解决；组织应说明其约定与跟踪规则，不能把缩写当成完成标识。"
+      }
+    ],
+    "references": [
+      {
+        "title": "NASA Systems Engineering: Writing Good Requirements",
+        "url": "https://www.nasa.gov/reference/appendix-c-how-to-write-a-good-requirement/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch18-039"
+    ],
+    "tags": [
+      "TBD and TBR",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch18-039",
+    "chapterId": "ch18",
+    "subchapterId": "ch18-s1",
+    "knowledgePointIds": [
+      "Requirement Feasibility"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Requirement Feasibility",
+    "question": "评审 Requirement Feasibility 主要检查什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "只要客户提出就自动可实现"
+      },
+      {
+        "id": "B",
+        "text": "测试文件是否使用最新字体"
+      },
+      {
+        "id": "C",
+        "text": "在已知技术、资源、边界和约束下是否能够实现"
+      },
+      {
+        "id": "D",
+        "text": "只看句子是否含 shall"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "可行性要结合架构、时序、功耗、接口和成本等证据；不可行项需澄清或提出可评审权衡。",
+    "optionExplanations": {
+      "A": "客户目标仍需分析可行性与冲突。",
+      "B": "排版与实现可行性无直接关系。",
+      "C": "可行性要结合架构、时序、功耗、接口和成本等证据；不可行项需澄清或提出可评审权衡。",
+      "D": "语法合格不保证物理或资源可实现。"
+    },
+    "engineeringContext": "若电容维持供电时间小于存储最坏写入时间，应先解决约束冲突，不能仅要求软件“更快关机”。",
+    "commonMistakes": [
+      "误把“只看句子是否含 shall”用于本概念：语法合格不保证物理或资源可实现。"
+    ],
+    "terminology": [
+      {
+        "term": "Requirement Feasibility",
+        "fullName": "Requirement Feasibility",
+        "definition": "可行性要结合架构、时序、功耗、接口和成本等证据；不可行项需澄清或提出可评审权衡。"
+      }
+    ],
+    "references": [
+      {
+        "title": "NASA Systems Engineering: System Design Processes",
+        "url": "https://www.nasa.gov/reference/4-0-system-design-processes/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch18-040"
+    ],
+    "tags": [
+      "Requirement Feasibility",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch18-040",
+    "chapterId": "ch18",
+    "subchapterId": "ch18-s2",
+    "knowledgePointIds": [
+      "Negative Requirement Observability"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Negative Requirement Observability",
+    "question": "“ECU 不得发生任何异常”为什么难以作为合格禁止性要求？",
+    "options": [
+      {
+        "id": "A",
+        "text": "改为“应非常正常”就解决了全部问题"
+      },
+      {
+        "id": "B",
+        "text": "禁止对象、条件和可观测判定范围不清，无法形成有界验证"
+      },
+      {
+        "id": "C",
+        "text": "所有带“不”字的要求都天然无效"
+      },
+      {
+        "id": "D",
+        "text": "只要增加三个感叹号就能量化"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "可验证的禁止要求应限定行为、场景和观察窗口，例如在某状态下不得发送指定类别数据。",
+    "optionExplanations": {
+      "A": "换模糊词仍无范围与判定。",
+      "B": "可验证的禁止要求应限定行为、场景和观察窗口，例如在某状态下不得发送指定类别数据。",
+      "C": "禁止性要求可以有效，但必须明确和可验证。",
+      "D": "情绪符号不提供判据。"
+    },
+    "engineeringContext": "停车隐私模式要求停止某类记录时，应明确数据类型、起止点和残留缓存处理。",
+    "commonMistakes": [
+      "误把“所有带“不”字的要求都天然无效”用于本概念：禁止性要求可以有效，但必须明确和可验证。"
+    ],
+    "terminology": [
+      {
+        "term": "Negative Requirement Observability",
+        "fullName": "Observable Prohibition Requirement",
+        "definition": "可验证的禁止要求应限定行为、场景和观察窗口，例如在某状态下不得发送指定类别数据。"
+      }
+    ],
+    "references": [
+      {
+        "title": "NASA Systems Engineering: Writing Good Requirements",
+        "url": "https://www.nasa.gov/reference/appendix-c-how-to-write-a-good-requirement/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch18-041"
+    ],
+    "tags": [
+      "Negative Requirement Observability",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 90,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch18-041",
+    "chapterId": "ch18",
+    "subchapterId": "ch18-s2",
+    "knowledgePointIds": [
+      "Pronoun Ambiguity in Requirements"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Pronoun Ambiguity in Requirements",
+    "question": "“AP 通知 FSI 后，它应在 100 ms 内释放保持信号”中最关键的歧义是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "“它”指代不清，执行责任和信号拥有者无法唯一确定"
+      },
+      {
+        "id": "B",
+        "text": "数值 100 必然不符合汽车行业标准"
+      },
+      {
+        "id": "C",
+        "text": "凡是出现 AP/FSI 的要求都不能测试"
+      },
+      {
+        "id": "D",
+        "text": "中文书写天然不能作为工程需求"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "行为主体应直接命名；还需说明时限起点、信号接口及前置条件。不要让实现方通过代词自行分配责任。",
+    "optionExplanations": {
+      "A": "行为主体应直接命名；还需说明时限起点、信号接口及前置条件。不要让实现方通过代词自行分配责任。",
+      "B": "题目没有给出统一标准值，不能凭数字下结论。",
+      "C": "接口明确后仍可验证。",
+      "D": "语言不是该歧义根因。"
+    },
+    "engineeringContext": "跨 AP/FSI 下电协调尤其需要明确谁发请求、谁确认、谁保持电源及谁最终释放。",
+    "commonMistakes": [
+      "误把“数值 100 必然不符合汽车行业标准”用于本概念：题目没有给出统一标准值，不能凭数字下结论。"
+    ],
+    "terminology": [
+      {
+        "term": "Pronoun Ambiguity in Requirements",
+        "fullName": "Unambiguous Subject Reference",
+        "definition": "行为主体应直接命名；还需说明时限起点、信号接口及前置条件。"
+      }
+    ],
+    "references": [
+      {
+        "title": "NASA Systems Engineering: Writing Good Requirements",
+        "url": "https://www.nasa.gov/reference/appendix-c-how-to-write-a-good-requirement/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch18-042"
+    ],
+    "tags": [
+      "Pronoun Ambiguity in Requirements",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 90,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch18-042",
+    "chapterId": "ch18",
+    "subchapterId": "ch18-s2",
+    "knowledgePointIds": [
+      "Requirement Units and Tolerance"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Requirement Units and Tolerance",
+    "question": "需求只写“温度误差不超过 2”，缺少什么最直接的信息？",
+    "options": [
+      {
+        "id": "A",
+        "text": "文件必须包含芯片品牌水印"
+      },
+      {
+        "id": "B",
+        "text": "任何工程师都应默认单位为 K 且全温适用"
+      },
+      {
+        "id": "C",
+        "text": "只需把 2 改成 2.0"
+      },
+      {
+        "id": "D",
+        "text": "误差量的定义、单位及适用范围/测量条件"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "绝对误差、相对误差和满量程百分比不同；单位、范围与参考测量方法会影响验收结论。",
+    "optionExplanations": {
+      "A": "水印不能补足量纲。",
+      "B": "隐含默认可能不一致，必须明确。",
+      "C": "小数格式不解决误差语义和单位。",
+      "D": "绝对误差、相对误差和满量程百分比不同；单位、范围与参考测量方法会影响验收结论。"
+    },
+    "engineeringContext": "温度传感器精度验证需要说明结温还是环境温度、稳定条件及参考仪器不确定度。",
+    "commonMistakes": [
+      "误把“文件必须包含芯片品牌水印”用于本概念：水印不能补足量纲。"
+    ],
+    "terminology": [
+      {
+        "term": "Requirement Units and Tolerance",
+        "fullName": "Requirement Units and Tolerance",
+        "definition": "绝对误差、相对误差和满量程百分比不同；单位、范围与参考测量方法会影响验收结论。"
+      }
+    ],
+    "references": [
+      {
+        "title": "NASA Systems Engineering: Writing Good Requirements",
+        "url": "https://www.nasa.gov/reference/appendix-c-how-to-write-a-good-requirement/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch18-043"
+    ],
+    "tags": [
+      "Requirement Units and Tolerance",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 90,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch18-043",
+    "chapterId": "ch18",
+    "subchapterId": "ch18-s2",
+    "knowledgePointIds": [
+      "Orphan Requirement"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Orphan Requirement",
+    "question": "需求管理中发现没有上游来源或已记录推导理由的条目，最合理的处理是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "随意关联一个无关客户条目以消除告警"
+      },
+      {
+        "id": "B",
+        "text": "只要代码已经实现就不必解释"
+      },
+      {
+        "id": "C",
+        "text": "检查是否为孤立/漏追踪要求，确认必要性或补充推导依据"
+      },
+      {
+        "id": "D",
+        "text": "立即无条件删除所有这类要求"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "追踪检查应识别遗漏与不必要范围；合理派生要求应有架构或约束依据，而非为使工具变绿建立虚假链接。",
+    "optionExplanations": {
+      "A": "伪造关联破坏追踪质量。",
+      "B": "实现存在不证明要求必要性与来源。",
+      "C": "追踪检查应识别遗漏与不必要范围；合理派生要求应有架构或约束依据，而非为使工具变绿建立虚假链接。",
+      "D": "可能是合理派生要求，只是理由未记录。"
+    },
+    "engineeringContext": "基础软件新增一个启动复位策略时，应说明来源于硬件约束还是安全分析，并追踪相应验证。",
+    "commonMistakes": [
+      "误把“立即无条件删除所有这类要求”用于本概念：可能是合理派生要求，只是理由未记录。"
+    ],
+    "terminology": [
+      {
+        "term": "Orphan Requirement",
+        "fullName": "Orphan Requirement",
+        "definition": "追踪检查应识别遗漏与不必要范围；合理派生要求应有架构或约束依据，而非为使工具变绿建立虚假链接。"
+      }
+    ],
+    "references": [
+      {
+        "title": "NASA Systems Engineering: Writing Good Requirements",
+        "url": "https://www.nasa.gov/reference/appendix-c-how-to-write-a-good-requirement/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch18-044"
+    ],
+    "tags": [
+      "Orphan Requirement",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 90,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch18-044",
+    "chapterId": "ch18",
+    "subchapterId": "ch18-s2",
+    "knowledgePointIds": [
+      "Requirement Validation of Trade-off"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Requirement Validation of Trade-off",
+    "question": "客户同时要求“任何情况下立即断电”和“任何情况下完整写完大文件”，为何应开展澄清和权衡？",
+    "options": [
+      {
+        "id": "A",
+        "text": "测试时避开中断场景就算全部满足"
+      },
+      {
+        "id": "B",
+        "text": "两项绝对要求可能在写入中断等情境发生物理或时序冲突"
+      },
+      {
+        "id": "C",
+        "text": "只要放进不同章节就不会冲突"
+      },
+      {
+        "id": "D",
+        "text": "让不同程序员分别实现即可自动满足"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "应明确适用状态、优先级、最大等待与数据一致性目标，用证据提出可接受边界。",
+    "optionExplanations": {
+      "A": "选择性测试不能消除要求矛盾。",
+      "B": "应明确适用状态、优先级、最大等待与数据一致性目标，用证据提出可接受边界。",
+      "C": "章节位置不改变系统行为。",
+      "D": "独立实现不能解决资源与时序冲突。"
+    },
+    "engineeringContext": "异常下电需在供电保持能力、数据原子性与保护动作之间形成客户批准的可测契约。",
+    "commonMistakes": [
+      "误把“只要放进不同章节就不会冲突”用于本概念：章节位置不改变系统行为。"
+    ],
+    "terminology": [
+      {
+        "term": "Requirement Validation of Trade-off",
+        "fullName": "Requirement Trade-off and Feasibility Evidence",
+        "definition": "应明确适用状态、优先级、最大等待与数据一致性目标，用证据提出可接受边界。"
+      }
+    ],
+    "references": [
+      {
+        "title": "NASA Systems Engineering: System Design Processes",
+        "url": "https://www.nasa.gov/reference/4-0-system-design-processes/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch18-045"
+    ],
+    "tags": [
+      "Requirement Validation of Trade-off",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 90,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch18-045",
+    "chapterId": "ch18",
+    "subchapterId": "ch18-s2",
+    "knowledgePointIds": [
+      "Measurable Data Age"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Measurable Data Age",
+    "question": "“接收端只使用最新数据”应优先补充哪类可量化内容？",
+    "options": [
+      {
+        "id": "A",
+        "text": "数据年龄起点、最大允许年龄、时钟/传输假设和超龄反应"
+      },
+      {
+        "id": "B",
+        "text": "把变量名改成 latest_data 即可"
+      },
+      {
+        "id": "C",
+        "text": "规定 CAN ID 为一个更小数值就必然最新"
+      },
+      {
+        "id": "D",
+        "text": "将所有超时检查关闭以避免误判"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "新鲜度是时间语义，不仅是最后一次写入。采样、发送与接收时刻不同，应明确所需的端到端边界。",
+    "optionExplanations": {
+      "A": "新鲜度是时间语义，不仅是最后一次写入。采样、发送与接收时刻不同，应明确所需的端到端边界。",
+      "B": "变量名不能保证数据新鲜度。",
+      "C": "仲裁优先级不自动保证端到端数据年龄。",
+      "D": "这会失去陈旧数据检测。"
+    },
+    "engineeringContext": "ADCU 感知状态跨 AP/FSI 共享时，接收时刻新不代表原始采样时刻新。",
+    "commonMistakes": [
+      "误把“把变量名改成 latest_data 即可”用于本概念：变量名不能保证数据新鲜度。"
+    ],
+    "terminology": [
+      {
+        "term": "Measurable Data Age",
+        "fullName": "Maximum Data Age Requirement",
+        "definition": "新鲜度是时间语义，不仅是最后一次写入。"
+      }
+    ],
+    "references": [
+      {
+        "title": "NASA Systems Engineering: Writing Good Requirements",
+        "url": "https://www.nasa.gov/reference/appendix-c-how-to-write-a-good-requirement/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch18-046"
+    ],
+    "tags": [
+      "Measurable Data Age",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 90,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch18-046",
+    "chapterId": "ch18",
+    "subchapterId": "ch18-s2",
+    "knowledgePointIds": [
+      "Simultaneous Events Priority"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Simultaneous Events Priority",
+    "question": "状态机在同一调度周期同时收到唤醒与下电超时事件，需求最应明确什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "只要求两个事件名称按字母排序"
+      },
+      {
+        "id": "B",
+        "text": "把它称为低概率场景后永久忽略"
+      },
+      {
+        "id": "C",
+        "text": "让编译器随机决定最终状态"
+      },
+      {
+        "id": "D",
+        "text": "冲突事件的处理优先级、评价时刻及可观测结果"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "并发事件下可能有多条可使能转换，必须规定确定行为或允许的结果集合，并建立可重复测试。",
+    "optionExplanations": {
+      "A": "排序不等于行为优先级。",
+      "B": "并发边界可能在量产触发，仍需定义。",
+      "C": "编译结果不应代替系统行为要求。",
+      "D": "并发事件下可能有多条可使能转换，必须规定确定行为或允许的结果集合，并建立可重复测试。"
+    },
+    "engineeringContext": "电源状态机边界条件应在软件模型和台架故障注入中保持一致。",
+    "commonMistakes": [
+      "误把“只要求两个事件名称按字母排序”用于本概念：排序不等于行为优先级。"
+    ],
+    "terminology": [
+      {
+        "term": "Simultaneous Events Priority",
+        "fullName": "Priority of Simultaneous Events",
+        "definition": "并发事件下可能有多条可使能转换，必须规定确定行为或允许的结果集合，并建立可重复测试。"
+      }
+    ],
+    "references": [
+      {
+        "title": "NASA Systems Engineering: System Design Processes",
+        "url": "https://www.nasa.gov/reference/4-0-system-design-processes/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch18-047"
+    ],
+    "tags": [
+      "Simultaneous Events Priority",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 90,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch18-047",
+    "chapterId": "ch18",
+    "subchapterId": "ch18-s2",
+    "knowledgePointIds": [
+      "Acceptance Condition Completeness"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Acceptance Condition Completeness",
+    "question": "需求写明“达到目标转速±5%”却未写何时检查，最直接的缺口是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "只需把±符号改写成文字"
+      },
+      {
+        "id": "B",
+        "text": "每次调速都必须从未出现瞬态"
+      },
+      {
+        "id": "C",
+        "text": "稳定时间/允许瞬态和观察窗口未定义"
+      },
+      {
+        "id": "D",
+        "text": "转速允许误差不能用百分比"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "稳态精度与瞬态响应是不同指标，验收条件应限定命令后多久、何种负载和多少持续时间内满足。",
+    "optionExplanations": {
+      "A": "形式变动不能给出时序条件。",
+      "B": "实际控制系统可能需要明确的瞬态约束而非无条件零过渡。",
+      "C": "稳态精度与瞬态响应是不同指标，验收条件应限定命令后多久、何种负载和多少持续时间内满足。",
+      "D": "若基准定义清楚，百分比可以作为判据。"
+    },
+    "engineeringContext": "风扇从低速升到高速时，测试人员不能凭任意一个采样点决定通过或失败。",
+    "commonMistakes": [
+      "误把“转速允许误差不能用百分比”用于本概念：若基准定义清楚，百分比可以作为判据。"
+    ],
+    "terminology": [
+      {
+        "term": "Acceptance Condition Completeness",
+        "fullName": "Acceptance Condition Completeness",
+        "definition": "稳态精度与瞬态响应是不同指标，验收条件应限定命令后多久、何种负载和多少持续时间内满足。"
+      }
+    ],
+    "references": [
+      {
+        "title": "NASA Systems Engineering: Writing Good Requirements",
+        "url": "https://www.nasa.gov/reference/appendix-c-how-to-write-a-good-requirement/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch18-048"
+    ],
+    "tags": [
+      "Acceptance Condition Completeness",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 90,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch18-048",
+    "chapterId": "ch18",
+    "subchapterId": "ch18-s3",
+    "knowledgePointIds": [
+      "Timing Measurement Uncertainty Margin"
+    ],
+    "type": "calculation",
+    "difficulty": 3,
+    "title": "Timing Measurement Uncertainty Margin",
+    "question": "教学验收规则：真实响应时延不得超过 4.00 ms。测量为 3.95 ms，已知测量误差绝对值不超过 0.10 ms。按最坏上界计算，距离 4.00 ms 限值的裕量是多少 ms（可为负）？",
+    "options": [],
+    "correctAnswers": [
+      "-0.05"
+    ],
+    "explanation": "真实时延最坏上界为 4.05 ms，按题设保守规则裕量为 −0.05 ms；因此该证据不能证明全部误差范围下都满足 4.00 ms。",
+    "optionExplanations": {},
+    "engineeringContext": "对近边界时延结果应同时考虑测量链路误差与判定规则，避免把显示小数位当作真实精度。",
+    "commonMistakes": [
+      "只计算 4.00−3.95=0.05 ms，忽略测量误差上界。"
+    ],
+    "terminology": [
+      {
+        "term": "Timing Measurement Uncertainty Margin",
+        "fullName": "Timing Acceptance with Bounded Measurement Error",
+        "definition": "真实时延最坏上界为 4.05 ms，按题设保守规则裕量为 −0.05 ms；因此该证据不能证明全部误差范围下都满足 4.00 ms。"
+      }
+    ],
+    "references": [
+      {
+        "title": "NASA Systems Engineering: Writing Good Requirements",
+        "url": "https://www.nasa.gov/reference/appendix-c-how-to-write-a-good-requirement/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch18-049"
+    ],
+    "tags": [
+      "Timing Measurement Uncertainty Margin",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 150,
+    "version": "1.1.0",
+    "verificationStatus": "verified",
+    "numericAnswer": -0.05,
+    "tolerance": 1e-09,
+    "calculationFormula": "M=4.00-(3.95+0.10)=-0.05\\,ms"
+  },
+  {
+    "id": "ch18-049",
+    "chapterId": "ch18",
+    "subchapterId": "ch18-s3",
+    "knowledgePointIds": [
+      "Baseline Reuse with Changed Wake Source"
+    ],
+    "type": "requirement",
+    "difficulty": 4,
+    "title": "Baseline Reuse with Changed Wake Source",
+    "question": "复用基线仅支持 CAN 唤醒，新客户增加 Ethernet 唤醒并要求“其余上下电逻辑不变”。请给出最小差异分析集合。",
+    "options": [],
+    "correctAnswers": [
+      "识别新增唤醒源的 PHY/驱动、电源域和唤醒验证路径；检查睡眠抑制、并发唤醒、唤醒原因上报与失败恢复的需求变化；追踪到硬件接口、AP/FSI 状态机和验证用例；通过证据确认哪些条目可复用、需修改或待澄清，不把客户一句“不变”当作实现无影响"
+    ],
+    "explanation": "识别新增唤醒源的 PHY/驱动、电源域和唤醒验证路径；检查睡眠抑制、并发唤醒、唤醒原因上报与失败恢复的需求变化；追踪到硬件接口、AP/FSI 状态机和验证用例；通过证据确认哪些条目可复用、需修改或待澄清，不把客户一句“不变”当作实现无影响",
+    "optionExplanations": {},
+    "engineeringContext": "接口事件集合改变会影响前置条件、状态可达性与功耗，复用应基于差异证据。",
+    "commonMistakes": [
+      "只新增一个枚举值，忽略对应硬件与状态转换条件。"
+    ],
+    "terminology": [
+      {
+        "term": "Baseline Reuse with Changed Wake Source",
+        "fullName": "Baseline Reuse under Interface Change",
+        "definition": "识别新增唤醒源的 PHY/驱动、电源域和唤醒验证路径；检查睡眠抑制、并发唤醒、唤醒原因上报与失败恢复的需求变化；追踪到硬件接口、AP/FSI 状态机和验证用例；通过证据确认哪些条目可复用、需修改或待澄清，不把客户一句“不变”当作实现无影响。"
+      }
+    ],
+    "references": [
+      {
+        "title": "NASA Systems Engineering: System Design Processes",
+        "url": "https://www.nasa.gov/reference/4-0-system-design-processes/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch18-050"
+    ],
+    "tags": [
+      "Baseline Reuse with Changed Wake Source",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 240,
+    "version": "1.1.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "识别新增唤醒源的 PHY/驱动、电源域和唤醒验证路径",
+      "检查睡眠抑制、并发唤醒、唤醒原因上报与失败恢复的需求变化",
+      "追踪到硬件接口、AP/FSI 状态机和验证用例",
+      "通过证据确认哪些条目可复用、需修改或待澄清，不把客户一句“不变”当作实现无影响"
+    ]
+  },
+  {
+    "id": "ch18-050",
+    "chapterId": "ch18",
+    "subchapterId": "ch18-s3",
+    "knowledgePointIds": [
+      "Shared Deadline Responsibility"
+    ],
+    "type": "scenario",
+    "difficulty": 4,
+    "title": "Shared Deadline Responsibility",
+    "question": "AP 和 FSI 各自都满足 80 ms 的“关机响应”要求，端到端却超过客户的 100 ms。如何澄清与修订接口契约？",
+    "options": [],
+    "correctAnswers": [
+      "明确客户 100 ms 的测量起点终点和串并行路径；拆分 AP、FSI、通信与电源动作预算并保留裕量；明确 ACK 表示收到请求、完成准备还是已执行断电；让分配预算和端到端测试追踪到同一上游要求并验证最坏工况"
+    ],
+    "explanation": "明确客户 100 ms 的测量起点终点和串并行路径；拆分 AP、FSI、通信与电源动作预算并保留裕量；明确 ACK 表示收到请求、完成准备还是已执行断电；让分配预算和端到端测试追踪到同一上游要求并验证最坏工况",
+    "optionExplanations": {},
+    "engineeringContext": "两个局部合格结论不能自动证明组合系统满足端到端约束。",
+    "commonMistakes": [
+      "假定同名“响应”必然使用相同测量边界。"
+    ],
+    "terminology": [
+      {
+        "term": "Shared Deadline Responsibility",
+        "fullName": "End-to-end Deadline Allocation Contract",
+        "definition": "明确客户 100 ms 的测量起点终点和串并行路径；拆分 AP、FSI、通信与电源动作预算并保留裕量；明确 ACK 表示收到请求、完成准备还是已执行断电；让分配预算和端到端测试追踪到同一上游要求并验证最坏工况。"
+      }
+    ],
+    "references": [
+      {
+        "title": "NASA Systems Engineering: System Design Processes",
+        "url": "https://www.nasa.gov/reference/4-0-system-design-processes/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch18-026"
+    ],
+    "tags": [
+      "Shared Deadline Responsibility",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 240,
+    "version": "1.1.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "明确客户 100 ms 的测量起点终点和串并行路径",
+      "拆分 AP、FSI、通信与电源动作预算并保留裕量",
+      "明确 ACK 表示收到请求、完成准备还是已执行断电",
+      "让分配预算和端到端测试追踪到同一上游要求并验证最坏工况"
+    ]
+  }
+]

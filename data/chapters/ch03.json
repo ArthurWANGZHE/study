@@ -1,0 +1,3213 @@
+[
+  {
+    "id": "ch03-001",
+    "chapterId": "ch03",
+    "subchapterId": "ch03-s1",
+    "knowledgePointIds": [
+      "Voltage / Current"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Voltage / Current",
+    "question": "电压和电流的正确对应关系是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "电压是电势差，电流是电荷流动率"
+      },
+      {
+        "id": "B",
+        "text": "电压单位是安培"
+      },
+      {
+        "id": "C",
+        "text": "电流单位是欧姆"
+      },
+      {
+        "id": "D",
+        "text": "所有电路中电流只由电压决定"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "电压单位 V，电流单位 A；两者关系取决于元件特性，不能把电压高直接等同于电流大。",
+    "optionExplanations": {
+      "A": "电压单位 V，电流单位 A；两者关系取决于元件特性，不能把电压高直接等同于电流大。",
+      "B": "安培是电流单位。",
+      "C": "欧姆是电阻单位。",
+      "D": "还需知道阻抗和工作状态。"
+    },
+    "engineeringContext": "ADCU 工程训练：Voltage / Current。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "误选“电压单位是安培”：安培是电流单位。"
+    ],
+    "terminology": [
+      {
+        "term": "Voltage / Current",
+        "fullName": "Voltage / Current",
+        "definition": "电压单位 V，电流单位 A"
+      }
+    ],
+    "references": [
+      {
+        "title": "TI: Open drain pull-up selection",
+        "url": "https://www.ti.com/lit/an/slva485/slva485.pdf"
+      },
+      {
+        "title": "TI Hercules: Board design",
+        "url": "https://software-dl.ti.com/hercules/hercules_docs/latest/hercules/Hardware_Kits/hardware_kits.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch03-002"
+    ],
+    "tags": [
+      "Voltage / Current",
+      "single",
+      "ADCU"
+    ],
+    "estimatedTime": 45,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch03-002",
+    "chapterId": "ch03",
+    "subchapterId": "ch03-s1",
+    "knowledgePointIds": [
+      "Open-drain"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Open-drain",
+    "question": "开漏输出要在释放时得到可靠高电平，通常需要什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "同时由另一推挽引脚永久强拉低"
+      },
+      {
+        "id": "B",
+        "text": "适当的上拉和兼容的逻辑电平"
+      },
+      {
+        "id": "C",
+        "text": "让引脚悬空且不考虑漏电"
+      },
+      {
+        "id": "D",
+        "text": "直接短接到电源且允许下拉"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "开漏晶体管能下拉，释放后由上拉及负载决定电压；上拉需兼顾上升时间、漏电与灌电流。",
+    "optionExplanations": {
+      "A": "将无法得到高电平且可能冲突。",
+      "B": "开漏晶体管能下拉，释放后由上拉及负载决定电压；上拉需兼顾上升时间、漏电与灌电流。",
+      "C": "悬空电平不可保证。",
+      "D": "下拉时会形成大电流，可能损坏器件。"
+    },
+    "engineeringContext": "ADCU 工程训练：Open-drain。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "误选“让引脚悬空且不考虑漏电”：悬空电平不可保证。"
+    ],
+    "terminology": [
+      {
+        "term": "Open-drain",
+        "fullName": "Open-drain",
+        "definition": "开漏晶体管能下拉，释放后由上拉及负载决定电压"
+      }
+    ],
+    "references": [
+      {
+        "title": "TI: Open drain pull-up selection",
+        "url": "https://www.ti.com/lit/an/slva485/slva485.pdf"
+      },
+      {
+        "title": "TI Hercules: Board design",
+        "url": "https://software-dl.ti.com/hercules/hercules_docs/latest/hercules/Hardware_Kits/hardware_kits.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch03-003"
+    ],
+    "tags": [
+      "Open-drain",
+      "single",
+      "ADCU"
+    ],
+    "estimatedTime": 45,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch03-003",
+    "chapterId": "ch03",
+    "subchapterId": "ch03-s1",
+    "knowledgePointIds": [
+      "Decoupling"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Decoupling",
+    "question": "IC 供电脚附近放置去耦电容的主要目的是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "保证晶体频率永不漂移"
+      },
+      {
+        "id": "B",
+        "text": "把直流电源变成永久开路"
+      },
+      {
+        "id": "C",
+        "text": "提供局部瞬态电流并减小高频供电扰动"
+      },
+      {
+        "id": "D",
+        "text": "使任何输入电压永久稳压"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "电容与低电感回路共同降低瞬态压降；容量和布局都重要，不能只比较标称电容量。",
+    "optionExplanations": {
+      "A": "时钟精度由振荡器及其环境决定。",
+      "B": "稳态理想电容不导直流但电源仍通过其他路径供电。",
+      "C": "电容与低电感回路共同降低瞬态压降；容量和布局都重要，不能只比较标称电容量。",
+      "D": "电容不能取代稳压器。"
+    },
+    "engineeringContext": "ADCU 工程训练：Decoupling。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "误选“使任何输入电压永久稳压”：电容不能取代稳压器。"
+    ],
+    "terminology": [
+      {
+        "term": "Decoupling",
+        "fullName": "Decoupling",
+        "definition": "电容与低电感回路共同降低瞬态压降"
+      }
+    ],
+    "references": [
+      {
+        "title": "TI: Open drain pull-up selection",
+        "url": "https://www.ti.com/lit/an/slva485/slva485.pdf"
+      },
+      {
+        "title": "TI Hercules: Board design",
+        "url": "https://software-dl.ti.com/hercules/hercules_docs/latest/hercules/Hardware_Kits/hardware_kits.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch03-004"
+    ],
+    "tags": [
+      "Decoupling",
+      "single",
+      "ADCU"
+    ],
+    "estimatedTime": 45,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch03-004",
+    "chapterId": "ch03",
+    "subchapterId": "ch03-s1",
+    "knowledgePointIds": [
+      "LDO / Buck"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "LDO / Buck",
+    "question": "从 12 V 给 1 A 负载产生 5 V，理想 LDO 的主要问题是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "输出功率必然为零"
+      },
+      {
+        "id": "B",
+        "text": "LDO 自动将剩余能量无损回收"
+      },
+      {
+        "id": "C",
+        "text": "输出电流一定等于 12/5 A"
+      },
+      {
+        "id": "D",
+        "text": "约 7 W 的压差损耗需散热评估"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "LDO 损耗近似 (Vin−Vout)I；Buck 可降低平均损耗但引入开关纹波和 EMI 设计问题。",
+    "optionExplanations": {
+      "A": "负载仍可得到 5 W，只是输入损耗高。",
+      "B": "线性调节通常将压差转为热。",
+      "C": "电流由负载与限流特性决定。",
+      "D": "LDO 损耗近似 (Vin−Vout)I；Buck 可降低平均损耗但引入开关纹波和 EMI 设计问题。"
+    },
+    "engineeringContext": "ADCU 工程训练：LDO / Buck。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "误选“输出功率必然为零”：负载仍可得到 5 W，只是输入损耗高。"
+    ],
+    "terminology": [
+      {
+        "term": "LDO / Buck",
+        "fullName": "Low Dropout Regulator",
+        "definition": "LDO 损耗近似 (Vin−Vout)I"
+      }
+    ],
+    "references": [
+      {
+        "title": "TI: Open drain pull-up selection",
+        "url": "https://www.ti.com/lit/an/slva485/slva485.pdf"
+      },
+      {
+        "title": "TI Hercules: Board design",
+        "url": "https://software-dl.ti.com/hercules/hercules_docs/latest/hercules/Hardware_Kits/hardware_kits.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch03-005"
+    ],
+    "tags": [
+      "LDO / Buck",
+      "single",
+      "ADCU"
+    ],
+    "estimatedTime": 45,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch03-005",
+    "chapterId": "ch03",
+    "subchapterId": "ch03-s1",
+    "knowledgePointIds": [
+      "Active Low"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Active Low",
+    "question": "复位信号名 RESET_N 通常提示什么，最终以何为准？",
+    "options": [
+      {
+        "id": "A",
+        "text": "低电平有效，仍以器件手册为准"
+      },
+      {
+        "id": "B",
+        "text": "一定是 5 V 高电平有效"
+      },
+      {
+        "id": "C",
+        "text": "N 表示网络速率"
+      },
+      {
+        "id": "D",
+        "text": "引脚从不需要电平定义"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "_N 常用于负逻辑命名；真实有效电平、阈值和脉宽必须查该引脚说明。",
+    "optionExplanations": {
+      "A": "_N 常用于负逻辑命名；真实有效电平、阈值和脉宽必须查该引脚说明。",
+      "B": "名称暗示负逻辑且电压未知。",
+      "C": "不符合常见信号命名。",
+      "D": "复位接口必须明确电气及时序条件。"
+    },
+    "engineeringContext": "ADCU 工程训练：Active Low。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "误选“一定是 5 V 高电平有效”：名称暗示负逻辑且电压未知。"
+    ],
+    "terminology": [
+      {
+        "term": "Active Low",
+        "fullName": "Active Low",
+        "definition": "_N 常用于负逻辑命名"
+      }
+    ],
+    "references": [
+      {
+        "title": "TI: Open drain pull-up selection",
+        "url": "https://www.ti.com/lit/an/slva485/slva485.pdf"
+      },
+      {
+        "title": "TI Hercules: Board design",
+        "url": "https://software-dl.ti.com/hercules/hercules_docs/latest/hercules/Hardware_Kits/hardware_kits.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch03-006"
+    ],
+    "tags": [
+      "Active Low",
+      "single",
+      "ADCU"
+    ],
+    "estimatedTime": 45,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch03-006",
+    "chapterId": "ch03",
+    "subchapterId": "ch03-s1",
+    "knowledgePointIds": [
+      "PHY / MAC"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "PHY / MAC",
+    "question": "以太网 PHY 与 MAC 的典型职责如何区分？",
+    "options": [
+      {
+        "id": "A",
+        "text": "两个词都仅指连接器"
+      },
+      {
+        "id": "B",
+        "text": "PHY 处理物理介质信号，MAC 处理链路层帧访问"
+      },
+      {
+        "id": "C",
+        "text": "PHY 专门运行应用的 JSON 解析"
+      },
+      {
+        "id": "D",
+        "text": "MAC 就是电源管理芯片"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "PHY 和 MAC 属于不同子层；链路状态、MDIO 配置和帧计数需要分层检查。",
+    "optionExplanations": {
+      "A": "连接器不是这两个协议功能层。",
+      "B": "PHY 和 MAC 属于不同子层；链路状态、MDIO 配置和帧计数需要分层检查。",
+      "C": "这是上层软件工作。",
+      "D": "PMIC 才是电源管理器件缩写。"
+    },
+    "engineeringContext": "ADCU 工程训练：PHY / MAC。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "误选“PHY 专门运行应用的 JSON 解析”：这是上层软件工作。"
+    ],
+    "terminology": [
+      {
+        "term": "PHY / MAC",
+        "fullName": "PHY / MAC",
+        "definition": "PHY 和 MAC 属于不同子层"
+      }
+    ],
+    "references": [
+      {
+        "title": "TI: Open drain pull-up selection",
+        "url": "https://www.ti.com/lit/an/slva485/slva485.pdf"
+      },
+      {
+        "title": "TI Hercules: Board design",
+        "url": "https://software-dl.ti.com/hercules/hercules_docs/latest/hercules/Hardware_Kits/hardware_kits.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch03-007"
+    ],
+    "tags": [
+      "PHY / MAC",
+      "single",
+      "ADCU"
+    ],
+    "estimatedTime": 45,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch03-007",
+    "chapterId": "ch03",
+    "subchapterId": "ch03-s1",
+    "knowledgePointIds": [
+      "I2C / SPI"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "I2C / SPI",
+    "question": "一般 I2C 总线与常见 SPI 接口相比，哪项描述合理？",
+    "options": [
+      {
+        "id": "A",
+        "text": "SPI 固定只有一个设备且不能扩展"
+      },
+      {
+        "id": "B",
+        "text": "两种接口都只能传模拟电压幅值"
+      },
+      {
+        "id": "C",
+        "text": "I2C 常用开漏共享线；SPI 常见独立片选"
+      },
+      {
+        "id": "D",
+        "text": "I2C 无需任何时钟"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "这是常用接口组织，具体速率、模式和电平需看器件；不能仅凭接口名假设所有参数。",
+    "optionExplanations": {
+      "A": "片选或链式配置可支持多设备。",
+      "B": "两者传输数字信息。",
+      "C": "这是常用接口组织，具体速率、模式和电平需看器件；不能仅凭接口名假设所有参数。",
+      "D": "I2C 的 SCL 是时钟线。"
+    },
+    "engineeringContext": "ADCU 工程训练：I2C / SPI。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "误选“I2C 无需任何时钟”：I2C 的 SCL 是时钟线。"
+    ],
+    "terminology": [
+      {
+        "term": "I2C / SPI",
+        "fullName": "I2C / SPI",
+        "definition": "这是常用接口组织，具体速率、模式和电平需看器件"
+      }
+    ],
+    "references": [
+      {
+        "title": "TI: Open drain pull-up selection",
+        "url": "https://www.ti.com/lit/an/slva485/slva485.pdf"
+      },
+      {
+        "title": "TI Hercules: Board design",
+        "url": "https://software-dl.ti.com/hercules/hercules_docs/latest/hercules/Hardware_Kits/hardware_kits.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch03-008"
+    ],
+    "tags": [
+      "I2C / SPI",
+      "single",
+      "ADCU"
+    ],
+    "estimatedTime": 45,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch03-008",
+    "chapterId": "ch03",
+    "subchapterId": "ch03-s1",
+    "knowledgePointIds": [
+      "Oscilloscope / DMM"
+    ],
+    "type": "single",
+    "difficulty": 3,
+    "title": "Oscilloscope / DMM",
+    "question": "怀疑 20 μs 的供电跌落触发复位，优先用什么取证？",
+    "options": [
+      {
+        "id": "A",
+        "text": "只读万用表稳定的平均电压"
+      },
+      {
+        "id": "B",
+        "text": "仅检查软件版本字符串"
+      },
+      {
+        "id": "C",
+        "text": "仅增加日志输出频率"
+      },
+      {
+        "id": "D",
+        "text": "合适探测与触发配置的示波器"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "瞬态事件应观察时域波形并与 reset 对齐；DMM 平均读数可能看不到短脉冲。",
+    "optionExplanations": {
+      "A": "短事件可能被积分平均。",
+      "B": "不能测量电源瞬态。",
+      "C": "日志不等同于高带宽电气测量。",
+      "D": "瞬态事件应观察时域波形并与 reset 对齐；DMM 平均读数可能看不到短脉冲。"
+    },
+    "engineeringContext": "ADCU 工程训练：Oscilloscope / DMM。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "误选“只读万用表稳定的平均电压”：短事件可能被积分平均。"
+    ],
+    "terminology": [
+      {
+        "term": "Oscilloscope / DMM",
+        "fullName": "Oscilloscope / DMM",
+        "definition": "瞬态事件应观察时域波形并与 reset 对齐"
+      }
+    ],
+    "references": [
+      {
+        "title": "TI: Open drain pull-up selection",
+        "url": "https://www.ti.com/lit/an/slva485/slva485.pdf"
+      },
+      {
+        "title": "TI Hercules: Board design",
+        "url": "https://software-dl.ti.com/hercules/hercules_docs/latest/hercules/Hardware_Kits/hardware_kits.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch03-009"
+    ],
+    "tags": [
+      "Oscilloscope / DMM",
+      "single",
+      "ADCU"
+    ],
+    "estimatedTime": 45,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch03-009",
+    "chapterId": "ch03",
+    "subchapterId": "ch03-s1",
+    "knowledgePointIds": [
+      "TVS / Fuse"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "TVS / Fuse",
+    "question": "TVS 与保险丝的常见分工是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "TVS 钳位瞬态过压，保险丝限制持续过流能量"
+      },
+      {
+        "id": "B",
+        "text": "TVS 是无限功率的稳压电源"
+      },
+      {
+        "id": "C",
+        "text": "保险丝能消除所有纳秒尖峰"
+      },
+      {
+        "id": "D",
+        "text": "两者只用于测量温度"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "两者需要配合电源阻抗、浪涌能力和保护协调设计；不能相互无条件替代。",
+    "optionExplanations": {
+      "A": "两者需要配合电源阻抗、浪涌能力和保护协调设计；不能相互无条件替代。",
+      "B": "其脉冲能量承受能力有限。",
+      "C": "保险丝动作机制不足以替代瞬态钳位。",
+      "D": "不是温度测量器件。"
+    },
+    "engineeringContext": "ADCU 工程训练：TVS / Fuse。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "误选“TVS 是无限功率的稳压电源”：其脉冲能量承受能力有限。"
+    ],
+    "terminology": [
+      {
+        "term": "TVS / Fuse",
+        "fullName": "Transient Voltage Suppressor",
+        "definition": "两者需要配合电源阻抗、浪涌能力和保护协调设计"
+      }
+    ],
+    "references": [
+      {
+        "title": "TI: Open drain pull-up selection",
+        "url": "https://www.ti.com/lit/an/slva485/slva485.pdf"
+      },
+      {
+        "title": "TI Hercules: Board design",
+        "url": "https://software-dl.ti.com/hercules/hercules_docs/latest/hercules/Hardware_Kits/hardware_kits.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch03-010"
+    ],
+    "tags": [
+      "TVS / Fuse",
+      "single",
+      "ADCU"
+    ],
+    "estimatedTime": 45,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch03-010",
+    "chapterId": "ch03",
+    "subchapterId": "ch03-s2",
+    "knowledgePointIds": [
+      "Pinmux"
+    ],
+    "type": "single",
+    "difficulty": 3,
+    "title": "Pinmux",
+    "question": "GPIO 引脚电平一直不变，软件寄存器写入正常。最值得先核查什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "只改变编辑器编码"
+      },
+      {
+        "id": "B",
+        "text": "该引脚是否仍复用为其他外设功能"
+      },
+      {
+        "id": "C",
+        "text": "立即重写整个操作系统"
+      },
+      {
+        "id": "D",
+        "text": "假定写寄存器必然改变外部焊球"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "同一焊球可能由不同控制器驱动；先确认 pinmux、方向、供电域和测点，再分析业务逻辑。",
+    "optionExplanations": {
+      "A": "与引脚功能无关。",
+      "B": "同一焊球可能由不同控制器驱动；先确认 pinmux、方向、供电域和测点，再分析业务逻辑。",
+      "C": "没有证据支持大范围修改。",
+      "D": "复用、输出使能和电源域可能阻断作用。"
+    },
+    "engineeringContext": "ADCU 工程训练：Pinmux。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "误选“立即重写整个操作系统”：没有证据支持大范围修改。"
+    ],
+    "terminology": [
+      {
+        "term": "Pinmux",
+        "fullName": "Pinmux",
+        "definition": "同一焊球可能由不同控制器驱动"
+      }
+    ],
+    "references": [
+      {
+        "title": "TI: Open drain pull-up selection",
+        "url": "https://www.ti.com/lit/an/slva485/slva485.pdf"
+      },
+      {
+        "title": "TI Hercules: Board design",
+        "url": "https://software-dl.ti.com/hercules/hercules_docs/latest/hercules/Hardware_Kits/hardware_kits.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch03-011"
+    ],
+    "tags": [
+      "Pinmux",
+      "single",
+      "ADCU"
+    ],
+    "estimatedTime": 45,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch03-011",
+    "chapterId": "ch03",
+    "subchapterId": "ch03-s2",
+    "knowledgePointIds": [
+      "Schematic Review"
+    ],
+    "type": "multiple",
+    "difficulty": 3,
+    "title": "Schematic Review",
+    "question": "【多选】审查外部 3.3 V 信号接入 SoC 时应查哪些？",
+    "options": [
+      {
+        "id": "A",
+        "text": "SoC 引脚最大额定值及输入阈值"
+      },
+      {
+        "id": "B",
+        "text": "只看网络名是否相同"
+      },
+      {
+        "id": "C",
+        "text": "默认全部 GPIO 均耐受 5 V"
+      },
+      {
+        "id": "D",
+        "text": "SoC 断电时是否存在反向灌电"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "D"
+    ],
+    "explanation": "输入容限和掉电注入决定是否安全；电平转换还要核对方向、时序和上电关系。",
+    "optionExplanations": {
+      "A": "数值决定兼容性和损坏边界。",
+      "B": "同名网络不能证明电压兼容。",
+      "C": "容限取决于具体引脚和模式。",
+      "D": "保护二极管或转换器可能形成非预期供电。"
+    },
+    "engineeringContext": "ADCU 工程训练：Schematic Review。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "忽略题设适用条件：电平转换还要核对方向、时序和上电关系。"
+    ],
+    "terminology": [
+      {
+        "term": "Schematic Review",
+        "fullName": "Schematic Review",
+        "definition": "输入容限和掉电注入决定是否安全"
+      }
+    ],
+    "references": [
+      {
+        "title": "TI: Open drain pull-up selection",
+        "url": "https://www.ti.com/lit/an/slva485/slva485.pdf"
+      },
+      {
+        "title": "TI Hercules: Board design",
+        "url": "https://software-dl.ti.com/hercules/hercules_docs/latest/hercules/Hardware_Kits/hardware_kits.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch03-012"
+    ],
+    "tags": [
+      "Schematic Review",
+      "multiple",
+      "ADCU"
+    ],
+    "estimatedTime": 45,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch03-012",
+    "chapterId": "ch03",
+    "subchapterId": "ch03-s2",
+    "knowledgePointIds": [
+      "Ground Offset"
+    ],
+    "type": "boolean",
+    "difficulty": 2,
+    "title": "Ground Offset",
+    "question": "【判断】两个 ECU 都标有 GND，因此它们地电位在任何电流条件下都严格相同。",
+    "options": [
+      {
+        "id": "A",
+        "text": "正确"
+      },
+      {
+        "id": "B",
+        "text": "错误"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "线束和连接器具有阻抗；回流电流会造成地电位差，应按接口容限分析和测量。",
+    "optionExplanations": {
+      "A": "忽略实际导线电阻、电感和接触阻抗。",
+      "B": "地标识是参考网络，不代表任意位置零阻抗。"
+    },
+    "engineeringContext": "ADCU 工程训练：Ground Offset。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "忽略题设适用条件：回流电流会造成地电位差，应按接口容限分析和测量。"
+    ],
+    "terminology": [
+      {
+        "term": "Ground Offset",
+        "fullName": "Ground Offset",
+        "definition": "线束和连接器具有阻抗"
+      }
+    ],
+    "references": [
+      {
+        "title": "TI: Open drain pull-up selection",
+        "url": "https://www.ti.com/lit/an/slva485/slva485.pdf"
+      },
+      {
+        "title": "TI Hercules: Board design",
+        "url": "https://software-dl.ti.com/hercules/hercules_docs/latest/hercules/Hardware_Kits/hardware_kits.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch03-013"
+    ],
+    "tags": [
+      "Ground Offset",
+      "boolean",
+      "ADCU"
+    ],
+    "estimatedTime": 45,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch03-013",
+    "chapterId": "ch03",
+    "subchapterId": "ch03-s2",
+    "knowledgePointIds": [
+      "PWM"
+    ],
+    "type": "fill",
+    "difficulty": 1,
+    "title": "PWM",
+    "question": "PWM 的英文全称是什么？",
+    "options": [],
+    "correctAnswers": [
+      "pulse width modulation"
+    ],
+    "explanation": "PWM 是 Pulse Width Modulation，脉宽调制；占空比与频率是不同参数。",
+    "optionExplanations": {},
+    "engineeringContext": "ADCU 工程训练：PWM。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "忽略题设适用条件：占空比与频率是不同参数。"
+    ],
+    "terminology": [
+      {
+        "term": "PWM",
+        "fullName": "Pulse Width Modulation",
+        "definition": "PWM 是 Pulse Width Modulation，脉宽调制"
+      }
+    ],
+    "references": [
+      {
+        "title": "TI: Open drain pull-up selection",
+        "url": "https://www.ti.com/lit/an/slva485/slva485.pdf"
+      },
+      {
+        "title": "TI Hercules: Board design",
+        "url": "https://software-dl.ti.com/hercules/hercules_docs/latest/hercules/Hardware_Kits/hardware_kits.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch03-014"
+    ],
+    "tags": [
+      "PWM",
+      "fill",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch03-014",
+    "chapterId": "ch03",
+    "subchapterId": "ch03-s2",
+    "knowledgePointIds": [
+      "Ohm Law"
+    ],
+    "type": "calculation",
+    "difficulty": 3,
+    "title": "Ohm Law",
+    "question": "教学纯电阻负载 R=120 Ω，两端 V=12 V，电流多少 A？（仅输入数值，单位 A）",
+    "options": [],
+    "correctAnswers": [
+      "0.1"
+    ],
+    "explanation": "按欧姆定律 I=12 V/120 Ω=0.1 A；该模型假定电阻线性且温升影响忽略。",
+    "optionExplanations": {},
+    "engineeringContext": "ADCU 工程训练：Ohm Law。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "忽略题设适用条件：该模型假定电阻线性且温升影响忽略。"
+    ],
+    "terminology": [
+      {
+        "term": "Ohm Law",
+        "fullName": "Ohm Law",
+        "definition": "按欧姆定律 I=12 V/120 Ω=0.1 A"
+      }
+    ],
+    "references": [
+      {
+        "title": "TI: Open drain pull-up selection",
+        "url": "https://www.ti.com/lit/an/slva485/slva485.pdf"
+      },
+      {
+        "title": "TI Hercules: Board design",
+        "url": "https://software-dl.ti.com/hercules/hercules_docs/latest/hercules/Hardware_Kits/hardware_kits.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch03-015"
+    ],
+    "tags": [
+      "Ohm Law",
+      "calculation",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "numericAnswer": 0.1,
+    "tolerance": 1e-06,
+    "calculationFormula": "I=V/R=12/120"
+  },
+  {
+    "id": "ch03-015",
+    "chapterId": "ch03",
+    "subchapterId": "ch03-s2",
+    "knowledgePointIds": [
+      "Resistor Dissipation"
+    ],
+    "type": "calculation",
+    "difficulty": 3,
+    "title": "Resistor Dissipation",
+    "question": "教学电路：10 Ω 电阻连续流过 0.4 A，耗散功率多少 W？（仅输入数值，单位 W）",
+    "options": [],
+    "correctAnswers": [
+      "1.6"
+    ],
+    "explanation": "P=0.16×10=1.6 W；选择额定功率还需环境温度、降额与瞬态裕量。",
+    "optionExplanations": {},
+    "engineeringContext": "ADCU 工程训练：Resistor Dissipation。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "忽略题设适用条件：选择额定功率还需环境温度、降额与瞬态裕量。"
+    ],
+    "terminology": [
+      {
+        "term": "Resistor Dissipation",
+        "fullName": "Resistor Dissipation",
+        "definition": "P=0.16×10=1.6 W"
+      }
+    ],
+    "references": [
+      {
+        "title": "TI: Open drain pull-up selection",
+        "url": "https://www.ti.com/lit/an/slva485/slva485.pdf"
+      },
+      {
+        "title": "TI Hercules: Board design",
+        "url": "https://software-dl.ti.com/hercules/hercules_docs/latest/hercules/Hardware_Kits/hardware_kits.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch03-016"
+    ],
+    "tags": [
+      "Resistor Dissipation",
+      "calculation",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "numericAnswer": 1.6,
+    "tolerance": 1e-06,
+    "calculationFormula": "P=I²R=0.4²×10"
+  },
+  {
+    "id": "ch03-016",
+    "chapterId": "ch03",
+    "subchapterId": "ch03-s2",
+    "knowledgePointIds": [
+      "RC Time Constant"
+    ],
+    "type": "calculation",
+    "difficulty": 3,
+    "title": "RC Time Constant",
+    "question": "10 kΩ 上拉与 100 pF 线路电容组成理想一阶 RC，时间常数多少 μs？（仅输入数值，单位 μs）",
+    "options": [],
+    "correctAnswers": [
+      "1"
+    ],
+    "explanation": "τ=10^-6 s=1 μs；达到数字高阈值所需时间与阈值比例有关，不等于固定一个 τ。",
+    "optionExplanations": {},
+    "engineeringContext": "ADCU 工程训练：RC Time Constant。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "忽略题设适用条件：达到数字高阈值所需时间与阈值比例有关，不等于固定一个 τ。"
+    ],
+    "terminology": [
+      {
+        "term": "RC Time Constant",
+        "fullName": "RC Time Constant",
+        "definition": "τ=10^-6 s=1 μs"
+      }
+    ],
+    "references": [
+      {
+        "title": "TI: Open drain pull-up selection",
+        "url": "https://www.ti.com/lit/an/slva485/slva485.pdf"
+      },
+      {
+        "title": "TI Hercules: Board design",
+        "url": "https://software-dl.ti.com/hercules/hercules_docs/latest/hercules/Hardware_Kits/hardware_kits.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch03-017"
+    ],
+    "tags": [
+      "RC Time Constant",
+      "calculation",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "numericAnswer": 1,
+    "tolerance": 1e-06,
+    "calculationFormula": "τ=RC=10000×100×10^-12 s"
+  },
+  {
+    "id": "ch03-017",
+    "chapterId": "ch03",
+    "subchapterId": "ch03-s2",
+    "knowledgePointIds": [
+      "Buck Ripple"
+    ],
+    "type": "troubleshooting",
+    "difficulty": 4,
+    "title": "Buck Ripple",
+    "question": "ADC 采样中出现与 Buck 开关频率相关的干扰，提出逐步验证方法。",
+    "options": [],
+    "correctAnswers": [
+      "用短接地探头测电源及 ADC 参考纹波；同步触发比较采样时刻与开关边沿；检查回流、去耦、布线和滤波后做对照"
+    ],
+    "explanation": "相关频率可定位耦合路径，但不能只凭频谱断言具体元件失效；需要测点和布线证据。",
+    "optionExplanations": {},
+    "engineeringContext": "ADCU 工程训练：Buck Ripple。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "忽略题设适用条件：需要测点和布线证据。"
+    ],
+    "terminology": [
+      {
+        "term": "Buck Ripple",
+        "fullName": "Buck Ripple",
+        "definition": "相关频率可定位耦合路径，但不能只凭频谱断言具体元件失效"
+      }
+    ],
+    "references": [
+      {
+        "title": "TI: Open drain pull-up selection",
+        "url": "https://www.ti.com/lit/an/slva485/slva485.pdf"
+      },
+      {
+        "title": "TI Hercules: Board design",
+        "url": "https://software-dl.ti.com/hercules/hercules_docs/latest/hercules/Hardware_Kits/hardware_kits.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch03-018"
+    ],
+    "tags": [
+      "Buck Ripple",
+      "troubleshooting",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "用短接地探头测电源及 ADC 参考纹波",
+      "同步触发比较采样时刻与开关边沿",
+      "检查回流、去耦、布线和滤波后做对照"
+    ]
+  },
+  {
+    "id": "ch03-018",
+    "chapterId": "ch03",
+    "subchapterId": "ch03-s2",
+    "knowledgePointIds": [
+      "Push-pull Contention"
+    ],
+    "type": "scenario",
+    "difficulty": 3,
+    "title": "Push-pull Contention",
+    "question": "两个推挽 GPIO 直接相连，一个输出高、另一个输出低。说明风险和安全修正。",
+    "options": [],
+    "correctAnswers": [
+      "输出级之间形成争用电流；检查器件容限并停止冲突驱动；按接口需求改为单向、三态仲裁或开漏加上拉"
+    ],
+    "explanation": "推挽高低均主动驱动，不能当作开漏线与连接；软件切换还需避免瞬时重叠。",
+    "optionExplanations": {},
+    "engineeringContext": "ADCU 工程训练：Push-pull Contention。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "忽略题设适用条件：软件切换还需避免瞬时重叠。"
+    ],
+    "terminology": [
+      {
+        "term": "Push-pull Contention",
+        "fullName": "Push-pull Contention",
+        "definition": "推挽高低均主动驱动，不能当作开漏线与连接"
+      }
+    ],
+    "references": [
+      {
+        "title": "TI: Open drain pull-up selection",
+        "url": "https://www.ti.com/lit/an/slva485/slva485.pdf"
+      },
+      {
+        "title": "TI Hercules: Board design",
+        "url": "https://software-dl.ti.com/hercules/hercules_docs/latest/hercules/Hardware_Kits/hardware_kits.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch03-019"
+    ],
+    "tags": [
+      "Push-pull Contention",
+      "scenario",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "输出级之间形成争用电流",
+      "检查器件容限并停止冲突驱动",
+      "按接口需求改为单向、三态仲裁或开漏加上拉"
+    ]
+  },
+  {
+    "id": "ch03-019",
+    "chapterId": "ch03",
+    "subchapterId": "ch03-s3",
+    "knowledgePointIds": [
+      "Reset Sequence"
+    ],
+    "type": "troubleshooting",
+    "difficulty": 4,
+    "title": "Reset Sequence",
+    "question": "PMIC 输出开始上升就释放 POR，偶尔启动失败。应测量哪些时序？",
+    "options": [],
+    "correctAnswers": [
+      "同时测量各供电轨、时钟、PGOOD 和 reset；对照最小稳定时间及电源顺序；覆盖温度与电压边界"
+    ],
+    "explanation": "电压开始上升不代表电源已进入允许范围。复位释放需要满足具体 SoC 的电气及时钟条件。",
+    "optionExplanations": {},
+    "engineeringContext": "ADCU 工程训练：Reset Sequence。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "忽略题设适用条件：电压开始上升不代表电源已进入允许范围。复位释放需要满足具体 SoC 的电气及时钟条件。"
+    ],
+    "terminology": [
+      {
+        "term": "Reset Sequence",
+        "fullName": "Reset Sequence",
+        "definition": "电压开始上升不代表电源已进入允许范围。复位释放需要满足具体 SoC 的电气及时钟条件。"
+      }
+    ],
+    "references": [
+      {
+        "title": "TI: Open drain pull-up selection",
+        "url": "https://www.ti.com/lit/an/slva485/slva485.pdf"
+      },
+      {
+        "title": "TI Hercules: Board design",
+        "url": "https://software-dl.ti.com/hercules/hercules_docs/latest/hercules/Hardware_Kits/hardware_kits.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch03-020"
+    ],
+    "tags": [
+      "Reset Sequence",
+      "troubleshooting",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "同时测量各供电轨、时钟、PGOOD 和 reset",
+      "对照最小稳定时间及电源顺序",
+      "覆盖温度与电压边界"
+    ]
+  },
+  {
+    "id": "ch03-020",
+    "chapterId": "ch03",
+    "subchapterId": "ch03-s3",
+    "knowledgePointIds": [
+      "ADC Scaling"
+    ],
+    "type": "short",
+    "difficulty": 3,
+    "title": "ADC Scaling",
+    "question": "12 bit ADC 教学模型取值 0–4095 对应 0–3.3 V，分压系数为 1/4。raw=2048 时如何还原输入？",
+    "options": [],
+    "correctAnswers": [
+      "先计算 ADC 引脚电压 2048/4095×3.3 V；再除以 1/4 得约 6.402 V；考虑参考误差、量化与电阻容差"
+    ],
+    "explanation": "题设使用端点映射模型。真实 ADC 的转移函数和标定需看 datasheet，不能默认所有 ADC 都采用该公式。",
+    "optionExplanations": {},
+    "engineeringContext": "ADCU 工程训练：ADC Scaling。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "忽略题设适用条件：题设使用端点映射模型。真实 ADC 的转移函数和标定需看 datasheet，不能默认所有 ADC 都采用该公式。"
+    ],
+    "terminology": [
+      {
+        "term": "ADC Scaling",
+        "fullName": "ADC Scaling",
+        "definition": "题设使用端点映射模型。真实 ADC 的转移函数和标定需看 datasheet，不能默认所有 ADC 都采用该公式。"
+      }
+    ],
+    "references": [
+      {
+        "title": "TI: Open drain pull-up selection",
+        "url": "https://www.ti.com/lit/an/slva485/slva485.pdf"
+      },
+      {
+        "title": "TI Hercules: Board design",
+        "url": "https://software-dl.ti.com/hercules/hercules_docs/latest/hercules/Hardware_Kits/hardware_kits.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch03-021"
+    ],
+    "tags": [
+      "ADC Scaling",
+      "short",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "先计算 ADC 引脚电压 2048/4095×3.3 V",
+      "再除以 1/4 得约 6.402 V",
+      "考虑参考误差、量化与电阻容差"
+    ],
+    "calculationFormula": "Vin = raw/4095×3.3×4"
+  },
+  {
+    "id": "ch03-021",
+    "chapterId": "ch03",
+    "subchapterId": "ch03-s3",
+    "knowledgePointIds": [
+      "Logic Analyzer"
+    ],
+    "type": "troubleshooting",
+    "difficulty": 4,
+    "title": "Logic Analyzer",
+    "question": "I2C 逻辑分析仪解码没有 ACK，但示波器显示 SDA 上升很慢。为什么数字解码不足以判断根因？",
+    "options": [],
+    "correctAnswers": [
+      "数字解码只按阈值解释波形；需测上升时间、低电平、上拉与总线电容；排除电气不合规后再查地址和协议"
+    ],
+    "explanation": "解码失败可能来自电气边沿而非设备地址。把模拟波形与协议事件对齐可缩小故障层。",
+    "optionExplanations": {},
+    "engineeringContext": "ADCU 工程训练：Logic Analyzer。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "忽略题设适用条件：解码失败可能来自电气边沿而非设备地址。把模拟波形与协议事件对齐可缩小故障层。"
+    ],
+    "terminology": [
+      {
+        "term": "Logic Analyzer",
+        "fullName": "Logic Analyzer",
+        "definition": "解码失败可能来自电气边沿而非设备地址。把模拟波形与协议事件对齐可缩小故障层。"
+      }
+    ],
+    "references": [
+      {
+        "title": "TI: Open drain pull-up selection",
+        "url": "https://www.ti.com/lit/an/slva485/slva485.pdf"
+      },
+      {
+        "title": "TI Hercules: Board design",
+        "url": "https://software-dl.ti.com/hercules/hercules_docs/latest/hercules/Hardware_Kits/hardware_kits.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch03-022"
+    ],
+    "tags": [
+      "Logic Analyzer",
+      "troubleshooting",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "数字解码只按阈值解释波形",
+      "需测上升时间、低电平、上拉与总线电容",
+      "排除电气不合规后再查地址和协议"
+    ]
+  },
+  {
+    "id": "ch03-022",
+    "chapterId": "ch03",
+    "subchapterId": "ch03-s3",
+    "knowledgePointIds": [
+      "High-Z"
+    ],
+    "type": "short",
+    "difficulty": 2,
+    "title": "High-Z",
+    "question": "解释 High-Z 与逻辑 0 的区别，并说明输入默认态怎么保证。",
+    "options": [],
+    "correctAnswers": [
+      "High-Z 是高阻态、不主动驱动；逻辑 0 是受控低电平；输入默认态需用适当上下拉及漏电预算保证"
+    ],
+    "explanation": "高阻节点可被外部电路决定电平或悬浮；不能将“未驱动”当作“确定为低”。",
+    "optionExplanations": {},
+    "engineeringContext": "ADCU 工程训练：High-Z。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "忽略题设适用条件：不能将“未驱动”当作“确定为低”。"
+    ],
+    "terminology": [
+      {
+        "term": "High-Z",
+        "fullName": "High-Z",
+        "definition": "高阻节点可被外部电路决定电平或悬浮"
+      }
+    ],
+    "references": [
+      {
+        "title": "TI: Open drain pull-up selection",
+        "url": "https://www.ti.com/lit/an/slva485/slva485.pdf"
+      },
+      {
+        "title": "TI Hercules: Board design",
+        "url": "https://software-dl.ti.com/hercules/hercules_docs/latest/hercules/Hardware_Kits/hardware_kits.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch03-023"
+    ],
+    "tags": [
+      "High-Z",
+      "short",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "High-Z 是高阻态、不主动驱动",
+      "逻辑 0 是受控低电平",
+      "输入默认态需用适当上下拉及漏电预算保证"
+    ]
+  },
+  {
+    "id": "ch03-023",
+    "chapterId": "ch03",
+    "subchapterId": "ch03-s3",
+    "knowledgePointIds": [
+      "Crystal / PLL"
+    ],
+    "type": "troubleshooting",
+    "difficulty": 4,
+    "title": "Crystal / PLL",
+    "question": "外部晶振正常，但 CPU 时钟异常，后续应如何分层检查？",
+    "options": [],
+    "correctAnswers": [
+      "检查 PLL 配置、锁定状态和输入选择；检查分频与时钟门控；确认复位、电源和平台规定的锁定等待流程"
+    ],
+    "explanation": "晶振是参考源，CPU 时钟可能由 PLL、分频器和 mux 派生；参考正常不能证明整个时钟树正常。",
+    "optionExplanations": {},
+    "engineeringContext": "ADCU 工程训练：Crystal / PLL。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "忽略题设适用条件：参考正常不能证明整个时钟树正常。"
+    ],
+    "terminology": [
+      {
+        "term": "Crystal / PLL",
+        "fullName": "Crystal / PLL",
+        "definition": "晶振是参考源，CPU 时钟可能由 PLL、分频器和 mux 派生"
+      }
+    ],
+    "references": [
+      {
+        "title": "TI: Open drain pull-up selection",
+        "url": "https://www.ti.com/lit/an/slva485/slva485.pdf"
+      },
+      {
+        "title": "TI Hercules: Board design",
+        "url": "https://software-dl.ti.com/hercules/hercules_docs/latest/hercules/Hardware_Kits/hardware_kits.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch03-024"
+    ],
+    "tags": [
+      "Crystal / PLL",
+      "troubleshooting",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "检查 PLL 配置、锁定状态和输入选择",
+      "检查分频与时钟门控",
+      "确认复位、电源和平台规定的锁定等待流程"
+    ]
+  },
+  {
+    "id": "ch03-024",
+    "chapterId": "ch03",
+    "subchapterId": "ch03-s3",
+    "knowledgePointIds": [
+      "Schematic / Layout"
+    ],
+    "type": "short",
+    "difficulty": 3,
+    "title": "Schematic / Layout",
+    "question": "原理图去耦连接正确，布局中电容离 IC 很远且回路绕行。为何仍有风险？",
+    "options": [],
+    "correctAnswers": [
+      "长路径增加寄生电感与回流面积；瞬态电流无法有效局部闭合；用布局回路和电源完整性测量验证"
+    ],
+    "explanation": "原理图描述连接关系，Layout 决定实际几何与寄生参数；连接正确是必要条件而非充分条件。",
+    "optionExplanations": {},
+    "engineeringContext": "ADCU 工程训练：Schematic / Layout。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "忽略题设适用条件：连接正确是必要条件而非充分条件。"
+    ],
+    "terminology": [
+      {
+        "term": "Schematic / Layout",
+        "fullName": "Schematic / Layout",
+        "definition": "原理图描述连接关系，Layout 决定实际几何与寄生参数"
+      }
+    ],
+    "references": [
+      {
+        "title": "TI: Open drain pull-up selection",
+        "url": "https://www.ti.com/lit/an/slva485/slva485.pdf"
+      },
+      {
+        "title": "TI Hercules: Board design",
+        "url": "https://software-dl.ti.com/hercules/hercules_docs/latest/hercules/Hardware_Kits/hardware_kits.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch03-025"
+    ],
+    "tags": [
+      "Schematic / Layout",
+      "short",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "长路径增加寄生电感与回流面积",
+      "瞬态电流无法有效局部闭合",
+      "用布局回路和电源完整性测量验证"
+    ]
+  },
+  {
+    "id": "ch03-025",
+    "chapterId": "ch03",
+    "subchapterId": "ch03-s3",
+    "knowledgePointIds": [
+      "MOSFET Gate"
+    ],
+    "type": "scenario",
+    "difficulty": 4,
+    "title": "MOSFET Gate",
+    "question": "用 MCU 直接驱动功率 MOSFET 时，为什么不能只检查阈值电压 Vth？",
+    "options": [],
+    "correctAnswers": [
+      "Vth 仅描述特定小电流导通条件；核查目标电流下 Rds(on) 对 Vgs 的要求；核查栅电荷、开关损耗及驱动电流"
+    ],
+    "explanation": "达到阈值不等于已充分增强。器件选型应看实际工况曲线及热设计，避免把逻辑高当作充分导通证据。",
+    "optionExplanations": {},
+    "engineeringContext": "ADCU 工程训练：MOSFET Gate。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "忽略题设适用条件：达到阈值不等于已充分增强。器件选型应看实际工况曲线及热设计，避免把逻辑高当作充分导通证据。"
+    ],
+    "terminology": [
+      {
+        "term": "MOSFET Gate",
+        "fullName": "MOSFET Gate",
+        "definition": "达到阈值不等于已充分增强。器件选型应看实际工况曲线及热设计，避免把逻辑高当作充分导通证据。"
+      }
+    ],
+    "references": [
+      {
+        "title": "TI: Open drain pull-up selection",
+        "url": "https://www.ti.com/lit/an/slva485/slva485.pdf"
+      },
+      {
+        "title": "TI Hercules: Board design",
+        "url": "https://software-dl.ti.com/hercules/hercules_docs/latest/hercules/Hardware_Kits/hardware_kits.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch03-001"
+    ],
+    "tags": [
+      "MOSFET Gate",
+      "scenario",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "Vth 仅描述特定小电流导通条件",
+      "核查目标电流下 Rds(on) 对 Vgs 的要求",
+      "核查栅电荷、开关损耗及驱动电流"
+    ]
+  },
+  {
+    "id": "ch03-026",
+    "chapterId": "ch03",
+    "subchapterId": "ch03-s1",
+    "knowledgePointIds": [
+      "Resistance"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Resistance",
+    "question": "电阻 Resistance 的 SI 单位是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "欧姆 Ω"
+      },
+      {
+        "id": "B",
+        "text": "瓦特 W"
+      },
+      {
+        "id": "C",
+        "text": "法拉 F"
+      },
+      {
+        "id": "D",
+        "text": "亨利 H"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "电阻描述电压与电流关系中的阻碍特性，单位 Ω；瓦特、法拉和亨利分别衡量不同物理量。",
+    "optionExplanations": {
+      "A": "电阻描述电压与电流关系中的阻碍特性，单位 Ω；瓦特、法拉和亨利分别衡量不同物理量。",
+      "B": "瓦特是功率单位。",
+      "C": "法拉是电容量单位。",
+      "D": "亨利是电感量单位。"
+    },
+    "engineeringContext": "读电阻分压网络时，应先确认阻值单位与串并联关系，再推算 ADC 输入。",
+    "commonMistakes": [
+      "把“瓦特 W”当作答案：瓦特是功率单位。"
+    ],
+    "terminology": [
+      {
+        "term": "Resistance",
+        "fullName": "Electrical Resistance",
+        "definition": "电阻描述电压与电流关系中的阻碍特性，单位 Ω；瓦特、法拉和亨利分别衡量不同物理量"
+      }
+    ],
+    "references": [
+      {
+        "title": "TI SLVA485: Pull-up/pull-down resistor selection",
+        "url": "https://www.ti.com/lit/an/slva485/slva485.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch03-027"
+    ],
+    "tags": [
+      "Resistance",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch03-027",
+    "chapterId": "ch03",
+    "subchapterId": "ch03-s1",
+    "knowledgePointIds": [
+      "Capacitor"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Capacitor",
+    "question": "理想电容主要以哪种形式储存能量？",
+    "options": [
+      {
+        "id": "A",
+        "text": "只有机械动能"
+      },
+      {
+        "id": "B",
+        "text": "电场能"
+      },
+      {
+        "id": "C",
+        "text": "绕组磁场能"
+      },
+      {
+        "id": "D",
+        "text": "永久化学燃料"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "电容两端电压与电荷相关；理想电容电压不能在有限电流下瞬间跳变。",
+    "optionExplanations": {
+      "A": "电容储能不依赖旋转质量。",
+      "B": "电容两端电压与电荷相关；理想电容电压不能在有限电流下瞬间跳变。",
+      "C": "这是理想电感的主要储能形式。",
+      "D": "电容不是燃料电池的等价模型。"
+    },
+    "engineeringContext": "选择电源保持电容时，应评估电容、电压与允许压降，而不只看器件尺寸。",
+    "commonMistakes": [
+      "把“绕组磁场能”当作答案：这是理想电感的主要储能形式。"
+    ],
+    "terminology": [
+      {
+        "term": "Capacitor",
+        "fullName": "Capacitor",
+        "definition": "电容两端电压与电荷相关；理想电容电压不能在有限电流下瞬间跳变"
+      }
+    ],
+    "references": [
+      {
+        "title": "TI SLVA485: Pull-up/pull-down resistor selection",
+        "url": "https://www.ti.com/lit/an/slva485/slva485.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch03-028"
+    ],
+    "tags": [
+      "Capacitor",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch03-028",
+    "chapterId": "ch03",
+    "subchapterId": "ch03-s1",
+    "knowledgePointIds": [
+      "Inductor"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Inductor",
+    "question": "理想电感主要储存哪类能量？",
+    "options": [
+      {
+        "id": "A",
+        "text": "仅两极板间的电场能"
+      },
+      {
+        "id": "B",
+        "text": "可无限保持的非易失性位"
+      },
+      {
+        "id": "C",
+        "text": "磁场能"
+      },
+      {
+        "id": "D",
+        "text": "晶振的数字计数值"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "电感中的电流变化产生电压；有限电压下理想电感电流不能瞬间变化。",
+    "optionExplanations": {
+      "A": "这是电容的主要理想模型。",
+      "B": "电感是电气元件，不是数字存储器。",
+      "C": "电感中的电流变化产生电压；有限电压下理想电感电流不能瞬间变化。",
+      "D": "计数值不是电感储能形式。"
+    },
+    "engineeringContext": "分析 Buck 开关节点时，电感电流的连续性有助于理解续流路径。",
+    "commonMistakes": [
+      "把“晶振的数字计数值”当作答案：计数值不是电感储能形式。"
+    ],
+    "terminology": [
+      {
+        "term": "Inductor",
+        "fullName": "Inductor",
+        "definition": "电感中的电流变化产生电压；有限电压下理想电感电流不能瞬间变化"
+      }
+    ],
+    "references": [
+      {
+        "title": "TI SLVA485: Pull-up/pull-down resistor selection",
+        "url": "https://www.ti.com/lit/an/slva485/slva485.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch03-029"
+    ],
+    "tags": [
+      "Inductor",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch03-029",
+    "chapterId": "ch03",
+    "subchapterId": "ch03-s1",
+    "knowledgePointIds": [
+      "Diode"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Diode",
+    "question": "二极管最基础的电气特征是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "任意方向都像相同阻值线性电阻"
+      },
+      {
+        "id": "B",
+        "text": "反向电压无论多高都绝不击穿"
+      },
+      {
+        "id": "C",
+        "text": "只会输出固定数字时钟"
+      },
+      {
+        "id": "D",
+        "text": "具有明显方向性的非线性导电特性"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "实际二极管存在正向压降、反向漏电与击穿限制，不能用理想单向性替代额定值检查。",
+    "optionExplanations": {
+      "A": "二极管不是对称线性电阻。",
+      "B": "实际器件反向额定值有限。",
+      "C": "二极管不是独立振荡器。",
+      "D": "实际二极管存在正向压降、反向漏电与击穿限制，不能用理想单向性替代额定值检查。"
+    },
+    "engineeringContext": "设计继电器线圈续流路径时，二极管方向与耐压/脉冲电流都必须核对。",
+    "commonMistakes": [
+      "把“任意方向都像相同阻值线性电阻”当作答案：二极管不是对称线性电阻。"
+    ],
+    "terminology": [
+      {
+        "term": "Diode",
+        "fullName": "Diode",
+        "definition": "实际二极管存在正向压降、反向漏电与击穿限制，不能用理想单向性替代额定值检查"
+      }
+    ],
+    "references": [
+      {
+        "title": "TI SLVA485: Pull-up/pull-down resistor selection",
+        "url": "https://www.ti.com/lit/an/slva485/slva485.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch03-030"
+    ],
+    "tags": [
+      "Diode",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch03-030",
+    "chapterId": "ch03",
+    "subchapterId": "ch03-s1",
+    "knowledgePointIds": [
+      "MOSFET"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "MOSFET",
+    "question": "MOSFET 的 Gate 在基本控制关系中主要通过什么影响导通？",
+    "options": [
+      {
+        "id": "A",
+        "text": "栅源电压建立的电场"
+      },
+      {
+        "id": "B",
+        "text": "必须持续大电流流过栅极才能像双极管一样工作"
+      },
+      {
+        "id": "C",
+        "text": "仅靠漏极引脚的名字决定状态"
+      },
+      {
+        "id": "D",
+        "text": "只由外壳温度单独决定导通"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "MOSFET 用栅源电压控制沟道；栅极有电容，开关瞬间需要充放电电流，不能认为任何时候栅电流都严格为零。",
+    "optionExplanations": {
+      "A": "MOSFET 用栅源电压控制沟道；栅极有电容，开关瞬间需要充放电电流，不能认为任何时候栅电流都严格为零。",
+      "B": "MOSFET 栅控制以电压为主，但开关电容电流不可忽略。",
+      "C": "引脚名不能代替实际偏置关系。",
+      "D": "温度会影响参数，但不是唯一控制输入。"
+    },
+    "engineeringContext": "比较高边/低边负载开关时，要以源极为参考评估驱动幅度。",
+    "commonMistakes": [
+      "把“必须持续大电流流过栅极才能像双极管一样工作”当作答案：MOSFET 栅控制以电压为主，但开关电容电流不可忽略。"
+    ],
+    "terminology": [
+      {
+        "term": "MOSFET",
+        "fullName": "Metal-Oxide-Semiconductor Field-Effect Transistor",
+        "definition": "MOSFET 用栅源电压控制沟道；栅极有电容，开关瞬间需要充放电电流，不能认为任何时候栅电流都严格为零"
+      }
+    ],
+    "references": [
+      {
+        "title": "TI SLVA485: Pull-up/pull-down resistor selection",
+        "url": "https://www.ti.com/lit/an/slva485/slva485.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch03-031"
+    ],
+    "tags": [
+      "MOSFET",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch03-031",
+    "chapterId": "ch03",
+    "subchapterId": "ch03-s1",
+    "knowledgePointIds": [
+      "Relay"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Relay",
+    "question": "电磁继电器的典型动作链是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "用无限电容自动吸收全部负载能量"
+      },
+      {
+        "id": "B",
+        "text": "线圈产生磁力，带动触点切换"
+      },
+      {
+        "id": "C",
+        "text": "只通过软件变量直接切断导线"
+      },
+      {
+        "id": "D",
+        "text": "光子计数直接改变 CPU 指令集"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "继电器通过线圈与机械触点控制负载；触点有寿命、抖动和电弧等限制。",
+    "optionExplanations": {
+      "A": "继电器不是无限储能/保护器件。",
+      "B": "继电器通过线圈与机械触点控制负载；触点有寿命、抖动和电弧等限制。",
+      "C": "必须有物理开关机制。",
+      "D": "与继电器动作机制无关。"
+    },
+    "engineeringContext": "ECU 控制电源继电器时，应区分线圈驱动电流和主触点负载电流。",
+    "commonMistakes": [
+      "把“只通过软件变量直接切断导线”当作答案：必须有物理开关机制。"
+    ],
+    "terminology": [
+      {
+        "term": "Relay",
+        "fullName": "Electromechanical Relay",
+        "definition": "继电器通过线圈与机械触点控制负载；触点有寿命、抖动和电弧等限制"
+      }
+    ],
+    "references": [
+      {
+        "title": "TI SLVA485: Pull-up/pull-down resistor selection",
+        "url": "https://www.ti.com/lit/an/slva485/slva485.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch03-032"
+    ],
+    "tags": [
+      "Relay",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch03-032",
+    "chapterId": "ch03",
+    "subchapterId": "ch03-s1",
+    "knowledgePointIds": [
+      "PMIC"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "PMIC",
+    "question": "PMIC 的英文全称是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "Processor Memory Interrupt Cache"
+      },
+      {
+        "id": "B",
+        "text": "Pulse Modulation Input Clock"
+      },
+      {
+        "id": "C",
+        "text": "Power Management Integrated Circuit"
+      },
+      {
+        "id": "D",
+        "text": "Protocol Message Interface Controller"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "PMIC 为电源管理集成电路，可能集成多路稳压、时序与监督；其具体功能由器件决定。",
+    "optionExplanations": {
+      "A": "这些计算术语组合不构成 PMIC。",
+      "B": "脉冲调制/时钟不是该电源芯片全称。",
+      "C": "PMIC 为电源管理集成电路，可能集成多路稳压、时序与监督；其具体功能由器件决定。",
+      "D": "这描述通信功能，不是 PMIC 常见全称。"
+    },
+    "engineeringContext": "读 ADCU 供电框图时，应分别识别 PMIC 输出、使能和 Power Good 接口。",
+    "commonMistakes": [
+      "把“Protocol Message Interface Controller”当作答案：这描述通信功能，不是 PMIC 常见全称。"
+    ],
+    "terminology": [
+      {
+        "term": "PMIC",
+        "fullName": "Power Management Integrated Circuit",
+        "definition": "PMIC 为电源管理集成电路，可能集成多路稳压、时序与监督；其具体功能由器件决定"
+      }
+    ],
+    "references": [
+      {
+        "title": "TI: Power sequencing requirements",
+        "url": "https://www.ti.com/document-viewer/lit/html/SSZTAP3"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch03-033"
+    ],
+    "tags": [
+      "PMIC",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch03-033",
+    "chapterId": "ch03",
+    "subchapterId": "ch03-s1",
+    "knowledgePointIds": [
+      "Boost Converter"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Boost Converter",
+    "question": "理想 Boost 转换器正常升压工作时，输出相对输入通常如何？",
+    "options": [
+      {
+        "id": "A",
+        "text": "一定只会降低电压"
+      },
+      {
+        "id": "B",
+        "text": "无输入功率也可长期满载输出"
+      },
+      {
+        "id": "C",
+        "text": "输出电流在所有负载下固定等于输入电流"
+      },
+      {
+        "id": "D",
+        "text": "输出电压高于输入电压"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Boost 是升压转换拓扑；输出电流和功率受能量守恒、效率与器件限值约束。",
+    "optionExplanations": {
+      "A": "这更接近 Buck 降压功能。",
+      "B": "违反能量守恒。",
+      "C": "电压变化与效率会影响电流关系。",
+      "D": "Boost 是升压转换拓扑；输出电流和功率受能量守恒、效率与器件限值约束。"
+    },
+    "engineeringContext": "车载电源设计中，选择升压路径不能把升压误解成输入功率也自动增加。",
+    "commonMistakes": [
+      "把“一定只会降低电压”当作答案：这更接近 Buck 降压功能。"
+    ],
+    "terminology": [
+      {
+        "term": "Boost Converter",
+        "fullName": "Boost DC/DC Converter",
+        "definition": "Boost 是升压转换拓扑；输出电流和功率受能量守恒、效率与器件限值约束"
+      }
+    ],
+    "references": [
+      {
+        "title": "TI: Power sequencing requirements",
+        "url": "https://www.ti.com/document-viewer/lit/html/SSZTAP3"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch03-034"
+    ],
+    "tags": [
+      "Boost Converter",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch03-034",
+    "chapterId": "ch03",
+    "subchapterId": "ch03-s1",
+    "knowledgePointIds": [
+      "ADC"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "ADC",
+    "question": "ADC 主要完成哪一种转换？",
+    "options": [
+      {
+        "id": "A",
+        "text": "模拟量采样/量化为数字代码"
+      },
+      {
+        "id": "B",
+        "text": "数字代码转换为模拟输出"
+      },
+      {
+        "id": "C",
+        "text": "任意电压直接转换为 CAN ID"
+      },
+      {
+        "id": "D",
+        "text": "只改变信号的物理连接器"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "ADC 是模数转换器；数字结果需要结合参考电压、量程、校准与编码定义解释。",
+    "optionExplanations": {
+      "A": "ADC 是模数转换器；数字结果需要结合参考电压、量程、校准与编码定义解释。",
+      "B": "这是 DAC 的主要方向。",
+      "C": "需要上层编码，不是 ADC 的直接功能。",
+      "D": "接口连接并不完成量化。"
+    },
+    "engineeringContext": "测量板上电源时，先将 ADC raw code 换算成输入电压，再考虑前级分压。",
+    "commonMistakes": [
+      "把“数字代码转换为模拟输出”当作答案：这是 DAC 的主要方向。"
+    ],
+    "terminology": [
+      {
+        "term": "ADC",
+        "fullName": "Analog-to-Digital Converter",
+        "definition": "ADC 是模数转换器；数字结果需要结合参考电压、量程、校准与编码定义解释"
+      }
+    ],
+    "references": [
+      {
+        "title": "TI: Precision ADCs and DACs",
+        "url": "https://www.ti.com/en-us/product-category/data-converters/integrated-special-function/precision-adcs-dacs"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch03-035"
+    ],
+    "tags": [
+      "ADC",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch03-035",
+    "chapterId": "ch03",
+    "subchapterId": "ch03-s1",
+    "knowledgePointIds": [
+      "DAC"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "DAC",
+    "question": "给定数字代码并产生对应模拟电压/电流的器件通常称什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "GPIO input"
+      },
+      {
+        "id": "B",
+        "text": "DAC"
+      },
+      {
+        "id": "C",
+        "text": "ADC"
+      },
+      {
+        "id": "D",
+        "text": "UART"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "DAC 为 Digital-to-Analog Converter；实际输出精度和建立时间取决于器件及负载。",
+    "optionExplanations": {
+      "A": "数字输入用于读取逻辑状态，不是多位 DAC。",
+      "B": "DAC 为 Digital-to-Analog Converter；实际输出精度和建立时间取决于器件及负载。",
+      "C": "ADC 的转换方向相反。",
+      "D": "UART 传输串行数字数据，不直接定义模拟量输出。"
+    },
+    "engineeringContext": "生成模拟传感器激励时，需同时核查数字代码、参考和负载驱动能力。",
+    "commonMistakes": [
+      "把“ADC”当作答案：ADC 的转换方向相反。"
+    ],
+    "terminology": [
+      {
+        "term": "DAC",
+        "fullName": "Digital-to-Analog Converter",
+        "definition": "DAC 为 Digital-to-Analog Converter；实际输出精度和建立时间取决于器件及负载"
+      }
+    ],
+    "references": [
+      {
+        "title": "TI: Precision ADCs and DACs",
+        "url": "https://www.ti.com/en-us/product-category/data-converters/integrated-special-function/precision-adcs-dacs"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch03-036"
+    ],
+    "tags": [
+      "DAC",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch03-036",
+    "chapterId": "ch03",
+    "subchapterId": "ch03-s1",
+    "knowledgePointIds": [
+      "GPIO"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "GPIO",
+    "question": "GPIO 的英文全称是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "Graphics Processing Internal Output"
+      },
+      {
+        "id": "B",
+        "text": "Ground Potential Isolation Output"
+      },
+      {
+        "id": "C",
+        "text": "General Purpose Input/Output"
+      },
+      {
+        "id": "D",
+        "text": "Global Positioning Input Oscillator"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "GPIO 是通用数字输入/输出；可用方向、驱动方式和唤醒能力依引脚与控制器。",
+    "optionExplanations": {
+      "A": "GPU 图形处理与通用引脚不同。",
+      "B": "GPIO 不自动提供隔离。",
+      "C": "GPIO 是通用数字输入/输出；可用方向、驱动方式和唤醒能力依引脚与控制器。",
+      "D": "这不是 GPIO 的通用全称。"
+    },
+    "engineeringContext": "板级状态信号接入时，应检查引脚方向、有效电平及电压域，而非仅配置软件编号。",
+    "commonMistakes": [
+      "把“Global Positioning Input Oscillator”当作答案：这不是 GPIO 的通用全称。"
+    ],
+    "terminology": [
+      {
+        "term": "GPIO",
+        "fullName": "General Purpose Input/Output",
+        "definition": "GPIO 是通用数字输入/输出；可用方向、驱动方式和唤醒能力依引脚与控制器"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux: GPIO introduction",
+        "url": "https://docs.kernel.org/driver-api/gpio/intro.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch03-037"
+    ],
+    "tags": [
+      "GPIO",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch03-037",
+    "chapterId": "ch03",
+    "subchapterId": "ch03-s1",
+    "knowledgePointIds": [
+      "UART"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "UART",
+    "question": "UART 名称中的 Asynchronous 表示什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "无需任何时序约定也可正确解码"
+      },
+      {
+        "id": "B",
+        "text": "收发双方必须共享 SPI SCLK"
+      },
+      {
+        "id": "C",
+        "text": "数据可以在一根线上同时无冲突无限叠加"
+      },
+      {
+        "id": "D",
+        "text": "收发双方通常不使用单独共享的同步时钟线"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "UART 依约定波特率和帧格式进行异步串行收发；双方仍必须对位时间和格式达成一致。",
+    "optionExplanations": {
+      "A": "异步不等于没有位时序。",
+      "B": "这属于同步总线式时钟，不是常见 UART 组织。",
+      "C": "半/全双工与物理接口仍有约束。",
+      "D": "UART 依约定波特率和帧格式进行异步串行收发；双方仍必须对位时间和格式达成一致。"
+    },
+    "engineeringContext": "读取 ADCU 启动日志前，先核对波特率、数据位、校验、停止位与电平标准。",
+    "commonMistakes": [
+      "把“无需任何时序约定也可正确解码”当作答案：异步不等于没有位时序。"
+    ],
+    "terminology": [
+      {
+        "term": "UART",
+        "fullName": "Universal Asynchronous Receiver/Transmitter",
+        "definition": "UART 依约定波特率和帧格式进行异步串行收发；双方仍必须对位时间和格式达成一致"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux: Core API",
+        "url": "https://www.kernel.org/doc/html/latest/core-api/index.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch03-038"
+    ],
+    "tags": [
+      "UART",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch03-038",
+    "chapterId": "ch03",
+    "subchapterId": "ch03-s1",
+    "knowledgePointIds": [
+      "JTAG"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "JTAG",
+    "question": "JTAG 在芯片/板级调试中通常关联哪种用途？",
+    "options": [
+      {
+        "id": "A",
+        "text": "测试访问与调试链路"
+      },
+      {
+        "id": "B",
+        "text": "仅承担量产电源稳压"
+      },
+      {
+        "id": "C",
+        "text": "是所有车载无线诊断的强制协议"
+      },
+      {
+        "id": "D",
+        "text": "是摄像头光学镜头标准"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "JTAG 常用于边界扫描或芯片调试访问；可用调试功能受芯片、权限与安全配置限制。",
+    "optionExplanations": {
+      "A": "JTAG 常用于边界扫描或芯片调试访问；可用调试功能受芯片、权限与安全配置限制。",
+      "B": "调试访问端口不是稳压器。",
+      "C": "JTAG 与车外无线诊断不是同一接口。",
+      "D": "光学部件不属于 JTAG 调试链。"
+    },
+    "engineeringContext": "无法连接 AP 调试端口时，应核查连接、复位状态与调试授权，而非先认定应用崩溃。",
+    "commonMistakes": [
+      "把“仅承担量产电源稳压”当作答案：调试访问端口不是稳压器。"
+    ],
+    "terminology": [
+      {
+        "term": "JTAG",
+        "fullName": "Joint Test Action Group",
+        "definition": "JTAG 常用于边界扫描或芯片调试访问；可用调试功能受芯片、权限与安全配置限制"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux: Core API",
+        "url": "https://www.kernel.org/doc/html/latest/core-api/index.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch03-039"
+    ],
+    "tags": [
+      "JTAG",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch03-039",
+    "chapterId": "ch03",
+    "subchapterId": "ch03-s1",
+    "knowledgePointIds": [
+      "PCB / PCBA"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "PCB / PCBA",
+    "question": "PCB 与 PCBA 的常见区别是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "PCBA 表示没有任何焊接器件的空板"
+      },
+      {
+        "id": "B",
+        "text": "PCB 指印制电路板，PCBA 指已装配元器件的板级组件"
+      },
+      {
+        "id": "C",
+        "text": "PCB 一定指芯片裸 die，PCBA 一定指 CPU 指令集"
+      },
+      {
+        "id": "D",
+        "text": "两者都只表示软件二进制文件"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "PCB 提供走线和承载结构，装配后形成 PCBA；后续仍需测试与质量检查。",
+    "optionExplanations": {
+      "A": "这与 Assembly 的装配含义相反。",
+      "B": "PCB 提供走线和承载结构，装配后形成 PCBA；后续仍需测试与质量检查。",
+      "C": "板、芯片与 ISA 是不同层级。",
+      "D": "软件映像不是物理板组件。"
+    },
+    "engineeringContext": "ADCU 故障件分析应说明是裸板缺陷、装配缺陷还是元器件失效。",
+    "commonMistakes": [
+      "把“PCB 一定指芯片裸 die，PCBA 一定指 CPU 指令集”当作答案：板、芯片与 ISA 是不同层级。"
+    ],
+    "terminology": [
+      {
+        "term": "PCB / PCBA",
+        "fullName": "Printed Circuit Board / Printed Circuit Board Assembly",
+        "definition": "PCB 提供走线和承载结构，装配后形成 PCBA；后续仍需测试与质量检查"
+      }
+    ],
+    "references": [
+      {
+        "title": "Jabil: Electronics capabilities",
+        "url": "https://jabil.com/capability/electronics.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch03-040"
+    ],
+    "tags": [
+      "PCB / PCBA",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch03-040",
+    "chapterId": "ch03",
+    "subchapterId": "ch03-s1",
+    "knowledgePointIds": [
+      "BOM"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "BOM",
+    "question": "BOM 在硬件开发中的通常含义是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "启动操作模式"
+      },
+      {
+        "id": "B",
+        "text": "位排序映射"
+      },
+      {
+        "id": "C",
+        "text": "物料清单"
+      },
+      {
+        "id": "D",
+        "text": "总线负载百分比"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "BOM 列出组件、数量及料号等信息；它与原理图/布局互相补充，不能单凭一个表证明电路功能正确。",
+    "optionExplanations": {
+      "A": "启动状态不是物料清单。",
+      "B": "位序可在接口资料中定义，但不称 BOM。",
+      "C": "BOM 列出组件、数量及料号等信息；它与原理图/布局互相补充，不能单凭一个表证明电路功能正确。",
+      "D": "总线负载是通信指标，不是 BOM 全称。"
+    },
+    "engineeringContext": "对比 ADCU 变体时，替代料的额定值和软件配置影响都应追踪。",
+    "commonMistakes": [
+      "把“总线负载百分比”当作答案：总线负载是通信指标，不是 BOM 全称。"
+    ],
+    "terminology": [
+      {
+        "term": "BOM",
+        "fullName": "Bill of Materials",
+        "definition": "BOM 列出组件、数量及料号等信息；它与原理图/布局互相补充，不能单凭一个表证明电路功能正确"
+      }
+    ],
+    "references": [
+      {
+        "title": "Jabil: Electronics capabilities",
+        "url": "https://jabil.com/capability/electronics.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch03-041"
+    ],
+    "tags": [
+      "BOM",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch03-041",
+    "chapterId": "ch03",
+    "subchapterId": "ch03-s2",
+    "knowledgePointIds": [
+      "Datasheet vs TRM"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Datasheet vs TRM",
+    "question": "需要查外设寄存器详细字段与编程顺序时，通常更应查哪类文档？",
+    "options": [
+      {
+        "id": "A",
+        "text": "只看营销宣传页"
+      },
+      {
+        "id": "B",
+        "text": "只看采购报价单"
+      },
+      {
+        "id": "C",
+        "text": "只看 UI 截图"
+      },
+      {
+        "id": "D",
+        "text": "对应芯片的 TRM，并交叉核对 datasheet 限值"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "TRM 侧重技术编程模型；datasheet 常列电气、封装等规格，两者内容可有重叠，须以实际文档为准。",
+    "optionExplanations": {
+      "A": "宣传页通常不提供完整编程模型。",
+      "B": "报价单不能替代寄存器规范。",
+      "C": "界面显示不定义芯片寄存器行为。",
+      "D": "TRM 侧重技术编程模型；datasheet 常列电气、封装等规格，两者内容可有重叠，须以实际文档为准。"
+    },
+    "engineeringContext": "编写 reset 驱动时，电平/时序限值和寄存器清零顺序可能分布于不同文档。",
+    "commonMistakes": [
+      "把“只看营销宣传页”当作答案：宣传页通常不提供完整编程模型。"
+    ],
+    "terminology": [
+      {
+        "term": "Datasheet vs TRM",
+        "fullName": "Datasheet and Technical Reference Manual",
+        "definition": "TRM 侧重技术编程模型；datasheet 常列电气、封装等规格，两者内容可有重叠，须以实际文档为准"
+      }
+    ],
+    "references": [
+      {
+        "title": "Arm: CPU architecture",
+        "url": "https://www.arm.com/architecture/cpu"
+      },
+      {
+        "title": "Linux: GPIO introduction",
+        "url": "https://docs.kernel.org/driver-api/gpio/intro.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch03-042"
+    ],
+    "tags": [
+      "Datasheet vs TRM",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch03-042",
+    "chapterId": "ch03",
+    "subchapterId": "ch03-s2",
+    "knowledgePointIds": [
+      "Pull-down"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Pull-down",
+    "question": "高阻输入用合适的下拉电阻时，主要提供什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "没有其他驱动时的默认低电平偏置"
+      },
+      {
+        "id": "B",
+        "text": "保证任何外部高电平都被无损抹除"
+      },
+      {
+        "id": "C",
+        "text": "代替所有过压保护器件"
+      },
+      {
+        "id": "D",
+        "text": "把数字输入自动变成串口"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "下拉在引脚释放时建立默认电平；阻值应兼顾漏电、输入阈值和另一驱动器的源电流。",
+    "optionExplanations": {
+      "A": "下拉在引脚释放时建立默认电平；阻值应兼顾漏电、输入阈值和另一驱动器的源电流。",
+      "B": "下拉与驱动器会形成电流，不能无条件覆盖。",
+      "C": "偏置电阻不是完整过压保护。",
+      "D": "偏置不改变外设协议。"
+    },
+    "engineeringContext": "默认关闭的负载使能引脚，应把复位期间的高阻状态纳入设计。",
+    "commonMistakes": [
+      "把“保证任何外部高电平都被无损抹除”当作答案：下拉与驱动器会形成电流，不能无条件覆盖。"
+    ],
+    "terminology": [
+      {
+        "term": "Pull-down",
+        "fullName": "Pull-down Resistor",
+        "definition": "下拉在引脚释放时建立默认电平；阻值应兼顾漏电、输入阈值和另一驱动器的源电流"
+      }
+    ],
+    "references": [
+      {
+        "title": "TI SLVA485: Pull-up/pull-down resistor selection",
+        "url": "https://www.ti.com/lit/an/slva485/slva485.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch03-043"
+    ],
+    "tags": [
+      "Pull-down",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch03-043",
+    "chapterId": "ch03",
+    "subchapterId": "ch03-s2",
+    "knowledgePointIds": [
+      "Power Domain"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Power Domain",
+    "question": "Power domain 在芯片/板级电源设计中主要表示什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "唯一固定的车辆安全等级"
+      },
+      {
+        "id": "B",
+        "text": "具有共同供电或独立电源控制关系的一组资源"
+      },
+      {
+        "id": "C",
+        "text": "所有应用使用同一 Git 分支"
+      },
+      {
+        "id": "D",
+        "text": "一条报文的所有信号定义"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "电源域边界决定哪些资源可被关闭/保留；时钟域、复位域和电源域并不必然完全重合。",
+    "optionExplanations": {
+      "A": "电源域不是 ASIL 分类。",
+      "B": "电源域边界决定哪些资源可被关闭/保留；时钟域、复位域和电源域并不必然完全重合。",
+      "C": "代码分支不是电气供电边界。",
+      "D": "这是通信载荷组织，不是供电资源组。"
+    },
+    "engineeringContext": "FSI 监督 AP 下电时，应根据域表判断 mailbox、GPIO 与共享 RAM 是否仍可访问。",
+    "commonMistakes": [
+      "把“所有应用使用同一 Git 分支”当作答案：代码分支不是电气供电边界。"
+    ],
+    "terminology": [
+      {
+        "term": "Power Domain",
+        "fullName": "Power Domain",
+        "definition": "电源域边界决定哪些资源可被关闭/保留；时钟域、复位域和电源域并不必然完全重合"
+      }
+    ],
+    "references": [
+      {
+        "title": "TI: Power sequencing requirements",
+        "url": "https://www.ti.com/document-viewer/lit/html/SSZTAP3"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch03-044"
+    ],
+    "tags": [
+      "Power Domain",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch03-044",
+    "chapterId": "ch03",
+    "subchapterId": "ch03-s2",
+    "knowledgePointIds": [
+      "Ripple vs Transient"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Ripple vs Transient",
+    "question": "周期性开关纹波与负载阶跃瞬态压降，最合理的区别是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "纹波永远意味着原理图短路"
+      },
+      {
+        "id": "B",
+        "text": "瞬态只可能发生在车辆首次生产时"
+      },
+      {
+        "id": "C",
+        "text": "一个强调稳态周期扰动，另一个强调运行条件变化时的短时响应"
+      },
+      {
+        "id": "D",
+        "text": "只要平均电压正常，二者都无须考虑"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "二者可能叠加；测量时应注明带宽、探测回路和负载条件，不能只用一个平均值概括。",
+    "optionExplanations": {
+      "A": "纹波可来自正常开关行为，需和规格比对。",
+      "B": "任何合适的运行条件变化都可能引发瞬态。",
+      "C": "二者可能叠加；测量时应注明带宽、探测回路和负载条件，不能只用一个平均值概括。",
+      "D": "平均值可能掩盖短时越界。"
+    },
+    "engineeringContext": "ADCU GPU 启动导致电源复位时，应关联负载阶跃与电压谷值，而非只测稳定纹波。",
+    "commonMistakes": [
+      "把“只要平均电压正常，二者都无须考虑”当作答案：平均值可能掩盖短时越界。"
+    ],
+    "terminology": [
+      {
+        "term": "Ripple vs Transient",
+        "fullName": "Power-Supply Ripple and Transient",
+        "definition": "二者可能叠加；测量时应注明带宽、探测回路和负载条件，不能只用一个平均值概括"
+      }
+    ],
+    "references": [
+      {
+        "title": "TI: Power sequencing requirements",
+        "url": "https://www.ti.com/document-viewer/lit/html/SSZTAP3"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch03-045"
+    ],
+    "tags": [
+      "Ripple vs Transient",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch03-045",
+    "chapterId": "ch03",
+    "subchapterId": "ch03-s2",
+    "knowledgePointIds": [
+      "Absolute Maximum vs Operating Range"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Absolute Maximum vs Operating Range",
+    "question": "某输入“绝对最大值 4 V”，是否可把 3.9 V 直接作为长期正常工作电压？",
+    "options": [
+      {
+        "id": "A",
+        "text": "可以，只要未超过 4 V 就一定满足所有功能参数"
+      },
+      {
+        "id": "B",
+        "text": "绝对最大值意味着器件输出恒为 4 V"
+      },
+      {
+        "id": "C",
+        "text": "只要软件延时足够就能忽略输入电压"
+      },
+      {
+        "id": "D",
+        "text": "不能，仍需满足推荐工作范围及其他条件"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "绝对最大值通常是应力极限，不是保证正常功能的工作点；可靠性也受持续时间和其他条件影响。",
+    "optionExplanations": {
+      "A": "功能规格通常在推荐范围内给出。",
+      "B": "输入应力限值不是输出设定。",
+      "C": "时序软件无法取消电气应力。",
+      "D": "绝对最大值通常是应力极限，不是保证正常功能的工作点；可靠性也受持续时间和其他条件影响。"
+    },
+    "engineeringContext": "外部 ECU 接入电压高于 SoC 推荐值时，不能用“未超过损坏上限”代替电平兼容证明。",
+    "commonMistakes": [
+      "把“可以，只要未超过 4 V 就一定满足所有功能参数”当作答案：功能规格通常在推荐范围内给出。"
+    ],
+    "terminology": [
+      {
+        "term": "Absolute Maximum vs Operating Range",
+        "fullName": "Absolute Maximum Ratings and Recommended Operating Conditions",
+        "definition": "绝对最大值通常是应力极限，不是保证正常功能的工作点；可靠性也受持续时间和其他条件影响"
+      }
+    ],
+    "references": [
+      {
+        "title": "TI SLVA485: Pull-up/pull-down resistor selection",
+        "url": "https://www.ti.com/lit/an/slva485/slva485.pdf"
+      },
+      {
+        "title": "TI: Precision ADCs and DACs",
+        "url": "https://www.ti.com/en-us/product-category/data-converters/integrated-special-function/precision-adcs-dacs"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch03-046"
+    ],
+    "tags": [
+      "Absolute Maximum vs Operating Range",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch03-046",
+    "chapterId": "ch03",
+    "subchapterId": "ch03-s3",
+    "knowledgePointIds": [
+      "Probe Ground Loop"
+    ],
+    "type": "single",
+    "difficulty": 3,
+    "title": "Probe Ground Loop",
+    "question": "用长地线测高速电源尖峰，换短接地弹簧后尖峰大幅降低。首先应考虑什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "原测量回路电感/拾噪造成的测量伪影"
+      },
+      {
+        "id": "B",
+        "text": "芯片功能一定因地弹簧永久改变"
+      },
+      {
+        "id": "C",
+        "text": "两种测量都自动代表相同准确度"
+      },
+      {
+        "id": "D",
+        "text": "把全部软件日志删除即可证明波形正确"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "探头回路可引入额外感应与振铃；需控制探测方式后再判断被测电路真实波形。",
+    "optionExplanations": {
+      "A": "探头回路可引入额外感应与振铃；需控制探测方式后再判断被测电路真实波形。",
+      "B": "改变测量回路不等于证明器件工作状态永久变化。",
+      "C": "测量系统本身有频率响应和寄生。",
+      "D": "日志处理不能消除探头寄生。"
+    },
+    "engineeringContext": "捕获 AP 复位原因时，保存探头连接照片及带宽设置有助于结果复现。",
+    "commonMistakes": [
+      "把“芯片功能一定因地弹簧永久改变”当作答案：改变测量回路不等于证明器件工作状态永久变化。"
+    ],
+    "terminology": [
+      {
+        "term": "Probe Ground Loop",
+        "fullName": "Oscilloscope Probe Ground Inductance",
+        "definition": "探头回路可引入额外感应与振铃；需控制探测方式后再判断被测电路真实波形"
+      }
+    ],
+    "references": [
+      {
+        "title": "TI SLVA485: Pull-up/pull-down resistor selection",
+        "url": "https://www.ti.com/lit/an/slva485/slva485.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch03-047"
+    ],
+    "tags": [
+      "Probe Ground Loop",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch03-047",
+    "chapterId": "ch03",
+    "subchapterId": "ch03-s3",
+    "knowledgePointIds": [
+      "Capacitor Stored Energy"
+    ],
+    "type": "calculation",
+    "difficulty": 3,
+    "title": "Capacitor Stored Energy",
+    "question": "教学理想电容 C=1000 μF，初始电压 5 V。储存的电场能是多少 mJ？忽略漏电与损耗。（只输入数值，单位 mJ）",
+    "options": [],
+    "correctAnswers": [
+      "12.5"
+    ],
+    "explanation": "E=0.5×0.001 F×25 V²=0.0125 J=12.5 mJ。可用保持能量还要受允许最低工作电压限制。",
+    "optionExplanations": {},
+    "engineeringContext": "估算掉电保持时，不能把初始全部储能都当作稳压器可用能量。",
+    "commonMistakes": [
+      "E=0.5×0.001 F×25 V²=0.0125 J=12.5 mJ；不能省略题设条件。"
+    ],
+    "terminology": [
+      {
+        "term": "Capacitor Stored Energy",
+        "fullName": "Capacitor Energy Teaching Model",
+        "definition": "E=0.5×0.001 F×25 V²=0.0125 J=12.5 mJ"
+      }
+    ],
+    "references": [
+      {
+        "title": "TI SLVA485: Pull-up/pull-down resistor selection",
+        "url": "https://www.ti.com/lit/an/slva485/slva485.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch03-048"
+    ],
+    "tags": [
+      "Capacitor Stored Energy",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 150,
+    "version": "1.1.0",
+    "verificationStatus": "verified",
+    "numericAnswer": 12.5,
+    "tolerance": 1e-06,
+    "calculationFormula": "E=\\frac12CV^2=\\frac12(1000\\times10^{-6})5^2"
+  },
+  {
+    "id": "ch03-048",
+    "chapterId": "ch03",
+    "subchapterId": "ch03-s3",
+    "knowledgePointIds": [
+      "Floating Enable during Reset"
+    ],
+    "type": "troubleshooting",
+    "difficulty": 3,
+    "title": "Floating Enable during Reset",
+    "question": "测试发现 MCU 复位期间负载使能偶发拉高，程序启动后恢复正常。给出不依赖业务代码的排查顺序。",
+    "options": [],
+    "correctAnswers": [
+      "查引脚复位默认方向与高阻状态；核对上下拉和其他驱动源；测量复位/供电/使能的时序；验证输入阈值和掉电灌电路径"
+    ],
+    "explanation": "程序运行前的焊球状态由硬件、复位配置和偏置决定；仅在 main 中写低不能覆盖早期高阻窗口。",
+    "optionExplanations": {},
+    "engineeringContext": "安全相关负载必须明确启动及复位期间的默认控制状态。",
+    "commonMistakes": [
+      "程序运行前的焊球状态由硬件、复位配置和偏置决定；仅在 main 中写低不能覆盖早期高阻窗口；不能省略题设条件。"
+    ],
+    "terminology": [
+      {
+        "term": "Floating Enable during Reset",
+        "fullName": "Reset-State Pin Bias",
+        "definition": "程序运行前的焊球状态由硬件、复位配置和偏置决定；仅在 main 中写低不能覆盖早期高阻窗口"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux: GPIO introduction",
+        "url": "https://docs.kernel.org/driver-api/gpio/intro.html"
+      },
+      {
+        "title": "TI SLVA485: Pull-up/pull-down resistor selection",
+        "url": "https://www.ti.com/lit/an/slva485/slva485.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch03-049"
+    ],
+    "tags": [
+      "Floating Enable during Reset",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 150,
+    "version": "1.1.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "查引脚复位默认方向与高阻状态",
+      "核对上下拉和其他驱动源",
+      "测量复位/供电/使能的时序",
+      "验证输入阈值和掉电灌电路径"
+    ]
+  },
+  {
+    "id": "ch03-049",
+    "chapterId": "ch03",
+    "subchapterId": "ch03-s3",
+    "knowledgePointIds": [
+      "I2C Stuck-low Investigation"
+    ],
+    "type": "troubleshooting",
+    "difficulty": 3,
+    "title": "I2C Stuck-low Investigation",
+    "question": "I2C 总线 SDA 持续低，软件报告忙。为何应先区分“器件主动下拉”与“线束短路”？",
+    "options": [],
+    "correctAnswers": [
+      "两者可能产生相同低电平；隔离节点并测量上下拉/波形以确定来源；再按器件和项目规定尝试恢复，避免盲目重复复位"
+    ],
+    "explanation": "共享开漏总线只需一个节点下拉就保持低；必须判断协议状态、电气故障或掉电节点灌电。",
+    "optionExplanations": {},
+    "engineeringContext": "ADCU 传感器初始化失败时，需同时检查外设供电与 I2C 总线状态。",
+    "commonMistakes": [
+      "共享开漏总线只需一个节点下拉就保持低；必须判断协议状态、电气故障或掉电节点灌电；不能省略题设条件。"
+    ],
+    "terminology": [
+      {
+        "term": "I2C Stuck-low Investigation",
+        "fullName": "I2C Bus Electrical Diagnosis",
+        "definition": "共享开漏总线只需一个节点下拉就保持低；必须判断协议状态、电气故障或掉电节点灌电"
+      }
+    ],
+    "references": [
+      {
+        "title": "TI SLVA485: Pull-up/pull-down resistor selection",
+        "url": "https://www.ti.com/lit/an/slva485/slva485.pdf"
+      },
+      {
+        "title": "Linux: GPIO introduction",
+        "url": "https://docs.kernel.org/driver-api/gpio/intro.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch03-050"
+    ],
+    "tags": [
+      "I2C Stuck-low Investigation",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 150,
+    "version": "1.1.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "两者可能产生相同低电平",
+      "隔离节点并测量上下拉/波形以确定来源",
+      "再按器件和项目规定尝试恢复，避免盲目重复复位"
+    ]
+  },
+  {
+    "id": "ch03-050",
+    "chapterId": "ch03",
+    "subchapterId": "ch03-s3",
+    "knowledgePointIds": [
+      "PWM Input vs Analog Input"
+    ],
+    "type": "requirement",
+    "difficulty": 3,
+    "title": "PWM Input vs Analog Input",
+    "question": "客户称风扇控制输入为 PWM，供应商却把它接到只期望稳定模拟电压的接口。需求评审应补充哪些关键定义？",
+    "options": [],
+    "correctAnswers": [
+      "明确接收器期望 PWM 还是模拟量；定义有效电平/频率/占空比和失效行为；若需滤波转换则评估带宽与延迟"
+    ],
+    "explanation": "PWM 的信息编码在时间占空比上；平均电压是否能被接收器使用取决于接口设计，不能假定任意输入都能等价替换。",
+    "optionExplanations": {},
+    "engineeringContext": "风扇闭环应同时区分命令 PWM、模拟命令和转速反馈 TACH。",
+    "commonMistakes": [
+      "PWM 的信息编码在时间占空比上；平均电压是否能被接收器使用取决于接口设计，不能假定任意输入都能等价替换；不能省略题设条件。"
+    ],
+    "terminology": [
+      {
+        "term": "PWM Input vs Analog Input",
+        "fullName": "PWM and Analog Interface Contract",
+        "definition": "PWM 的信息编码在时间占空比上；平均电压是否能被接收器使用取决于接口设计，不能假定任意输入都能等价替换"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux: GPIO introduction",
+        "url": "https://docs.kernel.org/driver-api/gpio/intro.html"
+      },
+      {
+        "title": "TI: Precision ADCs and DACs",
+        "url": "https://www.ti.com/en-us/product-category/data-converters/integrated-special-function/precision-adcs-dacs"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch03-026"
+    ],
+    "tags": [
+      "PWM Input vs Analog Input",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 150,
+    "version": "1.1.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "明确接收器期望 PWM 还是模拟量",
+      "定义有效电平/频率/占空比和失效行为",
+      "若需滤波转换则评估带宽与延迟"
+    ]
+  }
+]

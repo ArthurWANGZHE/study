@@ -1,0 +1,60 @@
+{
+  "version": "1.1.0",
+  "questions": [
+    {
+      "id": "user-can-001",
+      "chapterId": "ch07",
+      "type": "single",
+      "difficulty": 2,
+      "title": "CAN FD DLC 映射",
+      "question": "CAN FD 的 DLC 为 9 时，对应多少个数据字节？",
+      "options": {"A": "9", "B": "12", "C": "8", "D": "64"},
+      "answers": ["B"],
+      "explanation": "CAN FD 的 DLC 0–8 直接映射到 0–8 字节；DLC 9 映射为 12 字节。DLC 是编码，不能对全部取值直接当作字节数。",
+      "optionExplanations": {
+        "A": "超过 DLC 8 后不再逐字节直接映射。",
+        "B": "DLC 9 对应 12 字节。",
+        "C": "8 字节对应 DLC 8。",
+        "D": "64 字节对应 DLC 15。"
+      },
+      "knowledgePoints": ["CAN FD DLC"],
+      "references": [{"title": "Kvaser CAN FD", "url": "https://kvaser.com/about-can/can-fd-2/"}],
+      "verificationStatus": "needs_review"
+    },
+    {
+      "id": "user-can-002",
+      "chapterId": "ch07",
+      "type": "multiple",
+      "difficulty": 2,
+      "title": "CAN 分层职责",
+      "question": "【多选】下列关于 CAN 接口分层的描述哪些正确？",
+      "options": {"A": "Controller 处理协议帧和位流", "B": "Transceiver 负责执行 UDS 应用例程", "C": "Transceiver 对接总线电气信号", "D": "任何 CAN ID 都必须等于目标节点地址"},
+      "answers": ["A", "C"],
+      "explanation": "CAN controller 与 transceiver 分别承担协议控制和电气接口职责。UDS 应用逻辑位于更高层，CAN ID 也不普遍等同于目标节点地址。",
+      "optionExplanations": {
+        "A": "控制器承担 CAN 协议处理。",
+        "B": "诊断例程不是收发器的电气接口职责。",
+        "C": "收发器完成控制器逻辑信号与总线物理信号的接口。",
+        "D": "标识符的业务含义取决于网络设计，不能强制解释成节点地址。"
+      },
+      "references": ["https://www.kernel.org/doc/html/latest/networking/can.html"],
+      "verificationStatus": "needs_review"
+    },
+    {
+      "id": "user-can-003",
+      "chapterId": "ch07",
+      "type": "boolean",
+      "difficulty": 2,
+      "title": "CAN ACK 与应用结果",
+      "question": "CAN ACK 能证明指定目标应用已经成功完成请求的业务操作。",
+      "answers": ["B"],
+      "explanation": "CAN ACK 是链路层的确认，不能证明指定应用已经处理或完成业务。需要继续观察相应的应用响应和执行结果。",
+      "optionExplanations": {
+        "A": "把链路确认外推为指定应用的执行结果，超出了该证据的范围。",
+        "B": "应分层验证传输、应用响应与实际执行状态。"
+      },
+      "references": ["https://kvaser.com/can-protocol-tutorial/"],
+      "verificationStatus": "needs_review"
+    }
+  ]
+}

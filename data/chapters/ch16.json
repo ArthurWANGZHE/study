@@ -1,0 +1,3161 @@
+[
+  {
+    "id": "ch16-001",
+    "chapterId": "ch16",
+    "subchapterId": "ch16-s1",
+    "knowledgePointIds": [
+      "ISO 26262"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "ISO 26262",
+    "question": "ISO 26262 主要针对哪类风险？",
+    "options": [
+      {
+        "id": "A",
+        "text": "道路车辆 E/E 系统失常行为引起的安全风险"
+      },
+      {
+        "id": "B",
+        "text": "所有交通事故的完全消除"
+      },
+      {
+        "id": "C",
+        "text": "仅软件版权许可风险"
+      },
+      {
+        "id": "D",
+        "text": "只关心黑客攻击而不关心故障"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "功能安全围绕失常行为的危险、风险和安全生命周期展开。还需区分 SOTIF、网络安全及一般机械/电气安全等其他风险域。",
+    "optionExplanations": {
+      "A": "重点是安全相关 E/E 系统的失常行为。",
+      "B": "功能安全不能保证消除所有环境和人为事故。",
+      "C": "许可问题不是其功能安全核心范围。",
+      "D": "网络安全与功能安全有关联，但不是同一范围。"
+    },
+    "engineeringContext": "ADCU 系统工程要明确某风险来自失效、功能不足还是攻击，才能分配正确分析活动。",
+    "commonMistakes": [
+      "以获得一份安全证书替代整车场景安全论证。"
+    ],
+    "terminology": [
+      {
+        "term": "ISO 26262",
+        "fullName": "Road Vehicles Functional Safety",
+        "definition": "功能安全围绕失常行为的危险、风险和安全生命周期展开。"
+      }
+    ],
+    "references": [
+      {
+        "title": "ISO 26262 functional safety overview",
+        "url": "https://www.iso.org/publication/PUB200262.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch16-002"
+    ],
+    "tags": [
+      "ISO 26262",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch16-002",
+    "chapterId": "ch16",
+    "subchapterId": "ch16-s1",
+    "knowledgePointIds": [
+      "HARA"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "HARA",
+    "question": "HARA 的关键工作是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "只列出芯片的所有寄存器"
+      },
+      {
+        "id": "B",
+        "text": "以零件价格直接决定 ASIL"
+      },
+      {
+        "id": "C",
+        "text": "通过单次代码覆盖率测试确定全部安全目标"
+      },
+      {
+        "id": "D",
+        "text": "结合运行场景识别失常行为导致的危险事件并评估风险"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "HARA 从 item 功能和情境分析出发。严重度、暴露和可控性用于危险事件风险分类；不能只凭某硬件品牌或 TOPS 值给整套系统贴 ASIL。",
+    "optionExplanations": {
+      "A": "寄存器清单不能代替整车危险分析。",
+      "B": "价格不是风险分级依据。",
+      "C": "代码覆盖率属于后续验证证据的一部分。",
+      "D": "危险必须放在车辆运行情境中分析。"
+    },
+    "engineeringContext": "非预期转向与同样输出异常发生在不同车速/道路条件下，风险论证可能不同。",
+    "commonMistakes": [
+      "把硬件故障率直接当作 HARA 的暴露等级。"
+    ],
+    "terminology": [
+      {
+        "term": "HARA",
+        "fullName": "Hazard Analysis and Risk Assessment",
+        "definition": "HARA 从 item 功能和情境分析出发。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Infineon AN1001 FuSa in a Nutshell",
+        "url": "https://documentation.infineon.com/aurixtc3xx/docs/vln1745575913166"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch16-003"
+    ],
+    "tags": [
+      "HARA",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch16-003",
+    "chapterId": "ch16",
+    "subchapterId": "ch16-s1",
+    "knowledgePointIds": [
+      "ASIL"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "ASIL",
+    "question": "关于 ASIL 与 QM，哪个说法正确？",
+    "options": [
+      {
+        "id": "A",
+        "text": "QM 意味着该功能永远没有风险"
+      },
+      {
+        "id": "B",
+        "text": "整车每个功能自动继承同一个最高 ASIL"
+      },
+      {
+        "id": "C",
+        "text": "ASIL 表示安全完整性要求分级，QM 不表示可以不做质量管理"
+      },
+      {
+        "id": "D",
+        "text": "ASIL D 表示芯片算力最高"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "ASIL A 至 D 用于约束安全开发严谨度，D 最高。分配与继承要结合安全需求和架构，不能把器件宣传的支持能力当成整车完成的安全证明。",
+    "optionExplanations": {
+      "A": "分类依赖分析边界和场景，不能作绝对无风险宣称。",
+      "B": "要求按安全分析分配，不能无条件全车同级。",
+      "C": "QM 仍需满足适用产品质量和其他约束。",
+      "D": "ASIL 不按算力排序。"
+    },
+    "engineeringContext": "Safety MCU 可支持高完整性应用，但系统仍要正确集成安全机制。",
+    "commonMistakes": [
+      "“ASIL-ready”就等于最终项目已通过全部安全活动。"
+    ],
+    "terminology": [
+      {
+        "term": "ASIL",
+        "fullName": "Automotive Safety Integrity Level",
+        "definition": "ASIL A 至 D 用于约束安全开发严谨度，D 最高。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Infineon AN1001 FuSa in a Nutshell",
+        "url": "https://documentation.infineon.com/aurixtc3xx/docs/vln1745575913166"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch16-004"
+    ],
+    "tags": [
+      "ASIL",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch16-004",
+    "chapterId": "ch16",
+    "subchapterId": "ch16-s1",
+    "knowledgePointIds": [
+      "Safety Goal"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Safety Goal",
+    "question": "安全目标更适合表述为哪项？",
+    "options": [
+      {
+        "id": "A",
+        "text": "运行速度达到 100 TOPS"
+      },
+      {
+        "id": "B",
+        "text": "防止特定危险事件的顶层安全要求"
+      },
+      {
+        "id": "C",
+        "text": "固定某供应商 PWM 驱动函数名"
+      },
+      {
+        "id": "D",
+        "text": "所有单元测试都一次通过"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "安全目标应从危险事件推导，进一步细化为功能与技术安全需求；它不应在未分析前被某现有软件实现绑死。",
+    "optionExplanations": {
+      "A": "性能指标未说明防范的危险和安全行为。",
+      "B": "安全目标与 HARA 结果建立联系。",
+      "C": "这是具体技术实现细节，不是顶层危险防范目标。",
+      "D": "这是活动结果，不是车辆危险防范的功能目标。"
+    },
+    "engineeringContext": "“避免非预期输出导致危险控制”需要继续细化可监测条件与受控反应。",
+    "commonMistakes": [
+      "用通用口号“系统必须安全”代替可追溯安全目标。"
+    ],
+    "terminology": [
+      {
+        "term": "Safety Goal",
+        "fullName": "Safety Goal",
+        "definition": "安全目标应从危险事件推导，进一步细化为功能与技术安全需求；它不应在未分析前被某现有软件实现绑死。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Infineon AN1001 FuSa in a Nutshell",
+        "url": "https://documentation.infineon.com/aurixtc3xx/docs/vln1745575913166"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch16-005"
+    ],
+    "tags": [
+      "Safety Goal",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch16-005",
+    "chapterId": "ch16",
+    "subchapterId": "ch16-s1",
+    "knowledgePointIds": [
+      "FSC / TSC"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "FSC / TSC",
+    "question": "FSC 与 TSC 的典型区别是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "FSC 描述功能层面的安全策略，TSC 进一步细化到技术实现及分配"
+      },
+      {
+        "id": "B",
+        "text": "FSC 是编译器，TSC 是链接器"
+      },
+      {
+        "id": "C",
+        "text": "TSC 完成后无需再验证"
+      },
+      {
+        "id": "D",
+        "text": "FSC 必须指定每条总线的 CAN ID"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "功能安全概念回答通过何种功能策略避免风险，技术安全概念把策略分配给系统元素与接口；两者需要一致性和追溯。",
+    "optionExplanations": {
+      "A": "两者逐步形成可实现的安全需求和架构。",
+      "B": "这些缩写不是构建工具。",
+      "C": "安全概念、需求和实现都需要相应验证。",
+      "D": "功能层概念并不要求预先绑定所有通信实现细节。"
+    },
+    "engineeringContext": "外部 MCU 监督 AP 是一种可能技术实现，是否必要仍依赖安全概念和平台能力。",
+    "commonMistakes": [
+      "把一张器件框图当作完整功能安全概念。"
+    ],
+    "terminology": [
+      {
+        "term": "FSC / TSC",
+        "fullName": "Functional Safety Concept and Technical Safety Concept",
+        "definition": "功能安全概念回答通过何种功能策略避免风险，技术安全概念把策略分配给系统元素与接口；两者需要一致性和追溯。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Infineon AN1001 FuSa in a Nutshell",
+        "url": "https://documentation.infineon.com/aurixtc3xx/docs/vln1745575913166"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch16-006"
+    ],
+    "tags": [
+      "FSC / TSC",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch16-006",
+    "chapterId": "ch16",
+    "subchapterId": "ch16-s1",
+    "knowledgePointIds": [
+      "FTTI"
+    ],
+    "type": "single",
+    "difficulty": 3,
+    "title": "FTTI",
+    "question": "关于 FTTI，哪个理解正确？",
+    "options": [
+      {
+        "id": "A",
+        "text": "固定等于所有 ECU 的 100 ms"
+      },
+      {
+        "id": "B",
+        "text": "只要最后写入 DTC 就一定满足 FTTI"
+      },
+      {
+        "id": "C",
+        "text": "就是测试团队执行一轮回归的时间"
+      },
+      {
+        "id": "D",
+        "text": "它与相关危险事件和 item 行为有关，故障检测与反应应在相应预算内完成"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "需把故障发生、检测、确认、通信、调度与执行器反应纳入完整时间链，并考虑最坏条件。具体分配由项目安全分析决定。",
+    "optionExplanations": {
+      "A": "不存在对所有项目统一的此类常数。",
+      "B": "记录诊断不等于系统已到达安全/应急状态。",
+      "C": "FTTI 是安全时间属性，不是项目测试工期。",
+      "D": "系统不能只规定检测快而忽略反应完成时间。"
+    },
+    "engineeringContext": "看门狗检测 AP 失效后，还需计算 FSI 通知和车辆受控降级的实际时延。",
+    "commonMistakes": [
+      "把周期检测间隔直接当作整个故障处理时间。"
+    ],
+    "terminology": [
+      {
+        "term": "FTTI",
+        "fullName": "Fault Tolerant Time Interval",
+        "definition": "需把故障发生、检测、确认、通信、调度与执行器反应纳入完整时间链，并考虑最坏条件。"
+      }
+    ],
+    "references": [
+      {
+        "title": "TI TMS320F28004x Safety Manual",
+        "url": "https://www.ti.com/lit/fs/spruid8d/spruid8d.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch16-007"
+    ],
+    "tags": [
+      "FTTI",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch16-007",
+    "chapterId": "ch16",
+    "subchapterId": "ch16-s1",
+    "knowledgePointIds": [
+      "Safe State"
+    ],
+    "type": "single",
+    "difficulty": 3,
+    "title": "Safe State",
+    "question": "“所有故障都立即断电”为什么不能作为通用 Safe State？",
+    "options": [
+      {
+        "id": "A",
+        "text": "因为 Safe State 永远等同全性能运行"
+      },
+      {
+        "id": "B",
+        "text": "因为只有测试环境才存在安全状态"
+      },
+      {
+        "id": "C",
+        "text": "安全状态取决于功能和场景，失去必要功能本身可能造成危险"
+      },
+      {
+        "id": "D",
+        "text": "因为所有故障都应被忽略"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "安全状态要能避免相应安全目标被违反。关闭、保持输出、切换冗余或有限时间应急运行都是依场景论证的候选，而非通用答案。",
+    "optionExplanations": {
+      "A": "安全状态也可能是禁用或降级，必须分析。",
+      "B": "实车反应正需要安全状态定义。",
+      "C": "运行中的控制功能可能需要受控保持或应急运行。",
+      "D": "忽略故障不是替代安全策略。"
+    },
+    "engineeringContext": "高速行驶时直接切掉控制器电源可能丢失受控降级能力。",
+    "commonMistakes": [
+      "把“无电最安全”作为所有车辆功能的默认设计。"
+    ],
+    "terminology": [
+      {
+        "term": "Safe State",
+        "fullName": "Safe State",
+        "definition": "安全状态要能避免相应安全目标被违反。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Infineon AN1001 FuSa in a Nutshell",
+        "url": "https://documentation.infineon.com/aurixtc3xx/docs/vln1745575913166"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch16-008"
+    ],
+    "tags": [
+      "Safe State",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch16-008",
+    "chapterId": "ch16",
+    "subchapterId": "ch16-s1",
+    "knowledgePointIds": [
+      "Lockstep"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Lockstep",
+    "question": "双核 lockstep 主要提供什么能力？",
+    "options": [
+      {
+        "id": "A",
+        "text": "可以忽略比较器及共享资源故障"
+      },
+      {
+        "id": "B",
+        "text": "冗余执行并比较结果以检测某些不一致错误"
+      },
+      {
+        "id": "C",
+        "text": "所有软件逻辑错误都能自动纠正"
+      },
+      {
+        "id": "D",
+        "text": "性能必然是单核两倍"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "锁步比较适合检测部分随机硬件失效导致的执行分歧，不等于根因修复。仍需故障反应、共享资源保护和系统性开发措施。",
+    "optionExplanations": {
+      "A": "共享失效和比较器覆盖仍需分析。",
+      "B": "它主要是一种错误检测机制。",
+      "C": "相同程序的系统性缺陷可能在两核产生相同错误。",
+      "D": "锁步核执行同一工作并用于比较，不是普通双核并行吞吐。"
+    },
+    "engineeringContext": "选用带锁步核的安全岛后，仍须配置异常路由和外部反应链。",
+    "commonMistakes": [
+      "把双核同算的输出一致当成算法一定正确。"
+    ],
+    "terminology": [
+      {
+        "term": "Lockstep",
+        "fullName": "Lockstep Processing",
+        "definition": "锁步比较适合检测部分随机硬件失效导致的执行分歧，不等于根因修复。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Arm Research: lockstep error detection",
+        "url": "https://developer.arm.com/community/arm-research/b/articles/posts/error-correlation-prediction-for-lockstep-processors-in-safety-critical-systems"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch16-009"
+    ],
+    "tags": [
+      "Lockstep",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch16-009",
+    "chapterId": "ch16",
+    "subchapterId": "ch16-s1",
+    "knowledgePointIds": [
+      "ECC"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "ECC",
+    "question": "SECDED ECC 的名称通常表示什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "单比特纠错、双比特检错能力，受所用编码和覆盖范围约束"
+      },
+      {
+        "id": "B",
+        "text": "任意数量位错误都能自动修复"
+      },
+      {
+        "id": "C",
+        "text": "能验证应用算法没有逻辑错误"
+      },
+      {
+        "id": "D",
+        "text": "只存在于网络 CRC，内存不可使用"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "ECC 检测/纠正存储错误，但地址、控制路径、缓存一致性和纠错后故障升级策略仍需分析。不能将术语扩展成任意故障免疫。",
+    "optionExplanations": {
+      "A": "能力要按具体实现和故障模式理解。",
+      "B": "超出编码距离的错误没有这种保证。",
+      "C": "ECC 保护编码数据，不证明功能算法正确。",
+      "D": "内存和缓存中常见 ECC 保护。"
+    },
+    "engineeringContext": "纠错计数持续增长时可能需要维护或降级策略，不能永远静默吞掉告警。",
+    "commonMistakes": [
+      "认为“可纠正”就不必关注重复发生的单比特错误。"
+    ],
+    "terminology": [
+      {
+        "term": "ECC",
+        "fullName": "Error Correcting Code",
+        "definition": "ECC 检测/纠正存储错误，但地址、控制路径、缓存一致性和纠错后故障升级策略仍需分析。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Arm Research: lockstep error detection",
+        "url": "https://developer.arm.com/community/arm-research/b/articles/posts/error-correlation-prediction-for-lockstep-processors-in-safety-critical-systems"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch16-010"
+    ],
+    "tags": [
+      "ECC",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch16-010",
+    "chapterId": "ch16",
+    "subchapterId": "ch16-s2",
+    "knowledgePointIds": [
+      "Freedom from Interference"
+    ],
+    "type": "single",
+    "difficulty": 4,
+    "title": "Freedom from Interference",
+    "question": "混合关键度软件中，哪项最能支持 Freedom from Interference？",
+    "options": [
+      {
+        "id": "A",
+        "text": "不同任务名称使用不同前缀"
+      },
+      {
+        "id": "B",
+        "text": "高关键度任务设置高优先级便解决所有干扰"
+      },
+      {
+        "id": "C",
+        "text": "仅把软件放进不同源代码文件夹"
+      },
+      {
+        "id": "D",
+        "text": "按故障传播路径分析并实施内存、时间和通信隔离"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "需识别低关键度元素对安全元素的空间、时间及信息交换干扰，再用权限、预算和接口保护控制，并验证异常条件。",
+    "optionExplanations": {
+      "A": "命名不构成运行时隔离。",
+      "B": "内存破坏、共享锁和总线争用仍可能存在。",
+      "C": "文件布局不能阻止运行时干扰。",
+      "D": "隔离必须针对可干扰资源及实际配置验证。"
+    },
+    "engineeringContext": "AP 侧普通进程可能占满共享带宽，影响安全监督路径；不同核不代表天然独立。",
+    "commonMistakes": [
+      "将“分核部署”自动等同全部隔离成立。"
+    ],
+    "terminology": [
+      {
+        "term": "Freedom from Interference",
+        "fullName": "Freedom from Interference",
+        "definition": "需识别低关键度元素对安全元素的空间、时间及信息交换干扰，再用权限、预算和接口保护控制，并验证异常条件。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Infineon AN1001 FuSa in a Nutshell",
+        "url": "https://documentation.infineon.com/aurixtc3xx/docs/vln1745575913166"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch16-011"
+    ],
+    "tags": [
+      "Freedom from Interference",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch16-011",
+    "chapterId": "ch16",
+    "subchapterId": "ch16-s2",
+    "knowledgePointIds": [
+      "Dependent Failure"
+    ],
+    "type": "single",
+    "difficulty": 4,
+    "title": "Dependent Failure",
+    "question": "两条冗余通道共用一个未受监控的电源，最应关注什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "只有代码行数才能衡量该风险"
+      },
+      {
+        "id": "B",
+        "text": "把通道命名 A/B 就消除了依赖"
+      },
+      {
+        "id": "C",
+        "text": "共享电源可能形成同时击穿冗余的依赖失效"
+      },
+      {
+        "id": "D",
+        "text": "有两条通道就无需考虑共同原因"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "依赖失效分析要检查共同电源、时钟、地、连接器、环境与软件依赖。独立性声明需有结构与证据支持。",
+    "optionExplanations": {
+      "A": "共享物理资源必须纳入分析。",
+      "B": "命名不会改变故障传播。",
+      "C": "冗余数量并不自动带来独立性。",
+      "D": "共同原因正可能同时影响两路。"
+    },
+    "engineeringContext": "ADCU AP 与安全岛虽属不同计算域，仍可能共享芯片级供电或复位路径。",
+    "commonMistakes": [
+      "只数处理器数量而不画共享资源图。"
+    ],
+    "terminology": [
+      {
+        "term": "Dependent Failure",
+        "fullName": "Dependent Failure Analysis",
+        "definition": "依赖失效分析要检查共同电源、时钟、地、连接器、环境与软件依赖。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Infineon AN1001 FuSa in a Nutshell",
+        "url": "https://documentation.infineon.com/aurixtc3xx/docs/vln1745575913166"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch16-012"
+    ],
+    "tags": [
+      "Dependent Failure",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch16-012",
+    "chapterId": "ch16",
+    "subchapterId": "ch16-s2",
+    "knowledgePointIds": [
+      "FMEA / FTA"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "FMEA / FTA",
+    "question": "FMEA 与 FTA 的典型分析方向是？",
+    "options": [
+      {
+        "id": "A",
+        "text": "FMEA 必须从最后一条日志逐字倒推"
+      },
+      {
+        "id": "B",
+        "text": "FMEA 从失效模式分析后果；FTA 从顶事件追溯原因组合"
+      },
+      {
+        "id": "C",
+        "text": "两者都只统计单元测试通过率"
+      },
+      {
+        "id": "D",
+        "text": "FTA 只允许单一原因，不考虑组合"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "可用 FMEA 系统梳理局部故障传播，再用 FTA 围绕危险顶事件检查组合路径和依赖，配合设计与验证闭环。",
+    "optionExplanations": {
+      "A": "FMEA 应围绕元素及失效模式建立结构。",
+      "B": "两者互补但并不互相替代。",
+      "C": "测试统计不是它们的主要分析对象。",
+      "D": "故障树正用于表达原因及逻辑组合。"
+    },
+    "engineeringContext": "“错误输出到达执行器”可作为顶事件，向下分析检测失败与输出阻断失败的组合。",
+    "commonMistakes": [
+      "把缺陷清单重命名成 FMEA 就认为完成了分析。"
+    ],
+    "terminology": [
+      {
+        "term": "FMEA / FTA",
+        "fullName": "Failure Mode and Effects Analysis / Fault Tree Analysis",
+        "definition": "可用 FMEA 系统梳理局部故障传播，再用 FTA 围绕危险顶事件检查组合路径和依赖，配合设计与验证闭环。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Infineon AN1001 FuSa in a Nutshell",
+        "url": "https://documentation.infineon.com/aurixtc3xx/docs/vln1745575913166"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch16-013"
+    ],
+    "tags": [
+      "FMEA / FTA",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch16-013",
+    "chapterId": "ch16",
+    "subchapterId": "ch16-s2",
+    "knowledgePointIds": [
+      "SOTIF"
+    ],
+    "type": "single",
+    "difficulty": 3,
+    "title": "SOTIF",
+    "question": "无硬件/软件失常，摄像头算法在罕见光照下性能不足引起风险，主要应补充哪类分析？",
+    "options": [
+      {
+        "id": "A",
+        "text": "SOTIF：预期功能的性能局限与触发条件"
+      },
+      {
+        "id": "B",
+        "text": "只分析存储器随机位翻转"
+      },
+      {
+        "id": "C",
+        "text": "仅更改代码注释"
+      },
+      {
+        "id": "D",
+        "text": "宣布没有 DTC 因而无任何风险"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "ISO 21448 关注预期功能不足相关安全论证，与 ISO 26262 失常行为风险控制互补。具体项目还需结合可预见误用和运行环境。",
+    "optionExplanations": {
+      "A": "功能按设计工作仍可能因能力不足产生不合理风险。",
+      "B": "这没有覆盖题述性能局限。",
+      "C": "注释不能证明情境能力。",
+      "D": "诊断未报告失效不代表场景性能充分。"
+    },
+    "engineeringContext": "传感器没有失效但逆光下目标识别失败，不能仅靠硬件诊断覆盖处理。",
+    "commonMistakes": [
+      "把“没有零件坏”理解为无需任何安全分析。"
+    ],
+    "terminology": [
+      {
+        "term": "SOTIF",
+        "fullName": "Safety of the Intended Functionality",
+        "definition": "ISO 21448 关注预期功能不足相关安全论证，与 ISO 26262 失常行为风险控制互补。"
+      }
+    ],
+    "references": [
+      {
+        "title": "ISO 21448:2022 scope",
+        "url": "https://www.iso.org/standard/77490.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch16-014"
+    ],
+    "tags": [
+      "SOTIF",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch16-014",
+    "chapterId": "ch16",
+    "subchapterId": "ch16-s2",
+    "knowledgePointIds": [
+      "Safety Manual"
+    ],
+    "type": "multiple",
+    "difficulty": 3,
+    "title": "Safety Manual",
+    "question": "集成支持功能安全的芯片，哪些工作不可省略？（多选）",
+    "options": [
+      {
+        "id": "A",
+        "text": "验证诊断使能、周期和错误反应路径"
+      },
+      {
+        "id": "B",
+        "text": "把供应商认证直接当成最终系统认证"
+      },
+      {
+        "id": "C",
+        "text": "删去所有平台假设以简化评审"
+      },
+      {
+        "id": "D",
+        "text": "核对 Safety Manual 的使用假设和外部措施"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "D"
+    ],
+    "explanation": "供应商安全包为集成提供假设、限制和机制说明；项目要证明自身使用满足这些条件，并补足剩余风险。",
+    "optionExplanations": {
+      "A": "未启用或未连接的机制不能提供声明覆盖。",
+      "B": "器件与最终系统范围不同。",
+      "C": "这会失去安全论证边界。",
+      "D": "支持能力依赖正确的系统使用条件。"
+    },
+    "engineeringContext": "安全岛能力依平台而异，应查本芯片安全手册而不是泛指所有 FSI。",
+    "commonMistakes": [
+      "看到 ASIL 支持标识便跳过配置和错误注入验证。"
+    ],
+    "terminology": [
+      {
+        "term": "Safety Manual",
+        "fullName": "Safety Manual Assumptions",
+        "definition": "供应商安全包为集成提供假设、限制和机制说明；项目要证明自身使用满足这些条件，并补足剩余风险。"
+      }
+    ],
+    "references": [
+      {
+        "title": "TI TMS320F28004x Safety Manual",
+        "url": "https://www.ti.com/lit/fs/spruid8d/spruid8d.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch16-015"
+    ],
+    "tags": [
+      "Safety Manual",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 60,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch16-015",
+    "chapterId": "ch16",
+    "subchapterId": "ch16-s2",
+    "knowledgePointIds": [
+      "FTTI Budget"
+    ],
+    "type": "calculation",
+    "difficulty": 3,
+    "title": "FTTI Budget",
+    "question": "教学预算：FTTI=120 ms，最坏检测 35 ms，决策/通信 15 ms，执行器反应 40 ms。剩余裕量多少 ms？",
+    "options": [],
+    "correctAnswers": [
+      "30"
+    ],
+    "explanation": "总处理时间=35+15+40=90 ms，裕量=120−90=30 ms。必须使用最坏时延并避免漏计去抖、排队及切换；120 ms 仅是教学给定值。",
+    "optionExplanations": {},
+    "engineeringContext": "用于审查故障处理链，之后仍需基于真实平台测量和分析验证。",
+    "commonMistakes": [
+      "把平均通信时延当成最坏预算。"
+    ],
+    "terminology": [
+      {
+        "term": "FTTI Budget",
+        "fullName": "Fault Handling Time Budget",
+        "definition": "总处理时间=35+15+40=90 ms，裕量=120−90=30 ms。"
+      }
+    ],
+    "references": [
+      {
+        "title": "TI TMS320F28004x Safety Manual",
+        "url": "https://www.ti.com/lit/fs/spruid8d/spruid8d.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch16-016"
+    ],
+    "tags": [
+      "FTTI Budget",
+      "ADCU",
+      "教学假设"
+    ],
+    "estimatedTime": 180,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "numericAnswer": 30,
+    "tolerance": 0.001,
+    "calculationFormula": "margin = FTTI - (T_detection + T_decision + T_reaction)"
+  },
+  {
+    "id": "ch16-016",
+    "chapterId": "ch16",
+    "subchapterId": "ch16-s2",
+    "knowledgePointIds": [
+      "Diagnostic Coverage Teaching Model"
+    ],
+    "type": "calculation",
+    "difficulty": 3,
+    "title": "Diagnostic Coverage Teaching Model",
+    "question": "教学统计模型：某故障集合总失效率 100 FIT，其中 92 FIT 被指定机制检出。该集合的覆盖率是多少百分数？",
+    "options": [],
+    "correctAnswers": [
+      "92"
+    ],
+    "explanation": "DC=92/100×100%=92%。这里只针对指定故障集合和机制；不能将此值直接当成整个系统的 SPFM/LFM 或安全等级。FIT=每十亿小时一次失效。",
+    "optionExplanations": {},
+    "engineeringContext": "FMEDA 数据评审需明确分母范围、故障模式和检出条件。",
+    "commonMistakes": [
+      "从局部覆盖率直接推出整车 ASIL。"
+    ],
+    "terminology": [
+      {
+        "term": "Diagnostic Coverage Teaching Model",
+        "fullName": "Diagnostic Coverage",
+        "definition": "DC=92/100×100%=92%。"
+      }
+    ],
+    "references": [
+      {
+        "title": "TI TMS320F28004x Safety Manual",
+        "url": "https://www.ti.com/lit/fs/spruid8d/spruid8d.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch16-017"
+    ],
+    "tags": [
+      "Diagnostic Coverage Teaching Model",
+      "ADCU",
+      "教学假设"
+    ],
+    "estimatedTime": 180,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "numericAnswer": 92,
+    "tolerance": 0.001,
+    "calculationFormula": "DC = detected_rate / total_rate × 100%"
+  },
+  {
+    "id": "ch16-017",
+    "chapterId": "ch16",
+    "subchapterId": "ch16-s2",
+    "knowledgePointIds": [
+      "Safety Mechanism End-to-End"
+    ],
+    "type": "scenario",
+    "difficulty": 4,
+    "title": "Safety Mechanism End-to-End",
+    "question": "ECC 注入能触发中断，但车辆未进入预期降级。为什么不能判定安全机制已验证完成？",
+    "options": [],
+    "correctAnswers": [
+      "中断仅证明局部检出路径。还需检查错误分类、处理任务调度、跨域通知、状态机决策、输出抑制或冗余切换及时间预算，并确认诊断与记录。用端到端证据证明规定故障发生后达到安全/应急状态，不能止于 ISR 日志。"
+    ],
+    "explanation": "中断仅证明局部检出路径。还需检查错误分类、处理任务调度、跨域通知、状态机决策、输出抑制或冗余切换及时间预算，并确认诊断与记录。用端到端证据证明规定故障发生后达到安全/应急状态，不能止于 ISR 日志。",
+    "optionExplanations": {},
+    "engineeringContext": "FSI 记录告警而 AP 继续发送旧控制输出，是典型反应链集成缺口。",
+    "commonMistakes": [
+      "用“IRQ 已触发”替代安全目标满足证明。"
+    ],
+    "terminology": [
+      {
+        "term": "Safety Mechanism End-to-End",
+        "fullName": "Safety Mechanism End-to-End Verification",
+        "definition": "中断仅证明局部检出路径。"
+      }
+    ],
+    "references": [
+      {
+        "title": "TI TMS320F28004x Safety Manual",
+        "url": "https://www.ti.com/lit/fs/spruid8d/spruid8d.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch16-018"
+    ],
+    "tags": [
+      "Safety Mechanism End-to-End",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 180,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "区分检出与反应完成",
+      "覆盖跨域和输出端",
+      "验证最坏时延"
+    ]
+  },
+  {
+    "id": "ch16-018",
+    "chapterId": "ch16",
+    "subchapterId": "ch16-s3",
+    "knowledgePointIds": [
+      "Common Cause Failure"
+    ],
+    "type": "short",
+    "difficulty": 4,
+    "title": "Common Cause Failure",
+    "question": "两个不同厂商传感器是否足以证明冗余独立？请举出三种仍可能共因失效的情形。",
+    "options": [],
+    "correctAnswers": [
+      "不足。可能共用供电/地或连接器、受同一遮挡或恶劣天气影响、依赖同一时钟/时间同步、由同一软件错误解释数据。应按故障传播、环境和功能依赖逐项论证独立性，而非只比较商标。"
+    ],
+    "explanation": "不足。可能共用供电/地或连接器、受同一遮挡或恶劣天气影响、依赖同一时钟/时间同步、由同一软件错误解释数据。应按故障传播、环境和功能依赖逐项论证独立性，而非只比较商标。",
+    "optionExplanations": {},
+    "engineeringContext": "多传感器融合的冗余价值取决于失效相关性，而非单纯设备数量。",
+    "commonMistakes": [
+      "不同品牌就认为故障概率必可相乘。"
+    ],
+    "terminology": [
+      {
+        "term": "Common Cause Failure",
+        "fullName": "Common Cause Failure",
+        "definition": "不足。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Infineon AN1001 FuSa in a Nutshell",
+        "url": "https://documentation.infineon.com/aurixtc3xx/docs/vln1745575913166"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch16-019"
+    ],
+    "tags": [
+      "Common Cause Failure",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 180,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "明确供应商多样性不足",
+      "列至少三种依赖",
+      "提出依赖分析"
+    ]
+  },
+  {
+    "id": "ch16-019",
+    "chapterId": "ch16",
+    "subchapterId": "ch16-s3",
+    "knowledgePointIds": [
+      "Safety Island Boundary"
+    ],
+    "type": "requirement",
+    "difficulty": 4,
+    "title": "Safety Island Boundary",
+    "question": "评审：“FSI 必须负责所有整车唤醒、温度采集、网络管理和安全控制，因为所有 SoC 的 FSI 都如此。”",
+    "options": [],
+    "correctAnswers": [
+      "该句把平台/项目选择误当通用规范。FSI 职责应从本芯片能力、安全手册、供电/复位域和系统需求推导，明确与 AP、外部 MCU、PMIC 的接口及故障责任。对每项功能分配可验证要求，并注明来源和假设。"
+    ],
+    "explanation": "该句把平台/项目选择误当通用规范。FSI 职责应从本芯片能力、安全手册、供电/复位域和系统需求推导，明确与 AP、外部 MCU、PMIC 的接口及故障责任。对每项功能分配可验证要求，并注明来源和假设。",
+    "optionExplanations": {},
+    "engineeringContext": "不同 SoC 的安全岛外设、电源域及可用软件栈可能差异很大。",
+    "commonMistakes": [
+      "从一个平台的参考架构推断所有 FSI 行为。"
+    ],
+    "terminology": [
+      {
+        "term": "Safety Island Boundary",
+        "fullName": "Safety Island Boundary",
+        "definition": "该句把平台/项目选择误当通用规范。"
+      }
+    ],
+    "references": [
+      {
+        "title": "TI TMS320F28004x Safety Manual",
+        "url": "https://www.ti.com/lit/fs/spruid8d/spruid8d.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch16-020"
+    ],
+    "tags": [
+      "Safety Island Boundary",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 180,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "指出平台依赖",
+      "列出分配依据",
+      "明确接口和验证责任"
+    ]
+  },
+  {
+    "id": "ch16-020",
+    "chapterId": "ch16",
+    "subchapterId": "ch16-s3",
+    "knowledgePointIds": [
+      "Safety Goal Traceability"
+    ],
+    "type": "short",
+    "difficulty": 3,
+    "title": "Safety Goal Traceability",
+    "question": "给出从车辆危险事件到一次故障注入测试的追溯链应包含哪些层次。",
+    "options": [],
+    "correctAnswers": [
+      "危险事件/HARA→安全目标及属性→功能安全需求/FSC→技术安全需求/TSC及元素分配→软硬件安全需求/实现→验证用例、注入条件、预期反应和时间准则→结果与缺陷闭环。链条还需维护变更一致性，不能只连文档标题。"
+    ],
+    "explanation": "危险事件/HARA→安全目标及属性→功能安全需求/FSC→技术安全需求/TSC及元素分配→软硬件安全需求/实现→验证用例、注入条件、预期反应和时间准则→结果与缺陷闭环。链条还需维护变更一致性，不能只连文档标题。",
+    "optionExplanations": {},
+    "engineeringContext": "更改安全监督超时后可沿链找到受影响设计与回归用例。",
+    "commonMistakes": [
+      "只有安全目标到测试文件夹的单个链接。"
+    ],
+    "terminology": [
+      {
+        "term": "Safety Goal Traceability",
+        "fullName": "Safety Goal Traceability",
+        "definition": "危险事件/HARA→安全目标及属性→功能安全需求/FSC→技术安全需求/TSC及元素分配→软硬件安全需求/实现→验证用例、注入条件、预期反应和时间准则→结果与缺陷闭环。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Infineon AN1001 FuSa in a Nutshell",
+        "url": "https://documentation.infineon.com/aurixtc3xx/docs/vln1745575913166"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch16-021"
+    ],
+    "tags": [
+      "Safety Goal Traceability",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 180,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "覆盖危险到需求分解",
+      "覆盖分配与实现",
+      "覆盖可测准则和结果"
+    ]
+  },
+  {
+    "id": "ch16-021",
+    "chapterId": "ch16",
+    "subchapterId": "ch16-s3",
+    "knowledgePointIds": [
+      "Fault Reaction Test"
+    ],
+    "type": "scenario",
+    "difficulty": 4,
+    "title": "Fault Reaction Test",
+    "question": "要测量 80 ms 的故障处理上限，如何选择起止事件并控制测量误差？该上限仅为教学要求。",
+    "options": [],
+    "correctAnswers": [
+      "起点应对应要求定义的故障发生/可观测注入时刻，终点对应实际达到规定安全/应急状态，而非处理函数入口。用共同时间基准记录注入、检出、决策、输出变化，评估探针误差、采样分辨率、跨域时钟和最坏相位/负载。"
+    ],
+    "explanation": "起点应对应要求定义的故障发生/可观测注入时刻，终点对应实际达到规定安全/应急状态，而非处理函数入口。用共同时间基准记录注入、检出、决策、输出变化，评估探针误差、采样分辨率、跨域时钟和最坏相位/负载。",
+    "optionExplanations": {},
+    "engineeringContext": "不同核各自打印时间戳但未同步，可能虚构足够或不足的安全裕量。",
+    "commonMistakes": [
+      "从 ISR 开始计时漏掉检测间隔。"
+    ],
+    "terminology": [
+      {
+        "term": "Fault Reaction Test",
+        "fullName": "Fault Reaction Timing Measurement",
+        "definition": "起点应对应要求定义的故障发生/可观测注入时刻，终点对应实际达到规定安全/应急状态，而非处理函数入口。"
+      }
+    ],
+    "references": [
+      {
+        "title": "TI TMS320F28004x Safety Manual",
+        "url": "https://www.ti.com/lit/fs/spruid8d/spruid8d.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch16-022"
+    ],
+    "tags": [
+      "Fault Reaction Test",
+      "ADCU",
+      "教学假设"
+    ],
+    "estimatedTime": 180,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "定义与需求一致的起终点",
+      "统一时间和误差评估",
+      "覆盖最坏相位与负载"
+    ]
+  },
+  {
+    "id": "ch16-022",
+    "chapterId": "ch16",
+    "subchapterId": "ch16-s3",
+    "knowledgePointIds": [
+      "ASIL Decomposition"
+    ],
+    "type": "short",
+    "difficulty": 5,
+    "title": "ASIL Decomposition",
+    "question": "为什么不能把“两个低 ASIL 组件并联”直接视为自动完成 ASIL 分解？",
+    "options": [],
+    "correctAnswers": [
+      "分解针对安全需求和符合规则的冗余架构，需论证足够独立、避免依赖失效、保持接口及组合满足原安全目标，并采用适用标准允许的分解模式。组件标签相加不是安全完整性运算；细节需查项目采用版本及专业评审。"
+    ],
+    "explanation": "分解针对安全需求和符合规则的冗余架构，需论证足够独立、避免依赖失效、保持接口及组合满足原安全目标，并采用适用标准允许的分解模式。组件标签相加不是安全完整性运算；细节需查项目采用版本及专业评审。",
+    "optionExplanations": {},
+    "engineeringContext": "双路监督共享一个错误需求或电源时，冗余可能不能提供期望独立性。",
+    "commonMistakes": [
+      "把 ASIL B + ASIL B 当作普通数字等于 ASIL D。"
+    ],
+    "terminology": [
+      {
+        "term": "ASIL Decomposition",
+        "fullName": "ASIL Decomposition",
+        "definition": "分解针对安全需求和符合规则的冗余架构，需论证足够独立、避免依赖失效、保持接口及组合满足原安全目标，并采用适用标准允许的分解模式。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Infineon AN1001 FuSa in a Nutshell",
+        "url": "https://documentation.infineon.com/aurixtc3xx/docs/vln1745575913166"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch16-023"
+    ],
+    "tags": [
+      "ASIL Decomposition",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 180,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "分解对象是需求/架构",
+      "要求独立性证据",
+      "拒绝标签相加"
+    ]
+  },
+  {
+    "id": "ch16-023",
+    "chapterId": "ch16",
+    "subchapterId": "ch16-s3",
+    "knowledgePointIds": [
+      "Safety vs Availability"
+    ],
+    "type": "scenario",
+    "difficulty": 5,
+    "title": "Safety vs Availability",
+    "question": "自动驾驶控制器发生故障后，“立刻关闭”和“维持有限功能”分别在什么前提下可能合理？",
+    "options": [],
+    "correctAnswers": [
+      "若禁用功能后不会违反安全目标，受控关闭可作为 fail-safe 策略；若必须在规定时间内保持最低功能以完成安全转换，则需论证 fail-operational/应急运行能力、冗余、性能边界和后续安全状态。具体方案由场景安全分析决定。"
+    ],
+    "explanation": "若禁用功能后不会违反安全目标，受控关闭可作为 fail-safe 策略；若必须在规定时间内保持最低功能以完成安全转换，则需论证 fail-operational/应急运行能力、冗余、性能边界和后续安全状态。具体方案由场景安全分析决定。",
+    "optionExplanations": {},
+    "engineeringContext": "紧急受控停车可能需要故障后仍保有一定感知、计算和执行能力。",
+    "commonMistakes": [
+      "把 fail-operational 理解为任何故障后永久保持全部性能。"
+    ],
+    "terminology": [
+      {
+        "term": "Safety vs Availability",
+        "fullName": "Fail-safe and Fail-operational",
+        "definition": "若禁用功能后不会违反安全目标，受控关闭可作为 fail-safe 策略；若必须在规定时间内保持最低功能以完成安全转换，则需论证 fail-operational/应急运行能力、冗余、性能边界和后续安全状态。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Infineon AN1001 FuSa in a Nutshell",
+        "url": "https://documentation.infineon.com/aurixtc3xx/docs/vln1745575913166"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch16-024"
+    ],
+    "tags": [
+      "Safety vs Availability",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 180,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "说明场景依赖",
+      "界定有限功能与时长",
+      "要求架构和验证论证"
+    ]
+  },
+  {
+    "id": "ch16-024",
+    "chapterId": "ch16",
+    "subchapterId": "ch16-s3",
+    "knowledgePointIds": [
+      "Safety Review of Watchdog"
+    ],
+    "type": "requirement",
+    "difficulty": 4,
+    "title": "Safety Review of Watchdog",
+    "question": "需求只写“启用 Watchdog，保证系统满足功能安全”。请指出至少四项缺失。",
+    "options": [],
+    "correctAnswers": [
+      "缺少需检出的故障集合、监督对象和健康判据、超时/窗口及最坏检测时间、复位/降级的实际反应、启动/关机等合法例外、看门狗自身失效与供电依赖、端到端验证方法。启用一个外设不能单独证明系统功能安全。"
+    ],
+    "explanation": "缺少需检出的故障集合、监督对象和健康判据、超时/窗口及最坏检测时间、复位/降级的实际反应、启动/关机等合法例外、看门狗自身失效与供电依赖、端到端验证方法。启用一个外设不能单独证明系统功能安全。",
+    "optionExplanations": {},
+    "engineeringContext": "启动刷写期间可能有合法长操作，应设计受控策略而不是临时无条件关闭监督。",
+    "commonMistakes": [
+      "把寄存器 enable 位等同于安全论证闭环。"
+    ],
+    "terminology": [
+      {
+        "term": "Safety Review of Watchdog",
+        "fullName": "Watchdog Safety Requirement",
+        "definition": "缺少需检出的故障集合、监督对象和健康判据、超时/窗口及最坏检测时间、复位/降级的实际反应、启动/关机等合法例外、看门狗自身失效与供电依赖、端到端验证方法。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Linux Watchdog driver API",
+        "url": "https://www.kernel.org/doc/html/latest/watchdog/watchdog-api.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch16-025"
+    ],
+    "tags": [
+      "Safety Review of Watchdog",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 180,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "故障和监督范围",
+      "时序与反应",
+      "例外依赖及验证"
+    ]
+  },
+  {
+    "id": "ch16-025",
+    "chapterId": "ch16",
+    "subchapterId": "ch16-s3",
+    "knowledgePointIds": [
+      "Safety Analysis Assumptions"
+    ],
+    "type": "short",
+    "difficulty": 4,
+    "title": "Safety Analysis Assumptions",
+    "question": "FMEDA 使用供应商失效率数据时，为什么需要记录任务剖面和使用假设？",
+    "options": [],
+    "correctAnswers": [
+      "失效率与温度、运行时间、环境及器件条件相关；诊断覆盖还依赖机制是否按要求使能和运行。应记录数据来源/版本、任务剖面、故障分类、假设与剩余风险，并验证本项目满足它们。脱离条件的单个数字不可直接用于全系统安全结论。"
+    ],
+    "explanation": "失效率与温度、运行时间、环境及器件条件相关；诊断覆盖还依赖机制是否按要求使能和运行。应记录数据来源/版本、任务剖面、故障分类、假设与剩余风险，并验证本项目满足它们。脱离条件的单个数字不可直接用于全系统安全结论。",
+    "optionExplanations": {},
+    "engineeringContext": "高温长时运行与常温实验室任务剖面可能不同，需要项目化评估。",
+    "commonMistakes": [
+      "引用一个 FIT 数字却省略器件版本和环境假设。"
+    ],
+    "terminology": [
+      {
+        "term": "Safety Analysis Assumptions",
+        "fullName": "Safety Analysis Assumptions",
+        "definition": "失效率与温度、运行时间、环境及器件条件相关；诊断覆盖还依赖机制是否按要求使能和运行。"
+      }
+    ],
+    "references": [
+      {
+        "title": "TI TMS320F28004x Safety Manual",
+        "url": "https://www.ti.com/lit/fs/spruid8d/spruid8d.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch16-001"
+    ],
+    "tags": [
+      "Safety Analysis Assumptions",
+      "ADCU",
+      "工程基础"
+    ],
+    "estimatedTime": 180,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "说明数据条件依赖",
+      "记录来源和剖面",
+      "核对机制假设"
+    ]
+  },
+  {
+    "id": "ch16-026",
+    "chapterId": "ch16",
+    "subchapterId": "ch16-s1",
+    "knowledgePointIds": [
+      "FuSa Abbreviation"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "FuSa Abbreviation",
+    "question": "FuSa 这个工程缩写通常指什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "Full System Availability，系统全可用性"
+      },
+      {
+        "id": "B",
+        "text": "Firmware Signature Authentication，固件签名认证"
+      },
+      {
+        "id": "C",
+        "text": "Fuse Sampling Algorithm，保险丝采样算法"
+      },
+      {
+        "id": "D",
+        "text": "Functional Safety，功能安全"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "功能安全关注由电气电子系统故障行为引起的风险控制，不能仅用一般质量或在线率替代。",
+    "optionExplanations": {
+      "A": "可用性与功能安全有联系，但不是 FuSa 的展开。",
+      "B": "签名认证主要属于网络安全机制。",
+      "C": "这不是功能安全领域 FuSa 的含义。",
+      "D": "功能安全关注由电气电子系统故障行为引起的风险控制，不能仅用一般质量或在线率替代。"
+    },
+    "engineeringContext": "审查安全岛职责时，应从分配的安全需求出发，不能因为模块名字包含 safety 就默认系统安全已闭合。",
+    "commonMistakes": [
+      "误把“Full System Availability，系统全可用性”用于本概念：可用性与功能安全有联系，但不是 FuSa 的展开。"
+    ],
+    "terminology": [
+      {
+        "term": "FuSa Abbreviation",
+        "fullName": "Functional Safety",
+        "definition": "功能安全关注由电气电子系统故障行为引起的风险控制，不能仅用一般质量或在线率替代。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Infineon AN1001 Introduction to functional safety",
+        "url": "https://documentation.infineon.com/aurixtc3xx/docs/vln1745575913166"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch16-027"
+    ],
+    "tags": [
+      "FuSa Abbreviation",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch16-027",
+    "chapterId": "ch16",
+    "subchapterId": "ch16-s1",
+    "knowledgePointIds": [
+      "Hazard Definition"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Hazard Definition",
+    "question": "功能安全语境的 Hazard 更接近哪一种表述？",
+    "options": [
+      {
+        "id": "A",
+        "text": "所有零件的采购价格总和"
+      },
+      {
+        "id": "B",
+        "text": "已经完成的安全测试数量"
+      },
+      {
+        "id": "C",
+        "text": "潜在的伤害来源，而非单纯某个内部错误码"
+      },
+      {
+        "id": "D",
+        "text": "任何已记录的调试日志行"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "危险描述应连接潜在伤害，而故障码、内部错误和失效模式属于不同层次的分析对象。",
+    "optionExplanations": {
+      "A": "成本不是 hazard 定义。",
+      "B": "测试数量是活动统计，不能描述潜在伤害。",
+      "C": "危险描述应连接潜在伤害，而故障码、内部错误和失效模式属于不同层次的分析对象。",
+      "D": "日志不必然是伤害来源。"
+    },
+    "engineeringContext": "ADCU 错误控制输出应结合车辆运行情境分析危险，不能只写“处理器报错”就结束危险描述。",
+    "commonMistakes": [
+      "误把“任何已记录的调试日志行”用于本概念：日志不必然是伤害来源。"
+    ],
+    "terminology": [
+      {
+        "term": "Hazard Definition",
+        "fullName": "Hazard",
+        "definition": "危险描述应连接潜在伤害，而故障码、内部错误和失效模式属于不同层次的分析对象。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Infineon AN1001 Introduction to functional safety",
+        "url": "https://documentation.infineon.com/aurixtc3xx/docs/vln1745575913166"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch16-028"
+    ],
+    "tags": [
+      "Hazard Definition",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch16-028",
+    "chapterId": "ch16",
+    "subchapterId": "ch16-s1",
+    "knowledgePointIds": [
+      "Severity in HARA"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Severity in HARA",
+    "question": "HARA 中 Severity 主要评价哪一个维度？",
+    "options": [
+      {
+        "id": "A",
+        "text": "故障代码字节数"
+      },
+      {
+        "id": "B",
+        "text": "潜在伤害后果的严重程度"
+      },
+      {
+        "id": "C",
+        "text": "车辆接近该工况的频繁程度"
+      },
+      {
+        "id": "D",
+        "text": "驾驶员或其他人员控制后果的能力"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Severity、Exposure 和 Controllability 是不同的风险分析维度；不能因软件 bug 很难修就直接把 severity 判为最高。",
+    "optionExplanations": {
+      "A": "编码长度与伤害严重程度无对应关系。",
+      "B": "Severity、Exposure 和 Controllability 是不同的风险分析维度；不能因软件 bug 很难修就直接把 severity 判为最高。",
+      "C": "工况出现相关维度属于 exposure。",
+      "D": "这是 controllability 相关维度。"
+    },
+    "engineeringContext": "客户讨论停车工况与高速工况时，伤害后果应按相应危险事件分析，而非按缺陷修复工作量判断。",
+    "commonMistakes": [
+      "误把“车辆接近该工况的频繁程度”用于本概念：工况出现相关维度属于 exposure。"
+    ],
+    "terminology": [
+      {
+        "term": "Severity in HARA",
+        "fullName": "Severity",
+        "definition": "Severity、Exposure 和 Controllability 是不同的风险分析维度；不能因软件 bug 很难修就直接把 severity 判为最高。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Infineon AN1001 Introduction to functional safety",
+        "url": "https://documentation.infineon.com/aurixtc3xx/docs/vln1745575913166"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch16-029"
+    ],
+    "tags": [
+      "Severity in HARA",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch16-029",
+    "chapterId": "ch16",
+    "subchapterId": "ch16-s1",
+    "knowledgePointIds": [
+      "Exposure in HARA"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Exposure in HARA",
+    "question": "HARA 中 Exposure 更接近什么含义？",
+    "options": [
+      {
+        "id": "A",
+        "text": "相关运行情境出现的可能性或暴露程度"
+      },
+      {
+        "id": "B",
+        "text": "某芯片随机故障率的 FIT 数值"
+      },
+      {
+        "id": "C",
+        "text": "测试人员看到源代码的权限"
+      },
+      {
+        "id": "D",
+        "text": "危险后果造成的最大伤害程度"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Exposure 关注运行情境，不应直接拿硬件失效率替代。需要用定义清楚的工况和使用假设支持判定。",
+    "optionExplanations": {
+      "A": "Exposure 关注运行情境，不应直接拿硬件失效率替代。需要用定义清楚的工况和使用假设支持判定。",
+      "B": "运行情境暴露与器件故障率不是同一量。",
+      "C": "这不是 HARA 风险分类中的 exposure。",
+      "D": "这是 severity 关注的维度。"
+    },
+    "engineeringContext": "分析高速道路转向相关危险事件时，应记录车辆使用与情境暴露依据。",
+    "commonMistakes": [
+      "误把“某芯片随机故障率的 FIT 数值”用于本概念：运行情境暴露与器件故障率不是同一量。"
+    ],
+    "terminology": [
+      {
+        "term": "Exposure in HARA",
+        "fullName": "Exposure",
+        "definition": "Exposure 关注运行情境，不应直接拿硬件失效率替代。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Infineon AN1001 Introduction to functional safety",
+        "url": "https://documentation.infineon.com/aurixtc3xx/docs/vln1745575913166"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch16-030"
+    ],
+    "tags": [
+      "Exposure in HARA",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch16-030",
+    "chapterId": "ch16",
+    "subchapterId": "ch16-s1",
+    "knowledgePointIds": [
+      "Controllability in HARA"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Controllability in HARA",
+    "question": "HARA 中 Controllability 主要关注什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "软件线程能否访问某个互斥锁"
+      },
+      {
+        "id": "B",
+        "text": "ECU 的总算力与内存带宽"
+      },
+      {
+        "id": "C",
+        "text": "故障出现的每小时概率"
+      },
+      {
+        "id": "D",
+        "text": "相关人员避免特定伤害后果的能力"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Controllability 与运行情境、系统行为和人员响应有关，应以分析和适用证据支撑，而不是凭接口名称推断。",
+    "optionExplanations": {
+      "A": "程序控制流不等于风险分析中的可控性。",
+      "B": "资源指标不能直接定义人员可控性。",
+      "C": "故障率不是 controllability 的定义。",
+      "D": "Controllability 与运行情境、系统行为和人员响应有关，应以分析和适用证据支撑，而不是凭接口名称推断。"
+    },
+    "engineeringContext": "评价错误制动或误转向场景时，需要考虑警告方式、时间和驾驶员实际可干预性。",
+    "commonMistakes": [
+      "误把“软件线程能否访问某个互斥锁”用于本概念：程序控制流不等于风险分析中的可控性。"
+    ],
+    "terminology": [
+      {
+        "term": "Controllability in HARA",
+        "fullName": "Controllability",
+        "definition": "Controllability 与运行情境、系统行为和人员响应有关，应以分析和适用证据支撑，而不是凭接口名称推断。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Infineon AN1001 Introduction to functional safety",
+        "url": "https://documentation.infineon.com/aurixtc3xx/docs/vln1745575913166"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch16-031"
+    ],
+    "tags": [
+      "Controllability in HARA",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch16-031",
+    "chapterId": "ch16",
+    "subchapterId": "ch16-s1",
+    "knowledgePointIds": [
+      "QM Meaning"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "QM Meaning",
+    "question": "ISO 26262 风险分类讨论中的 QM 一般表示什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "无需工程质量或测试"
+      },
+      {
+        "id": "B",
+        "text": "Quantum Memory，一种存储器"
+      },
+      {
+        "id": "C",
+        "text": "Quality Management，按适用的一般质量管理要求处理的分类"
+      },
+      {
+        "id": "D",
+        "text": "最高等级的 ASIL"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "QM 与 ASIL 分类应按相应危险分析结果使用；QM 不意味着没有功能要求、质量要求或验证责任。",
+    "optionExplanations": {
+      "A": "QM 不等于允许无控制地开发。",
+      "B": "此处不是半导体存储术语。",
+      "C": "QM 与 ASIL 分类应按相应危险分析结果使用；QM 不意味着没有功能要求、质量要求或验证责任。",
+      "D": "QM 不是比 ASIL D 更高的等级。"
+    },
+    "engineeringContext": "非安全相关的维护数据显示功能仍需要正确性和测试，但不应随意将其标成 ASIL D。",
+    "commonMistakes": [
+      "误把“最高等级的 ASIL”用于本概念：QM 不是比 ASIL D 更高的等级。"
+    ],
+    "terminology": [
+      {
+        "term": "QM Meaning",
+        "fullName": "Quality Management",
+        "definition": "QM 与 ASIL 分类应按相应危险分析结果使用；QM 不意味着没有功能要求、质量要求或验证责任。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Infineon AN1001 Introduction to functional safety",
+        "url": "https://documentation.infineon.com/aurixtc3xx/docs/vln1745575913166"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch16-032"
+    ],
+    "tags": [
+      "QM Meaning",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch16-032",
+    "chapterId": "ch16",
+    "subchapterId": "ch16-s1",
+    "knowledgePointIds": [
+      "FSR Abbreviation"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "FSR Abbreviation",
+    "question": "FSR 的英文全称及所在关注层次是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "Final Software Release，最终软件发布"
+      },
+      {
+        "id": "B",
+        "text": "Functional Safety Requirement，功能层面的安全要求"
+      },
+      {
+        "id": "C",
+        "text": "Firmware Storage Region，固件存储区域"
+      },
+      {
+        "id": "D",
+        "text": "Fault Status Register，故障状态寄存器"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "FSR 关注为实现安全目标所需的功能行为，再进一步分配和细化为技术实现要求。",
+    "optionExplanations": {
+      "A": "发布管理概念不等于功能安全需求。",
+      "B": "FSR 关注为实现安全目标所需的功能行为，再进一步分配和细化为技术实现要求。",
+      "C": "存储区域不是安全需求层次。",
+      "D": "寄存器值可以提供证据，但不是 FSR 的此处含义。"
+    },
+    "engineeringContext": "安全目标到系统功能的分解应保持理由与追踪，避免直接跳到某个芯片寄存器设置。",
+    "commonMistakes": [
+      "误把“Firmware Storage Region，固件存储区域”用于本概念：存储区域不是安全需求层次。"
+    ],
+    "terminology": [
+      {
+        "term": "FSR Abbreviation",
+        "fullName": "Functional Safety Requirement",
+        "definition": "FSR 关注为实现安全目标所需的功能行为，再进一步分配和细化为技术实现要求。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Infineon AN1001 Introduction to functional safety",
+        "url": "https://documentation.infineon.com/aurixtc3xx/docs/vln1745575913166"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch16-033"
+    ],
+    "tags": [
+      "FSR Abbreviation",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch16-033",
+    "chapterId": "ch16",
+    "subchapterId": "ch16-s1",
+    "knowledgePointIds": [
+      "TSR Abbreviation"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "TSR Abbreviation",
+    "question": "TSR 在功能安全需求链中通常指什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "Technical Safety Requirement，技术安全要求"
+      },
+      {
+        "id": "B",
+        "text": "Test Status Report，测试状态周报"
+      },
+      {
+        "id": "C",
+        "text": "Thermal Sensor Register，温度寄存器"
+      },
+      {
+        "id": "D",
+        "text": "Traffic Shaping Rule，流量整形规则"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "TSR 细化实现安全功能所需的技术行为和约束，并支持进一步分配到硬件与软件。",
+    "optionExplanations": {
+      "A": "TSR 细化实现安全功能所需的技术行为和约束，并支持进一步分配到硬件与软件。",
+      "B": "状态报告不是这里的安全需求层次。",
+      "C": "具体寄存器可参与实现，但不定义 TSR 缩写。",
+      "D": "这是网络配置语境，并非安全需求链含义。"
+    },
+    "engineeringContext": "例如故障检测、接口反应和截止时间需要被技术化定义，不能只把安全目标原句贴到驱动配置。",
+    "commonMistakes": [
+      "误把“Test Status Report，测试状态周报”用于本概念：状态报告不是这里的安全需求层次。"
+    ],
+    "terminology": [
+      {
+        "term": "TSR Abbreviation",
+        "fullName": "Technical Safety Requirement",
+        "definition": "TSR 细化实现安全功能所需的技术行为和约束，并支持进一步分配到硬件与软件。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Infineon AN1001 Introduction to functional safety",
+        "url": "https://documentation.infineon.com/aurixtc3xx/docs/vln1745575913166"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch16-034"
+    ],
+    "tags": [
+      "TSR Abbreviation",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch16-034",
+    "chapterId": "ch16",
+    "subchapterId": "ch16-s1",
+    "knowledgePointIds": [
+      "FMEDA Abbreviation"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "FMEDA Abbreviation",
+    "question": "FMEDA 相比普通缩写识别，正确的英文展开是哪项？",
+    "options": [
+      {
+        "id": "A",
+        "text": "Firmware Memory Erase and Download Authorization"
+      },
+      {
+        "id": "B",
+        "text": "Functional Model Evaluation and Data Allocation"
+      },
+      {
+        "id": "C",
+        "text": "Fault Message Encoding and Driver Arbitration"
+      },
+      {
+        "id": "D",
+        "text": "Failure Modes, Effects and Diagnostic Analysis"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "FMEDA 在失效模式和影响分析中纳入诊断等信息，用于支持硬件安全分析；结果依赖失效率、分类与诊断覆盖等假设。",
+    "optionExplanations": {
+      "A": "这是人为拼接的刷写步骤，不是 FMEDA。",
+      "B": "不对应失效及诊断分析。",
+      "C": "报文编码和驱动仲裁不是该分析方法。",
+      "D": "FMEDA 在失效模式和影响分析中纳入诊断等信息，用于支持硬件安全分析；结果依赖失效率、分类与诊断覆盖等假设。"
+    },
+    "engineeringContext": "审查供应商硬件分析时，应确认失效模式与诊断机制是否对应，不能只检查表格是否填满。",
+    "commonMistakes": [
+      "误把“Firmware Memory Erase and Download Authorization”用于本概念：这是人为拼接的刷写步骤，不是 FMEDA。"
+    ],
+    "terminology": [
+      {
+        "term": "FMEDA Abbreviation",
+        "fullName": "Failure Modes, Effects and Diagnostic Analysis",
+        "definition": "FMEDA 在失效模式和影响分析中纳入诊断等信息，用于支持硬件安全分析；结果依赖失效率、分类与诊断覆盖等假设。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Infineon AN1001 Introduction to functional safety",
+        "url": "https://documentation.infineon.com/aurixtc3xx/docs/vln1745575913166"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch16-035"
+    ],
+    "tags": [
+      "FMEDA Abbreviation",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch16-035",
+    "chapterId": "ch16",
+    "subchapterId": "ch16-s1",
+    "knowledgePointIds": [
+      "SPFM Abbreviation"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "SPFM Abbreviation",
+    "question": "SPFM 的英文全称最准确的是哪项？",
+    "options": [
+      {
+        "id": "A",
+        "text": "Safety Process Finish Milestone"
+      },
+      {
+        "id": "B",
+        "text": "Sensor Pulse Frame Mapping"
+      },
+      {
+        "id": "C",
+        "text": "Single-point Fault Metric"
+      },
+      {
+        "id": "D",
+        "text": "Software Partition Frequency Monitor"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "SPFM 是硬件架构安全分析中的单点故障度量；它不是测试通过率，也不能仅由 ECC 是否存在推得。",
+    "optionExplanations": {
+      "A": "开发里程碑不等于 SPFM。",
+      "B": "传感器报文映射不对应这个安全指标。",
+      "C": "SPFM 是硬件架构安全分析中的单点故障度量；它不是测试通过率，也不能仅由 ECC 是否存在推得。",
+      "D": "软件频率监控不是硬件架构指标的全称。"
+    },
+    "engineeringContext": "收到 SPFM 结果时，应同步审查纳入的硬件范围、失效分类与诊断假设。",
+    "commonMistakes": [
+      "误把“Software Partition Frequency Monitor”用于本概念：软件频率监控不是硬件架构指标的全称。"
+    ],
+    "terminology": [
+      {
+        "term": "SPFM Abbreviation",
+        "fullName": "Single-point Fault Metric",
+        "definition": "SPFM 是硬件架构安全分析中的单点故障度量；它不是测试通过率，也不能仅由 ECC 是否存在推得。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Infineon AN1001 Introduction to functional safety",
+        "url": "https://documentation.infineon.com/aurixtc3xx/docs/vln1745575913166"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch16-036"
+    ],
+    "tags": [
+      "SPFM Abbreviation",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch16-036",
+    "chapterId": "ch16",
+    "subchapterId": "ch16-s1",
+    "knowledgePointIds": [
+      "LFM Abbreviation"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "LFM Abbreviation",
+    "question": "LFM 在硬件安全分析中指什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "Local Flash Memory，片内闪存"
+      },
+      {
+        "id": "B",
+        "text": "Latent-fault Metric，潜伏故障度量"
+      },
+      {
+        "id": "C",
+        "text": "Log File Maximum，日志文件最大长度"
+      },
+      {
+        "id": "D",
+        "text": "Lockstep Frequency Mode，锁步频率模式"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "LFM 关注潜伏故障相关的硬件架构分析，不能因为当前系统输出正常就断言没有潜伏故障。",
+    "optionExplanations": {
+      "A": "存储器名称与该指标无关。",
+      "B": "LFM 关注潜伏故障相关的硬件架构分析，不能因为当前系统输出正常就断言没有潜伏故障。",
+      "C": "日志长度不是硬件架构安全指标。",
+      "D": "锁步只是可能的机制，不能定义 LFM。"
+    },
+    "engineeringContext": "对备份监督路径应安排适当诊断与试验，因为主路径正常时备份路径的故障可能不显露。",
+    "commonMistakes": [
+      "误把“Log File Maximum，日志文件最大长度”用于本概念：日志长度不是硬件架构安全指标。"
+    ],
+    "terminology": [
+      {
+        "term": "LFM Abbreviation",
+        "fullName": "Latent-fault Metric",
+        "definition": "LFM 关注潜伏故障相关的硬件架构分析，不能因为当前系统输出正常就断言没有潜伏故障。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Infineon AN1001 Introduction to functional safety",
+        "url": "https://documentation.infineon.com/aurixtc3xx/docs/vln1745575913166"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch16-037"
+    ],
+    "tags": [
+      "LFM Abbreviation",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch16-037",
+    "chapterId": "ch16",
+    "subchapterId": "ch16-s1",
+    "knowledgePointIds": [
+      "PMHF Abbreviation"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "PMHF Abbreviation",
+    "question": "PMHF 的英文全称对应哪一种指标？",
+    "options": [
+      {
+        "id": "A",
+        "text": "Probabilistic Metric for Random Hardware Failures"
+      },
+      {
+        "id": "B",
+        "text": "Performance Metric for High Frequency"
+      },
+      {
+        "id": "C",
+        "text": "Probability of Missing Human Feedback"
+      },
+      {
+        "id": "D",
+        "text": "Power Management Hardware Function"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "PMHF 关联随机硬件失效导致的危险失效风险评价；不能把软件缺陷数量直接代入一个小时失效率公式。",
+    "optionExplanations": {
+      "A": "PMHF 关联随机硬件失效导致的危险失效风险评价；不能把软件缺陷数量直接代入一个小时失效率公式。",
+      "B": "高频性能不是 PMHF 的安全含义。",
+      "C": "它并非驾驶员反馈丢失概率的缩写。",
+      "D": "电源管理功能不是该随机硬件失效指标。"
+    },
+    "engineeringContext": "系统安全报告应注明分析范围、运行假设和失效率来源，不能仅展示一个很小的数字。",
+    "commonMistakes": [
+      "误把“Performance Metric for High Frequency”用于本概念：高频性能不是 PMHF 的安全含义。"
+    ],
+    "terminology": [
+      {
+        "term": "PMHF Abbreviation",
+        "fullName": "Probabilistic Metric for Random Hardware Failures",
+        "definition": "PMHF 关联随机硬件失效导致的危险失效风险评价；不能把软件缺陷数量直接代入一个小时失效率公式。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Infineon AN1001 Introduction to functional safety",
+        "url": "https://documentation.infineon.com/aurixtc3xx/docs/vln1745575913166"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch16-038"
+    ],
+    "tags": [
+      "PMHF Abbreviation",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch16-038",
+    "chapterId": "ch16",
+    "subchapterId": "ch16-s1",
+    "knowledgePointIds": [
+      "FIT Unit"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "FIT Unit",
+    "question": "硬件可靠性常用 1 FIT 表示多少每小时失效率？",
+    "options": [
+      {
+        "id": "A",
+        "text": "每小时一次，即 1/h"
+      },
+      {
+        "id": "B",
+        "text": "每一毫秒一次，即 10³/s"
+      },
+      {
+        "id": "C",
+        "text": "无量纲的 1%"
+      },
+      {
+        "id": "D",
+        "text": "每 10⁹ 设备小时一次，即 10⁻⁹/h"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "FIT 是 Failures In Time，常用定义为每十亿设备小时一次失效。它与使用年限、累计失效概率不能不经模型就互换。",
+    "optionExplanations": {
+      "A": "相差十亿倍。",
+      "B": "这不是 FIT 的数量级。",
+      "C": "失效率需要时间量纲，不是简单百分比。",
+      "D": "FIT 是 Failures In Time，常用定义为每十亿设备小时一次失效。它与使用年限、累计失效概率不能不经模型就互换。"
+    },
+    "engineeringContext": "将器件手册的 FIT 与系统分析中的 /h 量纲统一，是硬件安全数据审查的基础检查。",
+    "commonMistakes": [
+      "误把“每小时一次，即 1/h”用于本概念：相差十亿倍。"
+    ],
+    "terminology": [
+      {
+        "term": "FIT Unit",
+        "fullName": "Failures In Time",
+        "definition": "FIT 是 Failures In Time，常用定义为每十亿设备小时一次失效。"
+      }
+    ],
+    "references": [
+      {
+        "title": "TI TMS320F28004x Safety Manual",
+        "url": "https://www.ti.com/lit/fs/spruid8d/spruid8d.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch16-039"
+    ],
+    "tags": [
+      "FIT Unit",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch16-039",
+    "chapterId": "ch16",
+    "subchapterId": "ch16-s1",
+    "knowledgePointIds": [
+      "Random vs Systematic Failure"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Random vs Systematic Failure",
+    "question": "哪项更能区分随机硬件失效与系统性失效？",
+    "options": [
+      {
+        "id": "A",
+        "text": "两者都只由电压单位决定"
+      },
+      {
+        "id": "B",
+        "text": "随机失效意味着完全无法设计任何诊断"
+      },
+      {
+        "id": "C",
+        "text": "前者可按器件随机失效模型分析，后者与设计或过程中的确定性原因相关"
+      },
+      {
+        "id": "D",
+        "text": "所有软件缺陷都应直接当作随机硬件 FIT"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "区分失效类别决定分析与控制方法：硬件随机失效率模型不能代替需求、设计、实现和验证中的系统性缺陷控制。",
+    "optionExplanations": {
+      "A": "电压单位不构成失效类型分类。",
+      "B": "随机硬件失效仍可由安全机制检测或控制。",
+      "C": "区分失效类别决定分析与控制方法：硬件随机失效率模型不能代替需求、设计、实现和验证中的系统性缺陷控制。",
+      "D": "软件系统性缺陷不能这样换算。"
+    },
+    "engineeringContext": "一个固定输入总能触发的软件数组越界，应走系统性问题修复与回归，而非通过硬件 FIT 平均掉。",
+    "commonMistakes": [
+      "误把“所有软件缺陷都应直接当作随机硬件 FIT”用于本概念：软件系统性缺陷不能这样换算。"
+    ],
+    "terminology": [
+      {
+        "term": "Random vs Systematic Failure",
+        "fullName": "Random Hardware Failure and Systematic Failure",
+        "definition": "区分失效类别决定分析与控制方法：硬件随机失效率模型不能代替需求、设计、实现和验证中的系统性缺陷控制。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Infineon AN1001 Introduction to functional safety",
+        "url": "https://documentation.infineon.com/aurixtc3xx/docs/vln1745575913166"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch16-040"
+    ],
+    "tags": [
+      "Random vs Systematic Failure",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch16-040",
+    "chapterId": "ch16",
+    "subchapterId": "ch16-s2",
+    "knowledgePointIds": [
+      "FMEA Bottom-up View"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "FMEA Bottom-up View",
+    "question": "FMEA 分析中从部件失效模式出发逐层检查影响，属于哪种基本视角？",
+    "options": [
+      {
+        "id": "A",
+        "text": "仅统计测试用例通过数"
+      },
+      {
+        "id": "B",
+        "text": "由局部失效向系统影响推进的自底向上视角"
+      },
+      {
+        "id": "C",
+        "text": "从顶层危险事件直接用逻辑门展开"
+      },
+      {
+        "id": "D",
+        "text": "只按软件行号从小到大阅读"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "FMEA 与故障树可互补：一个从局部模式追影响，一个从顶层事件追原因，不能把名称不同当成内容重复。",
+    "optionExplanations": {
+      "A": "测试统计不构成 FMEA 的因果结构。",
+      "B": "FMEA 与故障树可互补：一个从局部模式追影响，一个从顶层事件追原因，不能把名称不同当成内容重复。",
+      "C": "这是故障树常用的自顶向下视角。",
+      "D": "源码顺序不能替代失效传播分析。"
+    },
+    "engineeringContext": "对电源监控器失效，先分析错误输出如何传播，再结合顶层故障树检查是否遗漏组合。",
+    "commonMistakes": [
+      "误把“从顶层危险事件直接用逻辑门展开”用于本概念：这是故障树常用的自顶向下视角。"
+    ],
+    "terminology": [
+      {
+        "term": "FMEA Bottom-up View",
+        "fullName": "Failure Mode and Effects Analysis",
+        "definition": "FMEA 与故障树可互补：一个从局部模式追影响，一个从顶层事件追原因，不能把名称不同当成内容重复。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Infineon AN1001 Introduction to functional safety",
+        "url": "https://documentation.infineon.com/aurixtc3xx/docs/vln1745575913166"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch16-041"
+    ],
+    "tags": [
+      "FMEA Bottom-up View",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 90,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch16-041",
+    "chapterId": "ch16",
+    "subchapterId": "ch16-s2",
+    "knowledgePointIds": [
+      "Latent Fault Detection"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Latent Fault Detection",
+    "question": "备用切断通道平时不动作。为何仍需要按设计安排诊断或 proof test？",
+    "options": [
+      {
+        "id": "A",
+        "text": "其故障可能在主通道正常时潜伏，直到真正需要切断才暴露"
+      },
+      {
+        "id": "B",
+        "text": "备用通道从不动作就永远不可能坏"
+      },
+      {
+        "id": "C",
+        "text": "主通道当前正常足以证明两条通道都健康"
+      },
+      {
+        "id": "D",
+        "text": "只需把通道名称改成安全通道"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "潜伏故障可降低冗余体系真正需要时的可用保护能力；诊断范围、间隔与反应必须由安全分析确定。",
+    "optionExplanations": {
+      "A": "潜伏故障可降低冗余体系真正需要时的可用保护能力；诊断范围、间隔与反应必须由安全分析确定。",
+      "B": "不被使用不等于不存在硬件故障。",
+      "C": "不同通道健康状态不能只靠主输出推断。",
+      "D": "命名不能提供诊断证据。"
+    },
+    "engineeringContext": "ADCU 的备用复位或断电控制，应检查其可测性及诊断不会干扰正常服务的约束。",
+    "commonMistakes": [
+      "误把“备用通道从不动作就永远不可能坏”用于本概念：不被使用不等于不存在硬件故障。"
+    ],
+    "terminology": [
+      {
+        "term": "Latent Fault Detection",
+        "fullName": "Latent Fault Detection",
+        "definition": "潜伏故障可降低冗余体系真正需要时的可用保护能力；诊断范围、间隔与反应必须由安全分析确定。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Infineon AN1001 Introduction to functional safety",
+        "url": "https://documentation.infineon.com/aurixtc3xx/docs/vln1745575913166"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch16-042"
+    ],
+    "tags": [
+      "Latent Fault Detection",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 90,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch16-042",
+    "chapterId": "ch16",
+    "subchapterId": "ch16-s2",
+    "knowledgePointIds": [
+      "Fail-safe vs Fail-operational"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Fail-safe vs Fail-operational",
+    "question": "对于要求单一故障后继续提供规定功能的系统，更直接对应哪种设计诉求？",
+    "options": [
+      {
+        "id": "A",
+        "text": "Fail-safe 必然意味着所有功能无限期保持"
+      },
+      {
+        "id": "B",
+        "text": "只要有两个处理器就自动满足"
+      },
+      {
+        "id": "C",
+        "text": "无需定义故障类型与持续时间"
+      },
+      {
+        "id": "D",
+        "text": "Fail-operational，按明确故障假设继续提供所要求的功能"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Fail-operational 不是一句“不要复位”，需要为指定故障后的剩余功能和运行约束提供证据。安全与可用性目标必须共同定义。",
+    "optionExplanations": {
+      "A": "Fail-safe 强调进入可接受的安全行为，不保证完整功能保持。",
+      "B": "冗余还需独立性、诊断、仲裁和功能分配。",
+      "C": "继续运行能力必须限定故障假设与时间范围。",
+      "D": "Fail-operational 不是一句“不要复位”，需要为指定故障后的剩余功能和运行约束提供证据。安全与可用性目标必须共同定义。"
+    },
+    "engineeringContext": "自动驾驶降级运行需求应明确可以保留哪些输出、运行多久、由谁接管。",
+    "commonMistakes": [
+      "误把“Fail-safe 必然意味着所有功能无限期保持”用于本概念：Fail-safe 强调进入可接受的安全行为，不保证完整功能保持。"
+    ],
+    "terminology": [
+      {
+        "term": "Fail-safe vs Fail-operational",
+        "fullName": "Fail-safe and Fail-operational",
+        "definition": "Fail-operational 不是一句“不要复位”，需要为指定故障后的剩余功能和运行约束提供证据。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Infineon AN1001 Introduction to functional safety",
+        "url": "https://documentation.infineon.com/aurixtc3xx/docs/vln1745575913166"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch16-043"
+    ],
+    "tags": [
+      "Fail-safe vs Fail-operational",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 90,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch16-043",
+    "chapterId": "ch16",
+    "subchapterId": "ch16-s2",
+    "knowledgePointIds": [
+      "Safety Mechanism Diagnostic Interval"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Safety Mechanism Diagnostic Interval",
+    "question": "周期性安全自检的测试间隔过长，最直接会影响什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "自动提高所有故障的检测覆盖到 100%"
+      },
+      {
+        "id": "B",
+        "text": "不影响任何安全相关时间参数"
+      },
+      {
+        "id": "C",
+        "text": "某些故障处于未检测状态的时间，进而影响安全分析假设"
+      },
+      {
+        "id": "D",
+        "text": "只改变源代码缩进"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "检测能力和检测时效是两个维度；提高覆盖率不能替代对检测间隔、反应时间与功能时限的分析。",
+    "optionExplanations": {
+      "A": "检测频度不能证明所有模式均可检测。",
+      "B": "未检测窗口属于重要时间因素。",
+      "C": "检测能力和检测时效是两个维度；提高覆盖率不能替代对检测间隔、反应时间与功能时限的分析。",
+      "D": "运行间隔会改变诊断时效，不是排版变化。"
+    },
+    "engineeringContext": "量产从 10 ms 自检改成 1 s 以降 CPU 负载时，必须评估安全时间假设而非仅跑功能冒烟。",
+    "commonMistakes": [
+      "误把“只改变源代码缩进”用于本概念：运行间隔会改变诊断时效，不是排版变化。"
+    ],
+    "terminology": [
+      {
+        "term": "Safety Mechanism Diagnostic Interval",
+        "fullName": "Diagnostic Test Interval",
+        "definition": "检测能力和检测时效是两个维度；提高覆盖率不能替代对检测间隔、反应时间与功能时限的分析。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Infineon AN1001 Introduction to functional safety",
+        "url": "https://documentation.infineon.com/aurixtc3xx/docs/vln1745575913166"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch16-044"
+    ],
+    "tags": [
+      "Safety Mechanism Diagnostic Interval",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 90,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch16-044",
+    "chapterId": "ch16",
+    "subchapterId": "ch16-s2",
+    "knowledgePointIds": [
+      "Safety-related Interface Assumption"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Safety-related Interface Assumption",
+    "question": "下游模块假设上游每 20 ms 更新一次安全数据。上游改成事件触发后，应先做什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "把下游超时无限放宽"
+      },
+      {
+        "id": "B",
+        "text": "审查更新周期、最大数据年龄与故障检测假设是否仍成立"
+      },
+      {
+        "id": "C",
+        "text": "接口字节数没变就无需检查"
+      },
+      {
+        "id": "D",
+        "text": "只更新通信矩阵中的中文注释"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "安全相关假设包括时间、新鲜度、有效性和失效行为。接口结构未变不能证明安全分析继续适用。",
+    "optionExplanations": {
+      "A": "无限超时会移除失效检测能力。",
+      "B": "安全相关假设包括时间、新鲜度、有效性和失效行为。接口结构未变不能证明安全分析继续适用。",
+      "C": "时间契约也是安全接口的一部分。",
+      "D": "需要评估行为及验证，不只是文字替换。"
+    },
+    "engineeringContext": "AP/FSI 通信改版时，接收方的 deadline supervision 应与新的更新语义一起验证。",
+    "commonMistakes": [
+      "误把“接口字节数没变就无需检查”用于本概念：时间契约也是安全接口的一部分。"
+    ],
+    "terminology": [
+      {
+        "term": "Safety-related Interface Assumption",
+        "fullName": "Safety Interface Assumption",
+        "definition": "安全相关假设包括时间、新鲜度、有效性和失效行为。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Infineon AN1001 Introduction to functional safety",
+        "url": "https://documentation.infineon.com/aurixtc3xx/docs/vln1745575913166"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch16-045"
+    ],
+    "tags": [
+      "Safety-related Interface Assumption",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 90,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch16-045",
+    "chapterId": "ch16",
+    "subchapterId": "ch16-s2",
+    "knowledgePointIds": [
+      "Fault Injection vs Diagnostic Coverage"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Fault Injection vs Diagnostic Coverage",
+    "question": "对一个寄存器注入单个位翻转并成功报警，可以推出什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "该测试条件下所注入故障被检测到，不能直接推出所有故障模式覆盖率"
+      },
+      {
+        "id": "B",
+        "text": "整个 SoC 的诊断覆盖率已为 100%"
+      },
+      {
+        "id": "C",
+        "text": "所有共同原因故障已被排除"
+      },
+      {
+        "id": "D",
+        "text": "不再需要分析注入位置和可达性"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "测试证据必须限定故障模型、注入点和可观测反应。诊断覆盖结论需要分析域与权重依据，而非从单个成功样本外推。",
+    "optionExplanations": {
+      "A": "测试证据必须限定故障模型、注入点和可观测反应。诊断覆盖结论需要分析域与权重依据，而非从单个成功样本外推。",
+      "B": "一个样本不能代表所有失效模式和工作条件。",
+      "C": "位翻转试验并不穷尽共享资源故障。",
+      "D": "测试代表性取决于注入目标和执行条件。"
+    },
+    "engineeringContext": "安全测试报告应保留注入列表、未执行项、覆盖限制和对应机制，而非只写 PASS。",
+    "commonMistakes": [
+      "误把“整个 SoC 的诊断覆盖率已为 100%”用于本概念：一个样本不能代表所有失效模式和工作条件。"
+    ],
+    "terminology": [
+      {
+        "term": "Fault Injection vs Diagnostic Coverage",
+        "fullName": "Fault Injection Evidence and Coverage Claim",
+        "definition": "测试证据必须限定故障模型、注入点和可观测反应。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Infineon AN1001 Introduction to functional safety",
+        "url": "https://documentation.infineon.com/aurixtc3xx/docs/vln1745575913166"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch16-046"
+    ],
+    "tags": [
+      "Fault Injection vs Diagnostic Coverage",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 90,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch16-046",
+    "chapterId": "ch16",
+    "subchapterId": "ch16-s2",
+    "knowledgePointIds": [
+      "Safety Analysis Independence"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Safety Analysis Independence",
+    "question": "两条检测路径运行于不同线程，但共享同一错误配置表，独立性评审应重点考虑什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "线程 ID 不同就已证明完全独立"
+      },
+      {
+        "id": "B",
+        "text": "只要日志文件分开就无共同原因"
+      },
+      {
+        "id": "C",
+        "text": "只需比较两线程平均 CPU 利用率"
+      },
+      {
+        "id": "D",
+        "text": "共享配置错误可能同时使两路错误，线程分开并不足以排除依赖失效"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "独立性要沿数据、电源、时钟、配置和实现依赖逐项分析。不同软件容器可能仍共享关键错误来源。",
+    "optionExplanations": {
+      "A": "逻辑隔离不自动排除共享原因。",
+      "B": "日志路径不决定控制输入独立性。",
+      "C": "性能数据不能直接证明故障独立性。",
+      "D": "独立性要沿数据、电源、时钟、配置和实现依赖逐项分析。不同软件容器可能仍共享关键错误来源。"
+    },
+    "engineeringContext": "将 AP 与安全岛的阈值表由同一个脚本生成时，应审查脚本与配置故障能否同时影响保护和被保护功能。",
+    "commonMistakes": [
+      "误把“线程 ID 不同就已证明完全独立”用于本概念：逻辑隔离不自动排除共享原因。"
+    ],
+    "terminology": [
+      {
+        "term": "Safety Analysis Independence",
+        "fullName": "Safety Independence Assumption",
+        "definition": "独立性要沿数据、电源、时钟、配置和实现依赖逐项分析。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Infineon AN1001 Introduction to functional safety",
+        "url": "https://documentation.infineon.com/aurixtc3xx/docs/vln1745575913166"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch16-047"
+    ],
+    "tags": [
+      "Safety Analysis Independence",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 90,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch16-047",
+    "chapterId": "ch16",
+    "subchapterId": "ch16-s2",
+    "knowledgePointIds": [
+      "Safety Case Evidence"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Safety Case Evidence",
+    "question": "安全评审中，测试报告作为证据最需要与什么建立关系？",
+    "options": [
+      {
+        "id": "A",
+        "text": "只证明测试团队已投入工时"
+      },
+      {
+        "id": "B",
+        "text": "将所有报告放同一目录即可"
+      },
+      {
+        "id": "C",
+        "text": "具体安全主张、要求及适用假设"
+      },
+      {
+        "id": "D",
+        "text": "只与文件名长度建立关系"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "证据需要说明支持哪个结论、适用于哪些版本和条件，以及尚未覆盖的部分。测试通过本身不能脱离安全主张解释。",
+    "optionExplanations": {
+      "A": "工时不是功能满足程度的证据。",
+      "B": "存放位置不能替代主张到证据的追踪。",
+      "C": "证据需要说明支持哪个结论、适用于哪些版本和条件，以及尚未覆盖的部分。测试通过本身不能脱离安全主张解释。",
+      "D": "命名长度不能说明证据支持什么结论。"
+    },
+    "engineeringContext": "客户接受某个 watchdog 机制前，应能追踪其检测对象、时间预算和测试边界。",
+    "commonMistakes": [
+      "误把“只与文件名长度建立关系”用于本概念：命名长度不能说明证据支持什么结论。"
+    ],
+    "terminology": [
+      {
+        "term": "Safety Case Evidence",
+        "fullName": "Safety Argument and Evidence",
+        "definition": "证据需要说明支持哪个结论、适用于哪些版本和条件，以及尚未覆盖的部分。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Infineon AN1001 Introduction to functional safety",
+        "url": "https://documentation.infineon.com/aurixtc3xx/docs/vln1745575913166"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch16-048"
+    ],
+    "tags": [
+      "Safety Case Evidence",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 90,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch16-048",
+    "chapterId": "ch16",
+    "subchapterId": "ch16-s3",
+    "knowledgePointIds": [
+      "FIT to Hourly Failure Rate"
+    ],
+    "type": "calculation",
+    "difficulty": 3,
+    "title": "FIT to Hourly Failure Rate",
+    "question": "教学可靠性数据给出某失效模式的失效率为 25 FIT，按 1 FIT=10⁻⁹/h 换算为每小时失效率，数值是多少？",
+    "options": [],
+    "correctAnswers": [
+      "2.5e-08"
+    ],
+    "explanation": "25 FIT 乘以每 FIT 的 10⁻⁹/h，得到 2.5×10⁻⁸/h。此处仅进行单位换算，不等同于已求得整个系统 PMHF。",
+    "optionExplanations": {},
+    "engineeringContext": "核对硬件安全分析输入时，先统一 FIT 与 /h，避免在汇总时产生十亿倍数量级错误。",
+    "commonMistakes": [
+      "直接把 25 FIT 写成 25/h，或把失效率当作无条件累计失效概率。"
+    ],
+    "terminology": [
+      {
+        "term": "FIT to Hourly Failure Rate",
+        "fullName": "FIT Unit Conversion",
+        "definition": "25 FIT 乘以每 FIT 的 10⁻⁹/h，得到 2.5×10⁻⁸/h。"
+      }
+    ],
+    "references": [
+      {
+        "title": "TI TMS320F28004x Safety Manual",
+        "url": "https://www.ti.com/lit/fs/spruid8d/spruid8d.pdf"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch16-049"
+    ],
+    "tags": [
+      "FIT to Hourly Failure Rate",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 150,
+    "version": "1.1.0",
+    "verificationStatus": "verified",
+    "numericAnswer": 2.5e-08,
+    "tolerance": 1e-09,
+    "calculationFormula": "\\lambda=25\\times10^{-9}/h=2.5\\times10^{-8}/h"
+  },
+  {
+    "id": "ch16-049",
+    "chapterId": "ch16",
+    "subchapterId": "ch16-s3",
+    "knowledgePointIds": [
+      "Startup Diagnostics and Output Release"
+    ],
+    "type": "scenario",
+    "difficulty": 4,
+    "title": "Startup Diagnostics and Output Release",
+    "question": "上电后输出驱动已可用，但 RAM 自检尚未完成。如何评审“先开放控制输出再继续自检”的设计？",
+    "options": [],
+    "correctAnswers": [
+      "确定控制输出依赖的安全要求和启动自检假设；分析自检未完成期间的故障可检测性与输出限制；在满足输出释放条件前使用明确的受限状态；验证超时、失败及复位竞争分支，不能只因正常上电测试通过就批准"
+    ],
+    "explanation": "确定控制输出依赖的安全要求和启动自检假设；分析自检未完成期间的故障可检测性与输出限制；在满足输出释放条件前使用明确的受限状态；验证超时、失败及复位竞争分支，不能只因正常上电测试通过就批准",
+    "optionExplanations": {},
+    "engineeringContext": "安全相关输出是否允许提前开放，需要系统级安全分析与启动状态机共同支持。",
+    "commonMistakes": [
+      "把启动时间优化当作自动允许绕过自检完成条件的理由。"
+    ],
+    "terminology": [
+      {
+        "term": "Startup Diagnostics and Output Release",
+        "fullName": "Startup Diagnostics and Safety Output Release",
+        "definition": "确定控制输出依赖的安全要求和启动自检假设；分析自检未完成期间的故障可检测性与输出限制；在满足输出释放条件前使用明确的受限状态；验证超时、失败及复位竞争分支，不能只因正常上电测试通过就批准。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Infineon AN1001 Introduction to functional safety",
+        "url": "https://documentation.infineon.com/aurixtc3xx/docs/vln1745575913166"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch16-050"
+    ],
+    "tags": [
+      "Startup Diagnostics and Output Release",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 240,
+    "version": "1.1.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "确定控制输出依赖的安全要求和启动自检假设",
+      "分析自检未完成期间的故障可检测性与输出限制",
+      "在满足输出释放条件前使用明确的受限状态",
+      "验证超时、失败及复位竞争分支，不能只因正常上电测试通过就批准"
+    ]
+  },
+  {
+    "id": "ch16-050",
+    "chapterId": "ch16",
+    "subchapterId": "ch16-s3",
+    "knowledgePointIds": [
+      "Safety Mechanism Disabled in Production"
+    ],
+    "type": "troubleshooting",
+    "difficulty": 4,
+    "title": "Safety Mechanism Disabled in Production",
+    "question": "安全机制在台架报告中通过，但量产配置关闭了该诊断功能。应如何处理这份证据？",
+    "options": [],
+    "correctAnswers": [
+      "核对报告对应的软件、硬件和配置基线；确认量产关闭原因以及安全分析依赖；将原测试证据的适用范围限制到其实际配置；修复量产配置或重新论证替代机制并执行变更后的验证"
+    ],
+    "explanation": "核对报告对应的软件、硬件和配置基线；确认量产关闭原因以及安全分析依赖；将原测试证据的适用范围限制到其实际配置；修复量产配置或重新论证替代机制并执行变更后的验证",
+    "optionExplanations": {},
+    "engineeringContext": "安全机制可被编译开关或标定禁用，证据必须与交付配置一致。",
+    "commonMistakes": [
+      "只比较应用版本号，不检查生成配置与标定差异。"
+    ],
+    "terminology": [
+      {
+        "term": "Safety Mechanism Disabled in Production",
+        "fullName": "Safety Configuration Consistency",
+        "definition": "核对报告对应的软件、硬件和配置基线；确认量产关闭原因以及安全分析依赖；将原测试证据的适用范围限制到其实际配置；修复量产配置或重新论证替代机制并执行变更后的验证。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Infineon AN1001 Introduction to functional safety",
+        "url": "https://documentation.infineon.com/aurixtc3xx/docs/vln1745575913166"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch16-026"
+    ],
+    "tags": [
+      "Safety Mechanism Disabled in Production",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 240,
+    "version": "1.1.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "核对报告对应的软件、硬件和配置基线",
+      "确认量产关闭原因以及安全分析依赖",
+      "将原测试证据的适用范围限制到其实际配置",
+      "修复量产配置或重新论证替代机制并执行变更后的验证"
+    ]
+  }
+]

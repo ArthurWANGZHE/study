@@ -1,0 +1,3204 @@
+[
+  {
+    "id": "ch01-001",
+    "chapterId": "ch01",
+    "subchapterId": "ch01-s1",
+    "knowledgePointIds": [
+      "OEM"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "OEM",
+    "question": "整车项目语境中，OEM 通常指哪一角色？",
+    "options": [
+      {
+        "id": "A",
+        "text": "整车制造商"
+      },
+      {
+        "id": "B",
+        "text": "直接向整车厂供货的一级供应商"
+      },
+      {
+        "id": "C",
+        "text": "只进行芯片封装的工厂"
+      },
+      {
+        "id": "D",
+        "text": "车内以太网交换机"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "OEM 为整车产品及其整车级集成负责；供应链角色不等于某一种芯片或软件层。",
+    "optionExplanations": {
+      "A": "OEM 为整车产品及其整车级集成负责；供应链角色不等于某一种芯片或软件层。",
+      "B": "这通常称 Tier 1，职责由合同定义。",
+      "C": "封装是半导体产业环节，不能定义 OEM。",
+      "D": "交换机是网络设备，不是产业角色。"
+    },
+    "engineeringContext": "ADCU 工程训练：OEM。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "误选“直接向整车厂供货的一级供应商”：这通常称 Tier 1，职责由合同定义。"
+    ],
+    "terminology": [
+      {
+        "term": "OEM",
+        "fullName": "Original Equipment Manufacturer",
+        "definition": "OEM 为整车产品及其整车级集成负责"
+      }
+    ],
+    "references": [
+      {
+        "title": "Bosch: Vehicle integration platform",
+        "url": "https://www.bosch-mobility.com/en/solutions/vehicle-computer/vehicle-integration-platform/"
+      },
+      {
+        "title": "Bosch: Control units",
+        "url": "https://www.bosch-mobility.com/en/solutions/control-units/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch01-002"
+    ],
+    "tags": [
+      "OEM",
+      "single",
+      "ADCU"
+    ],
+    "estimatedTime": 45,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch01-002",
+    "chapterId": "ch01",
+    "subchapterId": "ch01-s1",
+    "knowledgePointIds": [
+      "ECU"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "ECU",
+    "question": "ECU 的英文全称是哪一个？",
+    "options": [
+      {
+        "id": "A",
+        "text": "Electrical Current Unit"
+      },
+      {
+        "id": "B",
+        "text": "Electronic Control Unit"
+      },
+      {
+        "id": "C",
+        "text": "Ethernet Cable Unit"
+      },
+      {
+        "id": "D",
+        "text": "Engine Clock Utility"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "ECU 是电子控制单元；它可以组合采集、计算、通信和控制能力。",
+    "optionExplanations": {
+      "A": "电流的单位是安培，不是 ECU。",
+      "B": "ECU 是电子控制单元；它可以组合采集、计算、通信和控制能力。",
+      "C": "ECU 不是线束名称。",
+      "D": "ECU 不仅限于发动机或时钟。"
+    },
+    "engineeringContext": "ADCU 工程训练：ECU。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "误选“Ethernet Cable Unit”：ECU 不是线束名称。"
+    ],
+    "terminology": [
+      {
+        "term": "ECU",
+        "fullName": "Electronic Control Unit",
+        "definition": "ECU 是电子控制单元"
+      }
+    ],
+    "references": [
+      {
+        "title": "Bosch: Vehicle integration platform",
+        "url": "https://www.bosch-mobility.com/en/solutions/vehicle-computer/vehicle-integration-platform/"
+      },
+      {
+        "title": "Bosch: Control units",
+        "url": "https://www.bosch-mobility.com/en/solutions/control-units/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch01-003"
+    ],
+    "tags": [
+      "ECU",
+      "single",
+      "ADCU"
+    ],
+    "estimatedTime": 45,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch01-003",
+    "chapterId": "ch01",
+    "subchapterId": "ch01-s1",
+    "knowledgePointIds": [
+      "Zonal Architecture"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Zonal Architecture",
+    "question": "区域架构中，划分 ZCU 的主要依据是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "只按诊断服务 SID 分组"
+      },
+      {
+        "id": "B",
+        "text": "按 CPU 主频分组"
+      },
+      {
+        "id": "C",
+        "text": "物理位置及附近的 I/O 连接"
+      },
+      {
+        "id": "D",
+        "text": "每一种算法各放一个 ECU"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Zone 按空间汇聚附近连接；功能逻辑可集中到车辆计算机，空间分区与功能域分区可以共存。",
+    "optionExplanations": {
+      "A": "诊断服务不是布置区域的主要依据。",
+      "B": "主频是资源参数，不是车辆空间关系。",
+      "C": "Zone 按空间汇聚附近连接；功能逻辑可集中到车辆计算机，空间分区与功能域分区可以共存。",
+      "D": "这是按功能拆分，未体现空间汇聚。"
+    },
+    "engineeringContext": "ADCU 工程训练：Zonal Architecture。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "误选“每一种算法各放一个 ECU”：这是按功能拆分，未体现空间汇聚。"
+    ],
+    "terminology": [
+      {
+        "term": "Zonal Architecture",
+        "fullName": "Zonal Architecture",
+        "definition": "Zone 按空间汇聚附近连接"
+      }
+    ],
+    "references": [
+      {
+        "title": "Bosch: Vehicle integration platform",
+        "url": "https://www.bosch-mobility.com/en/solutions/vehicle-computer/vehicle-integration-platform/"
+      },
+      {
+        "title": "Bosch: Control units",
+        "url": "https://www.bosch-mobility.com/en/solutions/control-units/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch01-004"
+    ],
+    "tags": [
+      "Zonal Architecture",
+      "single",
+      "ADCU"
+    ],
+    "estimatedTime": 45,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch01-004",
+    "chapterId": "ch01",
+    "subchapterId": "ch01-s1",
+    "knowledgePointIds": [
+      "Domain Architecture"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Domain Architecture",
+    "question": "将车身、底盘、智驾功能分别集中到各域控制器，最贴切的描述是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "所有 ECU 完全独立且没有域汇聚"
+      },
+      {
+        "id": "B",
+        "text": "必然是全车唯一 SoC"
+      },
+      {
+        "id": "C",
+        "text": "只改变车载 IP 地址"
+      },
+      {
+        "id": "D",
+        "text": "Domain-oriented E/E architecture"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "域架构按功能域组织计算与控制；域内仍可存在分布式传感器和执行器。",
+    "optionExplanations": {
+      "A": "与题设的功能汇聚不符。",
+      "B": "域集中不要求全车唯一计算芯片。",
+      "C": "地址规划不能定义功能分区。",
+      "D": "域架构按功能域组织计算与控制；域内仍可存在分布式传感器和执行器。"
+    },
+    "engineeringContext": "ADCU 工程训练：Domain Architecture。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "误选“所有 ECU 完全独立且没有域汇聚”：与题设的功能汇聚不符。"
+    ],
+    "terminology": [
+      {
+        "term": "Domain Architecture",
+        "fullName": "Domain Architecture",
+        "definition": "域架构按功能域组织计算与控制"
+      }
+    ],
+    "references": [
+      {
+        "title": "Bosch: Vehicle integration platform",
+        "url": "https://www.bosch-mobility.com/en/solutions/vehicle-computer/vehicle-integration-platform/"
+      },
+      {
+        "title": "Bosch: Control units",
+        "url": "https://www.bosch-mobility.com/en/solutions/control-units/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch01-005"
+    ],
+    "tags": [
+      "Domain Architecture",
+      "single",
+      "ADCU"
+    ],
+    "estimatedTime": 45,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch01-005",
+    "chapterId": "ch01",
+    "subchapterId": "ch01-s1",
+    "knowledgePointIds": [
+      "Sensor / Actuator"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Sensor / Actuator",
+    "question": "在闭环转向控制中，哪一项属于 actuator？",
+    "options": [
+      {
+        "id": "A",
+        "text": "按控制命令施加转向力矩的电机"
+      },
+      {
+        "id": "B",
+        "text": "测量横摆角速度的 IMU"
+      },
+      {
+        "id": "C",
+        "text": "提供车道线图像的摄像头"
+      },
+      {
+        "id": "D",
+        "text": "存储控制标定的 Flash"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "执行器将控制输出转成物理作用；传感器负责测量而非执行控制。",
+    "optionExplanations": {
+      "A": "执行器将控制输出转成物理作用；传感器负责测量而非执行控制。",
+      "B": "IMU 提供测量值，是传感器。",
+      "C": "摄像头属于感知输入。",
+      "D": "Flash 是存储设备。"
+    },
+    "engineeringContext": "ADCU 工程训练：Sensor / Actuator。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "误选“测量横摆角速度的 IMU”：IMU 提供测量值，是传感器。"
+    ],
+    "terminology": [
+      {
+        "term": "Sensor / Actuator",
+        "fullName": "Sensor / Actuator",
+        "definition": "执行器将控制输出转成物理作用"
+      }
+    ],
+    "references": [
+      {
+        "title": "Bosch: Vehicle integration platform",
+        "url": "https://www.bosch-mobility.com/en/solutions/vehicle-computer/vehicle-integration-platform/"
+      },
+      {
+        "title": "Bosch: Control units",
+        "url": "https://www.bosch-mobility.com/en/solutions/control-units/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch01-006"
+    ],
+    "tags": [
+      "Sensor / Actuator",
+      "single",
+      "ADCU"
+    ],
+    "estimatedTime": 45,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch01-006",
+    "chapterId": "ch01",
+    "subchapterId": "ch01-s1",
+    "knowledgePointIds": [
+      "ADCU Boundary"
+    ],
+    "type": "single",
+    "difficulty": 3,
+    "title": "ADCU Boundary",
+    "question": "审查 ADCU 的系统边界时，哪项信息最直接？",
+    "options": [
+      {
+        "id": "A",
+        "text": "默认 ADCU 同时控制所有制动执行器"
+      },
+      {
+        "id": "B",
+        "text": "外部接口、输入输出及分配到 ADCU 的职责"
+      },
+      {
+        "id": "C",
+        "text": "只看 SoC 的 TOPS"
+      },
+      {
+        "id": "D",
+        "text": "只看壳体颜色"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "边界要说明哪些功能由本系统承担、依赖什么外部实体、通过什么接口交互；不能仅靠名称推断。",
+    "optionExplanations": {
+      "A": "执行器归属需要系统分配，不能假设。",
+      "B": "边界要说明哪些功能由本系统承担、依赖什么外部实体、通过什么接口交互；不能仅靠名称推断。",
+      "C": "算力不包含外部职责及接口约束。",
+      "D": "外观不能表达功能分配。"
+    },
+    "engineeringContext": "ADCU 工程训练：ADCU Boundary。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "误选“只看 SoC 的 TOPS”：算力不包含外部职责及接口约束。"
+    ],
+    "terminology": [
+      {
+        "term": "ADCU Boundary",
+        "fullName": "ADCU Boundary",
+        "definition": "边界要说明哪些功能由本系统承担、依赖什么外部实体、通过什么接口交互"
+      }
+    ],
+    "references": [
+      {
+        "title": "Bosch: Vehicle integration platform",
+        "url": "https://www.bosch-mobility.com/en/solutions/vehicle-computer/vehicle-integration-platform/"
+      },
+      {
+        "title": "Bosch: Control units",
+        "url": "https://www.bosch-mobility.com/en/solutions/control-units/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch01-007"
+    ],
+    "tags": [
+      "ADCU Boundary",
+      "single",
+      "ADCU"
+    ],
+    "estimatedTime": 45,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch01-007",
+    "chapterId": "ch01",
+    "subchapterId": "ch01-s1",
+    "knowledgePointIds": [
+      "Hybrid Architecture"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Hybrid Architecture",
+    "question": "一辆车同时保留发动机 ECU、智驾域控制器和区域 I/O 节点，如何理解？",
+    "options": [
+      {
+        "id": "A",
+        "text": "必然无法运行"
+      },
+      {
+        "id": "B",
+        "text": "所有节点必须使用相同处理器"
+      },
+      {
+        "id": "C",
+        "text": "混合架构可以同时采用分布式、域和区域元素"
+      },
+      {
+        "id": "D",
+        "text": "只要有区域节点便不允许有独立 ECU"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "架构演进常受复用、成本和安全边界约束；多种拓扑元素共存是可描述的工程状态。",
+    "optionExplanations": {
+      "A": "架构是否可运行取决于设计和验证。",
+      "B": "计算平台一致不是混合架构的必要条件。",
+      "C": "架构演进常受复用、成本和安全边界约束；多种拓扑元素共存是可描述的工程状态。",
+      "D": "区域汇聚并不禁止已有独立控制器。"
+    },
+    "engineeringContext": "ADCU 工程训练：Hybrid Architecture。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "误选“只要有区域节点便不允许有独立 ECU”：区域汇聚并不禁止已有独立控制器。"
+    ],
+    "terminology": [
+      {
+        "term": "Hybrid Architecture",
+        "fullName": "Hybrid Architecture",
+        "definition": "架构演进常受复用、成本和安全边界约束"
+      }
+    ],
+    "references": [
+      {
+        "title": "Bosch: Vehicle integration platform",
+        "url": "https://www.bosch-mobility.com/en/solutions/vehicle-computer/vehicle-integration-platform/"
+      },
+      {
+        "title": "Bosch: Control units",
+        "url": "https://www.bosch-mobility.com/en/solutions/control-units/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch01-008"
+    ],
+    "tags": [
+      "Hybrid Architecture",
+      "single",
+      "ADCU"
+    ],
+    "estimatedTime": 45,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch01-008",
+    "chapterId": "ch01",
+    "subchapterId": "ch01-s1",
+    "knowledgePointIds": [
+      "Gateway"
+    ],
+    "type": "single",
+    "difficulty": 3,
+    "title": "Gateway",
+    "question": "CAN 与 Ethernet 两侧的应用需要语义转换，最应明确什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "只验证两端插头能插入"
+      },
+      {
+        "id": "B",
+        "text": "原样复制整个 CAN 电气波形到 IP"
+      },
+      {
+        "id": "C",
+        "text": "忽略不同网络的时间戳"
+      },
+      {
+        "id": "D",
+        "text": "信号到服务的映射、时效和错误语义"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "网关跨协议转发不仅是搬运字节；数据有效性、超时和缩放都属于端到端接口契约。",
+    "optionExplanations": {
+      "A": "物理连接不足以保证语义互通。",
+      "B": "波形与应用载荷属于不同层次。",
+      "C": "忽略时间可能使过期数据被误用。",
+      "D": "网关跨协议转发不仅是搬运字节；数据有效性、超时和缩放都属于端到端接口契约。"
+    },
+    "engineeringContext": "ADCU 工程训练：Gateway。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "误选“只验证两端插头能插入”：物理连接不足以保证语义互通。"
+    ],
+    "terminology": [
+      {
+        "term": "Gateway",
+        "fullName": "Gateway",
+        "definition": "网关跨协议转发不仅是搬运字节"
+      }
+    ],
+    "references": [
+      {
+        "title": "Bosch: Vehicle integration platform",
+        "url": "https://www.bosch-mobility.com/en/solutions/vehicle-computer/vehicle-integration-platform/"
+      },
+      {
+        "title": "Bosch: Control units",
+        "url": "https://www.bosch-mobility.com/en/solutions/control-units/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch01-009"
+    ],
+    "tags": [
+      "Gateway",
+      "single",
+      "ADCU"
+    ],
+    "estimatedTime": 45,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch01-009",
+    "chapterId": "ch01",
+    "subchapterId": "ch01-s1",
+    "knowledgePointIds": [
+      "SDV"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "SDV",
+    "question": "Software-defined Vehicle 对底层工程最合理的含义是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "软件能力与硬件平台解耦并支持受控演进"
+      },
+      {
+        "id": "B",
+        "text": "车辆不再需要硬件验证"
+      },
+      {
+        "id": "C",
+        "text": "任何 ECU 均可无约束远程更新"
+      },
+      {
+        "id": "D",
+        "text": "所有控制必须迁移到云端"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "SDV 强调软件对功能与生命周期的影响；它仍依赖硬件能力、资源预算和安全边界。",
+    "optionExplanations": {
+      "A": "SDV 强调软件对功能与生命周期的影响；它仍依赖硬件能力、资源预算和安全边界。",
+      "B": "软件化不能消除电气与硬件风险。",
+      "C": "更新仍受兼容性、签名和电源条件约束。",
+      "D": "车端时效和可用性需求不能由该名称取消。"
+    },
+    "engineeringContext": "ADCU 工程训练：SDV。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "误选“车辆不再需要硬件验证”：软件化不能消除电气与硬件风险。"
+    ],
+    "terminology": [
+      {
+        "term": "SDV",
+        "fullName": "Software-defined Vehicle",
+        "definition": "SDV 强调软件对功能与生命周期的影响"
+      }
+    ],
+    "references": [
+      {
+        "title": "Bosch: Vehicle integration platform",
+        "url": "https://www.bosch-mobility.com/en/solutions/vehicle-computer/vehicle-integration-platform/"
+      },
+      {
+        "title": "Bosch: Control units",
+        "url": "https://www.bosch-mobility.com/en/solutions/control-units/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch01-010"
+    ],
+    "tags": [
+      "SDV",
+      "single",
+      "ADCU"
+    ],
+    "estimatedTime": 45,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch01-010",
+    "chapterId": "ch01",
+    "subchapterId": "ch01-s2",
+    "knowledgePointIds": [
+      "SOA"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "SOA",
+    "question": "服务接口相比直接暴露内部寄存器，主要改善什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "不再需要数据类型定义"
+      },
+      {
+        "id": "B",
+        "text": "通过稳定契约隐藏实现细节"
+      },
+      {
+        "id": "C",
+        "text": "自动使任何调用零延迟"
+      },
+      {
+        "id": "D",
+        "text": "保证所有服务总在线"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "SOA 以可发现或可调用的服务组织功能；接口兼容仍需管理版本、错误与时序。",
+    "optionExplanations": {
+      "A": "服务契约更需要明确数据类型。",
+      "B": "SOA 以可发现或可调用的服务组织功能；接口兼容仍需管理版本、错误与时序。",
+      "C": "抽象并不消除传输和调度延迟。",
+      "D": "可用性须单独检测。"
+    },
+    "engineeringContext": "ADCU 工程训练：SOA。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "误选“自动使任何调用零延迟”：抽象并不消除传输和调度延迟。"
+    ],
+    "terminology": [
+      {
+        "term": "SOA",
+        "fullName": "Service-oriented Architecture",
+        "definition": "SOA 以可发现或可调用的服务组织功能"
+      }
+    ],
+    "references": [
+      {
+        "title": "Bosch: Vehicle integration platform",
+        "url": "https://www.bosch-mobility.com/en/solutions/vehicle-computer/vehicle-integration-platform/"
+      },
+      {
+        "title": "Bosch: Control units",
+        "url": "https://www.bosch-mobility.com/en/solutions/control-units/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch01-011"
+    ],
+    "tags": [
+      "SOA",
+      "single",
+      "ADCU"
+    ],
+    "estimatedTime": 45,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch01-011",
+    "chapterId": "ch01",
+    "subchapterId": "ch01-s2",
+    "knowledgePointIds": [
+      "ADCU Interfaces"
+    ],
+    "type": "multiple",
+    "difficulty": 2,
+    "title": "ADCU Interfaces",
+    "question": "【多选】哪些应进入 ADCU 外部接口清单？",
+    "options": [
+      {
+        "id": "A",
+        "text": "供电、地及唤醒输入"
+      },
+      {
+        "id": "B",
+        "text": "某函数内部未导出的局部变量"
+      },
+      {
+        "id": "C",
+        "text": "摄像头数据格式和时间戳契约"
+      },
+      {
+        "id": "D",
+        "text": "开发者编辑器主题"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "C"
+    ],
+    "explanation": "电源和唤醒影响状态；感知数据及其时效影响功能输入。内部局部变量和私人习惯不构成外部接口。",
+    "optionExplanations": {
+      "A": "电气边界属于系统接口。",
+      "B": "没有跨边界交互的局部变量不是外部接口。",
+      "C": "感知载荷和时效都是输入契约。",
+      "D": "个人工具偏好不是产品接口。"
+    },
+    "engineeringContext": "ADCU 工程训练：ADCU Interfaces。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "忽略题设适用条件：感知数据及其时效影响功能输入。内部局部变量和私人习惯不构成外部接口。"
+    ],
+    "terminology": [
+      {
+        "term": "ADCU Interfaces",
+        "fullName": "ADCU Interfaces",
+        "definition": "电源和唤醒影响状态"
+      }
+    ],
+    "references": [
+      {
+        "title": "Bosch: Vehicle integration platform",
+        "url": "https://www.bosch-mobility.com/en/solutions/vehicle-computer/vehicle-integration-platform/"
+      },
+      {
+        "title": "Bosch: Control units",
+        "url": "https://www.bosch-mobility.com/en/solutions/control-units/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch01-012"
+    ],
+    "tags": [
+      "ADCU Interfaces",
+      "multiple",
+      "ADCU"
+    ],
+    "estimatedTime": 45,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch01-012",
+    "chapterId": "ch01",
+    "subchapterId": "ch01-s2",
+    "knowledgePointIds": [
+      "Architecture Allocation"
+    ],
+    "type": "boolean",
+    "difficulty": 1,
+    "title": "Architecture Allocation",
+    "question": "【判断】采用集中式计算后，传感器、执行器及其供电和诊断责任自然消失。",
+    "options": [
+      {
+        "id": "A",
+        "text": "正确"
+      },
+      {
+        "id": "B",
+        "text": "错误"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "计算集中只改变功能分配；外设及接口责任仍必须明确并验证。",
+    "optionExplanations": {
+      "A": "将计算位置变化误当成物理功能消失。",
+      "B": "测量、执行和故障处理仍然需要系统设计。"
+    },
+    "engineeringContext": "ADCU 工程训练：Architecture Allocation。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "忽略题设适用条件：外设及接口责任仍必须明确并验证。"
+    ],
+    "terminology": [
+      {
+        "term": "Architecture Allocation",
+        "fullName": "Architecture Allocation",
+        "definition": "计算集中只改变功能分配"
+      }
+    ],
+    "references": [
+      {
+        "title": "Bosch: Vehicle integration platform",
+        "url": "https://www.bosch-mobility.com/en/solutions/vehicle-computer/vehicle-integration-platform/"
+      },
+      {
+        "title": "Bosch: Control units",
+        "url": "https://www.bosch-mobility.com/en/solutions/control-units/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch01-013"
+    ],
+    "tags": [
+      "Architecture Allocation",
+      "boolean",
+      "ADCU"
+    ],
+    "estimatedTime": 45,
+    "version": "1.0.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch01-013",
+    "chapterId": "ch01",
+    "subchapterId": "ch01-s2",
+    "knowledgePointIds": [
+      "BMS"
+    ],
+    "type": "fill",
+    "difficulty": 1,
+    "title": "BMS",
+    "question": "电池包 ECU 负责单体电压采集、SOC 估算及充放电保护。在系统功能分配表中，这类控制器通常缩写为哪三个英文字母？",
+    "options": [],
+    "correctAnswers": [
+      "bms"
+    ],
+    "explanation": "这些职责属于 Battery Management System，即 BMS（电池管理系统）；BCM 是 Body Control Module，通常用于车身控制，不能仅因二者都是控制器就混用缩写。",
+    "optionExplanations": {},
+    "engineeringContext": "核对 ADCU 与电池管理系统交换的供电可用性和车辆状态接口时，先辨明 BMS 与 BCM 的职责，再查询项目通信矩阵。",
+    "commonMistakes": [
+      "把电池管理 BMS 与车身控制 BCM 混淆，导致接口责任方分配错误。"
+    ],
+    "terminology": [
+      {
+        "term": "BMS",
+        "fullName": "Battery Management System",
+        "definition": "这些职责属于 Battery Management System，即 BMS（电池管理系统）"
+      }
+    ],
+    "references": [
+      {
+        "title": "Bosch: Vehicle integration platform",
+        "url": "https://www.bosch-mobility.com/en/solutions/vehicle-computer/vehicle-integration-platform/"
+      },
+      {
+        "title": "Bosch: Control units",
+        "url": "https://www.bosch-mobility.com/en/solutions/control-units/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch01-014"
+    ],
+    "tags": [
+      "BMS",
+      "fill",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.1",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch01-014",
+    "chapterId": "ch01",
+    "subchapterId": "ch01-s2",
+    "knowledgePointIds": [
+      "Camera Bandwidth"
+    ],
+    "type": "calculation",
+    "difficulty": 3,
+    "title": "Camera Bandwidth",
+    "question": "教学模型：单路原始图像 1280×720，12 bit/pixel，30 fps，不计任何协议开销。吞吐量是多少 Mbit/s？（仅输入数值，单位 Mbit/s）",
+    "options": [],
+    "correctAnswers": [
+      "331.776"
+    ],
+    "explanation": "1280×720×12×30 = 331776000 bit/s，除以 10^6 得 331.776 Mbit/s；实际链路还需计入封装和消隐开销。",
+    "optionExplanations": {},
+    "engineeringContext": "ADCU 工程训练：Camera Bandwidth。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "忽略题设适用条件：实际链路还需计入封装和消隐开销。"
+    ],
+    "terminology": [
+      {
+        "term": "Camera Bandwidth",
+        "fullName": "Camera Bandwidth",
+        "definition": "1280×720×12×30 = 331776000 bit/s，除以 10^6 得 331.776 Mbit/s"
+      }
+    ],
+    "references": [
+      {
+        "title": "Bosch: Vehicle integration platform",
+        "url": "https://www.bosch-mobility.com/en/solutions/vehicle-computer/vehicle-integration-platform/"
+      },
+      {
+        "title": "Bosch: Control units",
+        "url": "https://www.bosch-mobility.com/en/solutions/control-units/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch01-015"
+    ],
+    "tags": [
+      "Camera Bandwidth",
+      "calculation",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "numericAnswer": 331.776,
+    "tolerance": 1e-06,
+    "calculationFormula": "R = width × height × bits_per_pixel × fps / 10^6"
+  },
+  {
+    "id": "ch01-015",
+    "chapterId": "ch01",
+    "subchapterId": "ch01-s2",
+    "knowledgePointIds": [
+      "Latency Budget"
+    ],
+    "type": "calculation",
+    "difficulty": 3,
+    "title": "Latency Budget",
+    "question": "教学链路的感知、融合、规划、网络延迟依次为 20、8、12、5 ms，假设严格串行且无重叠。总延迟是多少 ms？（仅输入数值，单位 ms）",
+    "options": [],
+    "correctAnswers": [
+      "45"
+    ],
+    "explanation": "20+8+12+5=45 ms；串行模型才能直接求和，流水线稳态吞吐不能用同一数值直接替代。",
+    "optionExplanations": {},
+    "engineeringContext": "ADCU 工程训练：Latency Budget。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "忽略题设适用条件：串行模型才能直接求和，流水线稳态吞吐不能用同一数值直接替代。"
+    ],
+    "terminology": [
+      {
+        "term": "Latency Budget",
+        "fullName": "Latency Budget",
+        "definition": "20+8+12+5=45 ms"
+      }
+    ],
+    "references": [
+      {
+        "title": "Bosch: Vehicle integration platform",
+        "url": "https://www.bosch-mobility.com/en/solutions/vehicle-computer/vehicle-integration-platform/"
+      },
+      {
+        "title": "Bosch: Control units",
+        "url": "https://www.bosch-mobility.com/en/solutions/control-units/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch01-016"
+    ],
+    "tags": [
+      "Latency Budget",
+      "calculation",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "numericAnswer": 45,
+    "tolerance": 1e-06,
+    "calculationFormula": "T = T_perception + T_fusion + T_planning + T_network"
+  },
+  {
+    "id": "ch01-016",
+    "chapterId": "ch01",
+    "subchapterId": "ch01-s2",
+    "knowledgePointIds": [
+      "I/O Aggregation"
+    ],
+    "type": "calculation",
+    "difficulty": 3,
+    "title": "I/O Aggregation",
+    "question": "教学线束模型：8 个传感器分别布线平均 3 m；区域汇聚后每路 0.5 m，另加 4 m 上行线。节省长度是多少 m？（仅输入数值，单位 m）",
+    "options": [],
+    "correctAnswers": [
+      "16"
+    ],
+    "explanation": "原长度 24 m，新长度 8 m，节省 16 m；此为线长模型，未计算冗余和电源分配。",
+    "optionExplanations": {},
+    "engineeringContext": "ADCU 工程训练：I/O Aggregation。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "忽略题设适用条件：此为线长模型，未计算冗余和电源分配。"
+    ],
+    "terminology": [
+      {
+        "term": "I/O Aggregation",
+        "fullName": "I/O Aggregation",
+        "definition": "原长度 24 m，新长度 8 m，节省 16 m"
+      }
+    ],
+    "references": [
+      {
+        "title": "Bosch: Vehicle integration platform",
+        "url": "https://www.bosch-mobility.com/en/solutions/vehicle-computer/vehicle-integration-platform/"
+      },
+      {
+        "title": "Bosch: Control units",
+        "url": "https://www.bosch-mobility.com/en/solutions/control-units/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch01-017"
+    ],
+    "tags": [
+      "I/O Aggregation",
+      "calculation",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "numericAnswer": 16,
+    "tolerance": 1e-06,
+    "calculationFormula": "L_saved = 8×3 − (8×0.5 + 4)"
+  },
+  {
+    "id": "ch01-017",
+    "chapterId": "ch01",
+    "subchapterId": "ch01-s2",
+    "knowledgePointIds": [
+      "Tier 1 / Tier 2"
+    ],
+    "type": "short",
+    "difficulty": 2,
+    "title": "Tier 1 / Tier 2",
+    "question": "一家企业向 ADCU 总成供应商供货 PMIC，而该总成供应商直接向车厂交付 ADCU。如何描述两者角色及责任边界？",
+    "options": [],
+    "correctAnswers": [
+      "按该供应关系，PMIC 企业是 Tier 2，总成企业是 Tier 1；用合同明确芯片失效分析、总成验证与整车集成责任"
+    ],
+    "explanation": "Tier 表示具体供应链关系而不是企业永久等级；同一公司可能在另一项目直接向 OEM 供货。",
+    "optionExplanations": {},
+    "engineeringContext": "ADCU 工程训练：Tier 1 / Tier 2。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "忽略题设适用条件：同一公司可能在另一项目直接向 OEM 供货。"
+    ],
+    "terminology": [
+      {
+        "term": "Tier 1 / Tier 2",
+        "fullName": "Tier 1 / Tier 2",
+        "definition": "Tier 表示具体供应链关系而不是企业永久等级"
+      }
+    ],
+    "references": [
+      {
+        "title": "Bosch: Vehicle integration platform",
+        "url": "https://www.bosch-mobility.com/en/solutions/vehicle-computer/vehicle-integration-platform/"
+      },
+      {
+        "title": "Bosch: Control units",
+        "url": "https://www.bosch-mobility.com/en/solutions/control-units/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch01-018"
+    ],
+    "tags": [
+      "Tier 1 / Tier 2",
+      "short",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "按该供应关系，PMIC 企业是 Tier 2，总成企业是 Tier 1",
+      "用合同明确芯片失效分析、总成验证与整车集成责任"
+    ]
+  },
+  {
+    "id": "ch01-018",
+    "chapterId": "ch01",
+    "subchapterId": "ch01-s2",
+    "knowledgePointIds": [
+      "FSI Boundary"
+    ],
+    "type": "requirement",
+    "difficulty": 4,
+    "title": "FSI Boundary",
+    "question": "项目经理说“FSI 一定负责全车上下电”。为何不能直接写入通用 ADCU 架构？",
+    "options": [],
+    "correctAnswers": [
+      "FSI 的功能取决于芯片平台和项目分工；应读取该 SoC TRM、安全手册及系统接口分配；区分芯片内监控与整车电源控制"
+    ],
+    "explanation": "名称不构成统一职责约定。外部 MCU、PMIC、网关和 FSI 的责任必须逐条分配，避免将某项目实现当成行业规定。",
+    "optionExplanations": {},
+    "engineeringContext": "ADCU 工程训练：FSI Boundary。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "忽略题设适用条件：名称不构成统一职责约定。外部 MCU、PMIC、网关和 FSI 的责任必须逐条分配，避免将某项目实现当成行业规定。"
+    ],
+    "terminology": [
+      {
+        "term": "FSI Boundary",
+        "fullName": "FSI Boundary",
+        "definition": "名称不构成统一职责约定。外部 MCU、PMIC、网关和 FSI 的责任必须逐条分配，避免将某项目实现当成行业规定。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Bosch: Vehicle integration platform",
+        "url": "https://www.bosch-mobility.com/en/solutions/vehicle-computer/vehicle-integration-platform/"
+      },
+      {
+        "title": "Bosch: Control units",
+        "url": "https://www.bosch-mobility.com/en/solutions/control-units/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch01-019"
+    ],
+    "tags": [
+      "FSI Boundary",
+      "requirement",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "FSI 的功能取决于芯片平台和项目分工",
+      "应读取该 SoC TRM、安全手册及系统接口分配",
+      "区分芯片内监控与整车电源控制"
+    ]
+  },
+  {
+    "id": "ch01-019",
+    "chapterId": "ch01",
+    "subchapterId": "ch01-s3",
+    "knowledgePointIds": [
+      "Centralized Compute Failure"
+    ],
+    "type": "scenario",
+    "difficulty": 4,
+    "title": "Centralized Compute Failure",
+    "question": "两个原本独立的功能合并到同一 SoC 后，应新增哪些集成分析？",
+    "options": [],
+    "correctAnswers": [
+      "分析共享电源、内存、调度和通信的共同失效；检查资源隔离、启动顺序和故障降级；验证同时高负载条件"
+    ],
+    "explanation": "整合提高资源共享，也引入相关性；正常单功能测试无法证明共享资源失效时仍满足要求。",
+    "optionExplanations": {},
+    "engineeringContext": "ADCU 工程训练：Centralized Compute Failure。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "忽略题设适用条件：正常单功能测试无法证明共享资源失效时仍满足要求。"
+    ],
+    "terminology": [
+      {
+        "term": "Centralized Compute Failure",
+        "fullName": "Centralized Compute Failure",
+        "definition": "整合提高资源共享，也引入相关性"
+      }
+    ],
+    "references": [
+      {
+        "title": "Bosch: Vehicle integration platform",
+        "url": "https://www.bosch-mobility.com/en/solutions/vehicle-computer/vehicle-integration-platform/"
+      },
+      {
+        "title": "Bosch: Control units",
+        "url": "https://www.bosch-mobility.com/en/solutions/control-units/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch01-020"
+    ],
+    "tags": [
+      "Centralized Compute Failure",
+      "scenario",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "分析共享电源、内存、调度和通信的共同失效",
+      "检查资源隔离、启动顺序和故障降级",
+      "验证同时高负载条件"
+    ]
+  },
+  {
+    "id": "ch01-020",
+    "chapterId": "ch01",
+    "subchapterId": "ch01-s3",
+    "knowledgePointIds": [
+      "Sensor Time Alignment"
+    ],
+    "type": "troubleshooting",
+    "difficulty": 4,
+    "title": "Sensor Time Alignment",
+    "question": "相机显示前车已减速，Radar 距离仍持续减小但时间戳早了 100 ms。提出优先检查项。",
+    "options": [],
+    "correctAnswers": [
+      "核对采样时钟和时间同步；检查时间戳语义、缓存与链路延迟；按统一时间轴对齐后再分析融合算法"
+    ],
+    "explanation": "不同时间的数据不可直接比较。先排除时间基准和缓存问题，再评估传感器精度与融合逻辑。",
+    "optionExplanations": {},
+    "engineeringContext": "ADCU 工程训练：Sensor Time Alignment。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "忽略题设适用条件：不同时间的数据不可直接比较。先排除时间基准和缓存问题，再评估传感器精度与融合逻辑。"
+    ],
+    "terminology": [
+      {
+        "term": "Sensor Time Alignment",
+        "fullName": "Sensor Time Alignment",
+        "definition": "不同时间的数据不可直接比较。先排除时间基准和缓存问题，再评估传感器精度与融合逻辑。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Bosch: Vehicle integration platform",
+        "url": "https://www.bosch-mobility.com/en/solutions/vehicle-computer/vehicle-integration-platform/"
+      },
+      {
+        "title": "Bosch: Control units",
+        "url": "https://www.bosch-mobility.com/en/solutions/control-units/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch01-021"
+    ],
+    "tags": [
+      "Sensor Time Alignment",
+      "troubleshooting",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "核对采样时钟和时间同步",
+      "检查时间戳语义、缓存与链路延迟",
+      "按统一时间轴对齐后再分析融合算法"
+    ]
+  },
+  {
+    "id": "ch01-021",
+    "chapterId": "ch01",
+    "subchapterId": "ch01-s3",
+    "knowledgePointIds": [
+      "Architecture Diagram"
+    ],
+    "type": "short",
+    "difficulty": 2,
+    "title": "Architecture Diagram",
+    "question": "用文字描述 Sensor→ADCU→Actuator 的闭环，并说明反馈为什么重要。",
+    "options": [],
+    "correctAnswers": [
+      "传感器采集车辆或环境状态；ADCU 基于目标与状态计算控制命令；执行器改变物理状态，传感器反馈用于检测偏差"
+    ],
+    "explanation": "闭环将实际输出与期望比较；单看命令发送成功不能证明车辆已达到目标。",
+    "optionExplanations": {},
+    "engineeringContext": "ADCU 工程训练：Architecture Diagram。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "忽略题设适用条件：单看命令发送成功不能证明车辆已达到目标。"
+    ],
+    "terminology": [
+      {
+        "term": "Architecture Diagram",
+        "fullName": "Architecture Diagram",
+        "definition": "闭环将实际输出与期望比较"
+      }
+    ],
+    "references": [
+      {
+        "title": "Bosch: Vehicle integration platform",
+        "url": "https://www.bosch-mobility.com/en/solutions/vehicle-computer/vehicle-integration-platform/"
+      },
+      {
+        "title": "Bosch: Control units",
+        "url": "https://www.bosch-mobility.com/en/solutions/control-units/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch01-022"
+    ],
+    "tags": [
+      "Architecture Diagram",
+      "short",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "传感器采集车辆或环境状态",
+      "ADCU 基于目标与状态计算控制命令",
+      "执行器改变物理状态，传感器反馈用于检测偏差"
+    ],
+    "diagram": "flowchart LR\nS[Sensor] --> C[ADCU]\nC --> A[Actuator]\nA --> P[Physical system]\nP --> S"
+  },
+  {
+    "id": "ch01-022",
+    "chapterId": "ch01",
+    "subchapterId": "ch01-s3",
+    "knowledgePointIds": [
+      "Interface Ownership"
+    ],
+    "type": "troubleshooting",
+    "difficulty": 3,
+    "title": "Interface Ownership",
+    "question": "制动控制器认为请求单位是百分比，ADCU 发送的却是 0–1 浮点值。根因与纠正证据是什么？",
+    "options": [],
+    "correctAnswers": [
+      "接口单位和取值范围未达成一致；修订 ICD 并指定缩放、范围、无效值与版本；用边界值和抓包证明两侧一致"
+    ],
+    "explanation": "通信成功不代表语义正确。应追踪系统分配和接口评审，而非只对发送函数打补丁。",
+    "optionExplanations": {},
+    "engineeringContext": "ADCU 工程训练：Interface Ownership。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "忽略题设适用条件：通信成功不代表语义正确。应追踪系统分配和接口评审，而非只对发送函数打补丁。"
+    ],
+    "terminology": [
+      {
+        "term": "Interface Ownership",
+        "fullName": "Interface Ownership",
+        "definition": "通信成功不代表语义正确。应追踪系统分配和接口评审，而非只对发送函数打补丁。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Bosch: Vehicle integration platform",
+        "url": "https://www.bosch-mobility.com/en/solutions/vehicle-computer/vehicle-integration-platform/"
+      },
+      {
+        "title": "Bosch: Control units",
+        "url": "https://www.bosch-mobility.com/en/solutions/control-units/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch01-023"
+    ],
+    "tags": [
+      "Interface Ownership",
+      "troubleshooting",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "接口单位和取值范围未达成一致",
+      "修订 ICD 并指定缩放、范围、无效值与版本",
+      "用边界值和抓包证明两侧一致"
+    ]
+  },
+  {
+    "id": "ch01-023",
+    "chapterId": "ch01",
+    "subchapterId": "ch01-s3",
+    "knowledgePointIds": [
+      "Architecture Trade-off"
+    ],
+    "type": "scenario",
+    "difficulty": 5,
+    "title": "Architecture Trade-off",
+    "question": "客户要求所有信号通过一个中央网关。请列出至少三个评审维度。",
+    "options": [],
+    "correctAnswers": [
+      "吞吐和最坏时延；网关故障对多个功能的影响；启动可用性、诊断、网络安全与冗余成本"
+    ],
+    "explanation": "集中转发可能简化拓扑，但是否合理必须结合端到端预算和失效影响；没有适用所有车型的唯一答案。",
+    "optionExplanations": {},
+    "engineeringContext": "ADCU 工程训练：Architecture Trade-off。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "忽略题设适用条件：没有适用所有车型的唯一答案。"
+    ],
+    "terminology": [
+      {
+        "term": "Architecture Trade-off",
+        "fullName": "Architecture Trade-off",
+        "definition": "集中转发可能简化拓扑，但是否合理必须结合端到端预算和失效影响"
+      }
+    ],
+    "references": [
+      {
+        "title": "Bosch: Vehicle integration platform",
+        "url": "https://www.bosch-mobility.com/en/solutions/vehicle-computer/vehicle-integration-platform/"
+      },
+      {
+        "title": "Bosch: Control units",
+        "url": "https://www.bosch-mobility.com/en/solutions/control-units/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch01-024"
+    ],
+    "tags": [
+      "Architecture Trade-off",
+      "scenario",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "吞吐和最坏时延",
+      "网关故障对多个功能的影响",
+      "启动可用性、诊断、网络安全与冗余成本"
+    ]
+  },
+  {
+    "id": "ch01-024",
+    "chapterId": "ch01",
+    "subchapterId": "ch01-s3",
+    "knowledgePointIds": [
+      "Sensor Diversity"
+    ],
+    "type": "short",
+    "difficulty": 4,
+    "title": "Sensor Diversity",
+    "question": "为何不能仅凭“有 Camera、Radar、LiDAR 三类传感器”就宣布感知系统无共同失效？",
+    "options": [],
+    "correctAnswers": [
+      "检查共同供电、时间同步、清洁与通信依赖；评估相同环境对不同传感器的影响；用独立性分析和故障注入提供证据"
+    ],
+    "explanation": "模态多样性可以减少部分相关性，却不能消除共享基础设施或共同环境造成的失效。",
+    "optionExplanations": {},
+    "engineeringContext": "ADCU 工程训练：Sensor Diversity。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "忽略题设适用条件：模态多样性可以减少部分相关性，却不能消除共享基础设施或共同环境造成的失效。"
+    ],
+    "terminology": [
+      {
+        "term": "Sensor Diversity",
+        "fullName": "Sensor Diversity",
+        "definition": "模态多样性可以减少部分相关性，却不能消除共享基础设施或共同环境造成的失效。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Bosch: Vehicle integration platform",
+        "url": "https://www.bosch-mobility.com/en/solutions/vehicle-computer/vehicle-integration-platform/"
+      },
+      {
+        "title": "Bosch: Control units",
+        "url": "https://www.bosch-mobility.com/en/solutions/control-units/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch01-025"
+    ],
+    "tags": [
+      "Sensor Diversity",
+      "short",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "检查共同供电、时间同步、清洁与通信依赖",
+      "评估相同环境对不同传感器的影响",
+      "用独立性分析和故障注入提供证据"
+    ]
+  },
+  {
+    "id": "ch01-025",
+    "chapterId": "ch01",
+    "subchapterId": "ch01-s3",
+    "knowledgePointIds": [
+      "Deployment Allocation"
+    ],
+    "type": "scenario",
+    "difficulty": 4,
+    "title": "Deployment Allocation",
+    "question": "一个服务从外部 MCU 迁移到 AP，接口名字保持不变。还应更新哪些工程资产？",
+    "options": [],
+    "correctAnswers": [
+      "更新部署和资源分配；更新启动、故障、时序及电源依赖；重做接口兼容与安全相关影响验证"
+    ],
+    "explanation": "API 名字稳定只覆盖表面契约；运行时平台改变会影响实时性、可用性和失效模式。",
+    "optionExplanations": {},
+    "engineeringContext": "ADCU 工程训练：Deployment Allocation。题设数值和接口边界为教学条件，具体项目需核对接口规范。",
+    "commonMistakes": [
+      "忽略题设适用条件：运行时平台改变会影响实时性、可用性和失效模式。"
+    ],
+    "terminology": [
+      {
+        "term": "Deployment Allocation",
+        "fullName": "Deployment Allocation",
+        "definition": "API 名字稳定只覆盖表面契约"
+      }
+    ],
+    "references": [
+      {
+        "title": "Bosch: Vehicle integration platform",
+        "url": "https://www.bosch-mobility.com/en/solutions/vehicle-computer/vehicle-integration-platform/"
+      },
+      {
+        "title": "Bosch: Control units",
+        "url": "https://www.bosch-mobility.com/en/solutions/control-units/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch01-001"
+    ],
+    "tags": [
+      "Deployment Allocation",
+      "scenario",
+      "ADCU"
+    ],
+    "estimatedTime": 120,
+    "version": "1.0.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "更新部署和资源分配",
+      "更新启动、故障、时序及电源依赖",
+      "重做接口兼容与安全相关影响验证"
+    ]
+  },
+  {
+    "id": "ch01-026",
+    "chapterId": "ch01",
+    "subchapterId": "ch01-s1",
+    "knowledgePointIds": [
+      "EMS"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "EMS",
+    "question": "供应商文件中 EMS 指面向电子产品的哪类服务？",
+    "options": [
+      {
+        "id": "A",
+        "text": "电子制造服务"
+      },
+      {
+        "id": "B",
+        "text": "电子机械制动控制系统"
+      },
+      {
+        "id": "C",
+        "text": "发动机控制模块"
+      },
+      {
+        "id": "D",
+        "text": "车辆能源管理状态"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "EMS 包括电子产品制造及相关测试等服务；它描述供应链业务，不能仅凭缩写推断整车功能设计责任。",
+    "optionExplanations": {
+      "A": "EMS 包括电子产品制造及相关测试等服务；它描述供应链业务，不能仅凭缩写推断整车功能设计责任。",
+      "B": "制动系统属于整车功能，非该制造服务缩写。",
+      "C": "发动机控制模块通常用 ECM 等名称，不是 EMS 制造服务。",
+      "D": "能量管理术语可因项目不同，题目已限定供应商制造语境。"
+    },
+    "engineeringContext": "核对 ADCU 量产分工时，应把 PCBA 制造测试与 OEM 系统验收责任分别写入合同。",
+    "commonMistakes": [
+      "把“电子机械制动控制系统”当作答案：制动系统属于整车功能，非该制造服务缩写。"
+    ],
+    "terminology": [
+      {
+        "term": "EMS",
+        "fullName": "Electronics Manufacturing Services",
+        "definition": "EMS 包括电子产品制造及相关测试等服务；它描述供应链业务，不能仅凭缩写推断整车功能设计责任"
+      }
+    ],
+    "references": [
+      {
+        "title": "Jabil: Electronics capabilities",
+        "url": "https://jabil.com/capability/electronics.html"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch01-027"
+    ],
+    "tags": [
+      "EMS",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch01-027",
+    "chapterId": "ch01",
+    "subchapterId": "ch01-s1",
+    "knowledgePointIds": [
+      "VCU"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "VCU",
+    "question": "电驱动整车的 VCU 通常承担哪类功能？",
+    "options": [
+      {
+        "id": "A",
+        "text": "仅管理车门照明"
+      },
+      {
+        "id": "B",
+        "text": "动力系统的整车级扭矩及运行策略协调"
+      },
+      {
+        "id": "C",
+        "text": "仅测量电芯单体电压"
+      },
+      {
+        "id": "D",
+        "text": "仅生成摄像头像素"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "VCU 是 Vehicle Control Unit，可承担动力域协调；具体分工依整车架构和供应商实现。",
+    "optionExplanations": {
+      "A": "这常属于车身控制功能，不是题设动力协调。",
+      "B": "VCU 是 Vehicle Control Unit，可承担动力域协调；具体分工依整车架构和供应商实现。",
+      "C": "这更接近 BMS 的部分采集职责。",
+      "D": "这是图像传感器/成像链路职责。"
+    },
+    "engineeringContext": "分析 ADCU 的加减速请求时，应确认请求接收方是 VCU、制动控制器还是其他整车协调器。",
+    "commonMistakes": [
+      "把“仅测量电芯单体电压”当作答案：这更接近 BMS 的部分采集职责。"
+    ],
+    "terminology": [
+      {
+        "term": "VCU",
+        "fullName": "Vehicle Control Unit",
+        "definition": "VCU 是 Vehicle Control Unit，可承担动力域协调；具体分工依整车架构和供应商实现"
+      }
+    ],
+    "references": [
+      {
+        "title": "Bosch: Vehicle control unit",
+        "url": "https://www.bosch-mobility.com/en/solutions/control-units/vehicle-control-unit/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch01-028"
+    ],
+    "tags": [
+      "VCU",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch01-028",
+    "chapterId": "ch01",
+    "subchapterId": "ch01-s1",
+    "knowledgePointIds": [
+      "BCM"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "BCM",
+    "question": "在车身电子语境中，BCM 的英文全称是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "Brake Control Motor"
+      },
+      {
+        "id": "B",
+        "text": "Bus Communication Matrix"
+      },
+      {
+        "id": "C",
+        "text": "Body Control Module"
+      },
+      {
+        "id": "D",
+        "text": "Battery Charging Module"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "BCM 指车身控制模块，常组织门锁、照明等车身功能；集成边界仍由项目定义。",
+    "optionExplanations": {
+      "A": "电机是执行部件，不能替代车身模块的全称。",
+      "B": "通信矩阵是工程数据，不是车身控制模块。",
+      "C": "BCM 指车身控制模块，常组织门锁、照明等车身功能；集成边界仍由项目定义。",
+      "D": "这是另一种可能的模块描述，但不是题设常用车身缩写。"
+    },
+    "engineeringContext": "读取整车网络矩阵时，先判断 BCM 的车身功能与 ADCU 的驾驶功能交互。",
+    "commonMistakes": [
+      "把“Battery Charging Module”当作答案：这是另一种可能的模块描述，但不是题设常用车身缩写。"
+    ],
+    "terminology": [
+      {
+        "term": "BCM",
+        "fullName": "Body Control Module",
+        "definition": "BCM 指车身控制模块，常组织门锁、照明等车身功能；集成边界仍由项目定义"
+      }
+    ],
+    "references": [
+      {
+        "title": "Infineon: Automotive zonal architecture",
+        "url": "https://www.infineon.com/applications/automotive/zonal-architecture"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch01-029"
+    ],
+    "tags": [
+      "BCM",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch01-029",
+    "chapterId": "ch01",
+    "subchapterId": "ch01-s1",
+    "knowledgePointIds": [
+      "Telematics TCU"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Telematics TCU",
+    "question": "本题把 TCU 明确定义为 Telematics Control Unit，它主要连接哪两个范围？",
+    "options": [
+      {
+        "id": "A",
+        "text": "变速箱液压阀与换挡机构"
+      },
+      {
+        "id": "B",
+        "text": "摄像头像素阵列与镜头"
+      },
+      {
+        "id": "C",
+        "text": "电芯采集器与均衡电阻"
+      },
+      {
+        "id": "D",
+        "text": "车内系统与远程通信/云服务"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "车联网 TCU 提供对外连接能力；TCU 也可能在其他语境指变速箱控制器，必须先消除缩写歧义。",
+    "optionExplanations": {
+      "A": "该职责属于 transmission 语境，不是题目给定的 telematics。",
+      "B": "成像器件连接不定义远程通信控制单元。",
+      "C": "这是电池管理内部链路。",
+      "D": "车联网 TCU 提供对外连接能力；TCU 也可能在其他语境指变速箱控制器，必须先消除缩写歧义。"
+    },
+    "engineeringContext": "评审远程诊断路径时，区分蜂窝连接入口与车内诊断网关。",
+    "commonMistakes": [
+      "把“变速箱液压阀与换挡机构”当作答案：该职责属于 transmission 语境，不是题目给定的 telematics。"
+    ],
+    "terminology": [
+      {
+        "term": "Telematics TCU",
+        "fullName": "Telematics Control Unit",
+        "definition": "车联网 TCU 提供对外连接能力；TCU 也可能在其他语境指变速箱控制器，必须先消除缩写歧义"
+      }
+    ],
+    "references": [
+      {
+        "title": "Infineon: Automotive telematics control unit",
+        "url": "https://www.infineon.com/applications/automotive/infotainment/telematics-control-unit"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch01-030"
+    ],
+    "tags": [
+      "Telematics TCU",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch01-030",
+    "chapterId": "ch01",
+    "subchapterId": "ch01-s1",
+    "knowledgePointIds": [
+      "T-Box"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "T-Box",
+    "question": "项目把蜂窝通信、eCall 与远程车辆连接集中到 T-Box。此处 Box 最合理地表示什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "车联网功能的设备载体，不是全车计算功能的统称"
+      },
+      {
+        "id": "B",
+        "text": "全部 ECU 共用的一种 CPU 指令集"
+      },
+      {
+        "id": "C",
+        "text": "只存放保险丝的配电盒"
+      },
+      {
+        "id": "D",
+        "text": "所有执行器的安全监督核心"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "T-Box 是常见车联网终端称谓；名字不能证明它拥有全部诊断路由或升级执行权限。",
+    "optionExplanations": {
+      "A": "T-Box 是常见车联网终端称谓；名字不能证明它拥有全部诊断路由或升级执行权限。",
+      "B": "Box 表示设备概念，不是 ISA。",
+      "C": "题目明确了车联网功能，不能按盒体外形解释。",
+      "D": "安全监督职责必须经架构分配，不能由名字推断。"
+    },
+    "engineeringContext": "远程 OTA 包经 T-Box 进入车辆后，仍需确认网关权限和 ECU 端验证。",
+    "commonMistakes": [
+      "把“全部 ECU 共用的一种 CPU 指令集”当作答案：Box 表示设备概念，不是 ISA。"
+    ],
+    "terminology": [
+      {
+        "term": "T-Box",
+        "fullName": "Telematics Box",
+        "definition": "T-Box 是常见车联网终端称谓；名字不能证明它拥有全部诊断路由或升级执行权限"
+      }
+    ],
+    "references": [
+      {
+        "title": "Infineon: Automotive telematics control unit",
+        "url": "https://www.infineon.com/applications/automotive/infotainment/telematics-control-unit"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch01-031"
+    ],
+    "tags": [
+      "T-Box",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch01-031",
+    "chapterId": "ch01",
+    "subchapterId": "ch01-s1",
+    "knowledgePointIds": [
+      "CGW"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "CGW",
+    "question": "架构图中的 CGW 通常应译为哪类节点？",
+    "options": [
+      {
+        "id": "A",
+        "text": "组合导航传感器"
+      },
+      {
+        "id": "B",
+        "text": "中央网关"
+      },
+      {
+        "id": "C",
+        "text": "中央图形处理器"
+      },
+      {
+        "id": "D",
+        "text": "车身区域执行器"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Central Gateway 负责车辆网络间的受控通信连接；是否承载应用计算取决于设计。",
+    "optionExplanations": {
+      "A": "导航传感器提供观测，不负责车辆网络路由。",
+      "B": "Central Gateway 负责车辆网络间的受控通信连接；是否承载应用计算取决于设计。",
+      "C": "图形处理器通常称 GPU，和 gateway 职责不同。",
+      "D": "区域 I/O/执行职责不能替代跨网关连接概念。"
+    },
+    "engineeringContext": "排查诊断能到达 CGW 但到不了 ADCU 时，需要继续核查路由和目标 ECU 状态。",
+    "commonMistakes": [
+      "把“中央图形处理器”当作答案：图形处理器通常称 GPU，和 gateway 职责不同。"
+    ],
+    "terminology": [
+      {
+        "term": "CGW",
+        "fullName": "Central Gateway",
+        "definition": "Central Gateway 负责车辆网络间的受控通信连接；是否承载应用计算取决于设计"
+      }
+    ],
+    "references": [
+      {
+        "title": "Bosch: Vehicle integration platform",
+        "url": "https://www.bosch-mobility.com/en/solutions/vehicle-computer/vehicle-integration-platform/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch01-032"
+    ],
+    "tags": [
+      "CGW",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch01-032",
+    "chapterId": "ch01",
+    "subchapterId": "ch01-s1",
+    "knowledgePointIds": [
+      "HPC"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "HPC",
+    "question": "汽车架构中的 HPC 常用来表示什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "Hardware Pin Configuration，必为引脚表"
+      },
+      {
+        "id": "B",
+        "text": "High Priority CAN，必为最高优先级报文"
+      },
+      {
+        "id": "C",
+        "text": "高性能计算机/车辆计算平台"
+      },
+      {
+        "id": "D",
+        "text": "High Pressure Controller，必为液压控制器"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "HPC 是 High Performance Computer 的常用缩写；它是计算平台角色而非某个固定算力门槛。",
+    "optionExplanations": {
+      "A": "引脚配置属于平台资料，但不是 HPC 计算角色。",
+      "B": "报文优先级与计算平台缩写无关。",
+      "C": "HPC 是 High Performance Computer 的常用缩写；它是计算平台角色而非某个固定算力门槛。",
+      "D": "题目限定车辆计算架构，压力控制不是该缩写语境。"
+    },
+    "engineeringContext": "对接 ADCU 的 HPC 基线时，仍须列出 CPU、加速器、内存与接口的实际预算。",
+    "commonMistakes": [
+      "把“High Pressure Controller，必为液压控制器”当作答案：题目限定车辆计算架构，压力控制不是该缩写语境。"
+    ],
+    "terminology": [
+      {
+        "term": "HPC",
+        "fullName": "High Performance Computer",
+        "definition": "HPC 是 High Performance Computer 的常用缩写；它是计算平台角色而非某个固定算力门槛"
+      }
+    ],
+    "references": [
+      {
+        "title": "Infineon: Automotive zonal architecture",
+        "url": "https://www.infineon.com/applications/automotive/zonal-architecture"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch01-033"
+    ],
+    "tags": [
+      "HPC",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch01-033",
+    "chapterId": "ch01",
+    "subchapterId": "ch01-s1",
+    "knowledgePointIds": [
+      "ZCU"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "ZCU",
+    "question": "ZCU 中 Zone 最直接指哪一种划分？",
+    "options": [
+      {
+        "id": "A",
+        "text": "诊断会话类型"
+      },
+      {
+        "id": "B",
+        "text": "CPU 指令流水线阶段"
+      },
+      {
+        "id": "C",
+        "text": "软件安全等级"
+      },
+      {
+        "id": "D",
+        "text": "车辆的物理区域"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "ZCU 是区域控制单元；按空间汇聚连接，可同时包含通信、配电或负载控制功能。",
+    "optionExplanations": {
+      "A": "诊断会话是协议运行状态，不是车辆空间。",
+      "B": "处理器微架构不定义整车区域。",
+      "C": "安全等级不是区域位置，同一区域也可存在不同安全需求。",
+      "D": "ZCU 是区域控制单元；按空间汇聚连接，可同时包含通信、配电或负载控制功能。"
+    },
+    "engineeringContext": "比较左右前区 ZCU 接口时，应先查位置和本地负载，再查它们承载的功能。",
+    "commonMistakes": [
+      "把“诊断会话类型”当作答案：诊断会话是协议运行状态，不是车辆空间。"
+    ],
+    "terminology": [
+      {
+        "term": "ZCU",
+        "fullName": "Zone Control Unit",
+        "definition": "ZCU 是区域控制单元；按空间汇聚连接，可同时包含通信、配电或负载控制功能"
+      }
+    ],
+    "references": [
+      {
+        "title": "Infineon: Automotive zonal architecture",
+        "url": "https://www.infineon.com/applications/automotive/zonal-architecture"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch01-034"
+    ],
+    "tags": [
+      "ZCU",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch01-034",
+    "chapterId": "ch01",
+    "subchapterId": "ch01-s1",
+    "knowledgePointIds": [
+      "DCU"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "DCU",
+    "question": "DCU 的常见全称及层次最符合哪一项？",
+    "options": [
+      {
+        "id": "A",
+        "text": "Domain Control Unit，功能域控制单元"
+      },
+      {
+        "id": "B",
+        "text": "Data Cable Unit，数据线连接器"
+      },
+      {
+        "id": "C",
+        "text": "Diagnostic Counter Unit，固定诊断计数器"
+      },
+      {
+        "id": "D",
+        "text": "Die Configuration Unit，封装内部工艺模块"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "DCU 用于域级功能集中；Domain 通常指功能集合，不等同 Zone 的空间区域。",
+    "optionExplanations": {
+      "A": "DCU 用于域级功能集中；Domain 通常指功能集合，不等同 Zone 的空间区域。",
+      "B": "物理线缆不是功能域控制器。",
+      "C": "诊断计数是软件机制，不能定义域控制器。",
+      "D": "工艺结构与整车功能域是不同层级。"
+    },
+    "engineeringContext": "在智驾域 DCU 与车身 ZCU 的接口文档中，不应把域与区的编号混用。",
+    "commonMistakes": [
+      "把“Data Cable Unit，数据线连接器”当作答案：物理线缆不是功能域控制器。"
+    ],
+    "terminology": [
+      {
+        "term": "DCU",
+        "fullName": "Domain Control Unit",
+        "definition": "DCU 用于域级功能集中；Domain 通常指功能集合，不等同 Zone 的空间区域"
+      }
+    ],
+    "references": [
+      {
+        "title": "Bosch: Vehicle integration platform",
+        "url": "https://www.bosch-mobility.com/en/solutions/vehicle-computer/vehicle-integration-platform/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch01-035"
+    ],
+    "tags": [
+      "DCU",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch01-035",
+    "chapterId": "ch01",
+    "subchapterId": "ch01-s1",
+    "knowledgePointIds": [
+      "Radar"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Radar",
+    "question": "Radar 的测量载体通常是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "车轮编码器的机械脉冲"
+      },
+      {
+        "id": "B",
+        "text": "无线电电磁波及其回波"
+      },
+      {
+        "id": "C",
+        "text": "空气中的超声压力波"
+      },
+      {
+        "id": "D",
+        "text": "可见光像素灰度"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Radar 用无线电波探测目标；测距、测速等输出取决于波形和处理算法，并非直接读取摄像头像素。",
+    "optionExplanations": {
+      "A": "轮速编码器反映轮子运动，不通过远处目标回波感知。",
+      "B": "Radar 用无线电波探测目标；测距、测速等输出取决于波形和处理算法，并非直接读取摄像头像素。",
+      "C": "超声传感器使用声波，物理传播机制不同。",
+      "D": "这是相机图像的典型观测形式。"
+    },
+    "engineeringContext": "排查毫米波雷达目标丢失时，应分别检查传感器状态、遮挡和通信，而不是当作普通视频链路。",
+    "commonMistakes": [
+      "把“空气中的超声压力波”当作答案：超声传感器使用声波，物理传播机制不同。"
+    ],
+    "terminology": [
+      {
+        "term": "Radar",
+        "fullName": "Radio Detection and Ranging",
+        "definition": "Radar 用无线电波探测目标；测距、测速等输出取决于波形和处理算法，并非直接读取摄像头像素"
+      }
+    ],
+    "references": [
+      {
+        "title": "Bosch: Automotive sensors",
+        "url": "https://www.bosch-mobility.com/en/solutions/sensors/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch01-036"
+    ],
+    "tags": [
+      "Radar",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch01-036",
+    "chapterId": "ch01",
+    "subchapterId": "ch01-s1",
+    "knowledgePointIds": [
+      "IMU"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "IMU",
+    "question": "典型六轴 IMU 的“六轴”通常由什么构成？",
+    "options": [
+      {
+        "id": "A",
+        "text": "三轴电压和三轴电流"
+      },
+      {
+        "id": "B",
+        "text": "六个任意摄像头像素通道"
+      },
+      {
+        "id": "C",
+        "text": "三轴加速度和三轴角速度"
+      },
+      {
+        "id": "D",
+        "text": "六路卫星绝对经纬度"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "六轴 IMU 通常组合加速度计与陀螺仪；位置和姿态需要进一步估计，并非六个轴都直接给绝对位置。",
+    "optionExplanations": {
+      "A": "这些是电气量，不构成惯性六轴。",
+      "B": "通道数不等于惯性测量轴数。",
+      "C": "六轴 IMU 通常组合加速度计与陀螺仪；位置和姿态需要进一步估计，并非六个轴都直接给绝对位置。",
+      "D": "GNSS 位置与惯性传感器原始量不是同一种观测。"
+    },
+    "engineeringContext": "将 IMU 接入 ADCU 时，应同时确认单位、坐标系、采样时间戳和安装方向。",
+    "commonMistakes": [
+      "把“六路卫星绝对经纬度”当作答案：GNSS 位置与惯性传感器原始量不是同一种观测。"
+    ],
+    "terminology": [
+      {
+        "term": "IMU",
+        "fullName": "Inertial Measurement Unit",
+        "definition": "六轴 IMU 通常组合加速度计与陀螺仪；位置和姿态需要进一步估计，并非六个轴都直接给绝对位置"
+      }
+    ],
+    "references": [
+      {
+        "title": "Bosch: Inertial measurement unit",
+        "url": "https://www.bosch-mobility.com/en/solutions/sensors/inertial-measurement-unit/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch01-037"
+    ],
+    "tags": [
+      "IMU",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch01-037",
+    "chapterId": "ch01",
+    "subchapterId": "ch01-s1",
+    "knowledgePointIds": [
+      "GNSS"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "GNSS",
+    "question": "GNSS 与 GPS 的关系怎样表述最准确？",
+    "options": [
+      {
+        "id": "A",
+        "text": "GNSS 只是车轮速度传感器的英文"
+      },
+      {
+        "id": "B",
+        "text": "GPS 是全部 GNSS 星座的唯一名称"
+      },
+      {
+        "id": "C",
+        "text": "GNSS 接收机不依赖任何外部信号"
+      },
+      {
+        "id": "D",
+        "text": "GNSS 是卫星导航系统的总称，GPS 是其中一种系统"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "GNSS 涵盖多个卫星导航星座；是否多星座接收以及定位精度需查接收机能力与使用条件。",
+    "optionExplanations": {
+      "A": "GNSS 是卫星导航，不是车轮编码器。",
+      "B": "GPS 是一种具体系统，不能替代总类。",
+      "C": "卫星导航需要接收相关导航信号，可辅以其他数据。",
+      "D": "GNSS 涵盖多个卫星导航星座；是否多星座接收以及定位精度需查接收机能力与使用条件。"
+    },
+    "engineeringContext": "ADCU 定位输入标记 GNSS 时，不能仅凭字段名假定它只使用 GPS 或具有厘米精度。",
+    "commonMistakes": [
+      "把“GNSS 只是车轮速度传感器的英文”当作答案：GNSS 是卫星导航，不是车轮编码器。"
+    ],
+    "terminology": [
+      {
+        "term": "GNSS",
+        "fullName": "Global Navigation Satellite System",
+        "definition": "GNSS 涵盖多个卫星导航星座；是否多星座接收以及定位精度需查接收机能力与使用条件"
+      }
+    ],
+    "references": [
+      {
+        "title": "u-blox: Satellite-based augmentation systems",
+        "url": "https://gssc.esa.int/navipedia/index.php/GNSS"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch01-038"
+    ],
+    "tags": [
+      "GNSS",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch01-038",
+    "chapterId": "ch01",
+    "subchapterId": "ch01-s1",
+    "knowledgePointIds": [
+      "Camera Sensor"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Camera Sensor",
+    "question": "相机通常直接输出哪一类感知数据，随后才由软件推断对象？",
+    "options": [
+      {
+        "id": "A",
+        "text": "图像像素或经过图像处理的数据"
+      },
+      {
+        "id": "B",
+        "text": "所有道路对象的无误真值标签"
+      },
+      {
+        "id": "C",
+        "text": "制动液压的执行命令"
+      },
+      {
+        "id": "D",
+        "text": "卫星发射时刻的原始测距码"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "相机把光学信息变成图像数据；车道线、目标类别等语义通常来自后续处理，不能把像素格式当作对象协议。",
+    "optionExplanations": {
+      "A": "相机把光学信息变成图像数据；车道线、目标类别等语义通常来自后续处理，不能把像素格式当作对象协议。",
+      "B": "传感器与算法都存在误差，真值不能由接口名保证。",
+      "C": "这是控制输出，不是相机观测。",
+      "D": "这属于卫星导航信号链路。"
+    },
+    "engineeringContext": "审查 Camera→ADCU 接口时，应区分原始像素、压缩视频与对象列表。",
+    "commonMistakes": [
+      "把“所有道路对象的无误真值标签”当作答案：传感器与算法都存在误差，真值不能由接口名保证。"
+    ],
+    "terminology": [
+      {
+        "term": "Camera Sensor",
+        "fullName": "Image Sensor",
+        "definition": "相机把光学信息变成图像数据；车道线、目标类别等语义通常来自后续处理，不能把像素格式当作对象协议"
+      }
+    ],
+    "references": [
+      {
+        "title": "Bosch: Automotive sensors",
+        "url": "https://www.bosch-mobility.com/en/solutions/sensors/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch01-039"
+    ],
+    "tags": [
+      "Camera Sensor",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch01-039",
+    "chapterId": "ch01",
+    "subchapterId": "ch01-s1",
+    "knowledgePointIds": [
+      "E/E Architecture"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "E/E Architecture",
+    "question": "E/E architecture 中两个 E 指什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "Entry / Exit"
+      },
+      {
+        "id": "B",
+        "text": "Electrical / Electronic"
+      },
+      {
+        "id": "C",
+        "text": "Engine / Exhaust"
+      },
+      {
+        "id": "D",
+        "text": "Encoding / Encryption"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "E/E 指电气/电子架构，涵盖供电、通信、控制节点和分配关系，不只是一个软件目录。",
+    "optionExplanations": {
+      "A": "入口出口不是汽车电子架构名称。",
+      "B": "E/E 指电气/电子架构，涵盖供电、通信、控制节点和分配关系，不只是一个软件目录。",
+      "C": "发动机与排气只是车辆子系统，不是 E/E 全称。",
+      "D": "编码与加密是通信/安全技术，范围过窄。"
+    },
+    "engineeringContext": "做基线差异分析时，供电与线束变化可能影响同一套软件在新车上的行为。",
+    "commonMistakes": [
+      "把“Engine / Exhaust”当作答案：发动机与排气只是车辆子系统，不是 E/E 全称。"
+    ],
+    "terminology": [
+      {
+        "term": "E/E Architecture",
+        "fullName": "Electrical/Electronic Architecture",
+        "definition": "E/E 指电气/电子架构，涵盖供电、通信、控制节点和分配关系，不只是一个软件目录"
+      }
+    ],
+    "references": [
+      {
+        "title": "Bosch: Vehicle integration platform",
+        "url": "https://www.bosch-mobility.com/en/solutions/vehicle-computer/vehicle-integration-platform/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch01-040"
+    ],
+    "tags": [
+      "E/E Architecture",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch01-040",
+    "chapterId": "ch01",
+    "subchapterId": "ch01-s1",
+    "knowledgePointIds": [
+      "Vehicle Function Boundary"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "title": "Vehicle Function Boundary",
+    "question": "在功能清单中，“ADCU 发送目标减速度”首先表达什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "制动器肯定已达到目标减速度"
+      },
+      {
+        "id": "B",
+        "text": "整车网络无需反馈状态"
+      },
+      {
+        "id": "C",
+        "text": "ADCU 的外部输出职责之一"
+      },
+      {
+        "id": "D",
+        "text": "ADCU 必然直接驱动所有制动阀"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "目标减速度是接口输出；执行制动、制动力分配和请求仲裁可能属于外部系统，需另外分配。",
+    "optionExplanations": {
+      "A": "请求是输入意图，反馈才提供执行证据。",
+      "B": "闭环监控常需要接收确认及实际状态。",
+      "C": "目标减速度是接口输出；执行制动、制动力分配和请求仲裁可能属于外部系统，需另外分配。",
+      "D": "输出请求不自动等于直接驱动，需看接口层次。"
+    },
+    "engineeringContext": "分析 AEB 链路时，区分请求生成成功与执行器实际产生减速度。",
+    "commonMistakes": [
+      "把“ADCU 必然直接驱动所有制动阀”当作答案：输出请求不自动等于直接驱动，需看接口层次。"
+    ],
+    "terminology": [
+      {
+        "term": "Vehicle Function Boundary",
+        "fullName": "System Boundary",
+        "definition": "目标减速度是接口输出；执行制动、制动力分配和请求仲裁可能属于外部系统，需另外分配"
+      }
+    ],
+    "references": [
+      {
+        "title": "Bosch: Vehicle integration platform",
+        "url": "https://www.bosch-mobility.com/en/solutions/vehicle-computer/vehicle-integration-platform/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch01-041"
+    ],
+    "tags": [
+      "Vehicle Function Boundary",
+      "ADCU",
+      "基础术语"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch01-041",
+    "chapterId": "ch01",
+    "subchapterId": "ch01-s2",
+    "knowledgePointIds": [
+      "Distributed Architecture"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Distributed Architecture",
+    "question": "分布式 E/E 架构中的“分布式”主要说明什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "所有软件都在云服务器运行"
+      },
+      {
+        "id": "B",
+        "text": "各 ECU 之间禁止交换数据"
+      },
+      {
+        "id": "C",
+        "text": "所有节点必须具有相同安全目标"
+      },
+      {
+        "id": "D",
+        "text": "功能由分散的多个控制节点承担"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "分布式描述节点和功能分布，不意味着没有通信，也不保证各节点完全故障独立。",
+    "optionExplanations": {
+      "A": "物理车载分布与云计算位置是不同维度。",
+      "B": "分布式 ECU 通常需要车载网络协作。",
+      "C": "安全分配由功能风险决定，而不是分布式名称。",
+      "D": "分布式描述节点和功能分布，不意味着没有通信，也不保证各节点完全故障独立。"
+    },
+    "engineeringContext": "维护旧平台时，可保留局部 ECU，再逐步引入集中计算节点。",
+    "commonMistakes": [
+      "把“所有软件都在云服务器运行”当作答案：物理车载分布与云计算位置是不同维度。"
+    ],
+    "terminology": [
+      {
+        "term": "Distributed Architecture",
+        "fullName": "Distributed E/E Architecture",
+        "definition": "分布式描述节点和功能分布，不意味着没有通信，也不保证各节点完全故障独立"
+      }
+    ],
+    "references": [
+      {
+        "title": "Bosch: Vehicle integration platform",
+        "url": "https://www.bosch-mobility.com/en/solutions/vehicle-computer/vehicle-integration-platform/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch01-042"
+    ],
+    "tags": [
+      "Distributed Architecture",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch01-042",
+    "chapterId": "ch01",
+    "subchapterId": "ch01-s2",
+    "knowledgePointIds": [
+      "Function vs Deployment"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Function vs Deployment",
+    "question": "“障碍物检测”与“左前 ZCU”分别更接近哪两个视角？",
+    "options": [
+      {
+        "id": "A",
+        "text": "功能行为与物理部署节点"
+      },
+      {
+        "id": "B",
+        "text": "两者都是同一条 CAN ID"
+      },
+      {
+        "id": "C",
+        "text": "两者都是软件版本号"
+      },
+      {
+        "id": "D",
+        "text": "前者一定是硬件，后者一定是算法"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "功能描述系统做什么，物理部署描述由哪些实体实现；一个功能可跨节点，一个节点也可承载多个功能。",
+    "optionExplanations": {
+      "A": "功能描述系统做什么，物理部署描述由哪些实体实现；一个功能可跨节点，一个节点也可承载多个功能。",
+      "B": "功能/节点层级高于具体报文标识。",
+      "C": "版本描述配置基线，不能代替行为或部署。",
+      "D": "题设正好分别指行为与实体，不能反置。"
+    },
+    "engineeringContext": "需求分解时，应建立功能到 ADCU/传感器/ZCU 的分配关系，而非把名称相同当作已追踪。",
+    "commonMistakes": [
+      "把“两者都是同一条 CAN ID”当作答案：功能/节点层级高于具体报文标识。"
+    ],
+    "terminology": [
+      {
+        "term": "Function vs Deployment",
+        "fullName": "Functional Allocation and Physical Deployment",
+        "definition": "功能描述系统做什么，物理部署描述由哪些实体实现；一个功能可跨节点，一个节点也可承载多个功能"
+      }
+    ],
+    "references": [
+      {
+        "title": "Bosch: Vehicle integration platform",
+        "url": "https://www.bosch-mobility.com/en/solutions/vehicle-computer/vehicle-integration-platform/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch01-043"
+    ],
+    "tags": [
+      "Function vs Deployment",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch01-043",
+    "chapterId": "ch01",
+    "subchapterId": "ch01-s2",
+    "knowledgePointIds": [
+      "Sensor Extrinsic Calibration"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Sensor Extrinsic Calibration",
+    "question": "把雷达目标坐标转换为车体坐标，需要哪类标定信息？",
+    "options": [
+      {
+        "id": "A",
+        "text": "只需通信波特率"
+      },
+      {
+        "id": "B",
+        "text": "传感器相对车体的位置与朝向"
+      },
+      {
+        "id": "C",
+        "text": "仅 ECU 的 MAC 地址"
+      },
+      {
+        "id": "D",
+        "text": "只需雷达序列号"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "外参描述坐标系之间的几何关系；时间同步与外参都重要，但时钟对齐不能替代空间变换。",
+    "optionExplanations": {
+      "A": "链路速率不包含几何关系。",
+      "B": "外参描述坐标系之间的几何关系；时间同步与外参都重要，但时钟对齐不能替代空间变换。",
+      "C": "网络地址不能表示物理安装位姿。",
+      "D": "序列号可追踪硬件，却不自动提供安装变换。"
+    },
+    "engineeringContext": "更换安装支架后，应重新评估标定，而不能只验证 CAN 报文继续到达。",
+    "commonMistakes": [
+      "把“仅 ECU 的 MAC 地址”当作答案：网络地址不能表示物理安装位姿。"
+    ],
+    "terminology": [
+      {
+        "term": "Sensor Extrinsic Calibration",
+        "fullName": "Extrinsic Calibration",
+        "definition": "外参描述坐标系之间的几何关系；时间同步与外参都重要，但时钟对齐不能替代空间变换"
+      }
+    ],
+    "references": [
+      {
+        "title": "Bosch: Inertial measurement unit",
+        "url": "https://www.bosch-mobility.com/en/solutions/sensors/inertial-measurement-unit/"
+      },
+      {
+        "title": "Bosch: Automotive sensors",
+        "url": "https://www.bosch-mobility.com/en/solutions/sensors/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch01-044"
+    ],
+    "tags": [
+      "Sensor Extrinsic Calibration",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch01-044",
+    "chapterId": "ch01",
+    "subchapterId": "ch01-s2",
+    "knowledgePointIds": [
+      "Interface Direction"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Interface Direction",
+    "question": "同一条车速信号，在发送 ECU 与接收 ADCU 的接口表中 Tx/Rx 应如何标注？",
+    "options": [
+      {
+        "id": "A",
+        "text": "双方都应固定写 Rx"
+      },
+      {
+        "id": "B",
+        "text": "方向只由 CAN ID 数值大小决定"
+      },
+      {
+        "id": "C",
+        "text": "发送方记 Tx，接收方记 Rx"
+      },
+      {
+        "id": "D",
+        "text": "双方都应固定写 Tx"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "方向必须以文档所描述的系统边界为参考；同一信息跨越两侧边界时方向相反。",
+    "optionExplanations": {
+      "A": "这会隐藏真正的数据发布者。",
+      "B": "CAN ID 不决定文档观察主体。",
+      "C": "方向必须以文档所描述的系统边界为参考；同一信息跨越两侧边界时方向相反。",
+      "D": "这会把接收端职责误写成发送。"
+    },
+    "engineeringContext": "合并客户矩阵与 ADCU 接口表时，先统一观察主体，避免把 Tx/Rx 反转为软件故障。",
+    "commonMistakes": [
+      "把“双方都应固定写 Tx”当作答案：这会把接收端职责误写成发送。"
+    ],
+    "terminology": [
+      {
+        "term": "Interface Direction",
+        "fullName": "Input/Output Direction",
+        "definition": "方向必须以文档所描述的系统边界为参考；同一信息跨越两侧边界时方向相反"
+      }
+    ],
+    "references": [
+      {
+        "title": "Bosch: Vehicle integration platform",
+        "url": "https://www.bosch-mobility.com/en/solutions/vehicle-computer/vehicle-integration-platform/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch01-045"
+    ],
+    "tags": [
+      "Interface Direction",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch01-045",
+    "chapterId": "ch01",
+    "subchapterId": "ch01-s2",
+    "knowledgePointIds": [
+      "Zonal Power Distribution"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Zonal Power Distribution",
+    "question": "区域控制器承担局部配电时，应用代码停机是否必然等同所有局部负载断电？",
+    "options": [
+      {
+        "id": "A",
+        "text": "必然，软件进程停止会物理切断全部电源"
+      },
+      {
+        "id": "B",
+        "text": "不必检查，所有 ZCU 永远只转发网络数据"
+      },
+      {
+        "id": "C",
+        "text": "只看以太网 link down 即可证明所有负载掉电"
+      },
+      {
+        "id": "D",
+        "text": "不必然，需检查电源通道、AON 和安全负载的独立控制"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "计算功能状态与电源输出通道状态是不同接口，某些负载可能因唤醒或安全要求持续供电。",
+    "optionExplanations": {
+      "A": "进程终止不是所有开关器件的电气控制证据。",
+      "B": "区域节点可以包含配电，需看实际硬件。",
+      "C": "链路状态不证明独立电源支路状态。",
+      "D": "计算功能状态与电源输出通道状态是不同接口，某些负载可能因唤醒或安全要求持续供电。"
+    },
+    "engineeringContext": "ADCU 下电需求传到 ZCU 时，应指出要断的是哪条支路及哪些例外。",
+    "commonMistakes": [
+      "把“必然，软件进程停止会物理切断全部电源”当作答案：进程终止不是所有开关器件的电气控制证据。"
+    ],
+    "terminology": [
+      {
+        "term": "Zonal Power Distribution",
+        "fullName": "Zonal Power Distribution",
+        "definition": "计算功能状态与电源输出通道状态是不同接口，某些负载可能因唤醒或安全要求持续供电"
+      }
+    ],
+    "references": [
+      {
+        "title": "Infineon: Automotive zonal architecture",
+        "url": "https://www.infineon.com/applications/automotive/zonal-architecture"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch01-046"
+    ],
+    "tags": [
+      "Zonal Power Distribution",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch01-046",
+    "chapterId": "ch01",
+    "subchapterId": "ch01-s2",
+    "knowledgePointIds": [
+      "Compute Consolidation and Variants"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "title": "Compute Consolidation and Variants",
+    "question": "多个车型共用 HPC 板卡时，最合理的结论是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "仍需管理各车型的接口、标定和功能配置差异"
+      },
+      {
+        "id": "B",
+        "text": "所有车型一定可使用同一份无配置差异的镜像"
+      },
+      {
+        "id": "C",
+        "text": "应用接口无需任何版本控制"
+      },
+      {
+        "id": "D",
+        "text": "相同外壳证明所有功能安全分配相同"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "硬件共用可促进复用，却不证明车辆功能和外部连接完全相同；复用判断需要变体基线。",
+    "optionExplanations": {
+      "A": "硬件共用可促进复用，却不证明车辆功能和外部连接完全相同；复用判断需要变体基线。",
+      "B": "同板卡不消除传感器、网络和功能差异。",
+      "C": "多车型复用更需要版本追踪。",
+      "D": "外观无法证明安全要求和系统边界一致。"
+    },
+    "engineeringContext": "把某车型 ADCU 软件移植到另一车型前，应对照接口与车辆配置，避免复制旧标定。",
+    "commonMistakes": [
+      "把“所有车型一定可使用同一份无配置差异的镜像”当作答案：同板卡不消除传感器、网络和功能差异。"
+    ],
+    "terminology": [
+      {
+        "term": "Compute Consolidation and Variants",
+        "fullName": "Compute Consolidation",
+        "definition": "硬件共用可促进复用，却不证明车辆功能和外部连接完全相同；复用判断需要变体基线"
+      }
+    ],
+    "references": [
+      {
+        "title": "Bosch: Vehicle integration platform",
+        "url": "https://www.bosch-mobility.com/en/solutions/vehicle-computer/vehicle-integration-platform/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch01-047"
+    ],
+    "tags": [
+      "Compute Consolidation and Variants",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 50,
+    "version": "1.1.0",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ch01-047",
+    "chapterId": "ch01",
+    "subchapterId": "ch01-s3",
+    "knowledgePointIds": [
+      "Control Chain Distance"
+    ],
+    "type": "calculation",
+    "difficulty": 3,
+    "title": "Control Chain Distance",
+    "question": "教学条件：车辆匀速 18 m/s，感知到执行器开始响应的总延迟为 0.12 s，在开始响应前行驶距离是多少？忽略期间加减速。（只输入数值，单位 m）",
+    "options": [],
+    "correctAnswers": [
+      "2.16"
+    ],
+    "explanation": "在匀速假设下，d=v×t=18 m/s×0.12 s=2.16 m。这不是制动距离，开始制动后的运动还需另行建模。",
+    "optionExplanations": {},
+    "engineeringContext": "系统延迟预算应与车辆运动后果联系，不能把控制器响应时刻当作车辆已停车。",
+    "commonMistakes": [
+      "在匀速假设下，d=v×t=18 m/s×0.12 s=2.16 m；不能省略题设条件。"
+    ],
+    "terminology": [
+      {
+        "term": "Control Chain Distance",
+        "fullName": "Reaction-Distance Teaching Model",
+        "definition": "在匀速假设下，d=v×t=18 m/s×0.12 s=2.16 m"
+      }
+    ],
+    "references": [
+      {
+        "title": "Bosch: Vehicle integration platform",
+        "url": "https://www.bosch-mobility.com/en/solutions/vehicle-computer/vehicle-integration-platform/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch01-048"
+    ],
+    "tags": [
+      "Control Chain Distance",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 150,
+    "version": "1.1.0",
+    "verificationStatus": "verified",
+    "numericAnswer": 2.16,
+    "tolerance": 1e-06,
+    "calculationFormula": "d=v\\times t=18\\times0.12"
+  },
+  {
+    "id": "ch01-048",
+    "chapterId": "ch01",
+    "subchapterId": "ch01-s3",
+    "knowledgePointIds": [
+      "Vehicle-to-Cloud Boundary"
+    ],
+    "type": "requirement",
+    "difficulty": 3,
+    "title": "Vehicle-to-Cloud Boundary",
+    "question": "云端下发“启用功能”指令就直接驱动制动器，这条架构链路遗漏了哪些关键边界？",
+    "options": [],
+    "correctAnswers": [
+      "车端鉴权和授权；车辆状态及功能可用性判断；受控执行请求与反馈监控"
+    ],
+    "explanation": "云端连接只是外部请求入口；实际控制必须经过适用的车端权限、状态机和执行接口，具体策略由项目定义。",
+    "optionExplanations": {},
+    "engineeringContext": "远程功能评审需要明确 T-Box/网关/ADCU/执行域各自拒绝请求及记录原因的责任。",
+    "commonMistakes": [
+      "云端连接只是外部请求入口；实际控制必须经过适用的车端权限、状态机和执行接口，具体策略由项目定义；不能省略题设条件。"
+    ],
+    "terminology": [
+      {
+        "term": "Vehicle-to-Cloud Boundary",
+        "fullName": "Vehicle-to-Cloud Interface",
+        "definition": "云端连接只是外部请求入口；实际控制必须经过适用的车端权限、状态机和执行接口，具体策略由项目定义"
+      }
+    ],
+    "references": [
+      {
+        "title": "Infineon: Automotive telematics control unit",
+        "url": "https://www.infineon.com/applications/automotive/infotainment/telematics-control-unit"
+      },
+      {
+        "title": "Bosch: Vehicle integration platform",
+        "url": "https://www.bosch-mobility.com/en/solutions/vehicle-computer/vehicle-integration-platform/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch01-049"
+    ],
+    "tags": [
+      "Vehicle-to-Cloud Boundary",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 150,
+    "version": "1.1.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "车端鉴权和授权",
+      "车辆状态及功能可用性判断",
+      "受控执行请求与反馈监控"
+    ]
+  },
+  {
+    "id": "ch01-049",
+    "chapterId": "ch01",
+    "subchapterId": "ch01-s3",
+    "knowledgePointIds": [
+      "Sensor Replacement Integration"
+    ],
+    "type": "troubleshooting",
+    "difficulty": 3,
+    "title": "Sensor Replacement Integration",
+    "question": "两代传感器都支持 Ethernet，直接换装后对象位置偏移。除链路连通外，至少列出三项应核对的接口差异。",
+    "options": [],
+    "correctAnswers": [
+      "坐标系和外参标定；单位、数据类型及符号约定；时间戳含义和更新周期；协议/接口版本"
+    ],
+    "explanation": "相同物理链路不能保证应用接口等价；坐标、时效或量纲错误可在报文无丢包时造成错误融合。",
+    "optionExplanations": {},
+    "engineeringContext": "ADCU 对新传感器做 baseline gap analysis 时，应逐字段与逐状态比较，而非只做 Ping 测试。",
+    "commonMistakes": [
+      "相同物理链路不能保证应用接口等价；坐标、时效或量纲错误可在报文无丢包时造成错误融合；不能省略题设条件。"
+    ],
+    "terminology": [
+      {
+        "term": "Sensor Replacement Integration",
+        "fullName": "Sensor Integration Contract",
+        "definition": "相同物理链路不能保证应用接口等价；坐标、时效或量纲错误可在报文无丢包时造成错误融合"
+      }
+    ],
+    "references": [
+      {
+        "title": "Bosch: Automotive sensors",
+        "url": "https://www.bosch-mobility.com/en/solutions/sensors/"
+      },
+      {
+        "title": "Bosch: Inertial measurement unit",
+        "url": "https://www.bosch-mobility.com/en/solutions/sensors/inertial-measurement-unit/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch01-050"
+    ],
+    "tags": [
+      "Sensor Replacement Integration",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 150,
+    "version": "1.1.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "坐标系和外参标定",
+      "单位、数据类型及符号约定",
+      "时间戳含义和更新周期",
+      "协议/接口版本"
+    ]
+  },
+  {
+    "id": "ch01-050",
+    "chapterId": "ch01",
+    "subchapterId": "ch01-s3",
+    "knowledgePointIds": [
+      "Interface Change Ownership"
+    ],
+    "type": "requirement",
+    "difficulty": 3,
+    "title": "Interface Change Ownership",
+    "question": "某 ZCU 把车门状态枚举新增值 3，ADCU 旧代码仅处理 0/1/2。请写出变更评审重点。",
+    "options": [],
+    "correctAnswers": [
+      "明确新枚举含义及无效/未知值处理；核查所有消费者兼容性；更新接口版本、通信矩阵与回归测试"
+    ],
+    "explanation": "同一字段长度不变仍可能发生语义变化；旧接收方应按接口契约处理未知枚举，而非自动当作正常关闭。",
+    "optionExplanations": {},
+    "engineeringContext": "跨 OEM/Tier 1 的接口变更必须追踪发送方和多个接收方，不只改发送 ECU。",
+    "commonMistakes": [
+      "同一字段长度不变仍可能发生语义变化；旧接收方应按接口契约处理未知枚举，而非自动当作正常关闭；不能省略题设条件。"
+    ],
+    "terminology": [
+      {
+        "term": "Interface Change Ownership",
+        "fullName": "Interface Change Control",
+        "definition": "同一字段长度不变仍可能发生语义变化；旧接收方应按接口契约处理未知枚举，而非自动当作正常关闭"
+      }
+    ],
+    "references": [
+      {
+        "title": "Bosch: Vehicle integration platform",
+        "url": "https://www.bosch-mobility.com/en/solutions/vehicle-computer/vehicle-integration-platform/"
+      }
+    ],
+    "relatedQuestionIds": [
+      "ch01-026"
+    ],
+    "tags": [
+      "Interface Change Ownership",
+      "ADCU",
+      "工程应用"
+    ],
+    "estimatedTime": 150,
+    "version": "1.1.0",
+    "verificationStatus": "verified",
+    "scoringRubric": [
+      "明确新枚举含义及无效/未知值处理",
+      "核查所有消费者兼容性",
+      "更新接口版本、通信矩阵与回归测试"
+    ]
+  }
+]

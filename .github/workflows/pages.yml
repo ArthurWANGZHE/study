@@ -1,0 +1,96 @@
+name: Check and deploy GitHub Pages
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Keep production deployments in order; newer commits replace queued runs.
+# Pull request checks can be cancelled when the PR receives a newer commit.
+concurrency:
+  group: pages-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    name: Validate and build
+    if: ${{ github.event_name == 'pull_request' || github.ref == format('refs/heads/{0}', github.event.repository.default_branch) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      # configure-pages reads the site's actual path and custom-domain metadata.
+      pages: read
+    steps:
+      - name: Check out source
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          cache: npm
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      # The local dist build also supplies backend/test_api.py's SPA fixture.
+      - name: Check frontend and build the local application
+        run: npm run check
+
+      - name: Set up Python for validation
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements-lock.txt
+
+      - name: Install validation dependencies
+        run: python -m pip install -r requirements-lock.txt
+
+      - name: Test local backend and validate teaching content
+        run: |
+          python -m pytest backend -q
+          python scripts/audit_bank.py
+          python scripts/audit_learning_docs.py
+
+      # Pull requests never call the Pages API or receive a deployment artifact.
+      - name: Read GitHub Pages settings
+        id: pages
+        if: ${{ github.event_name != 'pull_request' }}
+        uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
+
+      - name: Build the static site
+        run: npm run build:pages
+        env:
+          # base_path is '/repository' for project sites and '' for root/custom domains.
+          # format ensures the empty root path becomes '/', not the PR fallback.
+          PAGES_BASE_PATH: ${{ steps.pages.outcome == 'success' && format('{0}/', steps.pages.outputs.base_path) || '/pages-preview/' }}
+
+      - name: Upload the Pages site
+        if: ${{ github.event_name != 'pull_request' }}
+        uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
+        with:
+          path: dist-pages
+
+  deploy:
+    name: Deploy GitHub Pages
+    if: ${{ github.event_name != 'pull_request' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch) }}
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish the validated artifact
+        id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
