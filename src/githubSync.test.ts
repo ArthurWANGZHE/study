@@ -7,7 +7,19 @@ const config={owner:'a-user',repo:'private-data',branch:'sync/records',path:'学
 const signal=()=>new AbortController().signal;
 const json=(value:unknown,status=200,headers:Record<string,string>={})=>new Response(JSON.stringify(value),{status,headers});
 const content=(value:unknown,sha='sha-1')=>json({type:'file',sha,encoding:'base64',content:encodeUtf8(JSON.stringify(value))});
-afterEach(()=>{vi.unstubAllEnvs();vi.useRealTimers();});
+afterEach(()=>{vi.unstubAllEnvs();vi.unstubAllGlobals();vi.useRealTimers();});
+
+it('calls the default browser fetch with its global receiver',async()=>{
+ // Browser fetch rejects an unrelated receiver; Node fetch and injected arrows do not.
+ const browserFetch=vi.fn(function(this:unknown){
+  if(this!==globalThis)throw new TypeError('Illegal invocation');
+  return Promise.resolve(json({private:true}));
+ });
+ vi.stubGlobal('fetch',browserFetch);
+ const client=new GitHubTransport(config,'fixture-secret');
+ await expect(client.inspect(signal())).resolves.toEqual({private:true});
+ expect(browserFetch).toHaveBeenCalledTimes(1);
+});
 
 it('roundtrips UTF-8 Chinese, emoji, multiline notes and large content without stack overflow',()=>{
  const text='中文🚘\n笔记'.repeat(100000);expect(decodeUtf8(encodeUtf8(text))).toBe(text);

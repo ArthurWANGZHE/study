@@ -33,7 +33,8 @@ export interface SyncTransport {
 export class GitHubTransport implements SyncTransport {
  private readonly root:string;
  private readonly file:string;
- constructor(private readonly config:SyncConfig,private readonly token:string,private readonly send:typeof fetch=fetch){
+ // Native browser fetch requires its global receiver; calling an unbound copy as this.send throws.
+ constructor(private readonly config:SyncConfig,private readonly token:string,private readonly send:typeof fetch=globalThis.fetch.bind(globalThis)){
   this.root=`https://api.github.com/repos/${encodeURIComponent(config.owner)}/${encodeURIComponent(config.repo)}`;
   this.file=`${this.root}/contents/${config.path.split('/').map(encodeURIComponent).join('/')}`;
  }
